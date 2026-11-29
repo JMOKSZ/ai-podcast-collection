@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「一百倍便宜之後，軟件變成責任」——Lovable CTO Fabian Hedin：6 億 ARR 買的不是生成，是有人幫你兜底</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.9rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.35; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0;
+    padding: 0.6rem 1rem;
+    color: #555;
+    font-style: italic;
+    background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c;
+    background: #fdf8f0;
+    font-style: normal;
+    color: #3a3a3a;
+    font-size: 1.05rem;
+    padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee;
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block;
+    background: #8b5e3c;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 2px;
+    margin-right: 0.4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0;
+    border: 1px solid #efe5d5;
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e8e2d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.7; text-align: center; }
+  footer a { color: #8b5e3c; }
+  @media (max-width: 600px) { html { font-size: 16px; } .container { padding: 1.5rem 1rem; } header h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a href="../index.html" class="back-link">← 返回播客日報</a>
+  <div class="ep-num">The Cognitive Revolution · 2026-11-28</div>
+  <h1>「一百倍便宜之後，軟件變成責任」——Lovable CTO Fabian Hedin：6 億 ARR 買的不是生成，是有人幫你兜底</h1>
+  <div class="meta">
+    <span>節目：The Cognitive Revolution</span><span>·</span>
+    <span>主持：Nathan Labenz</span><br>
+    <span>嘉賓：Fabian Hedin（Lovable 共同創辦人兼 CTO）</span><br>
+    <span>92 分 05 秒 · 2026-11-28 19:32 北京時間 / 11:32 UTC 發布 · 官方全文逐字稿</span>
+  </div>
+</header>
+
+<p>這一集表面上是成長故事：Lovable 由 2025 年 2 月的 900 萬美元 ARR，長到今天的 6 億美元。但 Nathan Labenz 的訪問從來不問「你有多快」，他問的是「你出事的時候怎麼辦」。所以整集真正的題目是：<strong>當 7,000 萬個應用由非工程師建出來、每月承載超過 10 億次訪問，誰來保證它們安全？</strong></p>
+
+<p>Fabian Hedin 的回答，把 Lovable 的護城河從「生成品質」搬到了「責任」。這是一個很重要的搬遷，因為生成品質會隨模型商品化，責任不會。你可以買到同一個模型，但你買不到「有人幫你免費掃描每一個專案、自動修補依賴、用形式化方法證明你的資料庫權限真的擋得住、並且替你託管 7,000 萬個應用」。</p>
+
+<div class="data-point">
+  <span>先對數字</span>
+  最新公開 ARR <strong>6 億美元以上</strong>；每週新建專案 <strong>約 120 萬個</strong>（節目說「超過 100 萬」，官方 show notes 寫 1.2M）；平台託管 <strong>7,000 萬個以上</strong>應用；客戶應用每月合計 <strong>超過 10 億次訪問</strong>；全職員工約 <strong>400 人</strong>；付費用戶約 <strong>80 萬</strong>；《財富》500 強中<strong>近三分之二</strong>公司的員工用過；巴西是第三大市場；Lovable 自家網站流量只有客戶應用合計流量的 <strong>4%</strong>。
+</div>
+
+<p>先把時間線放好。2025 年 2 月，CEO Anton Osika 上這個節目時，agentic coding 才「剛剛開始能用」，Lovable 已在頭幾個月衝到 900 萬美元 ARR，每月新增約 100 萬美元。21 個月後，同一個問題的答案，由「能不能做出來」變成了「做出來之後誰來維護、誰來擔責」。這個轉折，就是這集的所有權重所在。</p>
+
+<div class="section-title">一、一百倍便宜的真後果：不是效率，是集合擴張</div>
+
+<p>Fabian 開場給的判斷，很容易被聽成一句普通的效率宣言：</p>
+
+<blockquote class="strong">
+  「最大的改變，是建軟件現在比以前快一百倍、便宜一百倍。」
+  <span class="attribution">—— Fabian Hedin，約 09:45（原文："The major thing that has changed is that it's a hundred times faster and it's a hundred times cheaper than before to build this software."）</span>
+</blockquote>
+
+<p>但真正的論點在下一句：因為快一百倍、便宜一百倍，<strong>大量本來永遠不會被寫出來的軟件，現在被寫出來了。</strong>不是同一批軟件做得更快，而是軟件的集合變大了。家庭內部用的、企業內部用的、一個小生意用來服務客人的——這些需求一直存在，只是以前「不值得外包」。</p>
+
+<p>他自己就是對照組。做承包商的時候，一個初版原型要來回數週到數月、花幾千美元；現在一天、20 美元。這個對比之所以重要，不是因為省錢，而是因為它把「值得做」的門檻拉到了地板上。當製作成本低於溝通成本，很多過去被判定為「不划算」的需求，第一次變得划算。</p>
+
+<p>兩個巴西案例把這個論點落地：</p>
+
+<ul>
+  <li><strong>Sabrine Matos／Plinq</strong>——一個讓女性在約會前查核對方公開犯罪紀錄的應用。她獨自做出來，此前沒有軟件經驗，用了 45 天。Fabian 說 ARR 約 <strong>43 萬美元</strong>；Lovable 自己的文章寫 <strong>45.6 萬美元</strong>（兩個數字有出入，如實並列）。這個案例的關鍵不是收入，是<strong>選題來源</strong>：一個真實的、發生在她身邊的安全焦慮，而不是一個市場報告。</li>
+  <li><strong>Rafael Milagre／Viver de IA</strong>——一家 50 人的 AI 教育公司，整套營運系統是約 <strong>50 套全部用 Lovable 自建的內部工具</strong>。Fabian 的描述是「他們有一套為自己生意量身打造的作業系統，最靠近問題的那個人可以自己改那塊軟件」。</li>
+</ul>
+
+<div class="highlight-box">
+  <strong>我的解讀：</strong>「集合擴張」這個說法，比「效率提升」重要得多。效率提升的受益者是既有企業；集合擴張的受益者是以前根本不在市場裡的人。這也解釋了為什麼 Lovable 的成長沒有明顯搶走傳統 SaaS 的午餐——它賣給那些本來不會買軟件的人。用經濟學的話說，它在移動需求曲線，而不是在既有市場裡搶市佔。
+</div>
+
+<div class="section-title">二、企業市場：red tape 通常有它的理由</div>
+
+<p>Nathan 拋出的問題很尖銳：企業用戶建出來的應用，會長大、會超出創造者的能力範圍。Fabian 沒有否認，反而先替企業的繁文縟節辯護：</p>
+
+<blockquote class="strong">
+  「我通常叫它 red tape。聽起來很負面，但那捲膠帶通常是為了好理由才存在的。」
+  <span class="attribution">—— Fabian Hedin，約 16:53（原文："I usually call it red tape. And it sounds quite negative but that tape is often there for a good reason."）</span>
+</blockquote>
+
+<p>理由是三層的：你有客戶、你要對他們負責、你受監管，而且你比一個從零開始做原型的人更厭惡風險。所以 Lovable 在企業裡賣的不是「讓你更快做 App」，而是「讓一個《財富》500 強員工，擁有跟單人創辦人一樣簡單的 chat + preview 體驗，同時資料分層、權限、審計日誌全部對上」。</p>
+
+<p>做法不是改產品界面，是改<strong>接入方式</strong>：應用要 hook 進企業既有的、有審計日誌的資料源；不同層級的資料要有不同權限（財務資料與人事資料必須分開）；資料分類要反映企業既有的分级。然後靠 forward-deployed engineers 和部署團隊，從單一 use case 切入，一路做到跟董事會、IT、工程團隊對齊。</p>
+
+<p>這段聽起來很「企業銷售」，但它其實是整集最重要的產品洞察之一：<strong>企業市場的難點不是功能，是紅線。</strong>而紅線不是靠一個更強的模型解決的，是靠把組織政策翻譯成平台默認值。這件事模型公司不做，因為它們賣 token；一般 vibe coding 平台也未必敢做，因為成本高、責任重。</p>
+
+<div class="section-title">三、安全：不是「我們很小心」，是「我們自動化到你不需要小心」</div>
+
+<p>這是全集最硬的部分，也是 Lovable 真正的護城河。Fabian 先用 Murphy's law 開場：會出錯的事一定會出錯。他舉了兩個例子——一個潛伏十多年的 NGINX HTTP/2 遠端執行漏洞，以及「半個互聯網跑在 PHP 上」的現實。然後把鏡頭拉回 Lovable：<strong>你現在有一群人，他們不必然會想到安全。</strong></p>
+
+<p>他的答案是一套四層的自動化：</p>
+
+<table>
+  <tr><th>層</th><th>做法</th><th>為什麼是護城河</th></tr>
+  <tr><td><strong>1. 全量掃描</strong></td><td>每個專案免費掃描，不可關閉。「你其實沒有選擇，我們一定會掃。」</td><td>把安全由「用戶的選項」變成「平台的默認」。免費是為了提高覆蓋率，不是慈善。</td></tr>
+  <tr><td><strong>2. 依賴自動升級</strong></td><td>發現漏洞依賴就自動 bump，不需要用戶改應用。「我們不想讓你託管一個有已知漏洞的東西。」</td><td>傳統作法是發 email、彈窗、叫你按 Fix；Lovable 把「按 Fix」這一步也拿走了。</td></tr>
+  <tr><td><strong>3. 建置時同時建測試</strong></td><td>邊建 App 邊寫單元測試，並用自家瀏覽器點過一遍做端到端驗證。</td><td>日後修補漏洞時，有一整套現成測試可以跑。測試不是額外工作，是建置的副產品。</td></tr>
+  <tr><td><strong>4. 形式化驗證權限規則</strong></td><td>對資料庫的 row-level security 規則做形式化證明：資料到底能不能被存取。</td><td>這是全場技術含量最高的一段，也是最少人敢做的部分。</td></tr>
+</table>
+
+<blockquote class="strong">
+  「在我們的安全掃描器裡，可以形式化驗證：你應用裡的資料，到底能不能被存取。這不是靠測試，是靠證明。如果不能，agent 就修，迴圈一直跑到我們可以正式地說『是，這份資料存取不到』為止。」
+  <span class="attribution">—— Fabian Hedin，約 37:45（原文："We can formally verify is data that you have within your application, is that accessible or not? And this is not done through test and so on, but we can formally verify that and feed that back to the agent ... until we can formally say like, yes, OK, the data is not accessible."）</span>
+</blockquote>
+
+<p>這段值得停下來想。傳統 SaaS 的資安承諾是「我們掃描、我們通知你、你按修復」。Lovable 把責任往自己身上移了一格：<strong>我不只告訴你有洞，我證明給你看它堵上了。</strong></p>
+
+<p>而它選擇的切入點很聰明。資料庫的存取控制規則，是少數<strong>真的可以用形式化方法判定</strong>的屬性——不像「商業邏輯正確」那樣模糊，也不像「這段代碼沒有 bug」那樣不可判定。用可判定的子集去換取可信度，是這整套設計裡最務實的一步。它沒有試圖證明整個應用是對的，只證明了最致命的那一條：<strong>你的資料會不會漏。</strong></p>
+
+<p>配套的是認證。Lovable 取得 AIUC-1 認證（AIUC 是一間做 AI 承保的公司，也是本節目的舊嘉賓），Fabian 把它描述成 SOC 2 的補充：SOC 2 檢查一般開發流程，AIUC-1 檢查<strong>agent 是怎樣被建出來的</strong>，對大公司最有意義。他還說了一句很重的話：在前沿建東西的人，分享安全實踐是一種道德責任。</p>
+
+<div class="section-title">四、這條護城河的成本，以及它沒有解決的問題</div>
+
+<p>把安全當護城河，有一個容易被忽略的推論：<strong>它同時是成本結構。</strong>免費掃描 7,000 萬個應用、自動修補依賴、每天跑數百萬個 sandbox、養 forward-deployed engineers——這些都是固定成本，而且會隨規模上升。Fabian 沒有回避這一點，他的說法是「我們管理基礎設施、持續掃描、持續修補」。</p>
+
+<p>但 Nathan 當場提出了最尖銳的反問：<strong>你可能什麼都做對了，還是會有 unknown-unknown 的風險。</strong>Fabian 的回答是 Murphy's law 加上持續管理，本質上是把風險<strong>集中</strong>到平台身上，而不是消滅風險。對企業客戶而言，這是「供應商集中風險」，不是「風險歸零」。</p>
+
+<div class="highlight-box">
+  <strong>我的判斷：</strong>這個取捨是合理的，但要說清楚它換到了什麼。企業買的不是「沒有風險」，是「風險有單一責任人、有審計記錄、有合約可以追」。在一個非工程師也能建 7,000 萬個應用的世界裡，「有人負責」比「每個人都小心」可靠得多。這也是為什麼 Lovable 的護城河不是技術，是<strong>責任的制度化</strong>。
+</div>
+
+<div class="section-title">五、Build vs partner：Supabase、TanStack，與一個被忽略的轉向</div>
+
+<p>基礎設施的選擇，Fabian 用「用戶摩擦」當標準：如果用戶要自己接，就做 connector；如果用戶不想管，就內建。Lovable Cloud 對外看起來是「你說要建東西，我們就幫你把資料庫開好」，底層仍然是 <strong>Supabase 作為 Postgres provider</strong>；同時保留 connector，讓想自帶 Stripe、Supabase、郵件服務的用戶接自己的帳號，並支援計量計費。這個設計的聰明之處是：它同時服務「不想管」和「想自己管」兩種人，而兩者共用同一套抽象。</p>
+
+<p>更值得記錄的是前端框架的轉向。Lovable 把新專案的默認，由自建的 React + Vite 裸裝，換成 <strong>TanStack Start</strong>。Fabian 特別強調這不是「棄用 React」：TanStack 是 Vite 上的 meta-framework，底層仍然是 React。換的理由只有一個：<strong>server-side rendering。</strong></p>
+
+<p>他的解釋很具體。Google 爬一個 SSR 頁面，發一個請求就拿到全部內容；爬一個 SPA，要開 headless browser 去渲染，而「Google 很擅長，其他索引器就差一些」。更關鍵的是下一句：<strong>現在越來越多人是透過 AI bot 發現網站，而那些 bot 沒有 Google 那麼強的渲染能力。</strong>所以為了讓用戶的站被所有索引器吃到，才需要 SSR，並且可以逐區塊決定哪些走 SSR、哪些走瀏覽器渲染。</p>
+
+<p>舊專案沒有大規模遷移——「我們避免把 3,000 萬個專案搬到另一個 stack」，而是給舊專案加上<strong>預渲染</strong>能力；用戶也可以直接叫 Lovable 幫自己遷。</p>
+
+<div class="highlight-box">
+  <strong>我的解讀：</strong>這個轉向的訊號意義大於技術意義。當「網站要被 AI bot 讀到」成為默認需求，框架選擇就不再是開發者品味問題，而是<strong>分發問題</strong>。SSR 從性能優化變成了 AEO（answer engine optimization）的基礎設施。這與同週 42 章經劉小排講的「蹭新詞」是同一件事的兩端：一個面向人的注意力，一個面向機器的索引。
+</div>
+
+<div class="section-title">六、模型路由：把選擇權從用戶手上拿走</div>
+
+<p>這是本集對「AI 產品設計」最可直接抄的一條。Lovable 的界面沒有模型下拉選單。Fabian 的理由有兩層：人不該為每一次查詢去玩模型選擇器；而且「人也不是選模型的最佳人選，要跟上所有新模型太難了」。</p>
+
+<p>做法是一個三層路由：</p>
+
+<ul>
+  <li><strong>複雜任務</strong>→ 最強的前沿模型；</li>
+  <li><strong>中等任務</strong>→ 中階模型；</li>
+  <li><strong>「把按鈕改個顏色」這類</strong>→ 微調過的開源模型。</li>
+</ul>
+
+<p>支撐路由的是三種評估同時進行：離線 benchmark、LLM judge、生產環境 A/B。這三層的分工很重要——離線 benchmark 測能力，LLM judge 測主觀質量，生產 A/B 測真實用戶是否買單。任何一層單獨使用都會偏。</p>
+
+<blockquote class="strong">
+  「我們永遠不會用降低品質的方式路由你。我們只會用更快、而且通常同時更便宜的方式路由你。」
+  <span class="attribution">—— Fabian Hedin，約 1:02:06（原文："We'll actually never route you in a way where we would lower the quality. We'll only route you in a way where we would either increase the speed and often at the same time decrease the cost."）</span>
+</blockquote>
+
+<p>他還補了一個外界容易忽略的能力：<strong>跨模型家族的組合</strong>——把 A 家的語音模型配 B 家的 coding 模型，「你直接去找單一供應商是拿不到這種組合的」。這句話其實是 Lovable 對「會不會被模型公司吃掉」的正面回答：它的價值不在任何一個模型，而在<strong>把多個模型編排成一個可靠系統</strong>的能力，外加每天數百萬個 sandbox 與 7,000 萬個應用的託管規模。</p>
+
+<p>但這個承諾有一個無法外部驗證的問題：<strong>「不會為了省錢降質」是一個只有 Lovable 自己的 benchmark 說了算的承諾。</strong>路由到微調開源模型時，品質是否真的無損，外部無法覆核。Fabian 的說法是「在合理約束內給最好的質量」，這個「合理約束」的定義權，完全在平台手上。</p>
+
+<div class="section-title">七、與實驗室的關係：不是權力博弈，是共生——但歐洲是風險</div>
+
+<p>Fabian 把與前沿實驗室的關係描述得很平實：「不是那種權力遊戲。實驗室的人會來我們辦公室，我們也會飛去他們那裡；他們對我們的 harness 給回饋，我們對模型給回饋。」他甚至把「幫模型方找到推理層的怪 bug」當成一種談判籌碼——因為 Lovable 同時用多家 inference provider，因此能在同一個 prompt、temperature 0 的情況下，發現不同供應商的推理結果不一致。</p>
+
+<p>但他公開承認一個結構性風險：<strong>歐洲在基礎模型上落後。</strong></p>
+
+<blockquote class="strong">
+  「我認為我們今天（在歐洲）是落後的，這是一個潛在風險。」
+  <span class="attribution">—— Fabian Hedin，約 1:13:50（原文："I think today we're behind and that is a potential risk."）</span>
+</blockquote>
+
+<p>他擔心的是主權能力與政治因素開始介入模型供應，所以主張歐洲要加大對基礎模型的投資。這是一個總部在斯德哥爾摩的公司，對自己供應鏈脆弱性的坦白。它也說明了應用層公司的真實位置：<strong>你可以在模型之間切換，但你切換不了「模型在哪個司法管轄區被訓練」這件事。</strong></p>
+
+<p>中國模型的部分，他的回答很直接：有客戶會問安全問題；Lovable 的做法是「對某些客戶我們就乾脆不服務」，對所有模型自己做安全測試，<strong>不在中國做推理</strong>；並且指出一個容易被忽略的點：對開源模型他們「控制力其實更強」，因為拿得到權重，而專有模型拿不到。</p>
+
+<div class="section-title">八、SaaS 不是被殺死，是被要求換一種客戶</div>
+
+<p>Fabian 對「SaaS 末日」的看法很具體：傳統 SaaS 正在以 1 倍營收的估值被併購、裁員；但出路不是消失，是<strong>把自己變成 agent 可呼叫的能力</strong>。</p>
+
+<p>他的例子很日常：如果你在 Lovable 裡建一套 CRM，你會需要它有寄信、搜尋附近客戶這類能力。這些能力傳統上是為人建的；現在要做的是把它們變成提供給 agent 的能力。</p>
+
+<blockquote class="strong">
+  「Agent 流量已經超過了人類流量。」
+  <span class="attribution">—— Fabian Hedin，約 1:06:44（原文："Agent traffic has passed human traffic on the Internet."）</span>
+</blockquote>
+
+<p>這句話要小心處理。Fabian 當成既成事實陳述，節目中沒有給出來源。最接近的公開數據，是 Cloudflare 觀察到 bot 請求超過人類請求——但「bot」不等於「agent」，而且不同統計口徑差異很大。合理理解是：<strong>在部分大型平台上、或在 API／agent 呼叫層面，agent 流量已超過人類</strong>，而不是全網 HTTP 請求。引用時應保留這個保留。</p>
+
+<p>但即使打個折，方向仍然清楚：如果你的產品只能被人打開，你會越來越難被發現；如果你的能力可以被 agent 呼叫，你就多了一個不需要人類點擊的分發通道。這與劉小排的 SEO 是同一條河的不同河段——人還是機器，都是注意力，只是入口不同。</p>
+
+<div class="section-title">九、未來 12 個月：三個數量級，與一個很誠實的省錢承認</div>
+
+<p>Fabian 對未來的估算很具體：架構改變可帶來 <strong>100 倍</strong>，硬體改變 <strong>10 到 100 倍</strong>；「我們可能可以用今天做一件事的成本，平行跑 100 到 1,000 個測試，去建你想要的東西」。這不是願景，是成本曲線的推論：當驗證變便宜，迭代的形態會由「做一個、檢查一個」變成「做一千個、讓它們互相淘汰」。</p>
+
+<p>他也點名了幾個押注：voice／video／text 多模態（「像跟一個超快的顧問講話」）、ASIC、diffusion 文字模型帶來的 100 倍寫碼速度、以及<strong>決策模型</strong>。他明確說視覺編輯已經在用 decision model 判斷「這個渲染出來的元件是 API 回傳的（不可編輯）還是程式碼裡的（可編輯）」。</p>
+
+<div class="highlight-box">
+  <strong>這一段的誠實之處：</strong>Lovable 自己也在用窄而快的分類模型，來省大模型的錢。也就是說，「模型路由」不只是它賣給用戶的產品能力，也是它自己的成本結構。這一點很重要——它讓「永遠不降質」的承諾多了一層內部張力：平台愈依赖小模型省錢，就愈需要一套外部無法驗證的品質判定。
+</div>
+
+<div class="section-title">十、結尾：風險、集中，與「讓世界由所有人共同塑造」</div>
+
+<p>Nathan 在最後把話題拉到宏觀風險，引用 Paul Christiano 的估算：未來一年 AI 接管的機率約 10%。Fabian 的回答分兩層。第一層是承認：面對遞歸自我改進的威脅，「我們應該退一步，想想我們是怎樣開發這個東西的」，這是實驗室與政府的責任。第二層是他真正在意的：<strong>即使對齊成功，還有權力集中的政治風險</strong>——集中在公司、集中在國家，會造成社會穩定問題，而且「那是一個相當悲傷的世界」。</p>
+
+<p>他把 Lovable 的存在理由接在這裡：</p>
+
+<blockquote class="strong">
+  「創辦 Lovable 的其中一個原因，是希望塑造一個由其中所有人共同塑造的世界。」
+  <span class="attribution">—— Fabian Hedin，約 1:24:52（原文："One of the reasons behind founding Lovable is to be able to shape a world that is shaped by everyone in it."）</span>
+</blockquote>
+
+<p>這句話聽起來像公關，但放回整集的論證裡，它是有結構的：如果建軟件的能力只留在工程師手上，權力就集中；如果一百倍便宜讓數百萬人第一次能建軟件，權力就分散。Lovable 的商業模式與它的政治主張，在這裡剛好對齊——這在 AI 公司裡並不常見，值得記一筆。他與 Anton 也已承諾捐出 50% 的 Lovable 收益。</p>
+
+<div class="section-title">十一、三個爭議，以及我的判斷</div>
+
+<p><strong>爭議一：「Agent 流量超過人類流量」。</strong>沒有給來源，且與一般網路流量統計不符。我的判斷：應理解為局部現象（API／agent 呼叫層、部分平台），不是全網事實。方向可信，數字要打折。</p>
+
+<p><strong>爭議二：「安全可以自動化到用戶不必管」。</strong>Nathan 的 unknown-unknown 反問沒有被真正回答。我的判斷：Lovable 做到的是「把常見風險自動化，並把剩餘風險集中到一個有合約的責任人」，不是「消滅風險」。對企業來說這是進步，但不是終點。</p>
+
+<p><strong>爭議三：「不會為了省錢降質」。</strong>這是一個無法外部驗證的承諾。我的判斷：在沒有第三方審計路由決策的情況下，這句話應該被理解為「我們的內部 benchmark 顯示沒有降質」，而不是「客觀上沒有降質」。</p>
+
+<div class="section-title">十二、如果只帶走三件事</div>
+
+<ol>
+  <li><strong>一百倍便宜改變的是軟件的集合，不是軟件的速度。</strong>問「哪些軟件以前不值得做、現在值得」，比問「怎樣做得更快」更有價值。</li>
+  <li><strong>當生成能力商品化，護城河會搬到責任。</strong>免費掃描、自動修補、形式化驗證、託管規模——這些都是模型公司不會替用戶做的事，也是應用層唯一愈做愈厚的地方。</li>
+  <li><strong>把模型選擇權拿走，是一種產品設計，也是一種成本設計。</strong>但「不降質」的承諾，必須用可被外部檢驗的方式說出來，否則它只是一個內部口號。</li>
+</ol>
+
+<hr>
+
+<p style="font-size:0.85rem;color:#888;">來源說明：本文依據 The Cognitive Revolution 官方節目頁的全文逐字稿（自動生成，可能有措辭或講者標註誤差）與官方 show notes 整理；所有直接引用均保留英文原文與時點，中文為本文翻譯。文中標為「我的解讀／我的判斷」的段落屬本文分析。數字如有來源差異（例如 Plinq 的 ARR），已如實並列。</p>
+
+<footer>
+  <p>深度復述 #305 · The Cognitive Revolution · 2026-11-28</p>
+  <p style="margin-top:0.3rem;">來源：<a href="https://www.cognitiverevolution.ai/1m-projects-a-week-600m-arr-lovable-cto-fabian-hedin-on-empowering-everyone-to-shape-the-world/">官方節目頁（含逐字稿）</a> · 生成於 2026-11-29</p>
+</footer>
+
+</div>
+</body>
+</html>
