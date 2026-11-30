@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「四十五小時對二十四小時」——1700 萬行 Lean 代碼通過了，黎曼猜想卻還沒有被理解</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.9rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.35; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0;
+    padding: 0.6rem 1rem;
+    color: #555;
+    font-style: italic;
+    background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c;
+    background: #fdf8f0;
+    font-style: normal;
+    color: #3a3a3a;
+    font-size: 1.05rem;
+    padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee;
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block;
+    background: #8b5e3c;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 2px;
+    margin-right: 0.4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0;
+    border: 1px solid #efe5d5;
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e8e2d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.7; text-align: center; }
+  footer a { color: #8b5e3c; }
+  @media (max-width: 600px) { html { font-size: 16px; } .container { padding: 1.5rem 1rem; } header h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a href="../index.html" class="back-link">← 返回播客日報</a>
+  <div class="ep-num">硅谷 101 · E262 · 2026-11-29</div>
+  <h1>「四十五小時對二十四小時」——1700 萬行 Lean 代碼通過了，黎曼猜想卻還沒有被理解</h1>
+  <div class="meta">
+    <span>節目：硅谷 101</span><span>·</span>
+    <span>主持：壹雯 Yiwen（監製：泓君）</span><br>
+    <span>嘉賓：劉抒睿（斯坦福數學與計算機博士）、源山 Yuanshan（聖母大學哲學系）、林天 Tian Lin（Google DeepMind）</span><br>
+    <span>1 小時 48 分 52 秒 · 2026-11-29 23:00 UTC 發布 · 錄製於 11 月 24 日</span>
+  </div>
+</header>
+
+<p>這一集最鋒利的地方，不是「AI 證明了黎曼猜想」，而是兩個數字：<strong>四十五小時</strong>與<strong>二十四小時</strong>。</p>
+
+<p>DeepMind 研究員林天用了四十五小時的 wall clock、六百二十八小時的 CPU 時間，才把那份約一千七百萬行的 Lean 代碼在週末重新跑完一遍；而 Lean 社區在證明公開後不到二十四小時，就宣布核驗通過。他坐在麥克風前，語氣不算激動，卻說了一句整集最重的話：</p>
+
+<blockquote class="strong">
+  「從這個結果最早發布是 20 號，到這個社區 21 號就 announce 說我已經得到驗證……我不知道他們怎麼樣能在 24 小時之內把這些東西全 figure out，然後 claim 一個正確的結果。」
+  <span class="attribution">—— 林天（Google DeepMind），硅谷 101 E262</span>
+</blockquote>
+
+<p>硅谷 101 把三個人放到同一張桌子上：一位正在做 AI for Math 的斯坦福數學博士生劉抒睿，一位研究數學哲學與邏輯的聖母大學博士生源山，一位在 Google DeepMind 做 Gemini 後訓練、並且真的動手復跑代碼的林天。三種訓練、三種對「證明」的直覺，撞出來的不是誰對誰錯，而是一個更根本的問題：<strong>當一個結論被機器核驗了，但人類還沒理解論證，這能不能叫「數學證明」？</strong></p>
+
+<p>這篇文章會把整集的技術細節、雙方交鋒與隱含的制度問題完整拆開。如果你只記得一句話，記這句：核驗通過只證明「代碼與 kernel 一致」，它不證明「命題翻譯忠實」，更不證明「人類理解了」。這三件事在 2026 年 11 月被新聞標題壓成了一件事，而這正是整場混亂的源頭。</p>
+
+<div class="data-point">
+  <span>先對事實</span>
+  2026-11-20，Anthropic 數學家 Levent Alpöge 公開與 Claude 合作的黎曼猜想證明：<strong>約 1,700 萬行 Lean 代碼、17 萬個檔案</strong>。之後出現約 <strong>7.6 萬行</strong>精簡版，由 MIT 數學家獨立核驗，六種證明檢查器全部通過。同一天，美國數學學會主席 Ravi Vakil 以《匆忙的公告》提前公開斯坦福數學博士 Alessandro Maria Masullo 耗時約 <strong>12 年</strong>、近千頁的純人工廣義黎曼猜想證明《素數的音樂》。11-23，Anthropic 與 OpenAI 同一天宣稱解決 P=NP 的代數版（VP ≠ VNP）。
+</div>
+
+<div class="section-title">一、先把黎曼猜想放回它該在的位置</div>
+
+<p>劉抒睿在節目開頭做了一件很重要的事：他沒有急著談 AI，而是先把數學家的工作拆成六步——觀察現象與算例、提出猜想、證明或證偽、驗證、產生理解、交流與應用。這個拆法後面會反覆用到，因為整場爭議其實就是「六步裡哪幾步被自動化了」的爭議。</p>
+
+<p>黎曼猜想的特殊性在於它的「編碼方式」。它把素數這個離散、幾乎沒有工具可用的對象，編碼進一個複解析函數（黎曼 ζ 函數），於是微積分、複分析、幾何、代數全部可以用上。這是一個典型的人類數學動作：<strong>把一個看起來只能一個一個數的問題，變成一個有結構、可操作的對象。</strong></p>
+
+<p>这也解释了为何它一旦被证明，影响会如此之大：大量以黎曼猜想为前提的解析数论结论会一次性解锁。刘抒睿也把反面讲清楚：如果它被证伪，「将是信念坍塌之刻」——因为在此之前，99.99% 的数学家相信它是对的，函数域上的类比早在上世纪已被证明。换句话说，这不是一道普通难题，而是整个学科的共同地基。</p>
+
+<p>但真正的分歧不在「对不对」，而在「这个证明除了告诉我们它是对的，还告诉了我们什么」。刘抒睿说得很直：</p>
+
+<blockquote class="strong">
+  「這個證明除了告訴你說黎曼猜想是對的以外，它還告訴了我們什麼別的內容？比如說黎曼猜想是否是一個更宏大的猜想的一個現象級別的問題？這個事情是沒有被回答的。」
+  <span class="attribution">—— 劉抒睿，硅谷 101 E262</span>
+</blockquote>
+
+<p>他用費馬大定理作類比：定理陳述是中學生能懂的，但它的價值不在「沒有整數解」這個事實，而在證明過程中長出來的模形式、代數幾何、模性提升，以及背後更大的朗蘭茲綱領。「一個定理證明的內涵是要遠大於它的陳述的。」這句話是整集的價值基準線：如果一個證明只交付了「真」，而沒有長出新工具、新結構、新問題，那它在數學史上的分量，與它的新聞熱度會完全不成比例。</p>
+
+<div class="section-title">二、Lean 到底在檢查什麼：它檢查的是「推導」，不是「意思」</div>
+
+<p>林天從編譯器角度解釋 Lean：所有定理、引理、定義寫成代碼，透過類型論（Type Theory）與 Lean kernel 逐句檢查，編譯通過即視為證明成立。這裡有一個很容易被忽略的關鍵：<strong>Lean 檢查的是「這串符號能否由這些規則推出」，不是「這串符號是否忠實地翻譯了自然語言裡的那個命題」。</strong></p>
+
+<p>劉抒睿補上更關鍵的一句：「Lean 從原則上說，它的目標就是把理解和證明區分開。」這句話不是批評，而是設計目標。形式化的整個傳統，就是要把「我懂了」這個主觀狀態，從「它可以被機器驗證」這個客觀狀態裡剝離出來。問題是，當這個剝離真的完成，數學界才發現自己從來沒有準備好回答：那「懂」還算不算證明的一部分？</p>
+
+<p>源山把這個哲學後果點破：幾年前有人訪問數學家 Jordan Ellenberg，問「如果有一天黎曼猜想只有機器可讀的證明、沒有人類可讀的版本，你會怎麼辦？」Ellenberg 回答：他會拒絕承認那是證明，因為證明必須是他能看懂的。也就是說，數學界內部對「證明」的定義本身就不統一——有人認為證明是社會共同體接受的論證，有人認為證明是形式系統裡的一條可檢查路徑。AI 只是把這條舊裂縫撕開給所有人看。</p>
+
+<div class="highlight-box">
+  <strong>三個不同的問題，經常被混為一談：</strong>
+  <ul>
+    <li><strong>代碼對不對？</strong>——Lean kernel 可以回答，這是形式化的強項。</li>
+    <li><strong>代碼寫的是不是原來那道題？</strong>——這叫 statement fidelity，需要人去看形式化前的命題與形式化後的 statement 是否一致。</li>
+    <li><strong>人類理解了沒有？</strong>——這是數學共同體的判斷，機器無法回答，也不打算回答。</li>
+  </ul>
+</div>
+
+<div class="section-title">三、林天復跑的四組數字：全集最硬的證據</div>
+
+<p>如果這一集只能保留一段，我會保留林天報數字的那一段。因為它不是觀點，是工程事實；而 2026 年關於 AI 數學的爭論，最缺的就是工程事實。</p>
+
+<div class="data-point">
+  <span>規模</span>
+  17 萬個檔案、1,700 萬行 Lean 代碼；約 <strong>100 萬條</strong>定理／引理／定義，其中 78 萬條定理、21 萬個定義、3.4 萬條引理。
+</div>
+
+<div class="data-point">
+  <span>成本</span>
+  世界時間（wall clock）<strong>45 小時</strong>；實際 CPU 時間 <strong>628 小時</strong>；峰值記憶體 <strong>51 GB</strong>；存儲 <strong>1.5 TB</strong>；最多同時開 <strong>14 個 worker</strong>；共 <strong>17 萬次</strong>驗證與對應 hash。
+</div>
+
+<div class="data-point">
+  <span>警告</span>
+  編譯器 linter 報出約 <strong>97 萬條警告</strong>，分佈在 10 萬個檔案中：24 萬條 unused tactic、23 萬條 unreachable（代碼中的死路）、7 萬處使用已廢棄（deprecated）接口、6 萬個從未被使用的參數。
+</div>
+
+<div class="data-point">
+  <span>崩潰</span>
+  同步執行的 <strong>lean-checker</strong>（重入／類型再檢查）在編譯後崩了，原因是同時打開的文件數超過 Linux 內核上限（約 1,000 萬個文件）。他正在重跑，估計還要 <strong>40 小時</strong>。
+</div>
+
+<p>這四組數字放在一起，會得到一個很具體的圖像：這不是「一個證明」，而是一個<strong>軟件工程項目</strong>。它有編譯時間、有記憶體峰值、有存儲瓶頸、有並發問題、有檢查器自己崩潰。Lean 社區對 1,700 萬行的審查規模，已經遠超這門語言設計時的初衷；劉抒睿在節目裡直言，Lean「不是一個工業語言」。這句話不是貶義，而是提醒：我們正在用一個學術工具，去承擔一個工業級代碼庫的驗證責任。</p>
+
+<p>林天的懷疑因此非常具體，不是抽象的「AI 不可信」：</p>
+
+<blockquote class="strong">
+  「97 萬個 warning，那 97 萬個可能潛在的問題，我很難相信這中間沒有一個會觸發最終底層的內核的重大的一些問題。」
+  <span class="attribution">—— 林天，硅谷 101 E262</span>
+</blockquote>
+
+<p>他還提到，用模型掃描時找到約 <strong>30 個</strong>類似 <code>any_geometry = true</code> 的可疑定義，以及約 <strong>150 處</strong>需要人工核對的外部文獻引用與定義一致性問題。這些數字很小，但它們指向的是一個比例問題：在 100 萬條聲明裡，只要有幾條被錯誤地「定義成真」且被後續用到，整個結論的可靠性就會被侵蝕。這就是為什麼他說自己「更相信中間會存在一些漏洞和 bug」。</p>
+
+<div class="section-title">四、兩種錯誤觀：冗餘不等於錯誤，但 kernel 漏洞是另一回事</div>
+
+<p>劉抒睿的反駁非常有條理，而且他把「警告」與「風險」拆開了。</p>
+
+<p>第一，unused variable、unreachable tactic、deprecated 接口，都不影響最終結論。Lean 語言版本迭代極快，大量 deprecated 標記是「下個版本請改名」的提示，不是危險信號；自動形式化工具（例如 Harmonic 的 Aristotle）甚至只能在特定 Lean 版本上跑。換句話說，97 萬條警告裡，絕大多數是「代碼衛生」問題，不是「數學正確性」問題。</p>
+
+<p>第二，把某個東西定義成 true 並不會污染證明。Lean 的類型論設計要求所有結論必須被真正推導出來；你若把某個東西定義成 true 卻沒用到它，它對結論毫無影響；若用了額外公理，編譯器會 flag 出 axiom。因此「引入一千萬個 true」不會讓結論 vacuously correct。這個反駁在技術上是站得住的，也是形式化社區的標準回應。</p>
+
+<p>第三，真正值得查的只有一件事：<strong>有沒有透過元編程（metaprogramming）去利用 Lean kernel 的漏洞。</strong></p>
+
+<blockquote class="strong">
+  「檢查 statement 這件事情是一件比較容易的事情，你剩下要檢查的就是能不能編譯，以及有沒有利用 kernel 的漏洞。就你看一下這個 meta-programming 究竟幹了什麼。如果他這個沒有檢驗，我會對這個社區非常失望。」
+  <span class="attribution">—— 劉抒睿，硅谷 101 E262</span>
+</blockquote>
+
+<p>林天的擔憂則更底層：爆炸原理（ex contradictione quodlibet）——只要系統裡同時存在「今天下雨」與「今天不下雨」，就能推出「人類去過太陽系之外」。當推導過程套了十層、二十層殼，矛盾是否存在的檢查本身會變得不可驗證。劉抒睿回應：這正是 Lean 設計要規避的事，除非 kernel 本身有漏洞。</p>
+
+<p>兩人沒有調和。節目把分歧完整保留，這是我認為這一集最誠實的地方。因為這個分歧的本質不是技術細節，而是<strong>風險哲學</strong>：林天認為「97 萬條警告裡總有一條會咬人」，劉抒睿認為「冗餘是正常的，真正該查的只有一個攻擊面」。前者是工程師的直覺（大系統一定藏 bug），後者是形式化專家的直覺（只要 kernel 可靠，外圍的髒東西不會影響結論）。兩者都對了一半，而這半與半之間的空白，就是「信任」要填的地方。</p>
+
+<div class="section-title">五、理解與證明的解耦：這是數學史級的事件，也是一個哲學難題</div>
+
+<p>把鏡頭拉遠一點。這次事件真正的新鮮之處，不是 AI 會做數學，而是它第一次把「證明」與「理解」大規模地分開了。</p>
+
+<p>劉抒睿用費馬大定理說明「證明的內涵大於陳述」；源山用 Ellenberg 的例子說明「數學界對證明的定義本來就不統一」；林天則從編譯器角度說明「Lean 的目標就是區分兩者」。三個人從不同方向指向同一件事：<strong>形式化不是把數學變成代碼，而是把數學裡「可被機械檢查」的那一層剝出來，讓它獨立運行。</strong></p>
+
+<p>這帶來的第一個後果是好的：錯誤更難藏。第二個後果是壞的：理解變得更貴。因為當一個證明有 1,700 萬行，沒有人能「讀完」它；數學家能做的，是讀它的 statement、讀它的摘要、抽查它的關鍵引理、然後選擇相信 kernel 與社區。這與傳統數學的信任結構完全不同——傳統數學的信任建立在「同行讀過並理解」，現在的信任建立在「機器檢查過且沒人發現漏洞」。</p>
+
+<blockquote>
+  「理論是對這些事情的一種人類理解的壓縮。」
+  <span class="attribution">—— 劉抒睿，硅谷 101 E262</span>
+</blockquote>
+
+<p>這句話值得停下來想。如果理論是壓縮，那麼一個 1,700 萬行的證明，就是一個幾乎沒有壓縮過的檔案。它可能正確，但它對人類的用處，取決於我們能不能把它重新壓縮成可理解的結構。而這個「重新壓縮」的工作，AI 目前不做，也不保證做得到。</p>
+
+<p>林天補了另一個角度：「AI 的理解能和人類的理解認知維度是不一樣的。人類對於世界的理解可能在二維三維層面上……計算機天然會非常擅長高維空間。」這句話不是說 AI 更聰明，而是說它的「理解」可能根本不在人類可讀的維度上。這才是「最後一屆純人類菲爾茲獎」這個说法背後的真正寒意：不是 AI 比人強，而是 AI 的證明可能永遠不會變成人能讀的形式。</p>
+
+<div class="section-title">六、AI 實驗室為何死磕數學：三個條件與一個「智能即計算」的信念</div>
+
+<p>林天給出一個非常清晰的框架：數學同時滿足三個條件，其他學科至少缺一項。</p>
+
+<ol>
+  <li><strong>有客觀、可機械判斷的對錯標準</strong>，能直接當 reward 做後訓練。</li>
+  <li><strong>有海量高品質、可無限復現的訓練數據</strong>。任何正確證明都可無限復現，不像實驗科學會遇到不可復現的結果。</li>
+  <li><strong>可以完全形式化成代碼</strong>。數學本質上可以用符號系統表示。</li>
+</ol>
+
+<p>這三點合起來，使數學成為 AI 能力的「理想訓練場」：反饋乾淨、數據便宜、驗證自動。鄧煜在另一檔節目裡給了同樣的答案（見 deep dive #307），兩人獨立收斂到同一結論，這點值得注意——它不是某個實驗室的公關話術，而是技術約束下的必然選擇。</p>
+
+<p>林天用「錯誤率的指數衰減」解釋 agent 為何突然能做長程任務：假設每步出錯概率為 e，走 x 步的成功率是 (1−e)<sup>x</sup>；當 e 很高時迅速歸零，當 e 降到很低，泰勒展開後只剩線性項，「exponential 會更加接近於非常緩慢下降的一條直線」。預訓練與後訓練把 e 壓下來，加上思維鏈的自我修復，才有了 2026 年這批長程證明。這個模型的推論很重要：<strong>長程能力的提升不是因為模型「更會思考」，而是因為它「更少犯低級錯」。</strong>而這正好解释了為什麼形式化對 AI 這麼友善——compiler 會即時報錯，agent 可以「嘗試→報錯→修復→再嘗試」。</p>
+
+<div class="data-point">
+  <span>能力曲線</span>
+  PutnamBench（用 Lean 作答的競賽題庫，約 600 多題）：2025 年 12 月 one-shot 最好成績只解出 <strong>91 題</strong>；十幾個月後，多個模型已能全部答對。
+</div>
+
+<div class="section-title">七、Navier–Stokes 的翻譯事故：Lean 對，不等於自然語言對</div>
+
+<p>整集裡最容易被忽略、但對一般讀者最重要的一段，是 Navier–Stokes 的「兩份版本不匹配」。</p>
+
+<p>節目給出的時間線是：2026 年 9 月，OpenAI 公布千禧年難題 Navier–Stokes 方程（有外力項情形）的證明；同一結果有自然語言版與 Lean 版。社群後來發現，<strong>兩份並不匹配，存在翻譯錯誤</strong>——Lean 那條線是對的，自然語言那條線無人驗證。劉抒睿的結論很直接：「嚴格來說，Navier–Stokes 有外力項確實在那一時刻就已經被解決了。」</p>
+
+<p>這件事的意義遠大於一個技術烏龍。它說明：<strong>「形式化」不是「把已完成的證明翻譯成代碼」，而是一次獨立的建構。</strong>自然語言版與 Lean 版是兩個不同的對象，前者可能充滿修辭、省略與未言明的前提，後者必須把每一步補齊。當兩者不一致，你只能相信其中一個；而這次，被相信的是 Lean，因為它可以被機器檢查。</p>
+
+<p>劉抒睿還補了一個經典陷阱：形式化羅爾定理時，若沒寫「函數可導」，定理其實是錯的，但在 Lean 早期設計裡「未定義的量視為 0」，於是不可導函數的導數被當成 0，代碼竟然跑通。這說明「編譯通過」與「命題忠實」是兩件事。這個例子很小，但它把「statement fidelity」這個抽象概念變成了可觸摸的 bug。</p>
+
+<p>林天則把形式化類比為 Transformer 的翻譯任務：24 層注意力，底層做詞性、中層做語義、頂層做類型／語系轉換；把中文翻成 Lean 與翻成 Python 本質上是同一種 mapping。翻譯會出錯，但 Lean 編譯器能偵測錯誤，agent 看到錯誤再修，形成閉環。這個類比的好處是它把「AI 做數學」從神秘的能力問題，拉回到一個工程問題：<strong>翻譯品質 + 編譯器反饋 + 修復迴圈。</strong></p>
+
+<div class="section-title">八、同日發生的另一件事：一份 12 年的人工手稿</div>
+
+<p>如果只看 AI 這條線，會漏掉這一集真正的新聞張力。11 月 20 日，也就是 Alpöge 公開 Lean 證明的同一天，美國數學學會主席 Ravi Vakil 以一篇《匆忙的公告》，提前公開了 Masullo 的近千頁手稿《素數的音樂》。</p>
+
+<p>這份手稿耗時約 12 年，純人工完成，處理的是廣義黎曼猜想（Hecke L 函數）。Masullo 原本計畫再打磨一年，卻在 AI 證明的壓力下倉促面世。這個時間順序本身就是一個隱喻：<strong>人類數學最慢、最重、最需要時間的那一種工作，被 AI 最快、最輕、最不需要理解的那一種工作逼著提前出場。</strong></p>
+
+<p>劉抒睿對這份手稿的評價很複雜。他說 AI 檢查「過於嚴格」，把可修的錯誤判成不可修，加上手稿有大量空白；但他信任 Brian Conrad 與 Ravi Vakil 的誠實，也承認手稿仍在大改，是否蘊含有意義的數學「未做出定論」。這種態度值得學習：他沒有因為自己站在 AI 一邊，就否定人工手稿；也沒有因為尊重同行，就放鬆對 AI 的審查。他把「對人的信任」與「對文本的判斷」分開了。</p>
+
+<div class="section-title">九、我的判斷：這一集真正確立了什麼</div>
+
+<p><strong>第一，「核驗通過」正在變成一個公關詞。</strong>形式化只保證「代碼與 kernel 一致」，不保證「命題翻譯忠實」，更不保證「人類理解」。三件事被混為一談，是這輪新聞最大的失真來源。硅谷 101 這一集的價值，就是把這三件事重新拆開，並且用林天的四十五小時讓「核驗」這個詞有了成本。</p>
+
+<p><strong>第二，數學界的反對不是反 AI，是反「發布方式」。</strong>三人都強調：可以用 AI，但不能接受「先發新聞、後補形式化」「只給少數人看」「不公布思維鏈」。這一點在鄧煜那集會說得更直接，但在這裡已經埋下種子：爭議的核心不是能力，是程序正義。</p>
+
+<p><strong>第三，信任成了新的基礎設施。</strong>整個結論最終依賴兩個信念：Lean 社區靠譜、沒有人利用 kernel 漏洞。劉抒睿承認這是信仰，不是證明。這句話很重要，因為它承認了形式化並沒有消除信任，只是把信任轉移到了另一個地方——從「相信數學家」變成「相信 kernel 與社區」。</p>
+
+<p><strong>第四，AI 與人類的分工正在定型：人提問，AI 執行。</strong>劉抒睿說：「AI 可以幫你證明問題，但它不能幫你決定，你好奇的是什麼。」這句話與鄧煜的「無人自動駕駛」比喻是同一件事的兩面。機器可以把路走完，但「要去哪裡」這個問題，機器無法替你回答。</p>
+
+<div class="highlight-box">
+  <strong>如果只帶走三件事：</strong>
+  <ol>
+    <li><strong>看「核驗」兩個字時，先問它核驗了什麼。</strong>是代碼？是 statement？還是人類理解？三者完全不同。</li>
+    <li><strong>1,700 萬行不是一個證明的規模，是一個軟件項目的規模。</strong>用學術工具去驗證工業級代碼庫，本身就是一個尚未解決的工程問題。</li>
+    <li><strong>形式化把「理解」變成了可選項，但沒有把「理解」變成不重要。</strong>相反，當證明便宜到可以批量生產，理解會成為更稀缺、更值錢的東西。</li>
+  </ol>
+</div>
+
+<div class="section-title">十、前後脈絡：這一集在整個 11 月的位置</div>
+
+<p>這一集是硅谷 101 對 11 月「AI 數學大爆炸」的第一次系統復盤。它與 11 月 27 日 Dwarkesh 那集（Kokotajlo × Erdil 辯 RSI）形成互補：Dwarkesh 爭的是「超智慧何時來」，硅谷 101 爭的是「已經來的東西到底算不算數」。兩集都指向同一個裂縫——<strong>驗證成本</strong>。Dwarkesh 集裡 Erdil 說「ML 研究想法驗證成本差幾個數量級」，這裡林天用 45 小時 vs 24 小時的對比，把同一句話變成了可觸摸的工程事實。</p>
+
+<p>它也與 11 月 30 日張小珺訪問鄧煜那集形成前後腳：硅谷 101 在問「這個證明算不算數」，張小珺在問「如果算數，數學家還剩什麼」。前者給出了可檢驗的工程事實，後者給出了可檢驗的制度事實。兩集都沒有給出「AI 會不會取代數學家」的答案，但都給出了同一個中間結論：<strong>驗證與理解正在分離，而制度還沒有跟上這個分離。</strong></p>
+
+<p>最後，節目的 disclaimer 值得完整引用：數學界尚未正式承認黎曼猜想已被解決。這不是免責聲明，而是這一集最重要的信息之一——在 2026 年，連「一個猜想是否被解決」這種看似最客觀的事實，都需要標註「尚未正式承認」。這說明我們正在經歷的，不只是技術變化，而是「什麼算數」這件事本身的變化。</p>
+
+<hr>
+
+<p style="font-size:0.85rem;color:#888;">來源說明：本文依據硅谷 101 E262 的音頻全文轉錄（約 3.6 萬字，自動生成，可能有措辭或講者標註誤差）與官方 show notes 整理；所有直接引用均為節目原話，中文保留原樣。文中標為「我的判斷／我的解讀」的段落屬本文分析。數字（1,700 萬行、17 萬檔案、45 小時、628 CPU 小時、97 萬警告等）均取自節目中林天與劉抒睿的口述，未另行外部核實。</p>
+
+<footer>
+  <p>深度復述 #306 · 硅谷 101 · E262 · 2026-11-29</p>
+  <p style="margin-top:0.3rem;">來源：<a href="https://sv101.fireside.fm/276">官方節目頁</a> · 生成於 2026-11-30</p>
+</footer>
+
+</div>
+</body>
+</html>
