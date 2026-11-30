@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-11-30</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted)}
+  .kv{font-size:15px; color:var(--muted); margin:0 0 18px}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid #d9c9c2}
+  table{width:100%; border-collapse:collapse; font-size:14.5px; margin:0 0 20px}
+  th,td{text-align:left; padding:7px 8px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{font-weight:600; color:var(--muted); font-size:12.5px; letter-spacing:1px; text-transform:uppercase}
+  .sub{font-size:15px; color:var(--muted); margin:-8px 0 18px}
+  .chap{font-size:14.5px; color:var(--muted)}
+  .chap b{color:var(--ink); font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀</h1>
+  <div class="meta">
+    <span>2026 年 11 月 30 日（一）</span>
+    <span>生成時間 2026-11-30 02:19 UTC（10:19 北京時間）</span>
+  </div>
+  <div class="meta">
+    <span>掃描窗口 2026-11-29 02:04Z → 2026-11-30 02:03Z</span><br>
+    <span>來源：張小珺商業訪談錄、十字路口、硅谷 101、42 章經、屠龍之術、Dwarkesh、Latent Space、Cognitive Revolution、No Priors、ML Street Talk</span>
+  </div>
+</header>
+
+<div class="tldr">
+  <h2>今日重點</h2>
+  <ol>
+    <li><strong>黎曼猜想「被證明」是一場誤讀的勝利。</strong>硅谷 101 找來數學、哲學、DeepMind 三個視角拆 1700 萬行 Lean 代碼：形式化核驗通過 ≠ 數學界承認，也 ≠ 人類理解了。</li>
+    <li><strong>DeepMind 研究員林天週末自己復跑了一遍：</strong>17 萬個檔案、45 小時、628 CPU 小時、1.5TB 硬盤、97 萬條編譯警告、輔助檢查器 <code>lean-checker</code> 直接崩潰。他的結論是「極度不安」——社區 24 小時內宣布通過，他卻要 40 小時。</li>
+    <li><strong>爭議焦點不是對錯，是「爆炸原理」。</strong>只要證明裡藏一處矛盾，整條鏈就能推出任何結論；唯一已知的攻擊面是 Lean 的元編程（metaprogramming）。劉抒睿：若社區連這個都沒查，「他們的檢驗就是一個笑話」。</li>
+    <li><strong>2026 菲爾茲獎得主鄧煜親口承認：</strong>「我們恐怕確實是最後一屆純人類菲爾茲獎。」他 1 月收到獲獎通知時完全不信 AI 會走到這步，5 月才被一記重擊喚醒。</li>
+    <li><strong>9 月 11 日 25 位菲爾茲獎得主的聯署聲明，本質是一份「學術主權」訴求：</strong>先形式化再發布、對全體數學家開放、公布思維鏈、可追溯 credit——四條都指向同一件事：AI 公司不能既用人類的知識訓練，又把解釋責任推回人類。</li>
+    <li><strong>鄧煜的比喻最鋒利：</strong>「AI 是一輛無人自動駕駛，它可以跑得很遠，但如果我們不在車上，這對我們沒有任何意義。」</li>
+    <li><strong>英文圈本窗口無新正片。</strong>Dwarkesh、Latent Space、No Priors、Cognitive Revolution、MLST 均只有切片或已覆蓋集數，明細見文末。</li>
+  </ol>
+</div>
+
+<h2>中文播客</h2>
+
+<h3>硅谷 101</h3>
+<p class="host">主播：泓君（監製）／本期主持：壹雯 Yiwen　·　嘉賓：劉抒睿、源山（Yuanshan）、林天（Tian Lin）</p>
+
+<h4>E262｜Claude 證明黎曼猜想背後：AI 數學、Lean 驗證、與數學研究之美 <span class="tag">深度</span></h4>
+<p class="pub">發布：2026-11-29 23:00 UTC（美西 15:00／北京 11-30 07:00）　·　時長 1:48:52　·　錄製於 11 月 24 日（週二）</p>
+
+<p><strong>主題</strong>：11 月 20 日，Anthropic 的數學家 Levent Alpöge 在個人網站公開他與 Claude 合作的黎曼猜想證明——不是論文，而是約 1,700 萬行 Lean 代碼。四天後，硅谷 101 把三位完全不同背景的人拉到一起：一位正在做 AI for Math 的斯坦福數學博士生、一位研究數學哲學與邏輯的聖母大學博士生、一位 Google DeepMind 做 Gemini 後訓練的研究員。整集節目的張力來自一個問題：<em>一個結論被機器核驗了，但人類還沒理解論證，這能不能叫「數學證明」？</em></p>
+
+<p><strong>嘉賓背景</strong>：</p>
+<ul>
+  <li><strong>劉抒睿</strong>：斯坦福數學博士（輔修計算機），北大數學本科，導師朱歆文，方向為幾何朗蘭茲綱領與幾何表示論；今年同時做 AI for Math，關注自動化研究、形式化證明與強化學習，曾與北大董彬、斯坦福 James Zou 合作。</li>
+  <li><strong>源山（Yuanshan）</strong>：聖母大學哲學系博士生，研究數學哲學與邏輯學。整集中他扮演「把數學家的直覺翻譯成可檢驗命題」的角色。</li>
+  <li><strong>林天（Tian Lin）</strong>：Google DeepMind 研究員，Gemini 後訓練核心團隊，負責 Agent 與 Reasoning 方向；清華姚班本科、機器學習博士。他用一個週末親自復跑了 Alpöge 的 Lean 代碼——這成為本集最有信息量的部分。</li>
+</ul>
+
+<p><strong>事件時間線（節目給出的版本）</strong>：</p>
+<ul>
+  <li><strong>2026 年 9 月</strong>：OpenAI 公布千禧年難題 Navier–Stokes 方程（有外力項情形）的證明。</li>
+  <li><strong>2026 年 10 月</strong>：OpenAI 一次性公開 722 份 AI 生成的數學研究手稿。</li>
+  <li><strong>11 月 20 日</strong>：Alpöge 公開黎曼猜想 Lean 證明，約 1,700 萬行、17 萬個檔案；Lean／Mathlib 社區核驗通過。之後出現約 7.6 萬行的精簡版，MIT 數學家獨立核驗，六種證明檢查器全部通過。</li>
+  <li><strong>同一天</strong>：美國數學學會主席 Ravi Vakil 以一篇《匆忙的公告》，提前公開斯坦福數學博士 Alessandro Maria Masullo 耗時約 12 年、純人工完成的廣義黎曼猜想證明手稿《素數的音樂》，近千頁。原計畫再打磨一年，卻在 AI 證明的壓力下倉促面世。</li>
+  <li><strong>11 月 23 日</strong>：Anthropic 與 OpenAI 同一天宣稱解決 P=NP 的代數版（VP ≠ VNP）。</li>
+</ul>
+
+<p><strong>核心論點一：這次「證明」在數學上意味著什麼，取決於你信誰</strong></p>
+<p>劉抒睿把數學家的工作拆成六步：觀察現象與算例、提出猜想、證明或證偽、驗證、產生理解、交流與應用。他強調黎曼猜想的特殊性在於：它把「素數」這個離散、幾乎沒有工具可用的對象，編碼進一個複解析函數，從而讓微積分、複分析、幾何、代數全部可以用上。若被證明，大量以黎曼猜想為前提的解析數論結論會一次性解鎖；若被證偽，「將是信念坍塌之刻」——因為在此之前，99.99% 的數學家相信它是對的，函數域上的類比早在上世紀已被證明。</p>
+<p>但真正的分歧在「理解」這一層。劉抒睿說得很直：</p>
+<blockquote>
+  <p>「這個證明除了告訴你說黎曼猜想是對的以外，它還告訴了我們什麼別的內容？比如說黎曼猜想是否是一個更宏大的猜想的一個現象級別的問題？這個事情是沒有被回答的。」</p>
+  <cite>劉抒睿</cite>
+</blockquote>
+<p>他用費馬大定理作類比：定理陳述是中學生能懂的，但它的價值不在「沒有整數解」這個事實，而在證明過程中長出來的模形式、代數幾何、模性提升，以及背後更大的朗蘭茲綱領。「一個定理證明的內涵是要遠大於它的陳述的。」</p>
+
+<p><strong>核心論點二：Lean 把「理解」與「證明」徹底解耦了</strong></p>
+<p>林天從編譯器角度解釋 Lean：所有定理、引理、定義寫成代碼，透過類型論（Type Theory）與 Lean kernel 逐句檢查，編譯通過即視為證明成立。劉抒睿補上關鍵一句：「Lean 從原則上說，它的目標就是把理解和證明區分開。」</p>
+<p>這帶來一個哲學後果，源山把它點破：幾年前有人訪問數學家 Jordan Ellenberg，問「如果有一天黎曼猜想只有機器可讀的證明、沒有人類可讀的版本，你會怎麼辦？」Ellenberg 回答：<strong>他會拒絕承認那是證明</strong>，因為證明必須是他能看懂的。也就是說，數學界內部對「證明」的定義本身就不統一。</p>
+
+<p><strong>核心論點三：林天復跑的四組數字，是全集最硬的證據</strong></p>
+<ul>
+  <li>規模：<strong>17 萬個檔案、1,700 萬行</strong> Lean 代碼；共約 <strong>100 萬條</strong>定理／引理／定義，其中 78 萬條定理、21 萬個定義、3.4 萬條引理。</li>
+  <li>成本：世界時間（wall clock）<strong>45 小時</strong>，實際 CPU 時間 <strong>628 小時</strong>，峰值記憶體 <strong>51 GB</strong>，存儲 <strong>1.5 TB</strong>，最多同時開 <strong>14 個 worker</strong>，共 17 萬次驗證與對應 hash。</li>
+  <li>警告：編譯器 linter 報出約 <strong>97 萬條警告</strong>，分佈在 10 萬個檔案中——24 萬條 unused tactic、23 萬條 unreachable（代碼中的死路）、7 萬處使用已廢棄（deprecated）接口、6 萬個從未被使用的參數。</li>
+  <li>崩潰：同步執行的 <code>lean-checker</code>（重入／類型再檢查）在編譯後<strong>崩了</strong>，原因是同時打開的文件數超過 Linux 內核上限（約 1,000 萬個文件）。他正在重跑，估計還要 40 小時。</li>
+</ul>
+<p>林天的懷疑因此非常具體：</p>
+<blockquote>
+  <p>「97 萬個 warning，那 97 萬個可能潛在的問題，我很難相信這中間沒有一個會觸發最終底層的內核的重大的一些問題。」</p>
+  <p>「從這個結果最早發布是 20 號，到這個社區 21 號就 announce 說我已經得到驗證……我不知道他們怎麼樣能在 24 小時之內把這些東西全 figure out，然後 claim 一個正確的結果。」</p>
+  <cite>林天</cite>
+</blockquote>
+<p>他還提到，用模型掃描時找到約 <strong>30 個</strong>類似 <code>any_geometry = true</code> 的可疑定義，以及約 <strong>150 處</strong>需要人工核對的外部文獻引用與定義一致性問題。</p>
+
+<p><strong>核心論點四：劉抒睿的反駁——冗餘不等於錯誤，真正的風險只有一個</strong></p>
+<p>劉抒睿逐條拆：unused variable、unreachable tactic、deprecated 接口都不影響最終結論；Lean 語言版本迭代極快，大量 deprecated 標記是「下個版本請改名」的提示，不是危險信號；自動形式化工具（如 Harmonic 的 Aristotle）甚至只能在特定 Lean 版本上跑。真正值得查的只有一件事：<strong>有沒有透過元編程去利用 Lean kernel 的漏洞</strong>。</p>
+<p>他進一步解釋為何「定義成 true 的垃圾」不會污染證明：Lean 的類型論設計要求所有結論必須被真正推導出來，你若把某個東西定義成 true 卻沒用到它，它對結論毫無影響；若用了額外公理，編譯器會 flag 出 axiom。因此「引入一千萬個 true」不會讓結論 vacuously correct。</p>
+<blockquote>
+  <p>「檢查 statement 這件事情是一件比較容易的事情，你剩下要檢查的就是能不能編譯，以及有沒有利用 kernel 的漏洞。就你看一下這個 meta-programming 究竟幹了什麼。如果他這個沒有檢驗，我會對這個社區非常失望。」</p>
+  <cite>劉抒睿</cite>
+</blockquote>
+<p>林天的擔憂則更底層：爆炸原理（ex contradictione quodlibet）——只要系統裡同時存在「今天下雨」與「今天不下雨」，就能推出「人類去過太陽系之外」。當推導過程套了十層、二十層殼，矛盾是否存在的檢查本身會變得不可驗證。劉抒睿回應：這正是 Lean 設計要規避的事，除非 kernel 本身有漏洞。</p>
+
+<p><strong>核心論點五：AI 實驗室為何死磕數學——「智能即計算」</strong></p>
+<p>林天給出一個清晰框架：數學同時滿足三個條件——(1) 有客觀、可機械判斷的對錯標準，能直接當 reward；(2) 有海量高品質、可無限復現的訓練數據；(3) 可以完全形式化成代碼。其他學科至少缺一項。鄧煜在另一檔節目裡給了同樣的答案（見下），兩人獨立收斂到同一結論，這點值得注意。</p>
+<p>林天用「錯誤率的指數衰減」解釋 agent 為何突然能做長程任務：假設每步出錯概率為 e，走 x 步的成功率是 (1−e)^x；當 e 很高時迅速歸零，當 e 降到很低，泰勒展開後只剩線性項，「exponential 會更加接近於非常緩慢下降的一條直線」。預訓練與後訓練把 e 壓下來，加上思維鏈的自我修復，才有了 2026 年這批長程證明。</p>
+
+<p><strong>關鍵數據（散落各段，集中列出）</strong>：</p>
+<ul>
+  <li>PutnamBench（用 Lean 作答的競賽題庫，約 600 多題）：2025 年 12 月 one-shot 最好成績只解出 <strong>91 題</strong>；十幾個月後，多個模型已能全部答對。</li>
+  <li>Navier–Stokes 爭議：同一結果有自然語言版與 Lean 版，社群發現<strong>兩份並不匹配</strong>，存在翻譯錯誤——Lean 那條線是對的，自然語言那條線無人驗證。劉抒睿的結論：「嚴格來說，Navier–Stokes 有外力項確實在那一時刻就已經被解決了。」</li>
+  <li>劉抒睿團隊與聶平复現 Manning 常數猜想（BSD 相關）：最初需要大量數學引導，後來「不需要任何數學輸入」也能复現，只是成本更高。</li>
+  <li>北大董彬團隊的 Pharius 重證 Hartree–Fock 猜想：無數學家提示 <strong>20 小時</strong>跑出，有提示 <strong>11 小時</strong>——提示只省成本，不決定可行性。</li>
+  <li>Lean 社區對 1,700 萬行的審查規模，已遠超該語言設計初衷；劉抒睿直言 Lean「不是一個工業語言」。</li>
+</ul>
+
+<p><strong>技術細節補充：自然語言 → Lean 的翻譯為何可能出錯</strong></p>
+<p>林天把形式化類比為 Transformer 的翻譯任務：24 層注意力，底層做詞性、中層做語義、頂層做類型／語系轉換；把中文翻成 Lean 與翻成 Python 本質上是同一種 mapping。翻譯會出錯，但 Lean 編譯器能偵測錯誤，agent 看到錯誤再修，形成「嘗試→報錯→修復→再嘗試」的迴圈——這正是 agent 能力提升對工作流的改變。</p>
+<p>劉抒睿補了一個經典陷阱：形式化羅爾定理時，若沒寫「函數可導」，定理其實是錯的，但在 Lean 早期設計裡「未定義的量視為 0」，於是不可導函數的導數被當成 0，代碼竟然跑通。這說明「編譯通過」與「命題忠實」是兩件事。</p>
+
+<p><strong>有價值 Quote</strong>：</p>
+<blockquote>
+  <p>「理論是對這些事情的一種人類理解的壓縮。」</p>
+  <cite>劉抒睿</cite>
+</blockquote>
+<blockquote>
+  <p>「AI 的理解能和人類的理解認知維度是不一樣的。人類對於世界的理解可能在二維三維層面上……計算機天然會非常擅長高維空間。」</p>
+  <cite>林天</cite>
+</blockquote>
+<blockquote>
+  <p>「只有當人人都有機會和能力識字的時候，文學才真正的到來。」</p>
+  <cite>劉抒睿引用 Twitter 上的一句話（他認為 AI 對數學的意義與此類似）</cite>
+</blockquote>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+  <li><strong>「核驗通過」正在變成一個公關詞。</strong>形式化只保證「代碼與 kernel 一致」，不保證「命題翻譯忠實」，更不保證「人類理解」。三件事被混為一談，是這輪新聞最大的失真來源。</li>
+  <li><strong>數學界的反對不是反 AI，是反「發布方式」。</strong>三人都強調：可以用 AI，但不能接受「先發新聞、後補形式化」「只給少數人看」「不公布思維鏈」。</li>
+  <li><strong>信任成了新的基礎設施。</strong>整個結論最終依賴兩個信念：Lean 社區靠譜、沒人利用 kernel 漏洞。劉抒睿承認這是信仰，不是證明。</li>
+  <li><strong>AI 與人類的分工正在定型：人提問，AI 執行。</strong>劉抒睿：「AI 可以幫你證明問題，但它不能幫你決定，你好奇的是什麼。」</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：這一集是硅谷 101 對 11 月「AI 數學大爆炸」的第一次系統复盘，與 11 月 27 日 Dwarkesh 那集（Kokotajlo × Erdil 辯 RSI）形成互補：Dwarkesh 爭的是「超智慧何時來」，硅谷 101 爭的是「已經來的東西到底算不算數」。兩集都指向同一個裂縫——驗證成本。Dwarkesh 集裡 Erdil 說「ML 研究想法驗證成本差幾個數量級」，這裡林天用 45 小時 vs 24 小時的對比，把同一句話變成了可觸摸的工程事實。</p>
+
+<p><strong>爭議點</strong>：</p>
+<ul>
+  <li>林天公開質疑社區核驗的嚴謹度，並表示自己「更相信中間會存在一些漏洞和 bug」；劉抒睿則認為冗餘無害、應相信社區。兩人沒有調和，節目把分歧完整保留。</li>
+  <li>Masullo 那份近千頁人工手稿的價值：劉抒睿說 AI 檢查「過於嚴格」，把可修的錯誤判成不可修，加上手稿有大量空白；但他信任 Brian Conrad 與 Ravi Vakil 的誠實，也承認手稿仍在大改，是否蘊含有意義的數學「未做出定論」。</li>
+  <li>節目組在結尾明確 disclaimer：數學界尚未正式承認黎曼猜想已被解決。</li>
+</ul>
+
+<hr>
+
+<h3>張小珺商業訪談錄</h3>
+<p class="host">主播：張小珺　·　嘉賓：鄧煜（2026 年菲爾茲獎得主，芝加哥大學）</p>
+
+<h4>159. 對數學家鄧煜的 3 小時訪談：你會是最後的「純人類」菲爾茲獎得主嗎？我想恐怕是的 <span class="tag">深度</span></h4>
+<p class="pub">發布：2026-11-30 00:00 UTC（北京 08:00）　·　時長 3:17:28（11,848 秒）　·　錄製地：美國芝加哥</p>
+
+<p class="note">取材說明：本節依據該集前 44 分鐘的完整逐字稿（音頻轉錄）與官方 show notes／章節結構撰寫；後段（遷徙、靈感、Math of AI、二次元）以官方文案與章節為據，未虛構對話。</p>
+
+<p><strong>主題</strong>：2026 年 7 月 23 日，鄧煜與王虹等人在費城接受菲爾茲獎頒獎。同一年，矽谷的 AI 公司開始接連展示解決研究級數學難題的能力。一個剛拿到人類最高數學榮譽的人，與一個正在改寫數學研究方式的技術浪潮，被放在同一個歷史切片裡。這集訪談的核心不是「AI 會不會取代數學家」，而是更難回答的問題：<em>當證明的生產成本趨近於零，「數學」這件事還剩下什麼是必須由人來做的？</em></p>
+
+<p><strong>嘉賓背景</strong>：鄧煜，2026 年菲爾茲獎得主，研究偏微分方程（PDE）與數學物理，做過玻爾茲曼方程推導、硬球模型等工作。他在 1 月收到獲獎通知，7 月 23 日與王虹等人在費城受獎。節目錄於芝加哥。業餘愛好是二次元與百合文學——微信名 Sayaka 取自漫畫《終將成為你》的角色；獲獎當下正在看的小說是科幻系《里世界郊遊》；自我設計的二次元形象是「黑長直大姐姐」。</p>
+
+<p><strong>核心論點一：他親口承認「最後一屆純人類菲爾茲獎」恐怕成真</strong></p>
+<blockquote>
+  <p>「大概年初的時候有人這麼說嘛，猜測嘛，但是當時我還不是很信，現在看起來的話，恐怕確實會是這樣了。」</p>
+  <cite>鄧煜</cite>
+</blockquote>
+<p>他的時間感是這樣校準的：1 月收到獲獎通知時，完全想不到會發生這些事；<strong>5 月</strong>，AI 用非常深刻的代數論技術否定了一位數學家長期以來的猜想——證明本身很短，但想法極深——從那時起，他認識的很多人開始認真關注；到 7、8 月，學界還在討論「哪些領域暫時安全」，他當時判斷「大概差個一年半載」，結果「確實是低估了這個速度」。他預期四年後還可能會有純人類得主，但「說不定會有人機，可能再過四年可能就變成人機了」。</p>
+<p>他也提醒不要忽略人類這一年的成果：Peter Hintz 證明了 Kerr（克爾）黑洞在特定假設下的穩定性，「放在過去的話，絕對是一個菲爾茲獎級別的成果」。</p>
+
+<p><strong>核心論點二：為什麼偏偏是數學先被攻破——三個條件同時滿足</strong></p>
+<ul>
+  <li><strong>判斷標準明確</strong>：證明對錯可以機械驗證，能直接作為 reward 做後訓練。</li>
+  <li><strong>資料優質且可復現</strong>：大量問題、文獻、證明；任何正確證明都可無限復現，不像實驗科學會遇到不可復現的結果。</li>
+  <li><strong>可完全形式化</strong>：數學本質上可以用代碼表示。</li>
+</ul>
+<p>「這幾點對數學來說是這個學科的一個很大的優勢。但是對人類來說可能是一個很大劣勢，但對 AI 來說呢，可能也是很大優勢。」</p>
+<p>他對下一波的排序很清楚：<strong>理論物理</strong>（同樣可抽象化、不完全依賴觀測）→ <strong>計算生物</strong>（已有大量實驗數據，可做分析與預測）→ <strong>實驗科學</strong>（需要真實世界、機器人、實驗自動化）。「越抽象的可能會對 AI 來說發展越快。」</p>
+
+<p><strong>核心論點三：9 月 11 日那份 25 位菲爾茲獎得主的聯署，到底在反什麼</strong></p>
+<p>鄧煜是初始簽署人之一。他反复澄清一個被廣泛誤讀的點：</p>
+<blockquote>
+  <p>「一直以來會有一個誤解，就覺得好像我們簽署聲明是為了反對在數學中使用 AI……這件事情是不存在的。我們並不反對利用 AI 作為工具去推進數學研究。只是說對於某些 AI 公司的某些最近一段時間某些具體行為，我們覺得是存在著可以改進之處。」</p>
+  <cite>鄧煜</cite>
+</blockquote>
+<p>導火線有兩個：一是 OpenAI 對 Navier–Stokes（有外力項）證明的發布方式；二是 10 月 6 日 OpenAI 一次性發布 700 多篇內部模型生成的數學手稿，涉及 300 多個問題、300 多組結果，卻未先完成形式化。</p>
+<p>他提出的要求可以拆成四條，層層遞進：</p>
+<ul>
+  <li><strong>先保證正確，再發布。</strong>「最起碼首先第一點，就是你需要保證你在發布重大科學進展之前，你要保證你的進展是對的。」他指出形式化並非難事，只是要花時間，而某些公司「先發布幾百篇文章，然後再慢慢地去推進這些形式化」。</li>
+  <li><strong>讓所有人可見，而不是只給少數人看。</strong>「他們聲稱得到了形式化，但是他們這個形式化只發給極少數的幾個人，一個非常小的小組去看……我即使給他們這個組發郵件，他們也沒有回復。」</li>
+  <li><strong>由發現者承擔解釋責任。</strong>「做出發現的人，他應該有義務、有責任去向這個科學界去解釋他的這個發現，這個東西是怎麼做出來的，他的想法是怎麼樣……而不是把這些所有解釋證明的責任都推給別人，然後你自己獨享這個發現榮譽。」</li>
+  <li><strong>公布思維鏈。</strong>「除了極少數的例子之外，它都是沒有公布思維鏈的……這是對於人類理解 AI 的證明非常重要的一件事情。他們有各種各樣藉口，他們覺得要拒絕公布這個思維鏈。」</li>
+</ul>
+<p>他對「為何不公布」的猜測相當尖銳：「我猜想可能因為他們自己也不知道這些東西在說什麼，可能他們需要一些專家確認他們的 Lean 和他們生成的證明真正說什麼之前……」他補了一句：「你既然不知道自己在說什麼，那你就完全沒有必要這麼急著公布。」</p>
+
+<p><strong>核心論點四：credit 掠奪與「學術主權」</strong></p>
+<p>小珺提出一個很實際的困境：數學家把研究思路餵給 AI 以獲得靈感，AI 學走之後訓練進下一代模型，最後所有 credit 歸 AI。鄧煜的回應是行為層面的：</p>
+<blockquote>
+  <p>「我們付費給你們，讓你用我們的思路、用我們的思想、用我們的工作去訓練你的模型，然後你拿現在的模型等於把我問題解決了，然後拿走了所有的 credit……那我們為什麼還要去用你的產品？」</p>
+  <cite>鄧煜</cite>
+</blockquote>
+<p>他承認這會改變數學家的實際行為：「我們目前可能做的更多是用 AI 來讀文章、寫文章，這沒有問題。但是具體說要輸入我們思路，讓他去完成細節，或者讓他給一些建議……至少在這個信任重新建立之前，我們可能真的會選擇換成一些別的模型，或者別的公司模型。」</p>
+<p>這直接導向兩個訴求：<strong>可追溯性（traceability）</strong>——「這個思路本身是我提供給 AI 的，那我們理所當然希望能夠有一個可追溯……當另外一個人發表文章的時候，我們會能夠追溯到這個思路最先是我提出來的」；以及<strong>數學界自己的開源模型</strong>——他與陶哲軒等人正在推動，做法是取開源模型做數學領域的後訓練、加入學術界自己的優質數據，也可能從頭訓練。</p>
+<blockquote>
+  <p>「我們從一開始就說 AI 公司和我們數學界之間存在著某些本質的利益衝突，那麼我們可能很難期待 AI 公司會聽我們數學界的話。在這種情況下的話，如果說我們想要一些能夠符合我們規範的模型，那我們可能只能自己去建立這樣的模型。」</p>
+  <cite>鄧煜</cite>
+</blockquote>
+<p>關於算力與資金，他很清醒：需要政府、資助或非盈利機構；但「數學領域需要的算力，可能相比於全領域 AI 需要的算力是少很多很多的，也許在我們這個領域的確是可以實現的事情」。這也意味著這個模型不會是「純數學模型」，而是「學術界自己的模型」，價格會比商業模型便宜很多——本質是給學界一個選擇權，也是一種自我保護。</p>
+
+<p><strong>核心論點五：他自己的使用體驗——效率提升是真的，提新問題還看不到</strong></p>
+<ul>
+  <li>4 月，一個引理他自己想了四五天、寫出四五頁證明；交給 AI 後「花了一個小時，出了一個大概一頁左右的證明」。從那時起他確認 AI 對研究有實質幫助。</li>
+  <li>近幾個月，合作者在某些問題上找到「非常漂亮、非常簡潔的證明」，若自己做得花好幾週。</li>
+  <li>下一步計畫：把一個「計算上非常困難、但已有明確路線圖」的問題交給 AI，預期能在短時間內完成具體證明，自己做得花幾個月。</li>
+</ul>
+<p>但他對「AI 能否提出新問題」的判斷很保守：「新問題，目前來講，還看不出這樣的跡象，暫時。」他對未來的分工預期是：「人去提出問題，人去指引 AI 的研究方向，可能人會提出一些思路、一些想法，然後 AI 去負責對這些想法進行具體的實現。」</p>
+
+<p><strong>核心論點六：數學直覺、方向盤，與「不要給 AI 當狗」</strong></p>
+<p>他認為 AI 目前展現出的「數學直覺」某種程度上存在——因為它讀過人類所有研究，能把不同方向的思路組合，偶爾給出靈巧的新想法；短期內人與 AI 會互相促進。但主體性問題不能讓渡：</p>
+<blockquote>
+  <p>「我們人對什麼樣數學問題感興趣，我們希望做什麼樣數學問題，這件事人是擁有最終解釋權的。」</p>
+  <p>「AI 相當於是一個無人自動駕駛，它可以跑得很遠，但是如果我們不在車上的話，那這對我們來說沒有任何意義。」</p>
+  <p>「AI 可以幫你證明問題，可以幫你做很多事情，但他不能代替你去思考，他不能幫你決定你好奇的東西是什麼。」</p>
+  <cite>鄧煜</cite>
+</blockquote>
+<p>他在 12 月 25 日的一個 talk 上說過「人類不要去給 AI 當狗」。節目裡他解釋這個比喻的來源：Twitter 上有人說，對狗而言 AI singularity 早就發生了——有一種牠們完全無法預知的生物，把牠們當寵物養，讓牠們衣食無憂。「確實有的人可能是這麼想的，但是我覺得作為人類來講，我們無論如何不能去放棄我們自己的自主思考的能力。」</p>
+
+<p><strong>核心論點七：他的緊迫感來自安全，不來自數學</strong></p>
+<blockquote>
+  <p>「我不知道會怎麼樣，但我會盡我的全力阻止那一天的發生。」</p>
+  <p>「我的緊迫感更多的來自於……AI 的發展會不會出現失控的狀況？會不會出現被某些人利用造成危害社會的這樣一個狀況？所謂 AI safety。」</p>
+  <p>「我自己對 AI 是否能受控這點、是否會危害社會這點，我是相對有一定悲觀的。但是在假設這點不會出現問題情況下，對 AI 影響下數學界的未來、數學研究的未來，我反而是樂觀的。」</p>
+  <cite>鄧煜</cite>
+</blockquote>
+<p>這個「雙重判斷」值得單獨標出：他對 AI 安全悲觀，對 AI 之於數學樂觀。兩者並不矛盾——前者是控制問題，後者是生產力問題。</p>
+
+<p><strong>核心論點八：他接下來要去做 Math for AI</strong></p>
+<p>「我個人來講比較感興趣的是去研究 AI 的底層原理，你叫 Math for AI 或者 Physics for AI 都可以。」理由很直接：神經網絡目前是黑箱，「你如果這個東西它永遠是黑箱的話，那你也沒有辦法去保證它的 safety、它的 alignment」。他不指望用一條優雅的 PDE 描述它，但至少要有一點可預測性與理解。</p>
+<p>他的猜想帶有個人背景：以前做統計物理，所以懷疑 AI 背後可能存在某種新的統計物理或新數學。方法論上他把 AI 當實驗科學：「第一步當然是我自己去試著訓練一些模型，從小漸漸到大，然後拿到一些實驗數據，看能不能從這些實驗數據中總結出一些東西。」</p>
+
+<p><strong>關鍵數據／事實</strong>：</p>
+<ul>
+  <li>2026-07-23 費城頒獎；2026 年 1 月收到獲獎通知。</li>
+  <li>25 位菲爾茲獎得主為 9 月 11 日聲明初始簽署人。</li>
+  <li>10 月 6 日 OpenAI 發布 700+ 篇手稿、300+ 問題、300+ 組結果。</li>
+  <li>AI 突破的起點被定位在 2026 年 5 月：否定一位數學家長期猜想，證明短、技術深。</li>
+  <li>Navier–Stokes 方程在鄧煜眼中「不能說是特別複雜的方程」，卻幾百年沒有基本理解；AI 幫助下才得到部分答案。</li>
+</ul>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+  <li><strong>2026 年的分水嶺不是能力，是「發布倫理」。</strong>當 AI 公司同時扮演發現者、平台與商業實體，學術界的評審機制被繞過，反彈是結構性的，不會因模型變強而消失。</li>
+  <li><strong>「開源模型」在這裡不是意識形態，是基礎設施。</strong>數學界要的不是更強的模型，而是可控、可審計、可追溯的模型——這與企業採購邏輯完全不同。</li>
+  <li><strong>算力不對稱沒有想像中致命。</strong>鄧煜判斷數學領域所需算力遠低於通用 AI，這給「學術界自建模型」提供了現實可行性，也可能是其他學科（理論物理、部分生物）的模板。</li>
+  <li><strong>「最後一屆純人類菲爾茲獎」是一個自我實現的預言風險。</strong>他承認純人類在部分能力上已比不上 AI；但他同時堅持人類必須保留提問權——這兩句話之間的張力，就是 2026 年數學界的真實處境。</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：鄧煜的立場與 11 月 24 日沈驛康那集（158 集）形成對照：沈驛康從 xAI 內部視角談 RSI 與「線性自提升」，語氣是加速主義的；鄧煜從被加速的一方談，語氣是防禦性的。兩人都同意能力會繼續快速提升，分歧在「誰來決定方向」。另與 11 月 28 日 42 章經劉小排那集形成有趣對照：劉小排認為「被模型吃掉」幾乎不存在，鄧煜則正在經歷被模型吃掉 credit 的具體過程——一個談應用層的樂觀，一個談生產層的焦慮。</p>
+
+<p><strong>爭議點</strong>：</p>
+<ul>
+  <li>他直言某些 AI 公司「自己也不知道這些東西在說什麼」就急著發布，這是對同行的公開指控，措辭比聯合聲明更重。</li>
+  <li>他承認自己「不是很相信」Masullo 的證明，但信任 Brian Conrad 與 Ravi Vakil 的誠實——這是把「對人的信任」與「對文本的判斷」分開，與硅谷 101 那集的結論同構。</li>
+  <li>「人類不要給 AI 當狗」這類表述在中文社群容易兩極化，但他把它限定在「自主思考能力」層面，而非全面拒絕 AI。</li>
+</ul>
+
+<hr>
+
+<h2>英文播客</h2>
+
+<p>本掃描窗口（2026-11-29 02:04Z → 2026-11-30 02:03Z）<strong>無新正片</strong>。五檔節目狀態如下，均為已覆蓋集數或短切片，不重複展開。</p>
+
+<table>
+  <thead>
+    <tr><th>節目</th><th>最新內容</th><th>狀態</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dwarkesh Podcast</td>
+      <td>11-29 20:49Z 短片「The Real AI Danger Is Power, Not Different Values」；11-28 20:59Z「AI Is Already Better Than the Median Economist」</td>
+      <td>皆為 11-27 Kokotajlo × Erdil 正片的切片，非新集；正片已於 11-28 報告深度覆蓋</td>
+    </tr>
+    <tr>
+      <td>Latent Space</td>
+      <td>11-28 03:45Z「[AINews] Inside the exploding Coding Data Market」</td>
+      <td>電子報，非播客；落在上一窗口內。最新正片仍為 11-27 Gabe Greenberg（已覆蓋）</td>
+    </tr>
+    <tr>
+      <td>The Cognitive Revolution</td>
+      <td>11-28 11:32Z Lovable CTO Fabian Hedin（92 分鐘）</td>
+      <td>上一窗口已深度覆蓋，無新集</td>
+    </tr>
+    <tr>
+      <td>No Priors</td>
+      <td>11-28 01:00Z「Build Like a Startup」（CrowdStrike CEO 切片）</td>
+      <td>短片；最新正片仍為 11-19 Bob McGrew（Arda，physical world）</td>
+    </tr>
+    <tr>
+      <td>ML Street Talk</td>
+      <td>11-19 Michael Tomasello（Agency）</td>
+      <td>無新集</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note">註：Dwarkesh 那兩支短片其實是 Kokotajlo × Erdil 全集裡最尖銳的兩個論點——「真正的 AI 危險是權力集中，而非價值觀不同」與「AI 對經濟學的理解已遠優於中位數經濟學家」。若只想抓那集的核心，這兩句就是入口；完整拆解見 11-28 報告。</p>
+
+<hr>
+
+<h2>今日兩集連起來看</h2>
+
+<p>把硅谷 101 與張小珺放在一起，會看到一條很清楚的分工線：<strong>硅谷 101 在問「這個證明算不算數」，張小珺在問「如果算數，數學家還剩什麼」。</strong></p>
+
+<p>前者給出了可檢驗的工程事實——45 小時、628 CPU 小時、97 萬條警告、一個崩潰的檢查器；後者給出了可檢驗的制度事實——25 位菲爾茲獎得主的四點訴求、700 篇未形式化就先發布的手稿、數學界自建模型的計畫。兩集都沒有給出「AI 會不會取代數學家」的答案，但都給出了同一個中間結論：<strong>驗證與理解正在分離，而制度還沒有跟上這個分離。</strong></p>
+
+<p>更能說明問題的是兩位核心人物不約而同的類比。劉抒睿說「理論是人類理解的壓縮」；鄧煜說「AI 是無人自動駕駛，跑得再遠，人不在車上就沒有意義」。一個講壓縮，一個講方向盤——其實是同一件事的兩面：<em>機器可以把路走完，但「要去哪裡」這個問題，機器無法替你回答。</em></p>
+
+<footer>
+  <p>AI 播客每日深讀 · 2026-11-30 · 由掃描器自動生成，人工複核。<br>
+  取材：硅谷 101 E262（音頻全文轉錄）、張小珺商業訪談錄 159（前 44 分鐘逐字稿 + 官方 show notes）、各節目 RSS／Apple Podcasts 元數據。<br>
+  授權：Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
