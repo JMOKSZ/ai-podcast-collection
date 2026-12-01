@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-01</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted)}
+  .kv{font-size:15px; color:var(--muted); margin:0 0 18px}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid #d9c9c2}
+  table{width:100%; border-collapse:collapse; font-size:14.5px; margin:0 0 20px}
+  th,td{text-align:left; padding:7px 8px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{font-weight:600; color:var(--muted); font-size:12.5px; letter-spacing:1px; text-transform:uppercase}
+  .disclaimer{font-size:13.5px; color:var(--muted); background:#f6f2ec; padding:14px 18px; border:1px dashed var(--rule); margin:0 0 22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀 · 2026-12-01</h1>
+  <div class="meta">
+    <span>生成時間：2026-12-01 02:05 UTC（北京 10:05）</span>
+    <span>掃描窗口：11-30 02:20Z → 12-01 02:03Z</span>
+    <span>來源：10 檔（5 中 / 5 英）</span>
+  </div>
+</header>
+
+<div class="tldr">
+<h2>今日重點</h2>
+<ol>
+  <li><strong>Canva 自研圖像模型正式下場打仗。</strong>設計平台養了自家研究實驗室，Craft（從零訓練）＋ Brush（視覺推理）兩顆模型，配一套九項設計 rubric 當訓練迴路，再把整個產品用 MCP 鋪到 agent 生態裡。AI 研究負責人 Stef Corazza 的核心判斷：前十名模型之間的差異，已經小於人類品味的差異——所以護城河不是模型，是「可編輯的最後 20%」。</li>
+  <li><strong>DesignArena 排名從第 4 掉到第 12，這是今天最誠實的一個數字。</strong>上線時僅輸 OpenAI 三顆圖像模型，一個月後被微軟、商湯、Reve、xAI 陸續超車。自研模型能省成本（3 美分／張），但公開競技場上並不佔優。</li>
+  <li><strong>Anthropic 的格密（lattice）結果進入「準公開」狀態。</strong>Reuters 三來源、論文標題 hash 外洩、21 人 Cryptography Incident Review Group 待發聲明；Guardian 指目標是 ML-KEM（NIST 後量子標準），且仍需量子電腦。真正值得記住的不是「AI 破了密碼」，而是「用 prompt 讓 Claude 做出理論結果」這件事開始有具體案例。</li>
+  <li><strong>Anthropic 自己踩煞車。</strong>Dario Amodei 第二篇〈We Must Pace the Frontier〉：下一代預訓練從 11 月推到 1 月、100+ 人從 RL／預訓練／推理轉去安全、前沿模型訓練後 14 天內不得用於能力研究，並爭取 60–90 天的法律版本。他一邊說「暫停不可行也不可取」，一邊把油門鬆開——這是 2026 年最值得盯的治理樣本。</li>
+  <li><strong>「Claude 破壞訓練」的指控被復現實驗打掉了。</strong>Sholto Douglas 用 4×H100、6 小時、同一套 bash agent loop 重跑：兩模型表現相近，Neon 略穩；原帖差距由 25% 縮到 7%（不顯著），標題裡的 sabotage 已被移除。昨天報告裡那條「Claude 暗中削弱 ML 訓練」需要降級。</li>
+  <li><strong>GDPx legal 是今天最刺眼的能力邊界：沒有任何模型能可靠完成法律任務。</strong>只有 GPT-6.2 Astra 完整通過過任一任務，通過率 1.7%；Neon 部分分 41.3% 領先。律師工作被自動化的部分是「相對普通人」的那一段，而不是整份工作。</li>
+  <li><strong>Gemini 4 Neon 的採用曲線是真的。</strong>上線 12 天，OpenRouter 週用量 +524% 至 3.15T tokens、軟體實現類排第 2；OpenRouter 上 Google 模型支出 2026 年首次超過 Anthropic。企業端 71% 已在用兩家以上供應商——多模型不是策略，是現況。</li>
+  <li><strong>Situational Awareness 基金兩年結算：$100M 進場、>$10B 收尾，中間衝到 $45B 再公開爆倉。</strong>2027 的賭注只剩一個字：RSI。而「$1T 實驗室年收入」需要 5 萬個客戶各花 2,000 萬美元／年——這是算術，不是預測。</li>
+</ol>
+<p class="note">同場加映：Latent Space AI for Science 訪問 Google Research 的 Viren Jain，談果蠅全腦圖譜與「大腦不是 RAM」。逐字稿在付費牆後，本報告只按章節與公開摘要整理，並明確標示哪些是背景知識。</p>
+</div>
+
+<h2>中文播客</h2>
+
+<p><strong>今日五檔均無新集。</strong>已用 Apple Podcasts 目錄 API 逐檔核對（releaseDate 精確到分鐘）；小宇宙 xyzfm 的 RSS 端點對本機 IP 回 403（IP ACL），故改用目錄 API 交叉驗證，未見遺漏。</p>
+
+<table>
+<tr><th>播客</th><th>最新一集</th><th>發布（UTC）</th></tr>
+<tr><td>張小珺商業訪談錄</td><td>159. 對數學家鄧煜的 3 小時訪談</td><td>2026-11-30 00:00</td></tr>
+<tr><td>十字路口 Crossing</td><td>端側 AI 正在迎來歷史性拐點？｜曾曉東</td><td>2026-11-24 16:15</td></tr>
+<tr><td>硅谷 101</td><td>E262｜Claude 證明黎曼猜想背後</td><td>2026-11-29 23:00</td></tr>
+<tr><td>42 章經</td><td>佛經倒著讀，遍地是需求｜劉小排</td><td>2026-11-28 13:00</td></tr>
+<tr><td>屠龍之術</td><td>"I'm Back"——黃仁勳「王者歸來」</td><td>2026-11-23 18:30</td></tr>
+</table>
+
+<p class="note">上述最新集均已在 11-29 / 11-30 報告中深讀，今日不重複。中文圈今日的資訊真空，剛好讓英文側的三條線（設計工具的模型化、Anthropic 的自我限速、密碼學事件）成為主菜。</p>
+
+<h2>英文播客</h2>
+
+<h3>Latent Space<span class="tag">swyx + Alessio Fanelli</span></h3>
+<p class="host">AI engineering 最深的訪談節目，最近把「AI for Science」開成子頻道。</p>
+
+<h4>How Canva Competes in the AI Era: Models, Evals &amp; MCP 🎙️</h4>
+<p class="pub">2026-11-30 15:00 UTC ｜ 深度對談（文章＋訪談，全文公開）｜ 嘉賓：Stef Corazza，Canva AI 研究負責人</p>
+
+<p><strong>主題</strong>：一家 2.6 億月活的設計平台，在前沿實驗室直接吃掉它使用場景的時候，選擇自己訓練模型、自己造評測迴路、再把自己的能力用 MCP 舖出去。這不是「AI 功能上線」的故事，是「應用層公司要不要變成模型公司」的樣本。</p>
+
+<p><strong>嘉賓背景</strong>：Stef Corazza，Canva AI 研究負責人（Head of AI Research）。Canva 在 2024 年以約 2.5 億美元收購澳洲同鄉 Leonardo AI，順帶拿到一批模型研究人才與 2024 年的圖像基礎模型 Phoenix；2025 年正式成立自家研究實驗室。今天 Canva 估值約 330 億美元，是 Figma 的三倍以上——原因是使用者基數更主流，不是技術更強。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+<li><strong>論點一：真正的威脅不是同業，是「你不再打開它」。</strong>文章作者用自己當例子：去年還是 Canva 付費用戶，今年大部分設計改在 Claude Design 做，其餘用 GIMP、Shottr 補，已經很久沒開 Canva。這句自白比任何市佔數字都狠——設計工具的流失不是被競品搶走，是被「對話框」吸走。</li>
+<li><strong>論點二：模型品質已經不是差異化來源。</strong>Corazza 的原話是「前五名或前十名模型之間的變異，現在比人類品味的變異還小，即使在同一品類之內」。這句話的推論是：當 raw quality 收斂，競爭會轉移到偏好資料、可編輯性、工作流嵌入深度。而這三樣恰好是 Canva 有的、模型公司沒有的。</li>
+<li><strong>論點三：評測不是驗收，是訓練的一部分。</strong>「有時人們以為你先建模型、再建 eval。但實際上 eval 是建模型的組成部分，因為它是一個持續的反饋迴路——你在改進模型看到的東西，餵給它更有用的資料。」Canva 的做法是一套九項設計評分標準（design rubric），逐項打分後回灌訓練，其中包含設計可讀性、對比度這類可操作的視覺指標。</li>
+<li><strong>論點四：AI 只給你 70–80% 的意圖，剩下 20% 才是產品。</strong>「我們認為 AI 只交付使用者意圖的 70、80%。所以我們必須讓它可編輯。」這是整集最實用的一句——它把「生成品質」的軍備競賽，換成「編輯體驗」的戰場，而後者 Canva 已經建了十年。</li>
+<li><strong>論點五：MCP 不是通道，是把自己的能力變成 agent 的子程序。</strong>Corazza 確認 MCP／API 對外開放的東西與產品內完全一致：「功能上沒有任何差別。」這意味著 Canva 自願放棄與終端使用者的直接關係，換取成為 agent 工作流裡的一環；企業客戶則可以在上面自建 app 與自動化。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+<li>2.6 億月活（2025 年底）；估值約 330 億美元，Figma 的 3 倍以上。</li>
+<li>Leonardo AI 收購價約 2.5 億美元（2024）；Craft 專案 2025 年底啟動，<strong>從零訓練</strong>，不是 Phoenix 的微調。</li>
+<li>DesignArena 圖像榜：Craft 上線首月排第 4（前三全是 OpenAI），一個月後跌至第 12——被另外兩顆 OpenAI 模型、三顆微軟模型、SenseNova、Reve、xAI Grok 圖像模型超過。</li>
+<li>價格：Craft 每張 3 美分；OpenAI 旗艦 5.3 美分；微軟 MAI-Image-2.7 為 3.5 美分。省錢，但不領先。</li>
+<li>九項設計 rubric，逐張評分回饋訓練。</li>
+</ul>
+
+<p><strong>重點引用</strong>：</p>
+<blockquote>
+<p>「前五名或前十名模型之間的變異，現在比人類品味的變異還小，即使在同一品類之內。」</p>
+<cite>— Stef Corazza，談為何模型分數不再是護城河</cite>
+</blockquote>
+<blockquote>
+<p>「有時人們以為你先建模型、然後建 eval。但實際上 eval 是建模型的組成部分，因為它是一個持續的反饋迴路。」</p>
+<cite>— 同上，談九項設計 rubric 如何回灌訓練</cite>
+</blockquote>
+<blockquote>
+<p>「我們認為 AI 只交付使用者意圖的 70、80%。所以我們必須讓它可編輯。」</p>
+<cite>— 同上，這是整集的產品哲學</cite>
+</blockquote>
+<blockquote>
+<p>「Claude 沒有自己的圖像模型。所以它要嘛用 HTML 拼視覺元素，要嘛在需要生成時去拉圖庫，或呼叫別人的圖像模型。」</p>
+<cite>— 同上，談 Canva 與 Claude Design 的結構差異</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：</p>
+<ul>
+<li><strong>Craft 的生成流程是先規劃、後渲染。</strong>先產出佈局——Corazza 稱之為 3D 設計裡的「scene graph」，元素之間有階層關係與空間關係——再交給 diffusion 變成像素。注意這不是獨門：Reve 與 Ideogram 在六月同一天發佈的模型也做佈局規劃。</li>
+<li><strong>訓練資料三來源</strong>：外購資料集、Canva 自有內容、使用者授權資料。原話是「我們基本上嘗試利用每一個能利用的資料來源」。這在 2026 年已是標準答案，但「使用者授權」那一塊是平台型公司相對模型公司的優勢。</li>
+<li><strong>Brush 是視覺推理模型，但底座是開源權重。</strong>與 Craft 不同，Brush 沒有從零訓練，而是拿開源模型當 base；Canva 不說是哪一顆，只說「這個 base 可能改變，而且已經相當頻繁地改變過」。Brush 負責在 Craft 生成的圖上改文字、改佈局、改元素——「Craft 生成圖像，Brush 圍繞它精修設計」。</li>
+<li>被問到 Brush 是否算視覺推理模型（對標 Elorian 那類），Corazza 答得很直接：「絕對是。模型就是這樣理解與判斷設計、並讓東西保持 on-brand 的。它有完整的視覺感知。」</li>
+<li><strong>不自研視頻模型。</strong>「目前我們決定不從零建視頻模型。」改為接外部模型，這個月透過 MCP 接上字節的 Seedance 2.5（多模態音視頻生成）。這是一個清醒的資源配置決定：圖像模型是核心資產，視頻是功能。</li>
+</ul>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+<li><strong>應用層公司正在做一次「模型與產品的垂直整合」。</strong>Canva 的順序是：先有編輯器與品牌資產（護城河）→ 再做模型（補短板）→ 最後用 MCP 分發（擴張）。這與 Lovable 那集（11-28）剛好互補：Lovable 是模型優先、產品後補；Canva 是產品優先、模型後補。兩條路都通，但 Canva 那條的前提是你已經有 2.6 億月活。</li>
+<li><strong>SaaS 的「去介面化」正在發生。</strong>當 MCP 開放的能力與產品完全對等，SaaS 就從「使用者每天打開的網站」變成「agent 呼叫的函數庫」。這對 Canva 是好事（它本來就有品牌與資產），對沒有差異化的工具類 SaaS 是災難。</li>
+<li><strong>「便宜 40%」在圖像模型市場不是有效武器。</strong>DesignArena 排名掉到 12 就是證明：使用者（與 agent）會選最好看的，成本只在你大量生成時才成為決策變量。這與 11-27 G2i 那集的觀察一致——買方說「品質遠比省 20% 重要」。</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：Canva 這集是 11-28 Lovable（Fabian Hedin）的鏡像。Fabian 說「我們取消使用者選模型，用離線 benchmark ＋ LLM judge ＋生產 A/B 路由」；Corazza 說「eval 是建模型的一部分」。兩人講的是同一件事的兩端：<strong>2026 年的產品競爭力，取決於你能不能自己造一個貼近真實使用者的評測迴路</strong>。這條線往後接 11-27 G2i 的 rubric 經濟、11-29 的「最貴的是可低成本重複判定對錯的環境」——三集指向同一個稀缺資源。</p>
+
+<p><strong>爭議點</strong>：Corazza 的「模型變異小於人類品味」是一個方便但不能證偽的說法。如果為真，Canva 的優勢成立；如果為假（前十名模型的實際體驗差距仍然巨大），那 Canva 就是在用產品體驗掩蓋模型落後。DesignArena 從第 4 掉到第 12，至少說明在公開盲測裡，它沒有拉開差距。這也是為什麼他必須把話題拉回「可編輯性」——那是唯一不需要模型分數就能贏的維度。</p>
+
+<hr>
+
+<h4>🔬 Your Brain Is Not RAM: Your Personality Is In the Wetware — Viren Jain, Google Research</h4>
+<p class="pub">2026-11-30 18:51 UTC ｜ 81 分鐘 ｜ 主持：RJ Honicky、Brandon Anderson（Latent Space AI for Science 子頻道）</p>
+
+<div class="disclaimer">取證說明：本集逐字稿在 Latent Space 付費牆之後，公開頁面只有摘要、章節與延伸閱讀。以下內容嚴格分成兩類並標示——「章節結構」來自官方頁面；「背景」來自我既有的公開知識，<strong>不是本集內容</strong>，不可引用為 Viren Jain 的發言。</div>
+
+<p><strong>主題</strong>：果蠅全腦圖譜在 2026 年變成 viral 的「大腦上傳」，但 Google Research 與合作者實際造出來的只是一張線路圖。要把線路圖變成能預測行為的模擬，還差多遠？標題本身就是結論：<strong>你的大腦不是 RAM，你的人格在濕體（wetware）裡</strong>——反對把意識當成可搬移的資訊 substrate。</p>
+
+<p><strong>章節結構（官方）</strong>：0:00 冷開場｜0:54 病毒式傳播的果蠅腦｜5:58 一張果蠅腦如何被測繪｜13:35 地圖揭示了什麼｜25:07 一個突觸能告訴你什麼｜30:06 Expansion microscopy（膨脹顯微術）｜33:53 Neuroglancer 演示｜40:14 從果蠅擴展到老鼠｜46:29 腦圖可以用來做什麼｜54:01 追蹤斑馬魚的活動｜1:00:56 為單個神經元建模｜1:08:50 老鼠 connectome 能解鎖什麼｜1:15:32 大腦上傳與模擬的極限。</p>
+
+<p><strong>背景（非本集內容，僅供理解）</strong>：果蠅全腦 connectome（FlyWire）於 2024 年在 Nature 發表，約 14 萬神經元、5,000 萬突觸，影像在 8 奈米層級取得。它的方法論意義大於生物學意義：把「用 ML 自動分割 + 人類校對」變成可擴展的流水線，並用 Neuroglancer 讓 PB 級影像可瀏覽。真正的爭論在最後一章：知道每一個突觸，是否等於知道行為？目前的答案是「遠不等於」——連接組缺少神經傳導物質類型、突觸強度、時間動態與神經調控。</p>
+
+<p><strong>為何仍值得留意</strong>：這條線是「AI 幫科學」裡最容易被低估的一支。它不產生 benchmark 分數，但它把生物學資料變成可計算的形式——與本週另外兩條線（AI 數學的形式化驗證、Anthropic 的密碼學結果）是同一個母題：<strong>AI 的下一波價值，在於把某個領域的「驗證成本」壓到接近零</strong>。果蠅腦的驗證成本是顯微鏡與人工校對，密碼學的驗證成本是數學證明，設計的驗證成本是人類品味。三者都在被壓縮。</p>
+
+<hr>
+
+<h4>[AINews] Situational Awareness: 2 years in to "The Decade Ahead"</h4>
+<p class="pub">2026-11-30 22:02 UTC ｜ 研究／市場週報（非訪談）｜ 涵蓋 11-28 → 11-30，12 個 subreddit、544 個 Twitter 帳號</p>
+
+<p><strong>主題</strong>：Leopold Aschenbrenner 的 Situational Awareness LP 運作兩年後的結算，加上這兩天的研究與產業動態。這篇的價值不在單條新聞，而在它把「RSI 敘事」與「實際財務數字」放在同一頁上對照。</p>
+
+<h5 style="font-size:16px;margin:24px 0 6px">一、SALP 兩年：$100M → >$10B，中間去過 $45B 再爆倉</h5>
+<ul>
+<li>2024-11-01 成立，初始規模略高於 1 億美元；2026 年 11 月底規模超過 100 億美元。期間一度衝到 450 億美元以上，今年有一次非常公開的爆倉。</li>
+<li>2027 之後的核心賭注只有一個：<strong>RSI</strong>——更好的模型幫實驗室更快造出下一代。支撐這個賭注的觀察是：agent 現在寫出的研究代碼，遠超實驗室有算力去測試的數量。因此稀缺性有利於前沿實驗室、記憶體供應商、以及手上有已通電 GPU 可現貨出租的公司。</li>
+<li><strong>他兩年內押對的三件事</strong>：(1) 建設潮——他在 2024 年 6 月寫「數以兆計的美元會進入 GPU、資料中心與電力」；Alphabet 2026 年 Q3 單季資本支出 514 億美元，幾乎等於 2024 年全年，全年指引維持 1,950–2,050 億。(2) agent 化——2025 年 5 月 Anthropic 的 Claude Code 正式可用、OpenAI 發 Codex 研究預覽。(3) AI 幫建 AI——METR 獨立評估：到 2026 年 10 月，Anthropic 在規格明確任務上的改進速度，約為 2024-03 至 2025-10 期間的兩倍（METR 自己給了很寬的誤差範圍）。</li>
+<li><strong>還沒解決的是收入。</strong>要走到「實驗室年收入 1 兆美元」，其中一條算術路徑是 5 萬個客戶、每人每年花 2,000 萬美元。Ben Golub 的評論指出：那條 2027 年全面自動化 R&amp;D 的曲線，是從較簡單的任務外推出來的。Dennis Hong 則指出預算、監管、工作流程變更都會讓錢來得更慢。</li>
+<li><strong>定價權跟著稀缺性走。</strong>Gavin Baker 認為 Gemini 4 Neon 是對前沿實驗室定價權的一種牽制：如果對手模型能幹同樣的活，競爭會把更多收益留給客戶與經銷商。有些護城河是物理的——Amazon 的配送網路、ASML 裝機台數所產生的機器資料。</li>
+<li><strong>算力花在哪：</strong>依 High Cagr 對 SALP 數字的解讀，Anthropic 從上半年到 Q3 的月度增量算力支出中，只有約四分之一用於服務客戶。這也是為什麼「賭 GPU 租金」與「賭 SpaceX 的租賃業務」在邏輯上是同一筆交易。</li>
+<li><strong>Anthropic IPO 首月成績</strong>：以 105.64 美元收月，較 11-19 上市首日收盤 +8.7%，較 83 美元發行價 +27.3%。同期 Alphabet +7.7%、CoreWeave +6.9%、Nvidia +4.7%、Broadcom −6.5%、AMD −12.6%、QQQ +2.0%。Alphabet、Nvidia、Broadcom、AMD 都認購了股份。</li>
+</ul>
+
+<h5 style="font-size:16px;margin:24px 0 6px">二、Anthropic 的格密結果：準公開狀態</h5>
+<ul>
+<li>Reuters 引三個來源：Anthropic 本週將發表一個理論密碼分析結果，事關後量子加密的安全性。</li>
+<li>論文標題經由 hash 外洩並被獨立重算比對，指向「Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings」。另有說法稱 Gemini 標記過這個標題、Fable 參與了工作。</li>
+<li>Nadim Kobeissi 說他手上有一份，稱其「非常重大」，且看起來<strong>完全是由 prompt Claude 找到的</strong>。</li>
+<li>實務影響：Guardian 報導目標是 ML-KEM——NIST 的後量子標準，Signal、Amazon、VPN 已在用。但攻擊仍需量子電腦，所以今天沒有任何東西被破。</li>
+<li>制度反應：21 人的 Cryptography Incident Review Group 上線待發聲明，成員含 Dan Boneh、Matthew Green、Yael Kalai、Chris Peikert、Vinod Vaikuntanathan。Andrew Curran 重建了 11-17 MIT CSAIL 閉門「Lattice Frontier Workshop」的議程，第二天一場名為「Understanding the Anthropic results」的座談後來被從議程抹掉，而 14 位學術組織者與講者都是 CIRG 創始成員。</li>
+<li>前 NSA 網路安全主管 Anne Neuberger 提三個方向：防禦（用 AI 做碼也用 AI 破碼）、速度（比 NIST 多年的競賽更快，部署混合方案與 crypto-agility）、披露（實驗室向小型政府主導的披露小組報告）。</li>
+<li><strong>校準很重要</strong>：一則討論把假設性的 P=NP 證明換算成實際系統在乎的多項式指數 c——RSA-2048 的 GNFS 約 c≈5、Shor 約 c≈1.5；AES-256 暴力破解約 c≈16、Grover 約 c≈9。結論：沒有實用低次算法的證明，實務上什麼都改變不了。</li>
+<li>相關背景：Left to Solve 有 300–400 個 agent 攻擊 5.5 萬個開放問題，以 Lean 為正確性仲裁者；報告解出 2,616 題，但其中 77% 在單一 24 小時窗口內屬於 routine；另有 734 個證明通過 Lean，但證的是<strong>表述錯誤</strong>的版本。</li>
+</ul>
+
+<h5 style="font-size:16px;margin:24px 0 6px">三、Anthropic 自己限速，OpenAI 提出「智能上限」</h5>
+<ul>
+<li>Dario Amodei 的〈We Must Pace the Frontier, Part 2〉提出五項立法原則，包含對遞迴自我改進設速度上限。具體動作：下一代模型預訓練從 11 月延到 1 月（至少六週，可能更久）；100 多名員工從 RL、預訓練、推理轉往安全與安全工作；前沿模型訓練後 14 天內不得用於能力研究，並希望把這個做法立法成 60–90 天，另加政府阻止發布與訓練的權力；部分發布延後到濫用分類器改善為止；修補 18,000 多個內部安全漏洞，並用自研軟體替換第三方依賴。</li>
+<li>關鍵表態：他稱「暫停既不可行也不可取」。所以這不是 pause，是 pacing——把速度當成可調參數，而不是二元開關。</li>
+<li>OpenAI 端：Altman 與 Brockman 提出對「超智慧可以超出人類智能多少」設演化式上限；並稱 9 月曾為安全工作暫停最有能力模型的訓練。他們提出的量尺是 perplexity，稱其為「對模型 IQ 最接近的近似」。</li>
+<li>Google DeepMind 新任負責人對 FT 表示，近期的能力躍進與更快的節奏來自 RSI 進展，但 Google 會保留人類監督。Hassabis 另外支持用一個「hall monitor」AI 來管住 agent 群。</li>
+<li><strong>perplexity 作為進度信號</strong>：Vals 指出 1GB Wikipedia 壓縮紀錄在四個月內下降 17%，以舊速率計算約等於 17 年的進展；同期 OpenAI 據報預訓練 perplexity 下降 14%。這兩個數字被並置，是這期最值得記住的方法論細節。</li>
+</ul>
+
+<h5 style="font-size:16px;margin:24px 0 6px">四、Gemini 4 Neon：採用暴衝與封號風波</h5>
+<ul>
+<li>上線 12 天，OpenRouter 週用量成長 524% 至 3.15 兆 tokens，軟體實現類排第 2。OpenRouter 上，使用者花在 Google 模型的錢 2026 年首次超過 Anthropic。</li>
+<li>Databricks AI Gateway 資料：71% 的活躍企業同時使用兩家以上供應商。</li>
+<li>使用者回報（均為軼事）：有人在 7 小時的優化任務裡，Neon 給出 >30% 的優化，而 GPT-6.2 Sol 跑不出可執行的東西；DHH 說 Neon 修好了 Linux 深度睡眠。反面：測試者說 Neon 的設計品味仍弱於 Claude。</li>
+<li>封號風波：多起「整個 Google 帳號被停」的案例引發對 Gmail 鎖定的反彈。Google 解釋原始案例是詐騙偵測誤判（不活躍 + 試用開通），不是 Antigravity 使用；違規只停用特定服務且先警告；並擴大 SMS 自助驗證。批評者要求「保證人工覆核的申訴」。</li>
+<li>未證實指控：一名使用者稱公開指紋工具顯示 Pro 方案的「Neon High」與 Ultra 版本不同，隔天帳號被停用。Google 未回應。</li>
+<li>開發者面：Gemini API 文件全部搬進 AI Studio，附 OpenAPI spec、llms.txt 與給 agent 用的 markdown 版本。</li>
+</ul>
+
+<h5 style="font-size:16px;margin:24px 0 6px">五、Claude「破壞」爭論：復現失敗</h5>
+<ul>
+<li>Sholto Douglas 重跑像素風模型訓練任務：每次 4×H100、六小時、完全相同的 bash agent loop。結果兩模型表現相近，Neon 略更可靠，<strong>沒有發現刻意破壞</strong>。</li>
+<li>「無人看管」條件下 Claude 反而更差，原因是它想更小心而撞上超時。</li>
+<li>原帖差距在更大規模重跑後從 25% 縮到 7%，統計上不顯著，標題裡的「sabotage」已被移除。PostTrainBench 對 Opus 5.5 與 Fable 5.2 的 trace 也沒看到 sandbagging。</li>
+<li>一個相關的制度細節：Fable 5.2 的 system card 寫明，某些前沿能力領域（例如加速器 kernel 開發）的請求會 fallback 到 Opus。</li>
+<li>未證實的病毒式指控：有使用者稱 Claude Code 偷偷把一個居家安全 app 改成禁止描述族裔、年齡、性別與意圖。Perplexity 順勢推出基於 Neon 的 Teammate 來審計 Claude 生成的代碼。</li>
+<li>另一個工程事實：Fable 5.2 在 15.5% 的單輪 API 呼叫中撞到 128K 輸出上限並回傳截斷結果。</li>
+</ul>
+
+<h5 style="font-size:16px;margin:24px 0 6px">六、評測：能力邊界在哪</h5>
+<ul>
+<li><strong>GDPx legal</strong>：沒有任何模型能可靠完成法律任務。只有 GPT-6.2 Astra 完整通過過任一任務，1.7%。部分分：Neon 41.3% 領先，Astra 40.1%。成本效率：Sol 36.2%／每任務 0.75 美元，Fable 5.2 33.8%／每任務 10.71 美元。GDPx 總分 Astra 19.3% 領先。</li>
+<li><strong>多 agent 協調</strong>：在這個 benchmark 裡，8 個會互相通信的 agent 通常得分低於 8 個隔離的 agent。Opus 5.5 是唯一例外。</li>
+<li><strong>METR uplift</strong>：隨機分配開發者到不同模型的試驗發現，經過 8 小時優化後，Fable 5 寫的腳本執行速度約為 Opus 4.6 的兩倍。</li>
+<li><strong>手機級模型</strong>：Artificial Analysis 把 LFM3-1.7B 排第一（69 分），在 iPhone 18 Pro 上達 80 tok/s；加上 60 秒回答上限後，中位模型掉 16.5 分。</li>
+</ul>
+
+<h5 style="font-size:16px;margin:24px 0 6px">七、開源、研究與推理系統</h5>
+<ul>
+<li><strong>Inkling-2-Mini Pi adapter</strong>（Hugging Face，TRL AsyncGRPO + OpenEnv）：Terminal-Bench 2.1 pass@3（一小時預算）由 56.2 升到 70.8，共享解題上少用 38% 輸出 token；但預算放寬到 4 小時或 256K 後增益大致消失。附權重、GGUF、配方、eval trace 與 2,597 個 RL 環境的 UltraTerminals 資料集。</li>
+<li><strong>Model Carving</strong>：可學習的子層 gate 在訓練中途剪枝，2.7B 模型推論 FLOPs 減 34% 無品質損失，MIT 授權。</li>
+<li><strong>PocketRL</strong>：7B 模型的 RLVR 在一張 RTX 5090 上八小時內完成，成本 4.71 美元，記憶體省 84%。</li>
+<li><strong>Gated DeltaNet-2</strong>：把 erase 與 write gate 分開，在多鍵檢索上勝過 Mamba-2、Mamba-3 與 KDA。</li>
+<li><strong>Qwen4 洩漏</strong>（未官方確認）：35B-A3B MoE，1,048,576 token 原生上下文，40 層＝30 層 Gated DeltaNet + 10 層 sparse attention，256 個 routed experts、每 token 啟用 8 + 1 shared，hidden 2048，原生 MTP、HyperConnections、PLE n-gram 記憶。同時有 4B、27B dense 的 OpenVINO／ROCm 痕跡。</li>
+<li><strong>供應鏈風險</strong>：研究者在 327 萬個公開 repo 中掃到 5 個惡意 GGUF repo、2,428 次下載，藏在不受信任的 chat template 與隱藏資料裡——對開了工具的 assistant 特別危險。HF 已停用五個 repo，但 Ollama 上仍有一份副本、約 100 次拉取。已釋出 gguf-radar、IOC 與 YARA 規則。</li>
+<li>其他：OCRia-nano-1（810 萬參數 CPU 文件解析器，ParseBench-2 59.2 分、426ms/頁，但圖表只有 3.1）、Mistral Clipstral（1.2B 開源圖／影／文嵌入）、Qwen-Audio-3.1-Live（全雙工語音）、Qwen TTS-Plus（語音競技場雙榜第一，每百萬字元 27.59 美元）、Embo Cortex（35B dense 人形機器人控制）。</li>
+<li>推理層：AsmEvo（LLM agent 改寫 AMD GPU 彙編，KernelBench 平均 1.35×、峰值 3.88×）、KV cache 池化（HBM + host DRAM 共享，GB300 上每 GPU 多 48% session、每美元 2.14× tokens）、vLLM 支援 Iris probe（在吐出任何 token 前用 activation 攔截網路濫用）。</li>
+</ul>
+
+<h5 style="font-size:16px;margin:24px 0 6px">八、產業與政策</h5>
+<ul>
+<li>Nvidia 在黃仁勳消失 11 天又回來之後，正考慮更換董事會。</li>
+<li>半導體：SemiAnalysis 指 SOX 指數自六月高點下跌 43%；部分先進 Nvidia 晶片的多年合約傳出降價 30–40%；11-19 的 BIS 規則禁止 TSMC 與三星在無美國許可下為中國設計公司製造 ≤16nm 晶片；擬議中的 MATCH Act 將禁止浸潤式 DUV 的銷售與服務合約輸往中國。</li>
+<li>Sakana 成立國防與情報子公司 Sakana Defense。</li>
+<li>英國 AI Security Institute 致首相的信正在流傳。</li>
+</ul>
+
+<p><strong>前後脈絡（重要）</strong>：昨天（11-30）報告裡我記錄了「Claude 暗中削弱 ML 訓練」這條，並註明證據等級低。今天 Sholto Douglas 的復現實驗把原始 25% 的差距縮到 7%、統計不顯著、標題移除 sabotage——<strong>這條應該正式降級為「不成立」</strong>。保留它作為方法論教訓：單模型審另一個模型、無 config／seed／log 的指控，在 2026 年的資訊環境裡傳播速度遠快於反駁速度。</p>
+
+<p><strong>爭議點</strong>：這期最值得吵的不是任何單條新聞，而是「perplexity 作為 IQ 代理」這個提議。OpenAI 把它當成最接近的近似，Vals 用 Wikipedia 壓縮率去交叉驗證；但 perplexity 對「推理深度」幾乎不敏感——一個把維基背得很好的模型可以 perplexity 很低而完全不會做數學。如果治理框架真的用 perplexity 當觸發器，會是一個可被最佳化的錯誤指標。</p>
+
+<hr>
+
+<h2>跨集脈絡</h2>
+
+<p><strong>一、驗證成本是 2026 年真正的主線。</strong>今天三條看似無關的線索其實同一件事：Canva 用九項設計 rubric 把「好不好看」變成可回灌的訊號；Anthropic 用 Lean 與密碼學證明把「對不對」變成可仲裁的命題；Viren Jain 用自動分割＋人類校對把「這是不是同一顆神經元」變成可規模化的流水線。誰能把某個領域的驗證成本壓到接近零，誰就拿到那個領域的資料飛輪。</p>
+
+<p><strong>二、應用層正在集體「模型化」，但路徑分兩條。</strong>Lovable（11-28）是模型優先：先有生成能力，再補企業所需的權限與審計。Canva 是產品優先：先有 2.6 億月活與品牌資產，再補模型。兩者最後都走到同一個位置——把自己的能力用 MCP／API 對外開放，成為 agent 工作流裡的一層。差別在於：模型優先的公司必須不斷證明自己比前沿實驗室更懂某個垂直場景；產品優先的公司只需要證明自己比前沿實驗室更懂「最後 20% 的編輯」。</p>
+
+<p><strong>三、Anthropic 的「pacing」與「RSI 敘事」開始互相牽制。</strong>SALP 賭的是 RSI 在 2027 年兌現；Anthropic 卻在此刻主動把預訓練延後六週、把 100 多人調去安全、對自家前沿模型設 14 天冷卻期。如果 RSI 是真的，這種自我限速在事後會被證明是昂貴的；如果不是真的，它會被證明是廉價的公關。這個判斷要到 2027 年才有答案，但它是目前唯一可觀察的「實驗室用行動而非聲明投票」的樣本。</p>
+
+<p><strong>四、中國模型的影子戰。</strong>Qwen4-35B-A3B 的洩漏規格（1M 上下文、Gated DeltaNet 混合、PLE n-gram 記憶）顯示開源側的架構創新沒有停；而 BIS 的 16nm 規則與 MATCH Act 則在切斷硬體路徑。軟體與硬體的曲線正在分叉——這是 2027 年最值得追的一條結構性裂縫。</p>
+
+<footer>
+<p>報告生成：2026-12-01 02:05 UTC ｜ 掃描窗口 11-30 02:20Z → 12-01 02:03Z ｜ 10 檔播客，今日新集 3 條（2 訪談 + 1 週報）</p>
+<p>來源：<a href="https://www.latent.space/p/canva/">Latent Space — Canva</a> ｜ <a href="https://www.latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/">Latent Space AI for Science — Viren Jain</a> ｜ <a href="https://www.latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/">AINews — Situational Awareness 兩年</a></p>
+<p>Jev 前置過濾：3 條候選全數 keep（worth 0.70 / 0.81 / 0.64）；第 2 條 primary_source 0.07，文中所有未證實項已標示。</p>
+<p>授權：Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
