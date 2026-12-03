@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「你嘅大腦唔係 RAM」——Viren Jain：果蠅全腦圖譜爆紅之後，連接組解釋到行為，但解釋唔到意識</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.9rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.35; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0;
+    padding: 0.6rem 1rem;
+    color: #555;
+    font-style: italic;
+    background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c;
+    background: #fdf8f0;
+    font-style: normal;
+    color: #3a3a3a;
+    font-size: 1.05rem;
+    padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee;
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block;
+    background: #8b5e3c;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 2px;
+    margin-right: 0.4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0;
+    border: 1px solid #efe5d5;
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e8e2d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.7; text-align: center; }
+  footer a { color: #8b5e3c; }
+  @media (max-width: 600px) { html { font-size: 16px; } .container { padding: 1.5rem 1rem; } header h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a href="../index.html" class="back-link">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · AI for Science · 2026-11-30</div>
+  <h1>「你嘅大腦唔係 RAM」——Viren Jain：果蠅全腦圖譜爆紅之後，連接組解釋到行為，但解釋唔到意識</h1>
+  <div class="meta">
+    <span>節目：Latent Space（AI for Science 子頻道）</span><span>·</span>
+    <span>主持：RJ Honicky、Brandon Anderson</span><br>
+    <span>嘉賓：Viren Jain（Google Research 科學家，connectomics 負責人）</span><br>
+    <span>82 分鐘 · 2026-11-30 發布 · 官方逐字稿</span>
+  </div>
+</header>
+
+<p>2026 年，一張果蠅腦圖譜在社交媒體上拿到大約 1,700 萬次瀏覽。有人把它叫做「大腦上傳」，有人拿它去教 coding agent 玩 Minecraft、打 Beat Saber，甚至真的去交易比特幣。Google Research 的 Viren Jain 在訪談裡說，他看到這些的反應是「mixed feelings」——一方面很高興大家關注，另一方面很清楚那些 demo「不是真的」，也不是大腦上傳。</p>
+
+<p>這集 82 分鐘的訪談，做的就是拆開那個爆紅的包裹：裡面到底有什麼、怎麼做出來的、能解釋什麼、不能解釋什麼。它沒有一句「AGI 即將到來」，卻比很多 AI 訪談更接近「智能到底是什麼」這個問題。</p>
+
+<p>如果只記一句，是這句：</p>
+
+<blockquote class="strong">
+  「如果大腦像 RAM，你關掉電腦就會失去 RAM 裡的東西。但人腦不是這樣——你可以腦死幾分鐘再被救回來，你基本上還是同一個人。這說明最重要的東西，很大程度上編碼在物理結構裡。」
+  <span class="attribution">—— Viren Jain，談「狀態」與「結構」的差別（原文：if it was like RAM, you know, and you turn off the computer, you lose whatever's in RAM... the state ... is actually largely encoded in its physical structure.）</span>
+</blockquote>
+
+<p>這就是標題「你的大腦不是 RAM，你的人格在濕體（wetware）裡」的意思。但這句話不是一個浪漫的哲學宣言，它是整集技術討論的起點：如果人格與能力主要編碼在連接組（connectome）裡，那麼把連接組測出來，就等於拿到了一部分「什麼使人成為人」的圖紙；如果狀態同樣重要，那麼破壞性成像就必然丟失某些東西。</p>
+
+<div class="data-point">
+  <span>規模</span>
+  果蠅腦：超過 10 萬個神經元、數百種細胞類型；雄性果蠅中樞神經系統圖譜的社交貼文約 1,700 萬次瀏覽。<br>
+  <span>人腦切片</span>
+  1 立方毫米人類皮質，來自一位癲癇手術病人捐贈的組織；成像耗時接近一年，資料量達 petabytes。<br>
+  <span>小鼠全腦</span>
+  以目前自動重建的錯誤率計，Wellcome Trust 曾估算光是人工 proofreading 就要約 80 億美元；新工具 Pathfinder 把錯誤降了約兩個數量級，成本降至約 8,000 萬美元或更低。
+</div>
+
+<div class="section-title">一、爆紅的不是「上傳」，是一張可以下載的圖</div>
+
+<p>Jain 解釋爆紅的原因很樸素：這份資料集很容易下載、很容易玩。於是網絡上出現了一整類項目——把果蠅連接組丟給 coding agent，讓它去玩遊戲、去做決策、去交易。他沒有嘲笑這些項目，但劃得很清楚：</p>
+
+<blockquote>
+  「我不清楚每一個項目的細節，但一般來說，那些大多數在科學上不是我們所說的『大腦模擬』。它們把這個資料結構放進一個更大的機器學習框架，然後訓練它做某個任務。那沒問題，但它其實跟果蠅或牠們的連接組沒有太大關係。」
+  <span class="attribution">—— Viren Jain，談爆紅的「果蠅大腦」demo</span>
+</blockquote>
+
+<p>這句話值得停一下。它區分了兩種「用腦圖」的方式：</p>
+<ul>
+  <li><strong>把連接組當先驗</strong>：用它來約束模型——什麼連接存在、什麼路徑不可能、哪個神經元接去哪裡。這才是 connectomics 的科學用法。</li>
+  <li><strong>把連接組當玩具資料</strong>：把它塞進通用 ML 框架，讓模型學一個任務。這可以很有趣，也可以產生 demo，但它測的是模型的學習能力，不是果蠅的神經計算。</li>
+</ul>
+
+<p>這個區分，其實也是整集節目的方法論主線：連接組的價值不在「看起來像大腦」，而在「它是一個足以否證理論的物理約束」。</p>
+
+<div class="section-title">二、怎麼把一個腦切成圖：8 奈米、伺服器櫃、同 15 個人看一年</div>
+
+<p>Jain 先把成像講清楚。果蠅的資料用的是聚焦離子束掃描電子顯微鏡（focused ion beam scanning electron microscopy）：用電子束拍下組織表面，然後把表面下一層——大約 8 到 10 奈米——蒸發掉，再拍下一層。這是破壞性技術，但好處是切片極薄、資料一致。</p>
+
+<p>人類皮質那 1 立方毫米，用的則是多束掃描電子顯微鏡（multi-beam SEM），XY 解像度約 4×4 奈米，Z 方向切成約 30 奈米，所以 voxel 是 4×4×30 奈米。他在 Neuroglancer 裡把畫面放大到 150 奈米，指出突觸大約 50 到 100 奈米，最細的軸突只有 30 到 40 奈米——「跟晶片上的結構差不多小」。</p>
+
+<div class="sub-title">「三維伺服器櫃」</div>
+
+<p>拍完之後，真正的難題是把二維影像變成三維、把線追出來。Jain 的比喻很好懂：</p>
+
+<blockquote>
+  「想像你拍了一張伺服器機櫃背面的黑白照片，然後你要找出所有電腦的接線圖。除了挑一條線、用眼睛由頭看到尾，沒有其他辦法。大腦基本上就是一個巨大的三維伺服器櫃。」
+  <span class="attribution">—— Viren Jain，談 wiring diagram 的重建難度</span>
+</blockquote>
+
+<p>每條線本身沒有什麼特徵，區別只在起點、終點、以及它接觸到誰。所以重建流程是：先做 segmentations（把像素分組成神經元），再做突觸偵測（另一個 ML pipeline），最後得到一張「誰接誰」的圖。</p>
+
+<div class="sub-title">Proofreading：自動化之後仍然要人</div>
+
+<p>即使演算法準確率很高，還是要人來看。果蠅項目中，HHMI 的合作者派了大約 15 個人全職做 proofreading，做了大約一年——盯著自動重建的結果，找錯、修錯。Jain 說，正因為錯誤會變成大量人類時間成本，團隊近年一直在提高自動重建的準確率，目標是降低每個項目的 proofreading 成本。</p>
+
+<p>這個細節很重要：所謂「AI 畫出大腦地圖」，實際上是一條人類與機器混合的流水線。機器做大部分粗活，人做最後的判斷。而整條流水線的成本結構，決定了「能不能做小鼠全腦、人腦」的答案。</p>
+
+<div class="section-title">三、圖譜解釋到什麼：從環形吸引子到求偶與逃跑</div>
+
+<p>訪談中段，Jain 給出幾個「這張圖真的解釋了行為」的例子。這些例子比任何宣傳都更有說服力。</p>
+
+<div class="sub-title">例子一：頭部方向的環形吸引子</div>
+
+<p>果蠅腦裡有一個電路，負責編碼「我現在面向哪裡」。Jain 說，這是一個老理論概念——ring attractor：神經元排成一個環，環上有一團活動（bump），這團活動會隨著頭部轉動而移動。這是一個遞歸網絡，維持著這團活動，讓果蠅知道自己的頭部方向。</p>
+
+<p>後續研究（他提到 Columbia 的 Larry Abbott 與合作者）進一步指出，這個環路實現的是一種向量減法：把「想去的地方」減去「現在的位置」，得到誤差。這是把行為、電路、計算三個層次接起來的典型案例。</p>
+
+<div class="sub-title">例子二：雄性求偶 vs 雌性逃跑</div>
+
+<p>更戲劇性的是雌雄比較。Jain 說，雄性與雌性果蠅腦中，大約 4% 的神經元有明顯差異，但這些差異產生完全不同的行為。他舉了一條視覺通路：</p>
+
+<blockquote>
+  「有一個跟視覺刺激有關的電路路徑，在雌雄腦中一開始是相同的，走到某個點之後，它接到一個行為完全相反的神經迴路——在雄性身上啟動求偶行為，在雌性身上啟動逃跑的運動程序。同樣的電路，到這裡分岔，做出完全不同的事。而現在我們可以直接在接線圖裡看到這件事。這不是我們觀察到的現象而已，它就寫在我們重建的連接組裡。」
+  <span class="attribution">—— Viren Jain，談雌雄果蠅的行為分岔</span>
+</blockquote>
+
+<p>這段話的力量在於「直接看到」。過去神經科學是「刺激 A，觀察行為 B」，中間是黑箱；現在你可以指著圖說：這條線從視覺區出發，到這裡分岔，一邊去求偶中樞，一邊去運動系統。這不是完整的解釋，但是一個可以被檢查的機制。</p>
+
+<div class="sub-title">但要小心：圖不是單獨工作的</div>
+
+<p>Jain 自己補了限制：不能過度推銷。連接組不是單獨解釋行為，它要配合過去一百年的神經生理學實驗——有人已經知道「這群神經元活化時，果蠅會逃跑」，連接組只是告訴你「為什麼這群神經元會被活化、活化之後又去哪裡」。他把這個過程形容為拼圖，主持人接話說是「Sudoku」。這個比喻很準確：連接組提供了橫向與縱向的約束，但每一格仍然需要其他實驗填上。</p>
+
+<div class="section-title">四、圖譜沒有告訴你什麼：分子、神經調質、與「重量」</div>
+
+<p>這是整集最重要的「反高潮」。電子顯微鏡連接組看到的是形狀與突觸位置，但看不到分子身份。</p>
+
+<ul>
+  <li><strong>看不到神經傳導物質</strong>：這條突觸是興奮性還是抑制性？是麩胺酸、GABA、多巴胺、血清素？電子顯微鏡看不出來。</li>
+  <li><strong>看不到受體</strong>：神經調質（neuromodulators）與荷爾蒙不是靠突觸傳遞，而是分泌到組織空間，再與有受體的細胞結合。這種「volume transmission」完全不在目前的連接組裡。</li>
+  <li><strong>看不到離子與整體狀態</strong>：如果腦內突然有一波荷爾蒙改變整體狀態，目前的圖譜没有办法告訴你那是怎麼運作的。</li>
+</ul>
+
+<p>在果蠅身上，連接強度還有一個方便的替代：兩個神經元之間的突觸<strong>數量</strong>。Jain 說，果蠅的連接強度主要由突觸數目決定，所以你可以直接數。但在哺乳動物身上，單個突觸的強弱會隨大小變化，好處是大小可以在影像裡看到，所以仍然可以推斷。</p>
+
+<blockquote>
+  「這是一層一層加上去的。生物學一直以來都是這樣：你有兩樣東西，但不知道它們怎麼關聯；然後有人發明了一個新的資訊層或新實驗， suddenly 整個領域就被打開了。連接組就是這樣一個新的資料結構。」
+  <span class="attribution">—— Viren Jain，談 connectome 在生物學中的位置</span>
+</blockquote>
+
+<p>這也解釋了為什麼他對「模擬整個大腦」保持距離：你有的是一張接線圖，不是一台機器。接線圖可以告訴你資訊可能怎麼流，但不能告訴你每個突觸當下的增益、每個神經元當下的興奮性、以及神經調質的全局濃度。要從圖到模擬，還缺很多層。</p>
+
+<div class="section-title">五、用光代替電子：把腦整大 10 倍再拍</div>
+
+<p>電子顯微鏡解像度高，但機器昂貴、速度慢、而且只有灰階。Jain 介紹了兩條「用光」的路線。</p>
+
+<div class="sub-title">Expansion microscopy：把組織整大</div>
+
+<p>Ed Boyden 在 MIT 發明的 expansion microscopy，概念近乎瘋狂：如果東西太小，為什麼不把它變大？做法是先把組織用聚合物做成一個「影子支架」，把原本的細胞洗掉，只留下螢光標記在支架上，然後加水讓聚合物膨脹——每個維度可以膨脹約 10 倍。這樣一來，原本幾十奈米的結構，用普通顯微鏡就看得到。</p>
+
+<p>Jain 說，這項技術後來被奧地利的合作團隊改造成可用於 connectomics 的版本，Google 與他們合作驗證。重點是：它可以用市售的 Zeiss confocal 顯微鏡，而不是 500 到 600 萬美元的多束電子顯微鏡。這對規模化是關鍵——如果顯微鏡便宜 10 倍，同樣預算就可以快 10 倍。</p>
+
+<div class="sub-title">LiCon：用不同顏色標記不同分子</div>
+
+<p>另一條路線叫 LiCon，用光子而不是電子。Jain 說，光的好處是你有多個「通道」、多種顏色：你可以讓某種蛋白質發一種光、某種突觸發另一種光、某種神經傳導物質再發另一種光。這樣一來，連接組就不再只有「線」，還帶上了分子標籤。這是電子顯微鏡幾乎做不到的。</p>
+
+<p>代價是解像度略低。但 2025 年發表在 Nature 的工作顯示，對 connectomics 真正需要的任務——追線、找連接——已經夠用。</p>
+
+<div class="section-title">六、規模的帳本：1 立方毫米、80 億美元、與一百萬倍</div>
+
+<p>這是整集最「工程」的一段，也是最能讓人清醒的一段。</p>
+
+<div class="sub-title">人類皮質：一年換 1 立方毫米</div>
+
+<p>那 1 立方毫米的人類皮質，來自一位癲癇病人——手術必須切除部分腦組織才能到達病灶，病人捐贈了那些組織。Jain 說，光是成像就花了接近一年，資料量是 petabytes。1 立方毫米大約是小鼠腦的 0.1% 到 1%；而整個小鼠腦是幾百立方毫米。</p>
+
+<p>所以問題很直接：如果 1 立方毫米要一年，小鼠全腦要多久？人類全腦又要多久？</p>
+
+<div class="sub-title">小鼠全腦：從 80 億到 8,000 萬</div>
+
+<p>Wellcome Trust 幾年前做過估算：以當時自動重建的錯誤率，做一個小鼠全腦連接組，最大的成本不是成像，而是<strong>人工 proofreading</strong>——大約 80 億美元。後來團隊成員 Michal Januszewski 開發了 Pathfinder，把錯誤數降低約兩個數量級，成本降到約 8,000 萬美元，甚至更低。</p>
+
+<p>Jain 的判斷是：幾億美元對於一個「科學里程碑」來說並非不可想像，人類基因組計畫當年也花了十億美元以上。而且一旦做了第一個，就會有壓力與誘因把第二個做得更便宜——這正是基因組走過的路。</p>
+
+<div class="sub-title">人類全腦：一百萬倍，與「不要想像低於 1,000 美元」</div>
+
+<p>但人類全腦的規模，大約是目前的<strong>一百萬倍</strong>。主持人問：有沒有可能像基因組一樣，從十億降到 1,000 美元？Jain 的回答很誠實：</p>
+
+<blockquote>
+  「我很難想像一個低於 1,000 美元的人類連接組。但我也沒有想像過會說話的電腦，直到它出現。技術總是有驚喜。」
+  <span class="attribution">—— Viren Jain，談人類全腦連接組的成本</span>
+</blockquote>
+
+<p>他也指出真正的瓶頸不是單台顯微鏡的速度，而是<strong>平行化</strong>：把一個腦切成多塊，用 10 台、20 台、30 台顯微鏡同時拍。而平行化的前提，是能夠「無損地把腦切開」——這是他後來回答「如果可以用命令消除一個瓶頸」時給出的答案：無損分割組織。因為切開之後要能把它們接回去，否則每條被切斷的線都要靠人腦補。</p>
+
+<div class="data-point">
+  <span>成本曲線</span>
+  小鼠全腦：約 80 億美元（舊錯誤率）→ 約 8,000 萬美元（Pathfinder 後）。<br>
+  <span>規模差距</span>
+  人類全腦約為目前人類皮質資料的一百萬倍；1 立方毫米 ≈ 小鼠腦的 0.1–1%。<br>
+  <span>真正瓶頸</span>
+  不是單台顯微鏡，而是平行化；平行化的前提是無損分割組織。
+</div>
+
+<div class="section-title">七、斑馬魚：第一個「行為＋活動＋連接組」的完整脊椎動物</div>
+
+<p>如果說果蠅是「靜態圖」，斑馬魚項目就是「動態圖」。Jain 說，他們想要的是一個三層資料集：</p>
+<ol>
+  <li><strong>行為</strong>：魚在做什麼；</li>
+  <li><strong>神經活動</strong>：哪些神經元在什麼時候亮；</li>
+  <li><strong>連接組</strong>：這些神經元怎麼接。</li>
+</ol>
+
+<p>選斑馬魚幼魚，是因為牠們透明——可以用光學方法同時讀取與刺激。團隊用 light sheet microscopy 與 GCaMP（鈣離子指示劑）記錄腦活動，讓同一條魚在 8 種行為下被拍 4 小時，然後把<strong>同一條魚</strong>切片、重建連接組。這是第一次有整個脊椎動物腦的連接組，並且與行為、活動對齊。</p>
+
+<p>這個項目從 2018 年開始，花了四年，用掉幾百條魚，才讓功能資料與結構資料都達到足夠品質。Jain 說，魚最後被「蒸發」了，不可能再做同一條魚的實驗；但可以在其他魚身上找同源電路，做驗證與擾動。</p>
+
+<div class="sub-title">預測基準：先證明你贏過「只看活動」</div>
+
+<p>他們設了一個公開 benchmark：給模型看過去 10 秒的 neural activity，預測未來幾秒的活動。這是 baseline——如果你加了連接組卻贏不過它，就沒有什麼好說。Jain 的態度很務實：預測準確率不是唯一標準；如果一個由連接組驅動的模型，準確度跟其他方法<strong>一樣好</strong>，他們也會滿意，因為這樣就可以在模型中做 in silico 實驗——虛擬消融一個神經元、改變接線、活化一個細胞，看看能否重現真魚的行為。</p>
+
+<p>這是「模擬」比較誠實的定義：不是做出一個會說話的魚，而是做出一個可以被擾動、可以被否證的模型。</p>
+
+<div class="section-title">八、為什麼要做：從帕金森到 GLP-1</div>
+
+<p>主持人問了一個很實際的問題：基因組有明確的應用故事，連接組呢？Jain 的回答分兩層。</p>
+
+<p>第一層是基礎科學：我們到現在還不完全理解大腦作為一個器官怎麼運作。最明顯的證據是帕金森、阿茲海默等疾病，投資很多、進展有限。</p>
+
+<p>第二層是更直接的路徑：藥物。他舉 GLP-1 受體促效劑為例——這些藥其實某種程度上是「神經科學藥物」：它們是小肽，能穿過血腦屏障，到達下視丘與腦幹，影響特定神經元的活動。這就是為什麼這些藥不只改變進食，還會影響賭博、飲酒等認知行為。</p>
+
+<blockquote>
+  「這些藥之所以有效，是因為它們利用身體裡已經存在的通訊系統。很可能還有許多其他受體，等著被操縱。我們缺的是地圖——一張同時告訴你神經元連接、以及它們帶什麼受體的地圖。」
+  <span class="attribution">—— Viren Jain，談 connectomics 與藥物發現</span>
+</blockquote>
+
+<p>他的願景是：有了這種地圖，你可以預測「如果有一個針對某種受體的促效劑，我們可以影響哪個行為」，從而為睡眠、焦慮等找到新靶點。這也是他認為光學連接組（可以同時看到分子標籤）比純電子顯微鏡更有前途的原因。</p>
+
+<div class="section-title">九、上傳與意識：結構重要，但「你」是什麼？</div>
+
+<p>訪談最後回到那個爆紅的問題：既然可以掃描整個腦，為什麼不干脆上傳？Jain 的回答分兩層，而且很克制。</p>
+
+<div class="sub-title">第一層：狀態 vs 結構</div>
+
+<p>他用「腦死後被救回」的例子說明：人可以短暫停止腦電活動，再被救回來，基本上還是同一個人。如果人格像 RAM，關機就會消失；但人腦不是，重要的東西主要編碼在物理結構裡。這就是「wetware」的意思。</p>
+
+<p>但這不是說狀態不重要。他說得很清楚：狀態（當下的電活動）就是大腦正在做的事，是驅動行為的東西。問題是：哪些狀態是連接組可以恢復的，哪些是丟失後無法重建的？</p>
+
+<div class="sub-title">第二層：模擬 vs 意識</div>
+
+<p>他說，科學上可以想像：總有一天我們能測量足夠多、建立一個有用的腦模型。但「這個模型跟意識有什麼關係」，他不知道，也不認為任何人知道。訪談裡他沒有一句斷言，只有一句：</p>
+
+<blockquote>
+  「模擬是一回事，意識是另一回事。我們真的不知道兩者之間的關係。我沒有任何比別人更好的答案。」
+  <span class="attribution">—— Viren Jain，談大腦上傳與意識</span>
+</blockquote>
+
+<p>這個「不知道」很重要。它把話題從「能不能上傳」拉回「上傳的是什麼」。如果意識是某種湧現現象，它可能對底層實現有相當的容錯；如果是別的東西，那麼就算你複製了全部突觸，也可能只是造出一個行為很像、但沒有內在經驗的系統。這不是一個可以用 connectomics 單獨回答的問題。</p>
+
+<div class="section-title">十、對 AI 的啟示：數據效率，與連接組的盲點</div>
+
+<p>主持人問：這套東西能不能啟發下一代 AI？Jain 的回答很平衡。</p>
+
+<p>一方面，神經網絡、強化學習、卷積網絡，本來就來自神經科學與心理學。另一方面，現在 AI 自己跑得很快，「要對 ML 做出根本貢獻的門檻越來越高」。他認為生物智能仍然有一個明顯優勢：<strong>數據效率</strong>。一個小孩不需要讀完整個互聯網，就能變成一個還算有能力的人。我們不知道生物腦為什麼能做到這件事。</p>
+
+<p>但他也立刻指出 connectomics 的局限：連接組是一張靜態快照，而數據效率是關於<strong>可塑性與學習</strong>的問題。用靜態圖去研究動態學習，方法上不匹配。這是他認為 connectomics 最不可能單獨解決的問題，也是生物學仍可能對 AI 有根本貢獻的地方。</p>
+
+<blockquote>
+  「連接組可能不是理解數據效率的最好方法，因為那是一個關於可塑性、變化的問題，而連接組本質上是一張靜態快照。」
+  <span class="attribution">—— Viren Jain，談 connectomics 與 AI 的邊界</span>
+</blockquote>
+
+<div class="section-title">十一、這集的限制與爭議</div>
+
+<ul>
+  <li><strong>「4% 神經元差異」不等於「4% 的腦不同」。</strong>Jain 自己說，雌雄比較看到的是部分電路差異，不是全腦差異；而且行為差異是多個腦區共同作用的結果。</li>
+  <li><strong>人類樣本只有一位癲癇病人。</strong>那 1 立方毫米的人類皮質，來自一位癲癇手術病人；他也提到，觀察到的「一對神經元連接強度是平均的 50 倍」可能與癲癇狀態有關，需要更多正常與其他疾病的樣本才能推論。</li>
+  <li><strong>「模擬」的定義很寬。</strong>Jain 明確說，多數爆紅項目不是科學意義上的模擬；但就算是他自己的斑馬魚模型，也只是「與其他方法一樣準」的約束模型，不是完整複製。</li>
+  <li><strong>成本估算依賴錯誤率。</strong>8,000 萬美元是基於 Pathfinder 把錯誤降兩個數量級的估算；如果實際錯誤分佈更長尾，proofreading 成本可能再次膨脹。</li>
+  <li><strong>意識問題沒有答案。</strong>這不是節目的缺陷，而是他誠實的邊界；但對期待「上傳」的聽眾，這是一個明確的冷水。</li>
+</ul>
+
+<div class="section-title">十二、三個 takeaway</div>
+
+<div class="sub-title">給神經科學讀者</div>
+<p>這集最好的部分是「約束」這個概念：連接組不是解釋，而是一個足以否證理論的資料結構。當一個理論預測的接線與圖譜不符，理論就必須修改。這比「AI 畫了一張漂亮圖」重要得多。</p>
+
+<div class="sub-title">給 AI 讀者</div>
+<p>不要從這集帶走「腦圖等於 AGI」。帶走的是兩個更精確的問題：第一，生物腦的數據效率之謎仍然未解，而 connectomics 可能不是解它的工具；第二，真正的智能系統需要「結構 + 狀態 + 分子環境」多層資料，單一靜態圖不足以構成模擬。</p>
+
+<div class="sub-title">給一般讀者</div>
+<p>那 1,700 萬次瀏覽的果蠅圖，不是大腦上傳。它是一張極其精細的接線圖，讓我們第一次可以在個別神經元與突觸的層次，指著一條電路說：「這裡分岔，所以雄性求偶、雌性逃跑。」這件事本身已經很了不起——不需要把它誇大成永生。</p>
+
+<hr>
+
+<footer>
+  <p>深度復述 · 第 313 篇 · 2026-12-03 生成</p>
+  <p>來源：Latent Space · AI for Science，〈Your Brain Is Not RAM: Your Personality Is In The Wetware — Viren Jain, Google Research〉，2026-11-30，82 分鐘，主持 RJ Honicky、Brandon Anderson。<br>
+  逐字稿：<a href="https://www.latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/">latent.space</a> · 引文保留原意，部分以中文轉述。</p>
+  <p>Apache 2.0 · 內容取自公開逐字稿；背景數字與預測段落已標明性質。</p>
+</footer>
+
+</div>
+</body>
+</html>
