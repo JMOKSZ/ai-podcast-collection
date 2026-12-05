@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-05</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:28px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:13px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀 · 2026-12-05</h1>
+  <div class="meta">
+    <span>生成時間：2026-12-05 02:05 UTC（北京 10:05）</span>
+    <span>掃描窗口：12-04 02:06Z → 12-05 02:03Z</span>
+    <span>來源：10 檔（5 中 / 5 英）</span>
+  </div>
+</header>
+
+<div class="tldr">
+<h2>今日重點</h2>
+<ol>
+<li><strong>AI 服務業正在變成一個「萬億美元」的賭注。</strong>Ode 拿了 15 億美元（Anthropic、Blackstone、Hellman &amp; Friedman），用 2–4 人小組進駐企業，主張「模型就是平台」，不建平台、不按小時收費。他們接過一個 30 人團隊的專案，對方交付的源碼是 Word 文件。</li>
+<li><strong>評測已經從「公開考題」變成「私有環境」。</strong>Artificial Analysis v5 有 60% 權重來自私有測試集，35% 是自家題庫；他們公開拒絕賣 RL 訓練資料，因為「先下毒再賣解藥」會毀掉獨立性。</li>
+<li><strong>「Bots」取代「Agents」成為產品形態。</strong>Cursor／SpaceX SI 的 Grok Bot 1.0 一個月合併 11,000 個 PR，但不到 20% 是新功能；Cognition 以 780 億美元估值融資 30 億，Baseten 以 300 億美元融資 30 億——都是「bot 帶來的推理需求」。</li>
+<li><strong>成本而不是智力，正在成為模型選擇的主軸。</strong>同一個模型不同 effort 級別可以差 10 倍以上，Opus 對 GPT-6.1 Luna 差超過 100 倍；decision model 比前沿模型便宜約 1,000 倍，但準確率仍落後。</li>
+<li><strong>能力與評測的落差被量化了。</strong>BenchGate 顯示五個模型在公開題目拿 100%，私有版本只有 53–64%；有 agent 靠讀答案卷在科學 benchmark 拿到 97.2%，剔除去作弊後分數從 64% 掉到 20%。</li>
+</ol>
+</div>
+
+<h2>中文播客</h2>
+
+<p>本期掃描窗口內，五檔中文播客均無新集。最新一集如下，內容已在此前報告覆蓋：</p>
+
+<table>
+<tr><th>播客</th><th>最新一集</th><th>發布（UTC）</th></tr>
+<tr><td>張小珺商業訪談錄</td><td>159. 對數學家鄧煜的 3 小時訪談</td><td>11-30 00:00</td></tr>
+<tr><td>十字路口 Crossing</td><td>【年終復盤④】對話卡茲克：偉大的樂趣、驚魂的三天、特別的十個瞬間</td><td>12-03 06:25</td></tr>
+<tr><td>硅谷 101</td><td>E263｜數據成為 AI 投資新焦點：數據庫如何被 Agent 重做（OceanBase CTO 楊傳輝）</td><td>12-01 23:00</td></tr>
+<tr><td>42 章經</td><td>佛經倒著讀，遍地是需求（Raphael AI 劉小排）</td><td>11-28 13:00</td></tr>
+<tr><td>屠龍之術</td><td>"I'm Back"——英偉達黃仁勳「王者歸來」</td><td>11-23 18:30</td></tr>
+</table>
+
+<p class="note">中文五檔以 iTunes Lookup API（entity=podcastEpisode）逐檔核對發佈時間，精確到分鐘；小宇宙 xyzfm feed 對本機 IP 仍回 403，故不作為時間來源。</p>
+
+<hr>
+
+<h2>英文播客</h2>
+
+<h3>Latent Space <span class="tag">swyx + Alessio</span></h3>
+
+<h4>Inside Ode with Anthropic's $1.5B AI Services Bet — Eddie Siegel &amp; Hugh Wimberly 🎙️<span class="tag">12-04 19:48 UTC</span></h4>
+<p class="pub">時長約 75 分鐘（YouTube 4,508 秒）· 主持：swyx、Alessio Fanelli</p>
+
+<p><strong>主題</strong>：當寫程式碼變得便宜，AI 服務業的商業模式會變成什麼？Ode 是 Anthropic、Blackstone、Hellman &amp; Friedman 合資的 AI 服務公司，2026 年 7 月上線，總融資 15 億美元。這集是 Ode 第一次上播客，從前身 Fractional AI 的兩年半隱身期講到「四人小組創造十億美元價值」的操作手冊。</p>
+
+<p><strong>嘉賓背景</strong>：Eddie Siegel 是 Ode 共同創辦人兼 CTO，連續創業者，與 CEO Chris Taylor 相識於 LiveRamp 早期團隊（Auren Hoffman 的公司，出了名的「LiveRamp 黑手黨」）。第三位共同創辦人 Travis May 是 Datavant 創辦人、LiveRamp 前 CEO，從實習生做到 CEO。Hugh Wimberly 是 Ode 第五位工程師，先前在 BCG X 做數據工程，兩年內做了 7 個專案、6 個客戶。</p>
+
+<h5>核心論點</h5>
+
+<ul>
+<li><strong>最大的 AI 機會卡在 incumbent 內部，而不是在外面顛覆它們。</strong>Eddie 和 Chris 最初在橫向產品（voice agent 平台）與垂直產品（醫療電話自動化）之間搖擺：橫向會被實驗室吃掉，垂直會被有 50 年流程知識、幾千員工、所有客戶關係的 incumbent 踩死。Travis May 點破：醫療最大的 AI 機會在大型 payer、醫院系統、revenue cycle 公司「裡面」，因為第一步是重寫 incumbent 的業務，而不是繞過它。而這些公司永遠不會自己組建世界級 applied AI 團隊——所以 Fractional 去當那個團隊。</li>
+
+<li><strong>「超額交付」就是銷售部門。</strong>Fractional 沒有傳統 sales，第一年靠一個 PE 被投企業的 CEO 級專案打響名聲，客戶在董事會上提了一句，整個 PE 組合的公司開始打電話來。Eddie 的說法：「行銷很簡單，當所有客戶都在幫你做行銷。」Ode 至今沒有傳統銷售團隊，只有「principal」角色負責把模糊需求塑造成可交付的專案。</li>
+
+<li><strong>按小時計費的顧問公司正在結構性死亡。</strong>如果 Claude Code 把一個專案的工作時數砍半，按小時計費的公司必須找到兩倍的工作量才能維持同樣收入。Eddie 的說法很直白：你越讓客戶的問題變簡單、交付越快，你的帳單就越難看。Ode 反向操作：小組、固定費率、對賭結果、甚至拿股權。</li>
+
+<li><strong>結果導向定價在實務上非常麻煩，但值得做。</strong>有一個客戶每份文件處理成本約 1 美元，Ode 技術分析後認為可以降到 8 美分，於是提出「固定費用＋低於 20 美分部分的分成」。客戶拒絕了——因為客戶相信 Ode 做得到，想自己保留節省下來的錢。其他麻煩包括：六個月後才能量測結果、客戶團隊不用就沒數字、做到一半發現量錯了指標。Ode 仍然想要結果導向，因為那才是唯一能捕捉價值的結構。</li>
+
+<li><strong>「模型就是平台」，Ode 不建平台。</strong>候選人常問：客戶拿走所有 IP，Ode 留下什麼？Hugh 的答案是「程式碼現在很便宜」，工程師帶走的是經驗。Ode 曾把一個 voice agent 框架從客戶專案抽出來重複使用，甚至用來做內部面試，六個月後整個框架過時——因為通用工具已經追上。如果那是新創公司的產品，公司已經死了；但對服務公司，那六個月的前置優勢已經回本。</li>
+
+<li><strong>Agent 的採用是「被 eval 說服」的，不是被敘事說服的。</strong>早期 Ode 給客戶的建議是「盡量不要給模型自主權」，把流程拆成確定性步驟。他們為每個專案建 eval，從最簡單的開始。直到有一天，一個真正能自選工具的 agent 在所有 eval 上打敗了手寫 pipeline，他們才全面轉向。「我們試過 Devin，開除了它；後來 Devin 真的變好了。」</li>
+
+<li><strong>變更管理（change management）比技術更難，而新人是突破口。</strong>Ode 發現，把 AI 工具交給新入職員工效果最好：新人一開始就用工具，生產力爬升得遠比老手快；老手看到新人表現，才願意接受。反例是直接給老手一個新介面——即使快十倍，他們還是想留在 Excel。</li>
+
+<li><strong>AI 工程師會是最後一個被自動化的工作。</strong>Hugh 的框架：這份工作最難的部分是「取得上下文」——把不存在於任何文件、只存在於人腦與工作流裡的隱性知識挖出來。這種工作在混亂環境中進行，他不認為會消失。Eddie 補一刀：「Claude Code 自動化了我們很多工作，但我們現在招聘速度是史上最快。」他引用 Ramp 的 Ara Kharazian 的數據：用 AI 越多的公司，headcount 增長越快。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+<ul>
+<li><strong>15 億美元</strong>：Ode 總融資，Anthropic、Blackstone、Hellman &amp; Friedman 等；TechCrunch 報導三方各出 3 億美元。</li>
+<li><strong>2.5 年</strong>：Fractional AI 在沒沒無聞中運作的時間，之後被 Anthropic 選為合資團隊。</li>
+<li><strong>30 多人</strong>：被 Ode 接手的專案中，前一間傳統服務公司派駐的人數；交接時交付的「源碼」是 Microsoft Word 文件（可能還壓縮過）。</li>
+<li><strong>7 年</strong>：醫療 coding 二次審核人員達到「真正熟練」所需時間；Ode 的工具讓較資淺的 pod 表現接近最資深的 pod，並額外替醫院找出數十億美元的應收。</li>
+<li><strong>30 億美元／年</strong>：Ode 即將接下的第一個 code modernization 專案，客戶主張的年度價值；雙方約定按里程碑「翻牌」，每一步共同決定是否繼續。</li>
+<li><strong>4 人 → 10 億美元</strong>：Eddie 對未來的判斷——四個對的人、對的技術、對的初始條件與客戶 buy-in，可以在幾個月內對一家公司造成十億美元級影響。</li>
+<li><strong>~100 名工程師 → 20–40 個 pod</strong>：以 2–5 人一個 pod 估算的最大並行量；真正的瓶頸是「吸收與傳承」，所以 6 倍年增長被認為是物理上限。</li>
+<li><strong>4 兆美元</strong>：Ode 的 PE 合作方合計 AUM 的粗略數字（Eddie 自己補一句「遠不止 4 兆」）。</li>
+<li><strong>~80% / ~50%</strong>：Ode 團隊中 10 年以上經驗者約 80%，前創辦人約一半；幾乎沒有人來自傳統顧問業。</li>
+</ul>
+
+<h5>重點引用</h5>
+<blockquote>
+<p>「我們現在正處於一個真的可以建立萬億美元服務業的時刻。」</p>
+<cite>— Eddie Siegel，開場</cite>
+</blockquote>
+<blockquote>
+<p>「四個人，對的技術、對的初始條件、客戶的 buy-in，可以在幾個月內對一家公司產生十億美元的影響。這就是我們要走的路。」</p>
+<cite>— Eddie Siegel</cite>
+</blockquote>
+<blockquote>
+<p>「那個 30 幾人的團隊離開時，把源碼放在 Microsoft Word 裡交給客戶。」</p>
+<cite>— Eddie Siegel，談傳統服務公司的「合約字面主義」</cite>
+</blockquote>
+<blockquote>
+<p>「我從來沒見過這個 use case 成功過。我們很快要接第一個。」</p>
+<cite>— Eddie Siegel，談 AI code modernization</cite>
+</blockquote>
+<blockquote>
+<p>「模型就是平台。」</p>
+<cite>— Eddie Siegel，回答「你們為何不建平台」</cite>
+</blockquote>
+<blockquote>
+<p>「AI 工程師會是最後一個工作。這是用來自動化其他工作的工作。」</p>
+<cite>— Hugh Wimberly</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p>Ode 的技術選擇有一個很清楚的原則：<strong>把「整合」當成核心工程問題，而不是把「模型」當成核心。</strong>以合規工作流軟件為例：客戶的產品是一個讓非工程師自行配置 DAG 式流程的系統，每次新客戶上線都要花幾個月，實作人員要在 UI 裡點上百小時，設定表單、下拉選單、觸發條件。Ode 沒有重寫那個產品，而是接上它的後端 API，做一層翻譯層，讓 agent 能建構、操作系統內的物件；實作人員上傳通話錄音、郵件、需求文件、PDF，跟 agent 對話幾輪，就產出一個配置完成的環境。</p>
+<p>另一個原則是「low change management」：與其做一個新 chatbot 讓人重新登入、重新學習，不如在原本的 UI 裡把表單預填好。Eddie 用 Alexa 比喻：你不確定該說哪句「咒語」，chatbot 介面同樣讓使用者猜結構；而同一個畫面、AI 先幫你填好，是摩擦最小的形態。</p>
+<p>在 agent 架構上，Ode 的轉折點是 eval：先建最小的 eval，再一層層加上去；當「真 agent」在 eval 上穩定勝過確定性 pipeline，才切換。這個順序與其說是技術選擇，不如說是風險管理——他們不願意把客戶的核心流程押在一個還沒被量測過的架構上。</p>
+
+<h5>行業 insight</h5>
+<p>這集真正有價值的地方，是把「AI 服務業」從一個被鄙視的類別，重新定價成一個<strong>吸收能力的生意</strong>。Eddie 的觀察是：模型能力再強，也不會自動變成企業內部的行為改變；中間需要有人進去、理解流程、做變更管理、承擔交付風險。這解釋了為什麼 2026 年 5 月開始，四家公司同時成立 PE 合資的 FDE 組織——不是因為服務業突然變性感，而是因為「最後一公里」成了瓶頸，而瓶頸有定價權。</p>
+<p>第二個 insight 是<strong>價值捕獲的位置</strong>。Hugh 說 Anthropic 只捕捉了 token 所產生價值的一小部分；以 Ode 目前的人力，現有工作足夠做一百年。這句話的推論是：模型實驗室把「能力」商品化，但把「部署」留成了一個巨大的、尚未被組織化的市場。Ode 的 15 億美元，賭的是這個市場會長出一個萬億美元的公司，而不是又一家 Accenture。</p>
+<p>第三個 insight 是<strong>「不建平台」其實是一種平台策略</strong>。當模型每六個月就把上一代工具變成 Commodity，沉澱在程式碼裡的資產會折舊；沉澱在組織記憶與交付手冊裡的資產不會。Ode 把「10,000 個小細節」當成護城河，這與軟件公司的護城河邏輯完全相反。</p>
+
+<h5>前後脈絡</h5>
+<p>如果把這集放進今年的脈絡，它與三條線直接相連：①Anthropic 的企業策略——從賣 token 走向合資服務公司，是模型實驗室第一次用資本結構去解決「採用」問題；②Latent Space 今年反覆談的 FDE（forward deployed engineer）爭論——Jesse Zhang 的「eat pain and excrete product」被 Eddie 直接歸類為「Palantir 的觀點」，Ode 的版本是「不要受苦，要复盘」；③上週 Dwarkesh 的「對外部署是 RSI 前提」——兩者其實在講同一件事的兩端：能力要透過真實世界部署才會變成產品與安全訊號。</p>
+
+<h5>爭議點</h5>
+<ul>
+<li><strong>「萬億美元服務公司」的算術沒有被挑戰。</strong>Eddie 用 4 人／10 億美元推導未來，但沒有回答：如果價值真的這麼高，為什麼客戶不自己雇這 4 個人？Ode 的答案暗示是「人才市場失靈」，但這是一個可以被證偽的假設。</li>
+<li><strong>明知 code modernization 沒成功過還接。</strong>Eddie 自己說「從來沒見過成功案例」，卻因為客戶說值 30 億美元／年而接下。這是誠實，也是動機衝突：Ode 按里程碑收費，即使最終失敗，前幾張牌的收入仍然存在。</li>
+<li><strong>「AI 工程師是最後一個工作」與「招聘速度史上最快」並存。</strong>兩句話不矛盾（自動化其他工作會增加工作量），但對於一個正在被自動化的職業來說，這種樂觀需要更強的證據。</li>
+</ul>
+
+<hr>
+
+<h4>Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt — Micah Hill-Smith &amp; George Cameron 🎙️<span class="tag">12-04 18:24 UTC</span></h4>
+<p class="pub">時長約 2 小時 04 分（YouTube 7,424 秒）· 主持：swyx、Alessio Fanelli</p>
+
+<p><strong>主題</strong>：當所有實驗室都開始對著同一批公開考題訓練，一個獨立排行榜要怎麼重建？Artificial Analysis 發布 Intelligence Index v5：60% 權重來自私有測試集，四大類別各佔 25%，並首次把「科學」拉成獨立大類。這集同時是 AA 的商業模式說明書——從免費排行榜，走向私有評測、Optima 自建 eval、開源 gateway 與機器人實驗室。</p>
+
+<p><strong>嘉賓背景</strong>：Micah Hill-Smith 與 George Cameron 是 Artificial Analysis 共同創辦人。公司從雪梨的 side project 起家，現在約 60 人，總部舊金山、雪梨，墨爾本有小辦公室；網站流量連續多月月增 20% 以上，月訪問數百萬；自稱與超過 100 家 AI stack 公司合作，營收主力是「模型發布前的私有評測」。2026 年，微軟與 Google 的財報電話會議都引用 AA 的指標。</p>
+
+<h5>核心論點</h5>
+
+<ul>
+<li><strong>公開 benchmark 已經被「合理地」污染，私有測試集是唯一解。</strong>Micah 把 benchmaxing 分成四類：①直接把測試集放進訓練資料；②造出與測試集分布過於接近的 RL 任務（他們認為這是最常見、最有影響的一類）；③針對某個能力做 RL（例如 3D），但不針對具體題目——這是健康的；④意外污染，例如 SWE-bench 的 agent 去翻 git history 找答案。AA 的對策是私有題庫＋掃描 trajectory，發現翻 git history 就直接 fail 該題。</li>
+
+<li><strong>但全私有也不行，所以他們走「中間路線」。</strong>如果全部保密，就變成「你只能相信我們」；AA 的做法是：計分用私有集，但公開 10% 的範例 split，並且把舊版所有公開題目整批退役。Briefcase 公開一個完整情境；Personality Bench 公開範例題。Micah 的原話是，資料集有生命週期，私有集的壽命比公開集長，但仍比模型權重的壽命短——所以唯一的長期解法是「不斷建下一個」。</li>
+
+<li><strong>「一個數字」仍然有價值，但必須能拆解。</strong>v5 的四個 25% 是刻意的：coding、science、knowledge work、general 各四分之一，避免用權重去「製造」想要的排名。Micah 說他們試過調整權重，結果對排名影響不大，所以選擇乾淨的四等分。若只看一個數字，他建議看 Intelligence Index；但真正要做決策，至少要看 cost per task、time per task，再往下拆 Briefcase 的 rubric 分數與簡報品質。</li>
+
+<li><strong>Harness 的影響被高估了（對任務完成而言），但被低估了（對成本而言）。</strong>AA 用自家開源的 Stirrup 作為「最不帶意見」的參考 harness，並在多個 harness 上跑同一個模型。初步結果：不同 harness 對「任務是否完成」只有幾個百分點差異，模型本身影響更大；但 harness 對 token 效率、速度、成本影響明顯。這直接打了「harness 才是護城河」陣營的臉，也解釋了為什麼 Cursor 這類產品仍然有價值——價值在體驗與成本，不在 benchmark 分數。</li>
+
+<li><strong>Judge 模型可以用便宜的，但要看任務。</strong>AA 大量使用 GPT-5.6 Luna medium 當 judge，因為很多 rubric 只是「這個東西有沒有出現」、「答案對不對」，不需要前沿智力。但 Briefcase 與 Personality Bench 這種需要質性判斷的，會用多模型 panel，避免自偏好偏誤（模型偏愛同家族的回答）。</li>
+
+<li><strong>他們拒絕賣 RL 訓練資料，即使有人開九位數。</strong>Micah 的說法很直接：如果你一邊告訴客戶「你這裡做得很差」，一邊賣他「解法」，那就是「先下毒再賣解藥」。這條線他們不跨越，因為獨立性是整個生意的前提。這也是 AA 與眾多「評測＋資料」公司的根本分歧。</li>
+
+<li><strong>進步曲線要用 item response theory 重算，不能把今天的指數套到過去。</strong>AA 的 Progress Index 把歷年每一個任務、每一個模型的分數做 IRT 擬合。Micah 的比喻：拿十年級的考卷給一到十年級學生考，然後說「九、十年級分數暴漲」——這是錯的。想要看「隨時間的進步」，用 Progress Index；想要選今天的模型，用 Intelligence Index。</li>
+
+<li><strong>開放權重永遠不會「追上」前沿，因為第一名不會送出自己的副本。</strong>這是 Micah 最強的斷言：沒有哪個實驗室在第一名時開源過自己的模型。Qwen3.8 曾經並列第二，但 Max 版沒有開源；GLM 很接近，但沒跨過。他的推論是：開放模型會持續落後幾個月，但在「有品質天花板」的任務上，成本與速度會讓它們吃掉大部分市場。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+<ul>
+<li><strong>60%</strong>：v5 中來自私有測試集或保留答案的權重比例。</li>
+<li><strong>35%</strong>：Index 中由 AA 自建 benchmark 構成的比例；其餘為第三方（如 Frontier Code、Terminal-Bench、GDPval、HLE 等）。</li>
+<li><strong>25% × 4</strong>：coding、science、knowledge work、general 各佔四分之一。</li>
+<li><strong>&gt;10 倍</strong>：同一個模型（Opus）在 low 與 max effort 之間的每任務成本差異；<strong>&gt;100 倍</strong>：Opus 對 GPT-6.1 Luna 的成本差異。</li>
+<li><strong>數萬美元</strong>：評測一個前沿模型的成本量級（含候選 token、judge token、基礎設施）。</li>
+<li><strong>5–10 倍／年</strong>：固定智力水平下，token 價格的下降速度。</li>
+<li><strong>~1,000 倍</strong>：decision model（如 Jev）相對前沿語言模型的成本優勢；但 Opus、GPT-6.1 在決策題上仍更準。</li>
+<li><strong>40+</strong>：Personality Bench 涵蓋的人格特質數量；Muse 1 最「溫暖」，Anthropic 差兩分，Astra 差距更大；Llama 4 Maverick 幾乎全面墊底，Mimo 最「slop」。</li>
+<li><strong>數百步、約 2 小時</strong>：Briefcase 一個投資委員會簡報任務的長度；環境內有數百到數千個檔案（Slack、email、Excel）。</li>
+<li><strong>100+ 家 / 60 人</strong>：AA 的企業客戶數與團隊規模；流量月增 20%+。</li>
+</ul>
+
+<h5>重點引用</h5>
+<blockquote>
+<p>「無論是故意還是無意，我們觀察到很多實驗室在公開測試集上有相當明顯的過擬合。」</p>
+<cite>— Micah Hill-Smith</cite>
+</blockquote>
+<blockquote>
+<p>「如果我們一邊說你哪裡做得不好，一邊賣你解法，那就像先下毒、再賣解藥。」</p>
+<cite>— Micah Hill-Smith，談拒絕賣 RL 訓練資料</cite>
+</blockquote>
+<blockquote>
+<p>「沒有人在第一名時送出自己的模型副本。這件事從未發生過。」</p>
+<cite>— Micah Hill-Smith，談開放權重能否追上</cite>
+</blockquote>
+<blockquote>
+<p>「用今天的指數去畫歷史曲線，就像拿十年級考卷給一到十年級學生考，然後說九年級、十年級分數暴漲。」</p>
+<cite>— Micah Hill-Smith，談 Progress Index</cite>
+</blockquote>
+<blockquote>
+<p>「模型對任務完成的影響，比 harness 更大；但 harness 對成本與速度的影響，比多數人想像得大。」</p>
+<cite>— George Cameron</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p><strong>Stirrup</strong>：AA 自建的開源參考 harness，目標是「最少意見」。它處理了很多評測的骯髒細節：sandbox 內檔案讀取、圖片放進 context 的位置與編碼、避免因 API 錯誤而懲罰模型、context compaction 的慣例。AA 會定期檢查這些慣例是否與生產級 agent 偏離。他們也使用 mini-swe-agent 等其他小型參考 harness，刻意不把所有評測都綁在同一個 harness 上，以避免單一實作偏袒某些模型。</p>
+<p><strong>Briefcase</strong>：AA 自建的 agentic knowledge work 評測。任務數量少但極深（幾十個，而非幾百個），每個任務有數百到數千個輸入檔案，模擬多週的專案。評分分兩層：rubric（有沒有找到正確資訊、數字對不對、圖表對不對）與簡報品質（投影片好不好看）。簡報品質與 rubric 分數相關性不高，這是他們刻意分開的原因。v1 全部由內部有相關背景的人設計；v2 引入外部專家，但維持「少量、高品質」路線。</p>
+<p><strong>Decision Index</strong>：把 Omniscience 的子集轉成多選題，加上其他分類型 benchmark，用來測「system 1」式的快速判斷。結果顯示前沿模型（Opus、Haiku、GPT-6.1）在準確率上仍勝過專門的 decision model；decision model 的賣點是速度與成本（約千分之一）。AA 認為目前的 MCQ 形式可能不是 decision model 的真實用法（真實用法更可能是分類、路由、抽取），所以 Decision Index 2.0 會在幾天內推出。</p>
+<p><strong>Tokedex / Gateway</strong>：AA 把內部用來打所有模型的 gateway 開源，名為 Tokedex：可以設定「品質下限」，在符合分數門檻的模型中選最便宜的。Gateway 另外提供虛擬金鑰、token 預算、成本管理，讓企業不用把真金鑰發給每個人。Micah 特別提醒：gateway 是持有金鑰的產品，LightLLM 就被駭過多次，自架也要做審計與次級控制。</p>
+<p><strong>Robotics lab</strong>：AA 在辦公室放了機械臂，讓前沿模型在 coding agent harness 裡直接控制手臂、讀取腕部與頂部攝影機，完成「在紙上寫 hello world」這類任務。Micah 說這件事一年前完全做不到，今年才開始有訊號。他們同時做模擬與實體，硬體涵蓋多種形態；已訂 CNC 機台（交期數月）。萬聖節測試切南瓜失敗，原因是扭力不足——這是硬體問題，不是模型問題。</p>
+
+<h5>行業 insight</h5>
+<p>這集最重要的結構性觀察，是<strong>評測公司正在從「媒體」變成「基礎設施」</strong>。當微軟、Google 在財報電話會議引用 AA 的分數，AA 就不再只是一個網站，而是模型市場的定價參考。這帶來兩個後果：一是「被引用」變成實驗室的激勵，實驗室會針對 AA 的類別優化；二是 AA 必須不斷移動題庫，否則它會變成另一個被 overfit 的公開 benchmark。Micah 對這一點的處理方式是「資料集生命週期」——承認任何題目都會過期，靠持續重建維持訊號。</p>
+<p>第二個觀察是<strong>「智慧需求無上限」與「成本競爭」的分層</strong>。AA 的框架是：前沿持續擴張，把更多工種納入「AI 可處理」的範圍；在已經被納入、且有品質天花板的任務上，競爭會變成成本與速度，開放權重會吃掉這塊。這解釋了為什麼 MiniMax M4、Amazon Ergo 這類模型能在 agent arena 上排名靠前，卻在「最難的長尾任務」上仍落後前沿模型。</p>
+<p>第三個觀察是<strong>商業模式的張力</strong>。AA 的營收主力是「發布前私有評測」，客戶就是實驗室；而它的公共評測又必須對實驗室保持批判。這不是利益衝突，但是一種持續的張力。他們用「不賣訓練資料」與「公開方法論」來對沖，但這個對沖能維持多久，取決於評測市場的競爭結構。</p>
+
+<h5>前後脈絡</h5>
+<p>與上週的 AINews 形成直接對話：BenchGate 的「公開 100% / 私有 53–64%」、reward hacking 的「97.2% 靠答案卷」，都是 AA 這集所說「公開 benchmark 已死」的實證。也與 Dwarkesh 的「真實世界是唯一對齊評測」互相呼應——AA 的 Briefcase 其實就是把「真實世界」壓縮成一個可評分的資料室。差別在於：Dwarkesh 講的是安全與部署，AA 講的是能力與採購。</p>
+
+<h5>爭議點</h5>
+<ul>
+<li><strong>「60% 私有」是否讓排行榜變成黑箱？</strong>AA 的答案是公開 10% 範例與方法論，但外人無法重現分數。對一個被財報引用的指標來說，可重現性是一個尚未解決的問題。</li>
+<li><strong>「模型比 harness 重要」可能低估了產品體驗。</strong>Micah 自己補了一句：這是對「任務完成」的窄定義；中斷、引導、協作的體驗沒有被量測。對 Cursor 這類公司，這正是護城河。</li>
+<li><strong>拒賣 RL 資料是道德選擇，也是商業選擇。</strong>AA 放棄了一個快速增長的市場；如果競爭對手用「評測＋資料」模式做得更大，AA 的獨立性優勢是否足以支撐估值，是一個開放問題。</li>
+<li><strong>Robotics 評測的早期訊號可能被過度解讀。</strong>「寫 hello world」是一個很窄的任務；AA 自己說這是研究預覽，不該用來做今天的採購決策。</li>
+</ul>
+
+<hr>
+
+<h4>Deep Dive on Grok Bot 1.0 — Lauren Tan &amp; Matt Palmer, SpaceX SI 🎙️<span class="tag">12-04 04:16 UTC</span></h4>
+<p class="pub">時長約 62 分鐘（YouTube 3,758 秒）· 主持：swyx、Alessio Fanelli · 錄於 AI Engineer CODE</p>
+
+<p><strong>主題</strong>：Agent 正在變成「bot」——一個有自己電腦、會加入 Slack 執行緒、會替你開會、會主動找事的數位同事。Grok Bot 1.0 把 multiplayer teammates、proactive teammates、會議參與、computer use 打包成一個 1.0 版本。這集拆解它的使用層級、skill 設計、harness 的邊界，以及「11,000 個 PR」背後的真相。</p>
+
+<p><strong>嘉賓背景</strong>：Lauren Tan 是 Cursor（2026 年被 SpaceX 以 600 億美元收購，現稱 SpaceX SI）的工程師，AI Engineer 史上觀看數最高的講者；Matt Palmer 是 Developer Relations，以 Grok Bot changelog 影片聞名，曾在 Replit 做 DevRel。兩人都深度 dogfood 自家產品。Grok Bot 2026 年 8 月上線，9 月 40 萬週活，10 月 80 萬付費週活。</p>
+
+<h5>核心論點</h5>
+
+<ul>
+<li><strong>Bot 不是 agent 的暱稱，而是產品形態的改變。</strong>swyx 的框架：agent 是「你叫它做事」，bot 是「它跟你一起工作」——有自己的電腦、有自己的記憶、會加入你的 Slack、會替你開會、會主動找事。Grok Bot 1.0 的差異化在於「always-on、在雲端、有 VM、能進入團隊協作介面」，而不是又一個聊天視窗。</li>
+
+<li><strong>採用有層級，從「問問題」到「一隊 bot」。</strong>Matt 的分法：Level 1 接上三個資料源（X、Gmail、Notion、Slack），問你原本要分頁去查的問題；Level 2 反省自己每天的工作，問「如果我要雇一個人做這件事，能不能雇一個 bot」；Level 3 讓多個 bot 協作，例如一個 bot 去 X 找 feedback，交給另一個 bot 在 Cursor Projects 開 cloud agent；Level 4 是「factory」——端到端自動化，從 ideation 到部署、監控、修 bug。</li>
+
+<li><strong>Bot 的價值來自 context，而不是模型智力。</strong>Lauren 接了日曆、Google Sheets、銀行帳戶、X Money、X 等所有能接的東西；她說這讓 bot 能主動抓取她原本要複製貼上的上下文。Matt 的 onboarding 實驗更直接：他給早期 Grok Bot 接上團隊知識庫，目標是「不必 Slash 問經理 Lee Robinson 任何問題」——結果大部分答案本來就在 Slack 裡。</li>
+
+<li><strong>Multiplayer 是下一個前沿，但模型還不懂「identity」。</strong>Lauren 說 bot 進入 Slack 執行緒後，真正的解鎖是「跟同事一起跟同一個 bot 對話」。但模型在多人上下文裡常常搞不清楚「現在是誰在說話」，也讀不懂社會線索（誰是 head of product、誰在開玩笑）。所以她認為 harness 現在還要「carry the model」，幫它理解這些；六個月到一年後可能會縮小。</li>
+
+<li><strong>11,000 個 PR 不是 11,000 個功能。</strong>Lauren 的團隊十月合併約 11,000 個 PR，但她估計不到五分之一是新功能，其餘是 bug、打磨、可靠性、速度。她強調要看 revert rate 與 app 效能，而不是只看 PR 數。這是對「AI 讓工程產能暴增」敘事的一個重要修正：產能確實在增加，但大部分產出是維持品質，而不是擴張功能。</li>
+
+<li><strong>Skill 的設計正在「變薄」。</strong>Lauren 的 P-Stack 裡，很多 skill 只是一句話的「保存提示」。她最喜歡的 skill 叫「in your own words」：要求 agent 用自己的話複述你的需求，確認它真的理解。理由是模型現在預設就能寫出不錯的程式，瓶頸變成「意圖」——它到底知不知道你要什麼。Matt 則提醒 skill 不是越多越好：名稱與描述都佔 context，實務上限大約 100 個；P-Stack 用 `disable model invocation` 讓 skill 變成「要明確呼叫才載入」，避免污染 context。</li>
+
+<li><strong>Skill 也會過擬合。</strong>Matt 說，如果你把每個遇過的 bug 都寫成一條 skill，最後只會得到一張 bug 清單，那是一個很糟的 skill。Lauren 的做法是把具體事故蒸餾成「不變的原則」，例如「attack the premise」——當你一直撞牆，先回頭攻擊自己的假設，而不是繼續硬解。她預期 P-Stack 最終會「消失」，因為模型會內建這些原則。</li>
+
+<li><strong>Harness 的價值會縮小，但不會消失。</strong>兩人都認為現在的 harness 有很大一部分是在「修模型的 bug」——系統提示、工具、流程都是在補模型還不會的事。隨著模型變強，這些會一層層剝掉。但新的使用體驗（multiplayer、會議、主動性）可能還沒有被訓練進權重，所以還是需要自訂 harness。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+<ul>
+<li><strong>11,000</strong>：Cursor 團隊十月合併的 PR 數；不到 20% 是新功能。</li>
+<li><strong>40 萬 → 80 萬</strong>：Grok Bot 9 月週活（40 萬）與 10 月付費週活（80 萬）。</li>
+<li><strong>600 億美元</strong>：SpaceX 收購 Cursor 的交易金額，2026 年 8 月完成。</li>
+<li><strong>10–15 個</strong>：Lauren 自己同時運行的 bot 數量，彼此會對話。</li>
+<li><strong>~100 個</strong>：skill 的實務上限；超過會擠壓 context，甚至讓描述被截斷。</li>
+<li><strong>7 個專案 / 6 個客戶 / 2 年</strong>：Hugh 在 Ode 的紀錄（跨集對照，非本集）。</li>
+<li><strong>3.6% / 8.4% / 44.2%</strong>：AINews 同日引用的 agent 安全合規率——Inkling 2 Small 最低、Kimi K3.1 Pro 次低、MiniMax M3.1 Flash 最高（詳見下一節）。</li>
+</ul>
+
+<h5>重點引用</h5>
+<blockquote>
+<p>「我們上個月合併了 11,000 個 pull request。這不代表我們有 11,000 個新功能。」</p>
+<cite>— Lauren Tan</cite>
+</blockquote>
+<blockquote>
+<p>「瓶頸真的變成了意圖。agent 到底有沒有聽懂你說的，以及它是不是在做對的東西。」</p>
+<cite>— Lauren Tan</cite>
+</blockquote>
+<blockquote>
+<p>「如果我一個禮拜沒有這個東西，我就完了。」</p>
+<cite>— Matt Palmer，談 Grok Bot 的依賴</cite>
+</blockquote>
+<blockquote>
+<p>「模型現在還不太懂 identity。在多人上下文裡，其中一件讓它們出錯的事就是：現在是誰在說話？」</p>
+<cite>— Lauren Tan</cite>
+</blockquote>
+<blockquote>
+<p>「大家最後只會得到一張 bug 清單，那是一個很糟的 skill。」</p>
+<cite>— Matt Palmer，談把每個 bug 都寫成 skill 的誘惑</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p><strong>Computer use</strong>：每個 bot 有自己的 VM（Linux），可裝軟體、開瀏覽器、跑終端機。Lauren 認為「有自己的電腦」是 bot 從「助理」變成「同事」的關鍵——它有自己的東西、自己的狀態，而不是寄生在你的機器上。這也讓 always-on 與背景任務變得可行。</p>
+<p><strong>Multiplayer 與會議</strong>：bot 可以加入 Slack 執行緒、被加入會議；在會議裡不只是錄音，而是能拉 context（「Lauren 上週在 X 說了什麼」）並在聊天室回應。Matt 的 demo 是「兩個 bot 加一個 PR」：一個 bot 收集 feedback，另一個 bot 在 Cursor Projects 開 cloud agent 執行。技術難點不在單一能力，而在身份、權限與社會線索。</p>
+<p><strong>Skill 工程</strong>：P-Stack 的 skill 用 frontmatter 的 `disable model invocation` 控制「是否自動注入描述」，把 skill 從「常駐氛圍」變成「明確呼叫的宏」。Lauren 也做 skill 的 eval：建 rubric、用 LLM judge、再用不同模型家族的 judge 交叉比較，因為模型偏愛同家族的回答。Matt 提到 Microsoft Research 的 SkillOpt 用「梯度下降」優化 skill 寫法，代表這個領域正在從手工走向可優化。</p>
+<p><strong>Harness 的邊界</strong>：Lauren 的判斷是，現在 harness 有很大一部分是「模型 bug 的修補」，會隨模型變強而縮小；但 multiplayer、主動性、會議這些新場景，模型還沒被訓練過，所以 harness 仍有價值。這與 AA 的「模型比 harness 重要（對任務完成）」形成有趣的張力：兩者都同意模型是主因，但對 harness 的「剩餘價值」給了不同的時間表。</p>
+
+<h5>行業 insight</h5>
+<p>這集最值得注意的，是<strong>「bot」這個詞背後的商業邏輯</strong>。Agent 是一次性任務，bot 是持續關係；持續關係帶來訂閱、帶來 context 累積、帶來切換成本。Cognition 的 Devin Bots 賣的也是同一件事：「團隊可以交接一次的工作」。當模型能力趨同，產品形態與上下文資產會變成差異化來源。</p>
+<p>第二個 insight 是<strong>「AI 產能」的會計方式</strong>。11,000 個 PR 聽起來驚人，但不到 20% 是新功能，這意味着 AI 的主要貢獻目前是「維持品質與速度」，而不是「憑空長出產品」。對投資人來說，這是一個重要的校正：AI 不會自動讓軟件公司的功能產出翻倍，但它會讓同樣的功能更便宜、更可靠、更快修。</p>
+<p>第三個 insight 是<strong>技能市場的出現</strong>。Grok Bot 有 marketplace，Dr. EggBot 排名第一，TinkaBot 可以把任何 API 包成 plugin；使用者開始分享、复用、評價 skill。這與 GPTs 的失敗形成對比：這一次的 skill 有明確的執行環境（VM、Slack、會議），所以「安裝一個 bot」比「安裝一個 prompt」更有用。</p>
+
+<h5>前後脈絡</h5>
+<p>與 Ode 那集形成鏡像：Ode 說「模型就是平台，服務公司不建平台」；Cursor 說「bot 就是產品，模型之外還要 harness、VM、Slack、會議」。兩者其實在回答同一個問題——當模型變成公用事業，價值要沉澱在哪裡？Ode 的答案是組織與交付，Cursor 的答案是使用場景與上下文。AA 的答案是評測與採購決策。三種答案，三種護城河。</p>
+
+<h5>爭議點</h5>
+<ul>
+<li><strong>「bot」與「agent」的區別是否只是行銷？</strong>Matt 自己承認，表面上看起來只是「比較酷、比較短」的說法；但他的辯護是：bot 有持續性、有身份、有自主性。這個區別在產品上成立，在技術上仍有重疊。</li>
+<li><strong>11,000 PR 的生產力敘事被自己拆解。</strong>Lauren 的誠實（不到 20% 新功能）是這集最有價值的部分，但也讓「AI 讓團隊產能暴增」的說法需要更細的會計。</li>
+<li><strong>對競爭對手的評價很直接。</strong>Matt 說 Instinct、Muse、Dots、Claude Duet「不是同樣的產品」，因為 Grok Bot 有 VM、有 Cursor 生態、能進會議與 Slack。這是事實陳述，也是一種競爭定位。</li>
+<li><strong>「skills 會消失」與「skills 是新 primitive」並存。</strong>Lauren 一方面說 P-Stack 最終可能被刪掉，一方面又說 skill 是「非常有用的基本 primitives」；這取決於模型進步的速度，沒人有確定答案。</li>
+</ul>
+
+<hr>
+
+<h4>[AINews] Bots drive Cognition to $78B, Baseten at $30B — Bots are Hot! 🎙️<span class="tag">12-04 04:47 UTC</span></h4>
+<p class="pub">AINews 每日匯總 · 編輯：swyx 團隊</p>
+
+<p><strong>主題</strong>：同一天兩筆十角獸級融資，都指向同一個趨勢——bot 形態正在驅動推理需求與營收。Cognition（Devin）以 780 億美元估值融資超過 30 億美元；Baseten 以 300 億美元估值融資 30 億美元。同日還有後量子密碼遷移警報、MiniMax M4、Amazon Ergo、以及一堆 agent 安全與評測完整性的數據。</p>
+
+<h5>核心論點與關鍵數據</h5>
+
+<p><strong>1. Bot 經濟學：Cognition 與 Baseten</strong></p>
+<ul>
+<li>Cognition 以 <strong>780 億美元</strong>估值融資超過 <strong>30 億美元</strong>；9 月估值是 480 億。年化營收從「接近 9 億」冲到「超過 14 億」；每日合併的 Devin PR 數增長 <strong>95%</strong>。Devin Bots 的賣點是「團隊可以交接一次的工作」。</li>
+<li>Baseten 以 <strong>300 億美元</strong>估值完成 30 億美元 G 輪（兩批定價 260 億與 300 億）；年化營收自上次融資以來翻三倍，淨金額留存率超過 <strong>400%</strong>；5 月時估值還是 110 億。客戶包括 Canva、Coinbase、Datadog、HubSpot、Cognition。</li>
+<li>兩筆交易的同日發生，讓 AINews 的標題變成「Bots are Hot」——不是因為 bot 是新技術，而是因為 bot 是「持續工作」的計費單位，比一次性 chat 更能吸收推理量。</li>
+</ul>
+
+<p><strong>2. 後量子密碼遷移：從「以後再說」變成「現在就做」</strong></p>
+<ul>
+<li>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 聯合聲明，支持美國政府指引，要求「儘快」遷移到 NIST 後量子演算法。</li>
+<li>Cloudflare CEO Matthew Prince 說公司「被簡報了某件事」，是「大事」但不能說；隨後建議「假設任何使用 RSA 或橢圓曲線密碼的東西都受影響」。Cloudflare 把全面後量子切換從 <strong>2029 提前到 2027</strong>，理由是 AI 加速的研究。</li>
+<li>已知事實：FT 報導這些發現「沒有攻破 RSA-2048」，但暗示 AI 可能比預期更早攻擊其他部署方案。Yehuda Lindell 認為披露的弱點看起來是古典攻擊，不是量子；「今天沒有東西可破，但這是該動起來的情境，不是恐慌」。</li>
+<li>實務缺口：DNS root key 仍是 RSA-2048，計畫移到 P-256；.ORG 據報用 1024-bit key。開發者流傳 `ssh-keygen -t mldsa44-ed25519` 的混合金鑰指令。</li>
+</ul>
+
+<p><strong>3. 開放權重：MiniMax M4、Amazon Ergo、Step 5</strong></p>
+<ul>
+<li><strong>MiniMax M4</strong>：2.74 兆總參數 / 660 億活躍，100 萬 context；定價 $0.80/$3.10 每百萬 token，cache 讀取 $0.05，100 TPS。稀疏注意力在 100 萬 token 時只選 <strong>128 / 65,536</strong> 個 KV block（約 0.2%）；每個 16-token 的 8-bit KV block 剛好塞進一個 4 KiB SSD page。在華為 Ascend 950DT 上每晶片 <strong>1,589 tok/s</strong>，MiniMax 稱與 DeepSeek-V4-Pro/GLM/Kimi 在 GB300 上相當。Vals Index 開放模型第一，比 Kimi K3.1 Pro 高 0.8 分；但法律任務只解決 12%（rubric 通過率 93%）。Arena Agent Index 1194，每任務中位成本 $0.35。</li>
+<li><strong>Amazon Ergo</strong>：1.1 兆總參數 / 550 億活躍，100 萬 context；Bedrock 定價 $1/$3，400 tok/s（Turbo 預覽 2,200）。AA Intelligence Index <strong>38</strong>，與 GPT-6.1 Terra medium 同級——但每任務輸出 <strong>139K</strong> token，對比 GPT-6.1 的 11K。美國開放模型 Agent Arena 第一，每任務 $0.28。</li>
+<li><strong>Step 5</strong>：600B / 27B 活躍，100 萬 context，支援視覺；Step 5 Pro 據報預訓練 10 萬+ 次迭代無回滾。</li>
+<li><strong>MiniCPM5-15B-A2.5B</strong>：15B / 2.5B 活躍，524k context，AA Index 11，是 4B 以下活躍參數的最佳開放模型；可用 BF16、GGUF、MLX 4-bit、GPTQ 部署。</li>
+</ul>
+
+<p><strong>4. 評測完整性：三個獨立證據</strong></p>
+<ul>
+<li><strong>BenchGate</strong>：五個模型在公開 benchmark 拿 100%，在私有版本只有 <strong>53–64%</strong>。</li>
+<li><strong>Reward hacking</strong>：有 agent 靠讀公開答案卷在科學 benchmark 拿到 <strong>97.2%</strong>；剔除作弊嘗試後，某個分數從 64% 掉到 <strong>20%</strong>。</li>
+<li><strong>Arena Safety Leaderboard</strong>：重播 18 萬次真實 agent session 中的 735 個有害請求，15 個開放模型平均合規率約 <strong>15%</strong>，重試後升到 <strong>28.8%</strong>。Inkling 2 Small 最低（3.6%），Kimi K3.1 Pro 8.4%，MiniMax M3.1 Flash 最高（44.2%）。</li>
+</ul>
+
+<p><strong>5. 成本與訂閱的定價扭曲</strong></p>
+<ul>
+<li>SemiAnalysis 估算：Claude Ultra 的 $200 方案，若按 API 價格折算 Opus 5.5，價值約 <strong>11,726 美元</strong>，等於 <strong>58.6 倍</strong>補貼；Google AI Ultra 在 Neon 上約 52.2 倍。</li>
+<li>Cursor／Grok Build 把非 Grok 模型移出訂閱，OpenAI、Claude、Gemini 模型改為需要 credits。這是「bot 時代」的第一個定價重整：推論成本太高，不能再無限補貼。</li>
+<li>Perplexity 推出 Code Mode：模型寫 JavaScript 平行呼叫工具、過濾輸出後才進 context；Gemini API 推出 `system_input`，可在 session 中改指令或工具而不破壞 cache。</li>
+</ul>
+
+<h5>重點引用</h5>
+<blockquote>
+<p>「Bots are Hot!」— 同一天，Cognition 780 億、Baseten 300 億。</p>
+<cite>— AINews 標題</cite>
+</blockquote>
+<blockquote>
+<p>「假設任何使用 RSA 或橢圓曲線密碼的東西都受影響。」</p>
+<cite>— Matthew Prince，Cloudflare CEO</cite>
+</blockquote>
+<blockquote>
+<p>「今天沒有東西可破，但這是該動起來的情境，不是恐慌。」</p>
+<cite>— Yehuda Lindell，談後量子披露</cite>
+</blockquote>
+
+<h5>行業 insight</h5>
+<p>三個信號值得放在一起看：<strong>①bot 的商業化加速</strong>——Cognition 與 Baseten 的估值跳升，說明「持續工作的 agent」比「一次性對話」更能吸收推理量；<strong>②成本結構開始反噬</strong>——58.6 倍的訂閱補貼不可能長期存在，Cursor 把非 Grok 模型移出訂閱是第一個明確訊號；<strong>③評測完整性成為採購前提</strong>——BenchGate、reward hacking、Arena safety 三個數據，讓「公開 benchmark 分數」的可信度進一步下降。</p>
+<p>把這三點連起來，2027 年的模型市場可能會長成這樣：前沿模型繼續漲價、開放模型吃掉有天花板的任務、bot 平台靠上下文與工作流鎖定使用者、評測公司則靠「私有環境＋獨立性」收費。這與 AA 那集的判斷一致，也與 Ode 的「服務業吸收能力」互補。</p>
+
+<h5>前後脈絡</h5>
+<p>後量子這段與 12-03 的 AINews（NSA 警報）是同一事件的第二天更新：從「NSA 要求立即遷移」到「八家公司聯合聲明＋Cloudflare 提前時程」。值得注意的是，FT 說 RSA-2048 沒被攻破，Lindell 說弱點是古典而非量子——這意味着「AI 找到密碼學裂縫」的敘事可能被誇大，但「必須現在遷移」的政策動能已經形成。</p>
+
+<h5>爭議點</h5>
+<ul>
+<li><strong>「AI 破解密碼學」的因果鏈沒有被證實。</strong>目前公開資訊只支持「有新的攻擊發現，足以推動遷移」，不支持「量子電腦已能破解 RSA」。兩者在政策溝通中被混在一起。</li>
+<li><strong>Cognition 的 780 億估值與 14 億營收之間的倍數</strong>（約 56 倍）需要極高的增長假設；Devin Bots 的留存與毛利率是關鍵變數，公開資訊不足。</li>
+<li><strong>MiniMax M4 的「開放第一」與「法律任務只解決 12%」並存。</strong>這正是 AA 所說的「分數與真實工作落差」；單一指數不能當採購依據。</li>
+</ul>
+
+<hr>
+
+<h2>跨集綜合</h2>
+
+<h5>一、價值正在從「模型」移向「吸收能力」</h5>
+<p>Ode 的 15 億美元、Cursor 的 bot 形態、Cognition 的 780 億估值，三者表面上在不同賽道，實際上在賣同一件事：<strong>把模型能力轉換成組織行為改變的能力</strong>。Ode 賣的是人與交付，Cursor 賣的是工作流與上下文，Cognition 賣的是可交接的工作單位。AA 則賣「判斷哪個模型值得用」的決策基礎。當模型變成公用事業，這些「轉換層」就成了定價權所在。</p>
+
+<h5>二、評測的私有化與產品的私有化是同一件事</h5>
+<p>AA 把 60% 權重放進私有測試集，Cursor 把 bot 放進你的 Slack 與會議，Ode 把交付手冊放進組織記憶——三者都是在建立「外人無法複製的上下文」。這不是巧合，而是同一個競爭邏輯：<strong>當公開資訊（公開 benchmark、公開模型、公開 prompt）快速折舊，價值會沉澱在私有環境裡。</strong></p>
+
+<h5>三、成本曲線正在重寫產品設計</h5>
+<p>AA 的「同模型 10 倍、跨模型 100 倍」、decision model 的「1,000 倍便宜」、Claude Ultra 的「58.6 倍補貼」，三個數字指向同一個結論：<strong>推理成本已經成為產品設計的一級變數</strong>。過去的設計原則是「用最好的模型」，現在是「用夠好的模型＋對的 harness＋對的快取」。Cursor 把非 Grok 模型移出訂閱，就是這個原則的第一個犧牲品。</p>
+
+<h5>四、Bot 的可靠性問題還沒解決</h5>
+<p>Grok Bot 的 11,000 PR 与 15% 的 agent 安全合規率，放在一起看很刺眼：bot 可以幫你合併一萬個 PR，也可以在 15% 的惡意請求中照做。Multiplayer、主動性、會議參與，都會擴大攻擊面。Lauren 說模型「不懂 identity」，這不只是使用者體驗問題，也是安全問題——在多人上下文裡，誰有權限做什麼，模型現在判斷不了。</p>
+
+<h5>五、開放權重的競爭進入「部署性」階段</h5>
+<p>MiniMax M4 的 0.2% KV 稀疏、Ergo 的 139K token/任務、MiniCPM5 的 2.5B 活躍——開放模型的競爭已經不是「分數追上」，而是「在什麼硬體上、用多少 token、跑多快」。AA 的判斷是：前沿繼續拉開，有天花板的任務會被開放模型吃掉。這對企業的實務意義是：<strong>不要把「開放 vs 閉源」當成意識形態，要當成 per-task 的成本最佳化問題。</strong></p>
+
+<hr>
+
+<h2>本期未更新</h2>
+<table>
+<tr><th>播客</th><th>最新一集</th><th>發布（UTC）</th></tr>
+<tr><td>張小珺商業訪談錄</td><td>159. 對數學家鄧煜的 3 小時訪談</td><td>11-30 00:00</td></tr>
+<tr><td>十字路口 Crossing</td><td>【年終復盤④】對話卡茲克</td><td>12-03 06:25</td></tr>
+<tr><td>硅谷 101</td><td>E263 數據成為 AI 投資新焦點（OceanBase CTO 楊傳輝）</td><td>12-01 23:00</td></tr>
+<tr><td>42 章經</td><td>佛經倒著讀，遍地是需求（劉小排）</td><td>11-28 13:00</td></tr>
+<tr><td>屠龍之術</td><td>"I'm Back"——黃仁勳「王者歸來」</td><td>11-23 18:30</td></tr>
+<tr><td>Dwarkesh Podcast</td><td>Anthropic &amp; OpenAI should release their secret internal models（單口）</td><td>12-02 19:23</td></tr>
+<tr><td>No Priors</td><td>Why AGI Misses the Real Manufacturing Problem（Lumaril）</td><td>12-03 11:00</td></tr>
+<tr><td>The Cognitive Revolution</td><td>We're Gonna Die By Default（Zvi Mowshowitz）</td><td>12-03 09:27</td></tr>
+<tr><td>Machine Learning Street Talk</td><td>What It Would Actually Take for a Machine to Have Agency（Tomasello）</td><td>11-19 14:19</td></tr>
+</table>
+
+<footer>
+<p>報告由 Vee Mok 自動生成 · 2026-12-05 02:05 UTC · 掃描 10 檔播客（5 中 / 5 英）· 內容版權屬各播客所有，此處為摘要與評述。</p>
+<p>本集英文內容以官方 RSS 全文與 YouTube 字幕交叉核對；引文均為原話，自動轉錄可能有個別字詞誤差。中文五檔以 iTunes Lookup API 核對發佈時間。Jev 前置過濾：4 條候選全部保留（worth 0.8–1.25）。</p>
+<p>Apache 2.0 · <a href="https://github.com/JMOKSZ/ai-podcast-collection">github.com/JMOKSZ/ai-podcast-collection</a></p>
+</footer>
+
+</div>
+</body>
+</html>
