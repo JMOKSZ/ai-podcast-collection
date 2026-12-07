@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「生成變便宜之後，咩嘢仲係貴？」——swyx 的 AI Systems Engineering 宣言</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · Essay / Keynote</div>
+  <h1>「生成變便宜之後，咩嘢仲係貴？」<br>——swyx 的 AI Systems Engineering 宣言</h1>
+  <div class="meta">
+    <span>2026-12-06</span>·<span>AI Engineer Sydney @ NeurIPS 2026 主題演講</span><br>
+    <span>作者：swyx（Shawn Wang）</span>·<span>約 15,000 字元</span>·<span>深度復述 #320</span>
+  </div>
+</header>
+
+<p>如果只讀標題，你會以為這又是一篇「AI Engineer 已死」或「軟體工程已死」的流量文。但它不是。這是 swyx 對自己三點五年工作的一次公開驗算：他把自己提出「AI Engineer」這個身份時的口號，放回現實的生產力數據裡，然後發現——口號跑得比數字快太多。</p>
+
+<p>這篇演講稿最值得讀的地方，不是它提出了幾個新名詞，而是它做了一件在 AI 圈很少人願意做的事：<strong>把「我覺得」換成「邊個 constraint 擋住咗」。它試圖把 AI 工程從手藝（craft）推進到工程學（engineering）——而工程學的起點，是承認系統有上限。</strong></p>
+
+<h2 class="section-title">一、導火線：一邊是「已解決」，一邊是 GDP 只動 0.1%</h2>
+
+<p>swyx 開場先列舉四種他每天都會看到的句式：</p>
+
+<ul>
+  <li>「軟體工程已解決！」——或者同時有人說「軟體工程已死！」</li>
+  <li>「試試我的 skill，會改變你的人生。」</li>
+  <li>「這是我們的新個人 agent，很有品味。」</li>
+  <li>「隆重介紹新模型，數字又上升了。」</li>
+</ul>
+
+<p>他不否認這些話背後有真實進展。他指出幾個硬數字：部分模型實驗室的人均營收翻了 <strong>3 倍</strong>；agent 實驗室是史上成長最快的初創類型；Jeff Dean 的 Discovery Loop 這種小團隊，一天就能換掉一套 git 工作流。這些都是真的。</p>
+
+<p>但同一時間，高盛與聯準會估計，AI 在 2026 年對 GDP 的推升只有約 <strong>0.1%</strong>。這就構成了一個巨大的矛盾：如果 AI 真的讓每個知識工作者生產力暴增，為什麼宏觀數據幾乎看不出來？</p>
+
+<blockquote class="strong">
+<p>「如果你真的生產力高這麼多，為什麼它沒有顯示出來？」</p>
+<span class="attribution">— swyx, The Case for AI Systems Engineering</span>
+</blockquote>
+
+<p>他把這個矛盾命名為「AI 生產力劇場」：在社群上存在、在財報裡不存在的生產力。他用了一個很賤但很準的比喻——「Canadian Girlfriend」：一個只在網上存在、現實中無人見過的伴侶。很多 AI 生產力故事就是這樣：推文裡有，CFO 的損益表裡沒有。</p>
+
+<h2 class="section-title">二、先拒絕「熱薯仔」：把責任丟給下一個人的四種說法</h2>
+
+<p>面對「為什麼 AI 沒有變成生產力」，社群流行四種解釋：品味不夠、理解不夠、野心不夠、或者「LLM 與 RLHF 從根本上就是錯的」。swyx 把這稱為 <strong>hot potato blame game</strong>——每個人把瓶頸丟給下一個人，自己負責的那一段永遠不是瓶頸。</p>
+
+<p>他的評語很重：「真實、誠懇，但軼事化、不科學、不嚴肅。」如果一個領域只能指着當天的稻草人，那這個領域就是失敗的。這句話其實是對整個 AI Twitter 的方法論批評：我們有大量個案、大量 demo、大量「我朋友的公司」，但很少有可重複的系統分析。</p>
+
+<h2 class="section-title">三、四個 bounds：AI 工程到底卡在哪裡</h2>
+
+<p>他借用 Amdahl 定律作為方法論起點：一個系統的加速，受限於沒有被加速的那一部分。換句話說，<strong>你當下的瓶頸，才真正決定系統能長多大。</strong>傳統軟體在 CPU-bound 與 I/O-bound 之間擺盪；AI 工程則被他拆成四種：</p>
+
+<table>
+  <thead>
+    <tr><th>瓶頸</th><th>定義</th><th>典型解法</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Intelligence-bound</strong></td>
+      <td>模型不夠聰明。就算給你無上限預算，它也想不出來。</td>
+      <td>換更強模型；若客戶非開源不可，就是 open-model intelligence 問題。</td>
+    </tr>
+    <tr>
+      <td><strong>Efficiency-bound</strong></td>
+      <td>在現實預算內做這件事太貴。成本可以是時間，也可以是錢。</td>
+      <td>模型路由、開源模型後訓練、把任務拆小、換更便宜的模型層級。</td>
+    </tr>
+    <tr>
+      <td><strong>Context-bound</strong></td>
+      <td>無論預算多少，agent 都拿不到完成任務所需的資訊。</td>
+      <td>組織層面的 RAG、知識圖譜、context layer；個人層面的 memory、持續學習。</td>
+    </tr>
+    <tr>
+      <td><strong>Throughput-bound</strong></td>
+      <td>算力／基礎設施不足以在現實預算內跑完所有任務。</td>
+      <td>GPU、rate limit、sandbox、專用 ASIC（Cerebras、Groq、Etched、Taalas、Jalapeno）。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>這個分類的力量在於：它把「AI 唔得」這種模糊抱怨，逼成一個可以驗證的問題。你做不出來，到底是模型想不出、還是太貴、還是拿不到資料、還是排不到算力？四個答案對應四種完全不同的投資。</p>
+
+<div class="highlight-box">
+<p><strong>值得留意的是他原本想加的第五個 bound：reliability-bound。</strong>「AI 不夠可靠，所以我不用。」但他最後把它化約掉了：可靠性可以透過多丟幾個 agent 來買（成本上升），也可以透過 eval 與後訓練來變便宜。所以它不是獨立維度，而是效率的一種表現。</p>
+</div>
+
+<p>這個化約很聰明，但也是全文最值得質疑的地方。對醫療、金融、法律這些場景，可靠性不是「多丟 agent 就能買到」的東西，而是硬門檻。你可以用三個 agent 投票把錯誤率從 5% 降到 1%，但你不能把「1% 的誤診」當成一個價格問題。四 bounds 模型在這些場景會漏掉「不可接受的錯誤率」這個獨立維度。後文再展開。</p>
+
+<h2 class="section-title">四、真正卡住組織的，通常不是物理極限，是政策</h2>
+
+<p>swyx 搬出 Goldratt 的制約理論（Theory of Constraints）五步：辨識制約、決定如何利用制約、讓其他一切從屬於這個決定、提升制約、重複並防止惰性。然後他補上一句我認為是全文最實用的觀察：</p>
+
+<blockquote class="strong">
+<p>「現實生活中大多數制約不是物理『光速』型制約——它們是政策制約。」</p>
+<span class="attribution">— swyx, The Case for AI Systems Engineering</span>
+</blockquote>
+
+<p>什麼叫政策制約？組織圖、批次規則、審批儀式、角色交接、誰有權限合併 PR、誰要簽核才能上線。這些不是物理定律，是人訂的規則；但對一個工程師而言，它們跟光速一樣硬。這也解釋了為什麼好的 AI 工程建議，最後常常看起來像社會技術建議（sociotechnical advice）：你要改的不是模型，是那張簽核流程圖。</p>
+
+<p>他把它對照到 Uber 的 merge queue 問題，以及 Latent Space 自己寫過的 code review 文章。軟體工廠的瓶頸往往不在寫程式，而在合併與評審。AI 讓寫程式變便宜，只會把更多東西塞進那個沒變寬的瓶頸。</p>
+
+<h2 class="section-title">五、最被忽略的技術點：AI 把 WIP 灌進系統，交付週期會爆炸</h2>
+
+<p>這一段是全文最容易被轉載時漏掉、但對工程組織最有用的部分。</p>
+
+<p>依 Little's Law：<strong>L = λW</strong>，在製品（WIP）等於到達率乘以週期時間。AI 大幅提高的是「到達率」——每個人每天能生成的 PR、原型、分支變多了。但如果後段的評審、測試、合併容量不變，那麼 W 不會下降，反而會上升。也就是說：</p>
+
+<blockquote class="strong">
+<p>「AI 讓每個人都能寫更多程式」在沒有配套的評審、合併隊列與測試容量時，只會讓系統更慢。</p>
+<span class="attribution">— 本文整理自 swyx 的 Little's Law 論證</span>
+</blockquote>
+
+<p>然後是 Kingman 公式：當系統利用率 ρ 逼近 100%，排隊時間會非線性上升，而且被服務時間的變異數放大。LLM 正好是變異數製造機——同一個任務，有時 30 秒，有時 30 分鐘；任務越長，尾巴越長。所以「多 agent 並行」在沒有流量整形（traffic shaping）時，會反噬整個系統。</p>
+
+<div class="data-point">
+<span>核心數字</span>
+<p>AI Engineer 概念提出至今 <strong>3.5 年</strong>，社群約 <strong>100 萬名</strong> AI Engineer；高盛與聯準會估計 AI 在 2026 年推升 GDP 僅約 <strong>0.1%</strong>；部分模型實驗室人均營收成長 <strong>3 倍</strong>；荷蘭住宅電錶位置實驗讓用電量降低 <strong>30%</strong>；Meadows 槓桿點共 <strong>12</strong> 級。</p>
+</div>
+
+<p>這裡有一個很反直覺的推論：<strong>生成成本下降，不等於交付成本下降。</strong>當生成變便宜，瓶頸會自動轉移到評審、合併、測試、部署與組織決策。誰能設計回饋環與 WIP 上限，誰才能把 AI 的生成能力兌換成交付能力。這也是為什麼「AI 工程師」的下一階段，可能不是更會寫 prompt，而是更會做產能規劃。</p>
+
+<h2 class="section-title">六、Meadows 的十二個槓桿點：為什麼改電錶比改模型有用</h2>
+
+<p>他引用 Donella Meadows 的系統槓桿點，由低到高共十二級：參數、緩衝、延遲、負回饋強度、正回饋增益、資訊流、規則、自組織、目標、範式，以及超越範式。多數團隊的優化停留在第 10–12 級——調參數、加 buffer、減延遲；真正高 ROI 的是第 8–6 級（回饋與資訊流）與第 4–1 級（規則、目標、範式）。</p>
+
+<p>最著名的例子：荷蘭一批相同的住宅，只因電錶裝在一樓門廳，而不是黑暗的地下室，用電量就少了 30%。沒有改電價、沒有改規則、沒有貼標語，只是把回饋放在決策發生的地方。</p>
+
+<p>對 AI 的啟示非常直接：與其調 reasoning effort、換 harness、加 skill，不如把 agent 或人的效能、生產、建置、token 效率日誌，直接回饋給他們。當你看得見自己每次任務的成本與成功率，行為就會改變。這比任何「AI 素養培訓」都有效。</p>
+
+<h2 class="section-title">七、AI Systems Engineering 與 ML Systems Engineering 要分家</h2>
+
+<p>最後是他的學科主張。2023 年，他把 AI Engineer 設想成 ML Engineer 的互補角色：一個偏產品與應用，一個偏模型與訓練。現在他主張再切一刀：</p>
+
+<ul>
+  <li><strong>ML Systems Engineering</strong>：留在模型層級的技術工程——分散式訓練、kernel、推論優化、資料管線。</li>
+  <li><strong>AI Systems Engineering</strong>：把系統思考與製程工程，套用到「AI 工程系統本身的設計與管理」——WIP、瓶頸、回饋環、組織介面、成本會計。</li>
+</ul>
+
+<p>他希望這個區分能讓討論離開「just vibes」，進入更客觀、可比較的框架。這個主張有道理，但也有風險：它可能變成另一種職稱通脹。真正的考驗不是名字，而是有沒有人能用這套框架做出可重複的交付改善。</p>
+
+<h2 class="section-title">八、我的判斷：這篇文章最有價值與最脆弱的地方</h2>
+
+<p><strong>最有價值的地方，是把「AI 冇用」與「AI 好有用」之間的爭論，改寫成一個可操作的診斷問題。</strong>你今天覺得某件事不能用 AI 做，先問：是 intelligence、efficiency、context，還是 throughput？如果是 policy，那是哪一條政策？這個問法本身就能讓團隊少吵很多架。</p>
+
+<p><strong>最脆弱的地方，是 GDP 0.1% 這個錨。</strong>GDP 統計對免費服務、品質改善、無償生產的捕捉本來就弱。AI 可能真的創造了大量消費者剩餘，只是沒有進入 GDP。swyx 自己也承認「加拿大女友」式劇場存在，但他選擇用宏觀數據當警鐘，而不是結論。這個選擇是策略性的：用最硬的數字，逼最軟的社群面對現實。但如果 0.1% 最後被修正，整篇文章的緊迫感會鬆掉一半。</p>
+
+<p>第二個脆弱點，是 reliability 的化約。對某些場景，可靠性不是效率的子集，而是倫理與法律的門檻。把「不可接受的錯誤率」折進成本曲線，會讓模型看起來只要夠便宜就能用。這在 ToC 工具也许成立，在 ToB 核心流程不成立。</p>
+
+<p>第三，系統思考是否只是舊管理學換皮？批評者會說，ToC 與 Meadows 已被軟體業講了二十年，AI 工程沒有特殊到需要新學科。swyx 的反駁是：AI 把 WIP 與變異數同時放大，讓舊問題以新規模出現。這個反駁合理，但仍需要更多實證案例，而不只是類比。</p>
+
+<blockquote class="strong">
+<p>「我們把錯誤的事做得越對，我們就變得越錯。」</p>
+<span class="attribution">— Russell Ackoff，轉引自 swyx</span>
+</blockquote>
+
+<p>這句話是全文的底色。AI 讓「把錯的事做對」變得前所未有的便宜：你可以用一小時生成一百個沒人需要的功能、一千封沒人想讀的郵件、一萬條沒人會合的 PR。生產力工具越強，方向錯誤的代價越大。</p>
+
+<h2 class="section-title">九、給讀者的行動清單</h2>
+
+<ol>
+  <li><strong>下次講「AI 做唔到」之前，先分類。</strong>是模型不夠聰明（intelligence）、太貴（efficiency）、拿不到資料（context），還是排不到算力（throughput）？四者對應的解法完全不同。</li>
+  <li><strong>如果四個都不是，好可能是 policy。</strong>去問：邊條規則、邊個簽核、邊個角色交接在擋？這通常不是工程問題，是組織問題。</li>
+  <li><strong>量你做 AI 之後的 WIP，不只看產出。</strong>PR 數量、分支數量、待評審隊列長度，比「生成咗幾多行程式」更能預測交付速度。</li>
+  <li><strong>把成本與成功率回饋給使用者。</strong>倣效荷蘭電錶：把回饋放在決策發生的地方，而不是月底的報表。</li>
+  <li><strong>與其換模型，先問瓶頸有沒有移動。</strong>如果瓶頸已經從生成移到評審，換更強的模型只會讓評審隊列更長。</li>
+</ol>
+
+<hr>
+
+<footer>
+<p>深度復述 #320 · 來源：<a href="https://latent.space/">Latent Space — The Case for AI Systems Engineering</a>（swyx，AI Engineer Sydney @ NeurIPS 2026 主題演講整理，2026-12-06 21:52 UTC，約 15,000 字元）。本文所有直接引文均取自該文；數字與轉述以原文標注為準。</p>
+<p>生成時間：2026-12-07 06:00 UTC · 由 Vee Mok 整理 · 本文為分析與復述，不代表原作者立場。</p>
+</footer>
+
+</div>
+</body>
+</html>

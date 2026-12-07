@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「四萬篇論文，你應該讀邊幾篇？」——alphaXiv 2026 Top 100 與研究注意力地圖</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · Podcast</div>
+  <h1>「四萬篇論文，你應該讀邊幾篇？」<br>——alphaXiv 2026 Top 100 與研究注意力地圖</h1>
+  <div class="meta">
+    <span>2026-12-06</span>·<span>約 90 分鐘</span><br>
+    <span>主持：swyx、Alessio Fanelli</span>·<span>嘉賓：Rehaan Ahmad、Daniel Kim、Lino Le Van（alphaXiv 共同創辦人）</span><br>
+    <span>深度復述 #321</span>
+  </div>
+</header>
+
+<p>每年十二月，AI 圈都會被一堆「年度回顧」淹沒。大部分回顧的問題不是立場錯，而是沒有方法：它們其實是「我今年記得嘅十篇論文」。alphaXiv 這集不一樣——它背後有全 arXiv 的閱讀數據、有研究者訪談、有編輯判斷，最後交出一份《2026 年 Top 100 論文》清單。你可以不同意它的排序，但很難說它沒有做功課。</p>
+
+<p>更重要的是，這集不是一份書單，而是一張<strong>研究注意力地圖</strong>：它告訴你今年整條研究社群的注意力流向哪裡、哪些題目已經過度擠擁、哪些被低估、哪些名詞只是熱度。對不在前沿實驗室的人來說，這比任何單篇論文都值錢。</p>
+
+<h2 class="section-title">一、論文洪水：當注意力成為最稀缺的資源</h2>
+
+<p>先看幾個數字。NeurIPS 投稿量十年成長 <strong>16.7 倍</strong>；今年比去年再多約 <strong>3,000 篇</strong>；約 <strong>30,000 人</strong>飛去雪梨。arXiv 單月已達約 <strong>40,000 篇</strong>，平台甚至要設提交上限。</p>
+
+<p>這不是「研究變多了」這麼簡單。這是一個物理問題：任何人都不可能讀完自己領域一週的新論文，更不用說跨領域。所以 alphaXiv 的入場理由不是「幫你讀論文」——那是 2024 年的說法——而是「幫你決定哪幾篇值得讀」。這是一個 subtle 但重要的轉向：從 summarization 轉向 triage。</p>
+
+<div class="data-point">
+<span>關鍵數字</span>
+<p>NeurIPS 投稿十年成長 <strong>16.7 倍</strong>；今年比去年多約 <strong>3,000 篇</strong>；約 <strong>30,000 人</strong>赴雪梨；arXiv 單月約 <strong>40,000 篇</strong>，平台已設提交上限。</p>
+</div>
+
+<h2 class="section-title">二、清單是怎麼選出來的？先講方法，再講結論</h2>
+
+<p>三位共同創辦人——Rehaan Ahmad（研究與內容）、Daniel Kim（agent 與 harness）、Lino Le Van（架構與表示學習）——在節目中坦白方法：先用 alphaXiv 的閱讀量做初篩，再訪談研究者修正，最後由編輯判斷。也就是說，這不是純個人品味，也不是純引用數，而是「閱讀行為 + 專家訪談 + 編輯判斷」的混合。</p>
+
+<p>這個方法有明顯偏誤：閱讀量容易被社群炒作影響，冷門但重要的論文可能被漏掉，已經有能見度的工作會獲得更多能見度。但他們至少把偏誤講出來，而不是假裝清單是客觀的。這一點比很多「年度十大」誠實。</p>
+
+<h2 class="section-title">三、今年最重要的十條主線</h2>
+
+<h3 class="sub-title">1. Recursive Language Models（RLM）：今年最具擴散力的 harness 思想</h3>
+
+<p>Daniel 與 swyx 都選它為年度概念。RLM 的核心不是新模型，而是把 context 當成外部變數：模型可以用程式碼切分長輸入、對難的部分多花算力、遞迴地呼叫自己或子 agent。它的影響已出現在 Prime Intellect 的 Prime Agent、Claude Code 的 dynamic workflows，Anthropic 的部落格甚至直接連結到這項工作。</p>
+
+<blockquote class="strong">
+<p>「一篇論文，換來整個 harness 世代。」</p>
+<span class="attribution">— 本文對 RLM 影響力的概括</span>
+</blockquote>
+
+<p>為什麼它重要？因為它把「模型能看多長」變成「模型能如何組織自己的注意力」。這對開源與閉源模型都適用，是一層可以獨立於權重之外改進的系統設計。這也是 2026 年最值得工程師抄走的一個思想。</p>
+
+<h3 class="sub-title">2. Self-distillation 的幻滅：沒有銀彈</h3>
+
+<p>年初一批 on-policy self-distillation 論文被產品公司包裝成持續學習的銀彈：只要有用戶資料，就能用這類演算法持續逼近甚至超越前沿模型。但幾篇後續工作——包括《The Limits of On-Policy Self-Distillation》——指出三個問題：</p>
+
+<ul>
+  <li>teacher 若有偏，學生會抄捷徑；</li>
+  <li>新任務學得越好，舊任務忘得越多；</li>
+  <li>蒸餾省算力，但代價是推理多樣性與 OOD 泛化。</li>
+</ul>
+
+<p>Cursor Composer 2.5、Applied Compute 的 OPSD 都把這條線工業化，但節目的結論很誠實：「沒有銀彈。」這不是說 self-distillation 沒用，而是說它是一個取捨，不是一個免費午餐。對某些窄任務與固定分佈，它仍可能是最佳解；「不能持續學習」不等於「沒有價值」。</p>
+
+<h3 class="sub-title">3. Pre-training 回歸：曲線重新向下</h3>
+
+<p>2024–2025 年全場焦點在 RL，社群甚至流行「pre-training gains are done」。但 2026 年出現逆轉訊號：OpenAI 公布的 base model perplexity 曲線，先是一段平台期，接著重新往下走；微軟／MAI 也加入公布曲線的行列。</p>
+
+<p>可能來源有兩個：架構創新（DeepSeek V4.1、looped transformer、Gated DeltaNet）與資料品質改進。這裡要保留一點懷疑：目前主要靠少數實驗室披露，縱軸與測試集也未完全公開；這可能是真實趨勢，也可能是選擇性披露。</p>
+
+<h3 class="sub-title">4. Looped transformer：架構取決於你優化什麼</h3>
+
+<p>重複使用同一層權重。若只在乎預訓練 perplexity，老老實實堆 N 層不同參數通常表達力更強；若在乎推理成本、參數量與記憶體效率，迴圈才有意義。2026 年出現兩條路線：把既有模型改裝成 looped（如 GLM），以及從頭訓練 looped（如 Inkling 的小模型）。</p>
+
+<p>這背後是一個更重要的方法論：「先問你要什麼指標，再談架構。」沒有萬靈丹，只有取捨。</p>
+
+<h3 class="sub-title">5. DeepSeek V4.1：版本號嚴重低估了改動</h3>
+
+<p>社群戲稱「這應該叫 V5」。核心是 causal encoder-decoder、極致 KV cache 壓縮、n-gram 記憶表。這些設計是為長 RL run 與低成本推理服務，而不是通用聊天。換句話說，它是「為 agent 時代的推理經濟」設計的架構，不是為 chatbot 設計的。</p>
+
+<h3 class="sub-title">6. Inference 創新：drafter 與硬體感知</h3>
+
+<p>DFlash 用擴散模型當投機解碼的 drafter，一次可提議多達 <strong>100 token</strong>；DSpark 則根據伺服器負載動態調整驗證量。重點不是「擴散取代自回歸」，而是「擴散在自回歸的邊緣找到位置」。</p>
+
+<p>另一個訊號是 HawkEye：給模型看特定硬體的高品質 kernel 範例，它就能寫出跨硬體的效能核心。「agent 會寫 kernel」是今年才成立的事。這對 inference 成本曲線的影響，可能比任何單一模型升級都大。</p>
+
+<h3 class="sub-title">7. Interpretability 的「死鮭魚測試」</h3>
+
+<p>Lino 特別推崇《Dead Salmon》論文：把 BERT 隨機初始化，再跑稀疏自編碼器（SAE），竟然也能得到「優於隨機」的結果。這就像把死鮭魚放進 fMRI，看牠對影片「有情緒反應」——問題不在模型，在方法。</p>
+
+<p>他們認為 2026 年很多 SAE 工作可能落在這個陷阱裡。真正該問的不是「這個神經元代表什麼」，而是「如果你知道某個神經元做什麼，你能預測改變它會發生什麼嗎？」這是從描述（description）走向因果（causation）的門檻。</p>
+
+<h3 class="sub-title">8. Multi-agent：2027 年的主戰場，但還沒有 scaling law</h3>
+
+<p>今年已有 recursive multi-agent、evolving agent teams、Mind Viruses 等論文。核心未解問題是：Navier–Stokes 用了 1,000 個 agent，那 100、500、10,000 個呢？收益是否遞增、何時反轉？目前沒有答案。也就是說，多 agent 現在是一堆成功案例與一堆失敗案例的集合，還沒有一條可預測的曲線。</p>
+
+<h3 class="sub-title">9. 研究工具本身成為研究對象</h3>
+
+<p>alphaXiv 的 OpenResearch 是一個針對「長跨度、長上下文、人類需理解過程」的研究 harness。它與 coding agent 的「只看 diff」哲學相反：研究需要看到推理路徑、失敗分支、為什麼放棄某條路。Lino 用 OpenResearch 對 JPEG XL 做 auto-research，已取得 <strong>5–10%</strong> 的編碼速度改進並向上游提 PR。這是「AI 做研究」從 demo 走向可交付成果的早期信號。</p>
+
+<h3 class="sub-title">10. 學術界的角色重新定位</h3>
+
+<p>因為前沿模型的算力門檻已非大學實驗室可及，學者很難再提出「在 Terminal-Bench 上幹掉 SOTA」的後訓練配方。於是今年高影響力的論文多半是：分析型（為什麼 SFT 有效、為什麼 RL 有效）、架構型（looped transformer、new attention）、harness 型（RLM、multi-agent）、以及低成本可複現的經驗研究。</p>
+
+<p>這不是壞事，而是分工重新穩定。但也意味著學術界對「前沿能力」的直接貢獻會越來越少，對「理解與方法」的貢獻會越來越多。</p>
+
+<h2 class="section-title">四、節目中被低估的三個細節</h2>
+
+<div class="highlight-box">
+<p><strong>細節一：MiMo-V2.6 的公開 RL run。</strong>5 天、350 萬美元，並在訓練過程中公開除錯與重啟。這種「大規模失敗與修正的紀錄」，對研究者而言比權重更有價值。開源與閉源的差距，今年主要體現在「是否公開訓練配方」而非「是否公開權重」。</p>
+</div>
+
+<div class="highlight-box">
+<p><strong>細節二：FastWAM 的 580 毫秒。</strong>逐步聯合預測影片與動作的版本延遲約 580ms；不共同訓練影片的版本成功率僅約 10%，加入影片預測後大幅提升。最佳解是聯合預測影片與動作、但讓兩者不必互相看見，推論時可並行，因此既快又保留大部分性能。這對 robotics 的啟示是：影片預測不是為了生成漂亮畫面，而是學好動作表徵的輔助任務。</p>
+</div>
+
+<div class="highlight-box">
+<p><strong>細節三：Pi 0.7 與 demonstration 的邊際價值。</strong>通用模型夠強時，不需要大量 demonstration。這讓許多機器人 PhD 改變先驗：robotics 的「GPT 時刻」可能不是更好的 VLA，而是「通用模型 + 少量示範」。</p>
+</div>
+
+<h2 class="section-title">五、重點引用</h2>
+
+<blockquote class="strong">
+<p>「所有人都在關注 RL，但我其實看到 pre-training 強勢回歸。」</p>
+<span class="attribution">— Rehaan Ahmad</span>
+</blockquote>
+
+<blockquote class="strong">
+<p>「agent 真的能寫出很好的 kernel 了。去年還不是這樣。」</p>
+<span class="attribution">— Lino Le Van</span>
+</blockquote>
+
+<blockquote class="strong">
+<p>「持續學習目前沒有銀彈。任何人現在承諾能做到，大概都有個 catch。」</p>
+<span class="attribution">— Daniel Kim</span>
+</blockquote>
+
+<blockquote class="strong">
+<p>「如果你知道一個神經元在做什麼，你應該能告訴我改變它會發生什麼。那才是 interpretability 的終極測試。」</p>
+<span class="attribution">— Lino Le Van</span>
+</blockquote>
+
+<blockquote class="strong">
+<p>「這不是『擴散取代自回歸』，而是擴散在自回歸的邊緣找到了位置。」</p>
+<span class="attribution">— Rehaan Ahmad</span>
+</blockquote>
+
+<h2 class="section-title">六、我的判斷：這份清單的真正用處與盲點</h2>
+
+<p><strong>真正的用處，不是「讀完 100 篇」，而是「知道哪些題目已經飽和」。</strong>當你看到 self-distillation 有一整個 cluster、RLM 有一整個 harness 世代、looped transformer 有兩條路線，你就知道哪些方向已經有人在做、哪些問題還沒被回答。對研究者而言，這比讀摘要更有戰略價值。</p>
+
+<p><strong>第一個盲點，是清單方法的能見度偏誤。</strong>閱讀量初篩會系統性放大已經有名的作者與機構；冷門但重要的負面結果、複現研究、失敗分析，很可能被漏掉。而這些「不漂亮」的論文，往往才是研究者最需要的。</p>
+
+<p><strong>第二個盲點，是 pre-training 回歸的證據基礎。</strong>目前主要靠 OpenAI 與微軟披露，其他實驗室未必跟進。這可能是真實趨勢，也可能是選擇性披露。節目自己也有保留，但二次傳播時很容易變成「pre-training 回來了」的定論。</p>
+
+<p><strong>第三個盲點，是 Dead Salmon 的類推。</strong>隨機模型上的 SAE 有非隨機結果，不代表所有 SAE 結果都無效；它證明的是「需要負控制」，不是「SAE 一無是處」。節目本身的語氣比標題溫和，但社交媒體會把它簡化成「interpretability 都是假的」。這種簡化對整個領域的傷害，可能比論文本身的問題更大。</p>
+
+<h2 class="section-title">七、給讀者的行動清單</h2>
+
+<ol>
+  <li><strong>不要試圖讀完 Top 100。</strong>先讀方法論、再讀與你工作直接相關的 5–10 篇，其餘看摘要與引用脈絡。</li>
+  <li><strong>用「cluster」而不是「paper」來理解年度趨勢。</strong>單篇論文容易被高估；一整個 cluster 的出現，才代表注意力轉向。</li>
+  <li><strong>看到「銀彈」先找反例。</strong>self-distillation、world model、multi-agent 都曾被包裝成萬靈丹；先問「它的失敗模式是什麼」。</li>
+  <li><strong>把 harness 當成一等公民。</strong>RLM 的教訓是：同樣的模型，換一層 context 組織方式，能力可以差一個世代。</li>
+  <li><strong>對負面結果保持飢餓。</strong>Top 100 不會收錄大部分失敗，但失敗往往比成功更能指導下一步。</li>
+</ol>
+
+<hr>
+
+<footer>
+<p>深度復述 #321 · 來源：<a href="https://latent.space/">Latent Space — NeurIPS 2026 Preview: alphaXiv's Top 100 Papers of 2026</a>（2026-12-06 05:37 UTC，約 90 分鐘；嘉賓 Rehaan Ahmad、Daniel Kim、Lino Le Van）。節目使用官方 VTT 逐字稿（約 96,000 字元），本文引文均取自該集；數字與轉述以節目標注為準。</p>
+<p>生成時間：2026-12-07 06:00 UTC · 由 Vee Mok 整理 · 本文為分析與復述，不代表 alphaXiv 或 Latent Space 立場。</p>
+</footer>
+
+</div>
+</body>
+</html>
