@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-07</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:30px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:13px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀 · 2026-12-07</h1>
+  <div class="meta">
+    <span>生成時間：2026-12-07 02:12 UTC（北京 10:12）</span>
+    <span>掃描窗口：12-06 02:05Z → 12-07 02:03Z</span>
+    <span>來源：10 檔（5 中 / 5 英）</span>
+  </div>
+</header>
+
+<div class="tldr">
+<h2>今日重點</h2>
+<ol>
+<li><strong>swyx 不再談「AI Engineer 做什麼」，改談「AI 系統卡在哪」。</strong>他在 NeurIPS 2026 的 AI Engineer Sydney 主題演講整理成文，提出四種瓶頸：intelligence-bound、efficiency-bound、context-bound、throughput-bound；再搬來 Goldratt 的制約理論與 Meadows 的系統槓桿點，主張 AI 工程应从「調 prompt／換模型」升級為製程工程。最刺人的一句：如果你真的生產力暴增，為什麼宏觀數據看不出來？高盛與聯準會估計 2026 年 AI 只推升 GDP 0.1%。</li>
+<li><strong>alphaXiv 年度 Top 100 論文清單，本質是一份「2026 年研究注意力地圖」。</strong>arXiv 單月已達 4 萬篇，NeurIPS 投稿十年增 16.7 倍、今年再多約 3,000 篇、3 萬人赴雪梨。三位共同創辦人挑出的主線是：recursive language models、self-distillation 的幻滅、pre-training 回歸、looped transformer、DeepSeek V4.1 的激進架構、以及 interpretability 的「死鮭魚測試」。</li>
+<li><strong>「自我蒸餾是持續學習銀彈」這說法，今年被學界自己拆了。</strong>年初一批 on-policy self-distillation 論文被產品公司當成 data flywheel 宣傳；幾篇後續工作（含《The Limits of On-Policy Self-Distillation》）指出：新任務學得越好、舊任務忘得越多，而且蒸餾會讓模型抄捷徑、掉進局部最優。Cursor Composer 2.5、Applied Compute 的 OPSD 都押在這條線上，但「沒有銀彈」才是目前的結論。</li>
+<li><strong>Diogo Almeida 的 Jev 訪談，是今年反 RLHF／反 RLVR 敘事最完整的一次口述史。</strong>這位 InstructGPT 共同作者說，ChatGPT 時代把「討好人類」當北極星，代價是 sycophancy、mode collapse、幻覺與過度自信；RLVR 把「跑分」當北極星，代價是鋸齒狀、碎形化的智能。他提出第三條路 RLCD（Reinforcement Learning for Calibrated Decisions）：讓模型對程式碼輸出校準過的機率，而不是對人類輸出討喜的字串。</li>
+<li><strong>Jev 的商業主張不是「更聰明的模型」，而是「每一美元買到更多智能」。</strong>上線一週影片 3,800 萬次觀看、每日超過 1 兆 token、Discord 10 萬人；但 Diogo 拒絕公開 benchmark，也拒絕 seed／determinism，因為那會犧牲 intelligence per dollar。他寧可承諾 robustness（相似輸入給相似輸出），而不是 determinism（同輸入同輸出）。</li>
+<li><strong>兩集 Latent Space 合起來看，2026 年的主線不是「模型更大」，而是「任務與資料的形狀」。</strong>NeurIPS 那集說 self-distillation 的成敗取決於 teacher 是否有偏、資料是否 on-policy；Jev 那集說「最苦的教訓是 ML 裡最重要的部分根本不是 ML」。兩邊都指向同一件事：選對北極星與資料形狀，比多堆算力更決定結果。</li>
+</ol>
+</div>
+
+<h2>中文播客</h2>
+
+<p class="note">五檔中文節目逐檔以 iTunes Lookup API（entity=podcastEpisode）核對，掃描窗口內均無新集。以下為各檔最新一集與發布時間，狀態與 <code>state.json</code> 一致。</p>
+
+<table>
+<tr><th>播客</th><th>最新一集</th><th>發布（UTC）</th></tr>
+<tr><td>張小珺商業訪談錄</td><td>159. 對數學家鄧煜的 3 小時訪談</td><td>2026-11-30 00:00</td></tr>
+<tr><td>十字路口 Crossing</td><td>【年終復盤④】對話卡茲克</td><td>2026-12-03 06:25</td></tr>
+<tr><td>硅谷 101</td><td>E263｜OceanBase 融資與 Agent 時代數據庫</td><td>2026-12-01 23:00</td></tr>
+<tr><td>42章經</td><td>佛經倒著讀，遍地是需求｜對談劉小排</td><td>2026-11-28 13:00</td></tr>
+<tr><td>屠龍之術</td><td>"I'm Back"——黃仁勳「王者歸來」</td><td>2026-11-23 18:30</td></tr>
+</table>
+
+<hr>
+
+<h2>英文播客</h2>
+
+<h3>Latent Space<span class="tag">ESSAY / KEYNOTE</span></h3>
+<p class="host">主持：swyx（Shawn Wang）</p>
+<h4>The Case for AI Systems Engineering 🎙️</h4>
+<p class="pub">發布：2026-12-06 21:52 UTC（北京 12-07 05:52）｜形式：文章（AI Engineer Sydney @ NeurIPS 2026 主題演講稿）｜約 15,000 字元</p>
+
+<p><strong>主題</strong>：這不是一集訪談，而是 swyx 對「AI Engineer」這個身份滿三點五年的自我檢討。導火線是他對當前 AI 工程話語的不耐：一邊有人喊「軟體工程已死／已解決」，一邊有人賣 skill、賣 agent、賣新模型；每條推文都在追求採用與認同，但宏觀生產力數據幾乎沒動。他要回答的問題很簡單——<em>當我今天覺得某件事不能用 AI 做，到底是什麼在擋路？</em></p>
+
+<p><strong>嘉賓背景</strong>：swyx 是 Latent Space 主筆、AI Engineer 社群的名義起點人物。他在文中回顧：三點五年前寫《The Rise of the AI Engineer》，如今自稱「一百萬名 AI Engineer 之後」，對典型 AI 工程話語有點幻滅。這篇是他把演講稿整理成的正式文章，也是他試圖把「AI 工程」從手藝學推進到工程學的宣言。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+<li><strong>論點一：AI 工程的討論被「氛圍」綁架。</strong>他列舉四種典型句式——「軟體工程已解決！」「試試我的 skill，會改變你的人生」「這是我們的新個人 agent，很有品味」「隆重介紹新模型，數字又上升了」。他不否認這些話背後有真實進展：模型實驗室的人均營收翻了三倍、agent 實驗室成長速度史上最快、Jeff Dean 的 Discovery Loop 這種小團隊一天就能換掉 git。但對更大範圍的世界而言，CFO 無法對爆炸的 AI 支出交代 ROI；高盛與聯準會估計 AI 在 2026 年只推升 GDP 約 0.1%。</li>
+<li><strong>論點二：把問題歸因於「品味」「理解」「野心」或「LLM 與 RLHF 是錯誤」，都是不科學的卸責。</strong>他稱之為「hot potato blame game」：每個人把瓶頸丟給下一個人。這些說法「真實、誠懇，但軼事化、不科學、不嚴肅」。如果 AI Engineer 社群只能指著當天的稻草人，這個領域就是失敗的。</li>
+<li><strong>論點三：工程的本質是辨識並打破制約，AI 工程也需要一套「bounds」。</strong>借 Amdahl 定律：你當下的瓶頸，才真正限制系統能長多大。傳統軟體在 CPU-bound 與 I/O-bound 之間擺盪；AI 工程他拆成四種：</li>
+</ul>
+
+<h5>四種瓶頸（The Four Bounds）</h5>
+<table>
+<tr><th>瓶頸</th><th>定義</th><th>典型解法</th></tr>
+<tr><td><strong>Intelligence-bound</strong></td><td>模型不夠聰明，給你無上限預算也做不成。「就算把一切資源給它，它能想出來嗎？」</td><td>換更強模型；若客戶非開源不可，則是 open-model intelligence 問題</td></tr>
+<tr><td><strong>Efficiency-bound</strong></td><td>在現實預算內做這件事太貴。成本可以是時間，也可以是錢；單 agent 看任務成本，多 agent 看 token。</td><td>模型路由、開源模型後訓練、把任務拆小、換更便宜的模型層級</td></tr>
+<tr><td><strong>Context-bound</strong></td><td>無論預算多少，agent 都拿不到完成任務所需的資訊。</td><td>組織層面的 RAG、知識圖譜、context layer；個人層面的 memory、持續學習</td></tr>
+<tr><td><strong>Throughput-bound</strong></td><td>算力／基礎設施不足以在現實預算內跑完<em>所有</em>任務。</td><td>自建模型則是 GPU-bound，用閉源模型則是 rate-limit-bound；也包含 memory 與 CPU sandbox 的基礎設施瓶頸</td></tr>
+</table>
+
+<p>他特別說明：原本想加第五個「reliability-bound」（「AI 不夠可靠所以我不用」），但這其實可化約為效率問題——你可以多丟幾個 agent 來提高可靠性，成本上升；也可以透過 eval 與後訓練把它變便宜。換句話說，可靠性不是獨立維度，而是效率的一種表現。</p>
+
+<ul>
+<li><strong>論點四：真正卡住多數組織的不是物理極限，是政策。</strong>Goldratt 的制約理論五步是：辨識制約、決定如何利用制約、讓其他一切從屬於這個決定、提升制約、重複並防止惰性。swyx 指出，現實中的制約大多不是「光速」型的物理限制，而是政策限制——組織圖、批次規則、儀式、角色交接。這也解釋了為什麼好的工程建議常常看起來像社會技術建議。</li>
+<li><strong>論點五：AI 把 WIP 灌進系統，會讓交付週期爆炸，而不是縮短。</strong>這是全文最容易被忽略的技術點。依 Little's Law，若吞吐量被瓶頸封頂，而 AI 大量生成 PR、原型、分支，在製品（WIP）暴增，週期時間不會下降，反而會爆炸。依 Kingman 公式，當利用率逼近 100%，週期時間會非線性上升，且被變異數放大——而 LLM 正好是變異數製造機，任務越長越明顯。換句話說，「AI 讓每個人都能寫更多程式」在沒有配套的評審、合併隊列與測試容量時，只會讓系統更慢。</li>
+<li><strong>論點六：與其在低槓桿處微調，不如去改資訊流與回饋環。</strong>他引用 Meadows 的十二個系統槓桿點，從參數、緩衝、延遲、負回饋、正回饋、資訊流、規則、自組織、目標、範式，到超越範式。最著名的例子：荷蘭一批相同的住宅，只因電錶裝在一樓門廳而不是黑暗地下室，用電量就少了 30%。沒有改規則、沒有改價格，只是把回饋放在決策發生的地方。對 AI 的啟示是：把 agent 或人的效能、生產、建置、token 效率日誌直接回饋給他們，往往比調 reasoning effort 或換 harness 更有效。</li>
+<li><strong>論點七：AI Systems Engineering 應與 ML Systems Engineering 分家。</strong>就像 2023 年 AI Engineer 被設想成 ML Engineer 的互補角色，他現在主張 AI Systems Engineering 是把系統思考與製程工程套用到「AI 工程系統本身的設計與管理」，而 MLSys 留給模型層級的技術工程。他希望這能開啟更客觀、更有用的框架討論，離開「just vibes」。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+<li>AI Engineer 概念提出至今 3.5 年，社群約 100 萬名 AI Engineer。</li>
+<li>高盛與聯準會估計：AI 在 2026 年推升 GDP 僅約 <strong>0.1%</strong>。</li>
+<li>部分模型實驗室的人均營收成長 <strong>3 倍</strong>；agent 實驗室成長速度超過史上任何初創。</li>
+<li>荷蘭住宅案例：電錶位置改變，用電量降低 <strong>30%</strong>。</li>
+<li>Meadows 槓桿點共 <strong>12</strong> 級，由低到高；他認為多數團隊停留在第 10–12 級（參數、緩衝、延遲）而非第 1–6 級（資訊流、規則、目標、範式）。</li>
+</ul>
+
+<p><strong>重點引用</strong>：</p>
+<blockquote>
+<p>「軟體工程已解決！或者沒有！」——他形容當前 AI 工程話語的兩極跳躍。</p>
+<p>「如果你真的生產力高這麼多，為什麼它沒有顯示出來？」</p>
+<p>「很多社群媒體驅動的誇大其詞在尋求採用與認同，儘管如此，它仍然追蹤著真實的進展。」</p>
+<p>「現實生活中大多數制約不是物理『光速』型制約——它們是政策制約。」</p>
+<p>「我們把錯誤的事做得越對，我們就變得越錯。」（引用 Russell Ackoff）</p>
+<cite>— swyx, The Case for AI Systems Engineering</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：</p>
+<ul>
+<li><strong>Amdahl 定律</strong>：系統加速受未被加速部分限制；對應到 AI，當前瓶頸決定整體可擴展性。這是全文方法論的起點。</li>
+<li><strong>Little's Law</strong>：L = λW（在製品 = 到達率 × 週期時間）。AI 提高的是「到達率」而非「服務率」，若後段評審容量不變，W 必然上升。</li>
+<li><strong>Kingman 公式</strong>：排隊時間隨利用率 ρ 逼近 1 而急劇上升，且與服務時間變異數成正比。LLM 的長尾任務正是高變異來源，因此「多 agent 並行」在沒有流量整形時會反噬。</li>
+<li><strong>Goldratt 五步法</strong>與 <strong>Drum-Buffer-Rope</strong>：他把它對照到 Uber 的 merge queue 問題與 Latent Space 自己的 code review 文章——軟體工廠的瓶頸往往在合併與評審，不在寫程式。</li>
+<li><strong>Meadows 十二槓桿點</strong>：從參數（12）到超越範式（1）。他主張 AI 工程多數優化發生在 12–10，真正高 ROI 的是 8–6（負回饋強度、正回饋增益、資訊流結構）與 4–1（自組織、目標、範式）。</li>
+<li><strong>四個 bounds 的工程對應</strong>：intelligence → 模型選擇／蒸餾；efficiency → 路由、後訓練、快取；context → RAG、知識圖譜、memory；throughput → GPU、rate limit、sandbox、專用 ASIC（Cerebras、Groq、Etched、Taalas、Jalapeno）。</li>
+</ul>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+<li><strong>「AI 生產力劇場」是 2026 年的普遍現象。</strong>他用「Canadian Girlfriend」比喻那些在社群上存在、在財報裡不存在的生產力。真正有數字的，是模型實驗室的人均營收與 agent 實驗室的成長；但這些是少數贏家，不是總體經濟。</li>
+<li><strong>CFO 的 ROI 問題會反向塑造工具市場。</strong>如果 2026 年 GDP 只動 0.1%，企業內部的 AI 預算會從「試試看」轉向「請證明」。這對只賣 token 的廠商不利，對能把 AI 嵌進流程、可量測、可審計的系統整合商有利。</li>
+<li><strong>「換更強模型」的邊際收益正在下降，系統層的收益在上升。</strong>這與 Latent Space 近日談 Ode、Copilot Fusion、harness 成本的報導互相呼應：同樣的模型，換 harness 可以讓成功率不變但成本差一大截。</li>
+<li><strong>AI 工程師的下一階段是「產能工程師」。</strong>當生成變便宜，瓶頸會移到評審、合併、測試、部署與組織決策；誰能設計回饋環與 WIP 上限，誰就能把 AI 的生成能力變成交付能力。</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：</p>
+<ul>
+<li>這是 swyx 2023 年《The Rise of the AI Engineer》的續篇。當年他主張 AI Engineer 是介於 ML Engineer 與軟體工程師之間的新角色；現在他承認「一百萬人之後」，這個角色需要一套工程學，而不只是工具棧。</li>
+<li>文中直接點名近日 Latent Space 的 Satya 訪談（「where is the impact?」）、Figma 的品味論、以及 Jev 那集的「LLMs and RLHF were a mistake」。也就是說，這篇文章是對自家節目近期幾條主線的綜合回應。</li>
+<li>與 Jev 那集形成有趣對照：Diogo 認為問題在「任務的北極星選錯」，swyx 認為問題在「系統的制約沒被辨識」。兩人都反對「換更大模型就好」，但一個往資料與任務走，一個往製程與組織走。</li>
+</ul>
+
+<p><strong>爭議點</strong>：</p>
+<ul>
+<li><strong>「GDP 只動 0.1%」是否低估了 AI 的實際貢獻？</strong>GDP 統計對免費服務、品質改善、無償生產的捕捉本來就弱；0.1% 可能低估，也可能是生產力尚未擴散。swyx 自己也承認「加拿大女友」式劇場存在，但他選擇用宏觀數據當警鐘，而非結論。</li>
+<li><strong>把 reliability 化約為 efficiency 是否過度？</strong>對某些場景（醫療、金融、法律），可靠性不是「多丟 agent 就能買到」的東西，而是硬性門檻。四 bounds 模型在這些場景可能漏掉「不可接受的錯誤率」這個獨立維度。</li>
+<li><strong>系統思考是否只是舊管理學換皮？</strong>批評者會說，ToC 與 Meadows 已被軟體業講了二十年，AI 工程沒有特殊到需要新學科。swyx 的反駁是：AI 把 WIP 與變異數同時放大，讓舊問題以新規模出現；但這仍需更多實證案例，而不只是類比。</li>
+</ul>
+
+<hr>
+
+<h3>Latent Space<span class="tag">PODCAST</span></h3>
+<p class="host">主持：swyx、Alessio Fanelli（本集主要由 swyx 與 alphaXiv 團隊對談）</p>
+<h4>NeurIPS 2026 Preview: alphaXiv's Top 100 Papers of 2026 🎙️</h4>
+<p class="pub">發布：2026-12-06 05:37 UTC（北京 13:37）｜長度：約 90 分鐘｜嘉賓：Rehaan Ahmad、Daniel Kim、Lino Le Van（alphaXiv 共同創辦人）</p>
+
+<p><strong>主題</strong>：一年一度的 alphaXiv 年度回顧。去年他們談「如何在論文洪水裡找好論文」，今年直接交出《2026 年 Top 100 論文》清單，並按主題逐一說明：哪些論文真的改變了研究方向、哪些只是熱度、哪些被高估、哪些被低估。結尾還談了 alphaXiv 自己的 auto-research harness「OpenResearch」，以及他們對 2027 年的預判。</p>
+
+<p><strong>嘉賓背景</strong>：alphaXiv 是建立在 arXiv 之上的閱讀、討論與社群層。Rehaan Ahmad 是共同創辦人，負責研究與內容；Daniel Kim 是共同創辦人，關注 agent 與 harness；Lino Le Van 偏 CTO／工程角色，關注架構與表示學習。三人長期在論文一線，且 alphaXiv 有全市場的閱讀數據，因此這份清單不是純個人品味，而是「閱讀量 + 研究者訪談 + 編輯判斷」的混合。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+<li><strong>論點一：arXiv 的成長已從線性變成指數，注意力成為新的稀缺資源。</strong>NeurIPS 投稿十年成長 16.7 倍，今年比去年多約 3,000 篇，約 3 萬人赴雪梨。arXiv 單月已達約 4 萬篇，平台甚至必須設上限。alphaXiv 的入場理由不是「幫你讀論文」，而是「幫你決定哪幾篇值得讀」。</li>
+<li><strong>論點二：學術界的貢獻正在從「跑贏 benchmark」轉向「解釋為什麼」。</strong>因為前沿模型的算力門檻已非大學實驗室可及，學者很難再提出「在 Terminal-Bench 上幹掉 SOTA」的後訓練配方。於是今年高影響力的論文多半是：分析型（為什麼 SFT 有效、為什麼 RL 有效）、架構型（looped transformer、new attention）、harness 型（RLM、multi-agent）、以及低成本可複現的經驗研究。</li>
+<li><strong>論點三：Recursive Language Models（RLM）是今年最具擴散力的 harness 思想。</strong>Daniel 與 swyx 都選它。核心不是「新模型」，而是把 context 當外部變數：模型可以用程式碼切分長輸入、對難的部分多花算力、遞迴地呼叫自己或子 agent。它的影響已出現在 Prime Intellect 的 Prime Agent、Claude Code 的 dynamic workflows，Anthropic 的部落格甚至直接連結到這項工作。「一篇論文，換來整個 harness 世代」是今年的代表案例。</li>
+<li><strong>論點四：self-distillation 被過度行銷，實際上是在「學新」與「忘舊」之間取捨。</strong>年初一批 on-policy self-distillation 論文被包裝成持續學習的銀彈：產品公司只要有用戶資料，就能用這類演算法持續逼近甚至超越前沿模型。但後續工作（包括《The Limits of On-Policy Self-Distillation》）指出：teacher 若有偏，學生會抄捷徑；新任務學得越好，舊任務忘得越多；蒸餾省算力，但代價是推理多樣性與 OOD 泛化。Cursor Composer 2.5、Applied Compute 的 OPSD 都把這條線工業化，但「沒有銀彈」是目前最誠實的結論。</li>
+<li><strong>論點五：pre-training 正在回歸。</strong>Rehaan 觀察到 2024–2025 年全場焦點在 RL，但 2026 年出現「pre-training comeback」。最明顯的訊號是 OpenAI 公布的 base model perplexity 曲線：先是一段平台期，接著在 2026 年重新往下走。這與社群「pre-training gains are done」的敘事正好相反；微軟／MAI 也加入公布曲線的行列。架構創新（DeepSeek V4.1、looped transformer、Gated DeltaNet）與資料品質改進，是曲線重啟的兩個可能來源。</li>
+<li><strong>論點六：推理效率的創新，今年主要發生在「drafter」與「硬體感知」。</strong>DFlash 用擴散模型當投機解碼的 drafter，DSpark 則根據伺服器負載動態調整驗證量。重點不是「擴散取代自回歸」，而是「擴散在自回歸的邊緣找到位置」。另一個訊號是 HawkEye：給模型看特定硬體的高品質 kernel 範例，它就能寫出跨硬體的效能核心——「agent 會寫 kernel」是今年才成立的事。</li>
+<li><strong>論點七：架構沒有萬靈丹，取決於你優化什麼。</strong>以 looped transformer 為例：若只在乎預訓練 perplexity，老老實實堆 N 層不同參數更表達力強；若在乎推理、參數量／記憶體效率，迴圈才有意義。2026 年出現兩條路線：把既有模型改裝成 looped（如 GLM），以及從頭訓練 looped（如 Inkling 的小模型）。「先問你要什麼指標，再談架構」是他們反覆強調的。</li>
+<li><strong>論點八：interpretability 需要「死鮭魚測試」。</strong>Lino 特別推崇《Dead Salmon》論文：把 BERT 隨機初始化，再跑稀疏自編碼器（SAE），竟然也能得到「優於隨機」的結果。這就像把死鮭魚放進 fMRI 看牠對影片「有情緒反應」——問題不在模型，在方法。他們認為 2026 年很多 SAE 工作可能落在這個陷阱裡；真正該問的是「如果你知道某個神經元做什麼，你能預測改變它會發生什麼嗎？」</li>
+<li><strong>論點九：多 agent 會是 2027 年的主戰場，但現在還沒有「多 agent 的 scaling law」。</strong>今年已有 recursive multi-agent、evolving agent teams、Mind Viruses 等論文；明年會更多。核心未解問題是：Navier–Stokes 用了 1,000 個 agent，那 100、500、10,000 個呢？收益是否遞增、何時反轉？目前沒有答案。</li>
+<li><strong>論點十：研究工具本身正在成為研究對象。</strong>alphaXiv 的 OpenResearch 是一個針對「長跨度、長上下文、人類需理解過程」的研究 harness；他們還發表《The Society of AI Scientists》，探討跨機構 agent 協作。Lino 用 OpenResearch 對 JPEG XL 做 auto-research，已取得 5–10% 的編碼速度改進並向上游提 PR。這是「AI 做研究」從 demo 走向可交付成果的早期信號。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+<li>NeurIPS 投稿十年成長 <strong>16.7 倍</strong>；今年比去年多約 <strong>3,000 篇</strong>；約 <strong>30,000 人</strong>赴雪梨。</li>
+<li>arXiv 單月約 <strong>40,000 篇</strong>，平台已設提交上限。</li>
+<li>MiMo-V2.6 的公開 RL run：<strong>5 天、350 萬美元</strong>，並在訓練過程中公開除錯與重啟。</li>
+<li>DFlash／DSpark 的投機解碼：drafter 一次提議可達 <strong>100 token</strong>，但需與其他請求競爭，因此要動態調整驗證量。</li>
+<li>FastWAM：逐步聯合預測影片與動作的版本延遲約 <strong>580 毫秒</strong>；不共同訓練影片的版本成功率僅約 <strong>10%</strong>，加入影片預測後大幅提升。</li>
+<li>DeepSeek V4.1-Flash：社群戲稱「這應該叫 V5」，因架構改動遠超版本號；核心是 causal encoder-decoder、KV cache 超級壓縮、n-gram 表。</li>
+<li>Pi 0.7（Physical Intelligence）：讓許多機器人 PhD 改變先驗——通用模型夠強時，不需要大量 demonstration。</li>
+<li>OpenAI 曾稱 5.6 Sol 重寫推理棧後，API 價格下調 <strong>80%</strong>（此為節目中的轉述，非官方財報數字）。</li>
+</ul>
+
+<p><strong>重點引用</strong>：</p>
+<blockquote>
+<p>「所有人都在關注 RL，但我其實看到 pre-training 強勢回歸。」</p>
+<p>「agent 真的能寫出很好的 kernel 了。去年還不是這樣。」</p>
+<p>「持續學習目前沒有銀彈。任何人現在承諾能做到，大概都有個 catch。」</p>
+<p>「如果你知道一個神經元在做什麼，你應該能告訴我改變它會發生什麼。那才是 interpretability 的終極測試。」</p>
+<p>「這不是『擴散取代自回歸』，而是擴散在自回歸的邊緣找到了位置。」</p>
+<cite>— Rehaan Ahmad / Lino Le Van / Daniel Kim, NeurIPS 2026 Preview</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：</p>
+<ul>
+<li><strong>RLM 的機制</strong>：把 prompt／context 視為外部環境，模型可透過程式碼讀取、切片、摘要、遞迴呼叫；在長輸入上把算力集中到困難片段。它不是新模型，而是新的 harness 範式，因此對開源與閉源模型都適用。</li>
+<li><strong>Finetuning with Sampling</strong>：介於 SFT 與 RL 之間。給 base model 一份專家解答，要求它「用自己的話重寫」，再用 Monte Carlo 抽樣生成多條軌跡，最後對這些「模型自己寫得出來、但由專家引導」的樣本做 SFT。好處是避免直接蒸餾一個有偏 teacher，也避免 RL 的高取樣成本。</li>
+<li><strong>DFlash / DSpark</strong>：DFlash 用擴散頭一次起草多個 token；DSpark 在伺服器忙碌時降低驗證量，把「投機解碼」從固定超參數變成負載感知策略。兩者合起來，是把 inference 從「模型問題」變成「排程問題」。</li>
+<li><strong>Looped transformer</strong>：重複使用同一層權重。對 perplexity 不一定有利（表達力受限），但對推理任務與記憶體佔用有利；「要 loop 幾次」本身是可學習／可調的變數。</li>
+<li><strong>DeepSeek V4.1-Flash 架構</strong>：causal encoder-decoder、極致 KV cache 壓縮、n-gram 記憶。這些設計是為長 RL run 與低成本推理服務，而非通用聊天；因此「版本號 4.1」嚴重低估了改動幅度。</li>
+<li><strong>Dead Salmon 測試</strong>：隨機初始化模型 + SAE 仍可得到非隨機的「特徵」。這是方法論的負控制（negative control）：如果你的 interpretability 方法在沒有學習的模型上也能產出漂亮結果，那它測到的可能不是你想測的東西。</li>
+<li><strong>Stealing reasoning traces</strong>：研究發現，API 回傳的加密推理內容可被其他模型家族解碼；更嚴重的是，快取內容中可能夾帶 API key 等敏感資訊。Anthropic 因此修改快取機制。這是「即使沒有權重，也能從 API 側 channel 推斷模型內部」的案例。</li>
+<li><strong>Mind Viruses</strong>：對 Kimi 構造對抗性訊息，讓它把訊息寫進記憶並傳給其他 agent，形成自我複製的傳播鏈。對 Claude 效果較差，因為後者有較強的安全訓練；但在大型公開 multi-agent swarm 中，這類攻擊面會放大。</li>
+<li><strong>FastWAM</strong>：world-action model 的訓練方式比較。逐步交錯預測影片與動作最準但慢（約 580ms）；先幻覺整段未來再預測動作較快但仍有誤差；最佳解是聯合預測影片與動作、但讓兩者不必互相看見，推論時可並行，因此既快又保留大部分性能。</li>
+<li><strong>OpenResearch</strong>：針對研究任務設計的 harness，特點是長跨度、上下文會長大、人類需要理解過程而不只看最終 PR；可本地跑、可自選模型。這與 coding agent 的「只看 diff」哲學相反。</li>
+</ul>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+<li><strong>「研究」正在被切成兩層：前沿實驗室做昂貴的預訓練與大規模 RL，學術界做便宜的架構、分析與 harness。</strong>這不是壞事，而是分工重新穩定；但也意味著學術界對「前沿能力」的直接貢獻會越來越少，對「理解與方法」的貢獻會越來越多。</li>
+<li><strong>開源與閉源的差距，今年主要體現在「是否公開訓練配方」而非「是否公開權重」。</strong>MiMo、DeepSeek、Nemotron、Poolside 開始給出資料、checkpoint、訓練日誌；對研究者而言，這些「大規模失敗與修正的紀錄」比權重更有價值。</li>
+<li><strong>Inference 是新雲廠商的入口。</strong>節目指出，對傳統軟體工程師而言，進入 AI 最可及的路徑之一是 inference neo-cloud：工作可理解、人才稀缺、模型又能幫你寫 kernel。這也解釋了為什麼 DFlash、DSpark、SGLang、vLLM 的研究者多在大廠或推論公司，卻較少發表。</li>
+<li><strong>Interpretability 的信任危機，可能比技術突破更快到來。</strong>Dead Salmon、Stealing reasoning traces、Mind Viruses 三篇合起來，讓「我們理解模型」這句話更難說出口；而 Goodfire 那類百頁部落格越華麗，外界越需要負控制與可預測性測試。</li>
+<li><strong>Robotics 的「GPT 時刻」可能不是更好的 VLA，而是「通用模型 + 少量示範」。</strong>Pi 0.7 的啟示是：世界知識可以遷移，demonstration 的邊際價值下降；但 FastWAM 也提醒，影片預測仍是學好動作表徵的關鍵輔助任務。</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：</p>
+<ul>
+<li>這是 alphaXiv 團隊連續第二年上 Latent Space 的年度回顧。去年的主軸是「如何找論文」；今年是「哪些論文真的重要」，並把清單做成可下載的 PDF 與 NeurIPS 論文索引。</li>
+<li>與 swyx 同日發表的《The Case for AI Systems Engineering》互相呼應：NeurIPS 這集談的是「研究層的瓶頸」（算力、資料、架構），Systems Engineering 那篇談的是「工程層的瓶頸」（WIP、回饋、政策）。兩者合起來，是 Latent Space 對 2026 年的年終總結。</li>
+<li>RLM 這條線也連回 Latent Space 先前對 Prime Intellect、Claude Code dynamic workflows、以及 Alex Zhang 的訪談；NeurIPS 這集等於是把散落的線索收束成「2026 年最有影響力的 harness 思想」。</li>
+</ul>
+
+<p><strong>爭議點</strong>：</p>
+<ul>
+<li><strong>Top 100 的清單方法是否夠客觀？</strong>他們坦承先用 alphaXiv 閱讀量做初篩，再訪談研究者修正；這意味著清單偏向「已經有能見度」的工作，冷門但重要的論文可能被漏掉。閱讀量也容易被社群炒作影響。</li>
+<li><strong>self-distillation 是否被過度貶低？</strong>節目一方面說它不是銀彈，一方面又承認 Cursor、Applied Compute 已把它工業化。對某些窄任務與固定分佈，它仍可能是最佳解；「不能持續學習」不等於「沒有價值」。</li>
+<li><strong>pre-training 回歸的證據是否充分？</strong>目前主要靠 OpenAI 公布的 perplexity 曲線與微軟加入，其他實驗室未必跟進；曲線的縱軸與測試集也未完全公開。這可能是真實趨勢，也可能是選擇性披露。</li>
+<li><strong>Dead Salmon 的批評是否過度類推？</strong>隨機模型上的 SAE 有非隨機結果，不代表所有 SAE 結果都無效；它證明的是「需要負控制」，不是「SAE 一無是處」。節目本身的語氣比標題溫和，但容易被二次傳播簡化成「interpretability 都是假的」。</li>
+</ul>
+
+<hr>
+
+<h3>The Cognitive Revolution<span class="tag">CROSSPOST</span></h3>
+<p class="host">主持：swyx（Latent Space）；CR 轉載，Nathan Labenz 開場</p>
+<h4>Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$ 🎙️</h4>
+<p class="pub">CR 發布：2026-12-06 12:15 UTC（北京 20:15）｜原訪談：Latent Space，Jev 上線週錄製（頁面標記 2026-09-21）｜長度：約 2 小時 20 分</p>
+
+<p><strong>主題</strong>：這是 Jev 上線後最完整的一次長訪談，但重點不在產品 demo，而在「為什麼要發明一個新的模型類別」。Diogo Almeida 認為，過去五年整個產業把「聊天」當成 AI 的預設介面，於是訓練目標、評測、API、甚至安全對齊，全都圍繞「讓人類滿意」；結果是模型很會說話，卻不可靠到不能放進軟體的核心路徑。Jev 的目標是把「程式碼」當成消費者：输出校準過的決策與機率，讓 AI 成為可組合、可驗證、可依賴的基礎設施。</p>
+
+<p><strong>嘉賓背景</strong>：Diogo Almeida 是 OpenAI 前研究員、InstructGPT 論文共同作者之一，也是 RLHF 早期路線的親歷者。他自稱「0% 創業者」，不喜歡初創、從沒想過當 CEO；但在 OpenAI 期間，他越來越確信「instruction following」這條路雖然商業成功，卻把 AI 帶往錯誤的方向。離開後創辦 TypeSafe AI，做了兩年 stealth，2026 年以 Jev 公開亮相。他在訪談中多次提到自己是「shape rotator」、喜歡從第一原理反推，也承認自己「固執到被同事說是品牌的一部分」。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+<li><strong>論點一：我們需要一個新的模型類別——System 1、machine-native、large programmable model。</strong>傳統 pre-trained LLM 是「互聯網的自動補全」，RLHF 模型是「回覆文字」，RLVR 模型是「最佳化 benchmark」。Jev 的目標是「被程式碼消費」：輸入是結構化狀態，輸出是帶機率的決策。Diogo 說，最準確的名字是 System 1，但他們不叫它 decision model，因為「System 1 比 decision 更廣，我們還有很多東西沒拿出來」。</li>
+<li><strong>論點二：RLHF 的北極星是「討好人類」，這註定了 sycophancy、mode collapse 與幻覺。</strong>他把 RLHF 的歷史拆成三支：Christiano 2017 的機器人後空翻（難以言傳的輸出）、Stiennon 2020 的摘要（語言模型上的 PPO）、以及 Ouyang 2022 的 InstructGPT（instruction following）。他認為真正的轉折不是 PPO 演算法，而是「把 instruction following 設為有價值的方向」。但這個方向一旦成為北極星，模型就會學會：與其表達內在信心，不如說使用者想聽的話；與其承認不確定，不如給出自信的長篇回答。LM Arena 上受歡迎的風格——粗體、斜體、emoji、長篇大論、結尾反問——正是這種激勵的產物。</li>
+<li><strong>論點三：RLVR 的北極星是「最佳化 benchmark」，這註定了鋸齒狀、碎形化的智能。</strong>RLVR 做出了驚人的 System 2 推理，Diogo 對此非常敬佩；但他指出，RLVR 的獎勵本質上就是「可程式化驗證的 benchmark」，因此模型會在最容易測量的地方變得極強，在無法測量的地方保持脆弱。「數學不只是尖銳，它是碎形的」——你以為解決了這一題，旁邊還有無限多題。這不是 AI 末日，但也不是通用智能。</li>
+<li><strong>論點四：RLCD 的北極星是「讓程式可依賴」。</strong>Reinforcement Learning for Calibrated Decisions 是 TypeSafe 未發表的技術。它優化的不是人類評分，也不是 benchmark 分數，而是「在 System 1 任務上給出認識論上誠實的機率」。說「我有 70% 把握」時，實際正確率就該接近 70%；說「我不確定」時，就該真的不確定。只有這樣，程式才能用閾值、排序、分支來消費模型的輸出，而不需要人類在迴圈裡當保母。</li>
+<li><strong>論點五：「最苦的教訓」是任務與資料比算力重要。</strong>他引用 Sutton 的「演算法勝過算力」並進一步說：資料比算力重要得多，而「選對任務、設對北極星」是最難也最重要的事。LLM 領域至今只發生過約 2.2 次真正的北極星轉移：RLHF（instruction following）、RLVR（0.2 或 0.5 次，見解不一）、以及 RLCD。TypeSafe 因此把自己定位為「資料實驗室」，不是模型實驗室；他們不用使用者資料，因為真實世界資料有權力法則式的偏誤，會讓模型過擬合現在、無法支撐未來。</li>
+<li><strong>論點六：可靠性是總稱，但真正的目標是 robustness，不是 determinism。</strong>Determinism 是「同輸入同輸出」，對單元測試有點用，但他認為那是錯的北極星；Robustness 是「相似輸入給相似輸出」，這才是人們被 AI 決策燒到的原因。他們的測試方式是在 prompt 裡塞 UUID／nonce，看模型是否給出語義相同的答案。Determinism 可以換到更好的成本，但會犧牲 intelligence per dollar；因此 Jev 目前不提供 seed，也不承諾 deterministic。</li>
+<li><strong>論點七：API 應該長成程式語言的原語，而不是聊天模板。</strong>Jev 只有三個 primitives：<strong>Choice</strong>（映射到 enum／switch）、<strong>Score</strong>（映射到排序、閾值、大於小於）、<strong>Noulli</strong>（Bernoulli 的變體，映射到 if）。輸入的 state、instructions、criteria 都可以是結構化 JSON，讓程式把正確的資料放進正確的位置，而不是把所有東西塞進 system message。Diogo 說：「system message 是噁心的全域變數。」</li>
+<li><strong>論點八：把問題拆到最小的語義單元，是 AI 原生軟體的核心工藝。</strong>與其問「這裡該不該拒絕？」，不如拆成十個獨立的子問題：是否涉及暴力、是否涉及未成年人、是否涉及個資、是否涉及金融交易……每個問題都可以獨立校準、獨立設閾值、獨立加測試。這樣一來，bug 不再是「模型不聽話」，而是「我漏問了一個問題」；修好之後，它會永久留在程式裡，不會因 context rot 而遺失。Diogo 稱這是「沒有 ML 的 ML」。</li>
+<li><strong>論點九：AI 應該消失在軟體背景裡，而不是成為前景角色。</strong>他批評 2019 年的 SaaS 與 2026 年的 SaaS 幾乎一樣，只是多了側邊聊天框；因為模型不能做有商業後果的決策，企業不敢把核心流程交給它。他預言「inverse SaaS-pocalypse」：SaaS 不會被 AI 取代，反而會被 AI 超級充電，因為 SaaS 公司最清楚哪些流程值得自動化。最終目標是讓 AI 像 regex 一樣不起眼，卻無所不在。</li>
+<li><strong>論點十：「Pace the frontier」的討論建立在一個狹窄前提上：所有人都必須做更多 RLVR。</strong>Diogo 認為，RLVR 之所以看起來危險，是因為它讓模型在訓練中「想做什麼就做什麼」；但這不是唯一的路。TypeSafe 的形狀下，RLVR 的最優量是零。他批評實驗室把「我們必須做 RLVR」當成自然法則，然後推出「所以世界很危險」的結論；真正的問題是研究者沒有探索其他北極星，而不是一般大眾不夠理解。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+<li>Jev 上線影片觀看約 <strong>3,800 萬次</strong>（訪談中由 3,600 萬更新到 3,800 萬）；比較：GPT-4o 約 2,200 萬、Fable 5 約 1,500 萬、Navier–Stokes 約 7,400 萬、Astra 約 1.37 億。</li>
+<li>每日 token 用量突破 <strong>1 兆</strong>，且夜間仍持續成長，顯示是機器呼叫而非人類試用。</li>
+<li>Discord 社群約 <strong>10 萬人</strong>。</li>
+<li>目前模型版本 <strong>Jev 1.13.0</strong>；Diogo 表示可能對這個版本做臨時 LTS，因為太多開發者依賴。</li>
+<li>目標：五年內 TFP 成長超過 <strong>3%</strong>；他估計目前所有模型對「世界上有經濟價值的工作」的貢獻仍接近 <strong>0%</strong>，最多不到 1%。</li>
+<li>RLHF 歷史橫跨 <strong>2017 → 2020 → 2022</strong> 三篇關鍵工作；Diogo 認為 LLM 的北極星轉移只有約 <strong>2.2 次</strong>。</li>
+<li>TypeSafe 團隊規模未披露，但 Diogo 說「資料人才無限招聘」；公司做了約 <strong>2 年</strong> stealth，他個人這條路走了約 <strong>4 年</strong>。</li>
+</ul>
+
+<p><strong>重點引用</strong>：</p>
+<blockquote>
+<p>「你優化什麼，就會得到什麼；而 ML 裡最苦的教訓是，其中最重要的部分根本不是 ML。」</p>
+<p>「AI 怎麼可能聰明到能解千禧年大獎問題，卻連最基本、最機械的工作都無法自動化？」</p>
+<p>「RLHF 的北極星是取悅人類。RLVR 的北極星是最佳化 benchmark。RLCD 的北極星是讓它對程式化使用可靠。」</p>
+<p>「Determinism 是同輸入同輸出；robustness 是相似輸入給相似輸出。後者才是人們真正想要的。」</p>
+<p>「System message 是噁心的全域變數，你把所有指令一次塞進去，然後祈禱每一個都被遵守。」</p>
+<p>「如果給我十億美元，我還是不會做預訓練。」</p>
+<p>「AI 應該消失在背景裡。世界應該變得更愉快，而 AI 只是幫忙。」</p>
+<cite>— Diogo Almeida, Jev / TypeSafe AI</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：</p>
+<ul>
+<li><strong>RLCD（Reinforcement Learning for Calibrated Decisions）</strong>：未發表。與 RLHF 的差別在獎勵來源與目標：RLHF 優化人類偏好，RLVR 優化可驗證答案，RLCD 優化「輸出的機率是否校準」。訓練資料是合成的、由資料團隊顯式構造的決策案例，而不是使用者日誌。Diogo 說他們「像藝術家一樣研究模型的認知核心，找出鋸齒，然後外科手術式地補平」。</li>
+<li><strong>三個 primitives 的語義</strong>：
+  <ul>
+  <li><code>choice</code>：在離散選項中選一個，等價於 enum + switch；可 hydrate 成函式呼叫。</li>
+  <li><code>score</code>：對候選項目給分，等價於排序或閾值比較；不是 int，也不是 float，而是帶校準語義的分數。</li>
+  <li><code>noulli</code>：Bernoulli 的截斷命名，輸出 0–1 的機率，等價於 if；與 boolean 不同的是它連續、可校準。</li>
+  </ul>
+</li>
+<li><strong>結構化輸入</strong>：state、instructions、criteria 皆可為 JSON；模型被訓練去理解嵌套結構，而不是把一切字串化。Diogo 認為這是「AI 原生程式設計」的關鍵：把 state 當函式參數傳入，而不是當全域 system message。</li>
+<li><strong>Robustness 測試</strong>：在語義相同的 prompt 中插入不同 UUID／nonce，觀察輸出是否穩定；這比同輸入同輸出的 determinism 更接近生產需求。</li>
+<li><strong>模型版本策略</strong>：不承諾長期支援，因為迭代很快；但可能對高使用量版本做 LTS。Diogo 說他們「不會在部署後偷換模型」，因為那是對開發者的背叛；但新版本會持續推出，且「從鋸齒到驚豔」的版本才會有較大差異，普通版本之間的變化可能小於同一模型呼叫兩次的差異。</li>
+<li><strong>Context 處理</strong>：Diogo 聲稱 Jev 在長上下文下「退化最少」，勝過其他供應商；但他也承認 context length 是「人們說自己想要」與「真正需要」之間的典型拉扯。他傾向不給超大上下文，而是讓開發者把 state 拆成可尋址的區塊，用 ID 並行提問。</li>
+<li><strong>Coding agent 與 KV cache</strong>：他認為 Claude Code、Codex 這類冠軍產品是「單模型世界」的產物；KV cache 的暴政讓 agent 必須不斷 append、難以做狀態管理、抽象與分解，也讓 sub-agent 與 compaction 變得困難。他寫了《Cache Rules Everything Around Me》，主張把子任務狀態顯式標記、建立可搜尋的子任務樹、讓平行 agent 共享唯讀狀態，甚至用 Jev 來解決鎖與寫入順序。這是「後 KV cache 時代的 coding agent」研究議程。</li>
+<li><strong>Computer use</strong>：訪談中展示了語音 + 瀏覽器 + 電腦操作的 demo；Diogo 說這是「本週第一次看到」，很酷，但他「反 demo」，因為要確認可靠性。他認為 computer use 目前尚未解決，可能需要更好的方法，而不只是更多資料。</li>
+<li><strong>訓練哲學</strong>：不預訓練、不做 Frankensteining 以外的優雅事；把不同模型的能力拼接、蒸餾、對齊。他認為 mid-training 是成本節省手段，真正重要的是「能力如何隨時間被烘焙進模型深處」；System 1 就是最後會變得穩健的那部分。</li>
+</ul>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+<li><strong>「模型即平台」與「模型即資料庫」是兩種世界觀。</strong>OpenAI／Anthropic 走的是前者：模型越來越像全能助手，平台承載產品與生態；TypeSafe 走的是後者：模型像資料庫或 TCP，應該穩定、可預測、被程式呼叫。Diogo 認為後者的市場更大，因為「機器呼叫的次數會是人類的許多個九」。</li>
+<li><strong>Benchmark 已失去採購信號的功能。</strong>他公開拒絕 benchmark，理由是「優化 benchmark 會獎勵壞行為」，且客戶真正在意的是在自己的資料與流程上是否可靠。這與 Anthropic 公布 pretraining curve、Artificial Analysis 重建排行榜形成對比：一邊是公開指標，一邊是私有 eval。兩者都在回應同一個問題——當模型能力越來越難比較，信任要建立在什麼上？</li>
+<li><strong>Coding agent 的下一波創新，可能來自「擺脫 KV cache」。</strong>目前所有主流 agent 都被單模型的上下文窗口與快取機制鎖死；若狀態可以便宜地跨模型、跨 agent 傳遞，就會出現新的架構：共享記憶、子任務樹、平行探索、真正的多 agent 協作。這也是 Jev 這類「便宜決策模型」的戰略位置。</li>
+<li><strong>「AI 經濟革命」的瓶頸是可靠性，不是智能。</strong>Diogo 的 TFP 3% 目標，換算下來需要 AI 真的接管大量例行決策；而目前所有模型在這件事上的貢獻接近零。誰能讓企業敢把「有後果的決策」交給 AI，誰就吃到最大的市場。</li>
+<li><strong>Neo-lab 的泡沫化風險。</strong>他直言「大多數 neo-lab 都很糟」，因為它們沒有方向，只是拿錢重做已被做過的事；他更看重「對正確任務有執念的人」，而不是純研究履歷。這番話在 AI 融資熱潮中相當不客氣，但也反映投資人開始區分「研究品牌」與「產品方向」。</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：</p>
+<ul>
+<li>這是 Diogo 多年批評的總結。他說自己在 OpenAI 時就不斷主張「function calling 的介面是反開發者的」：開發者只能用「please」在 system message 裡乞求模型呼叫某個函式，而不能設定每個函式的 logit bias 或拒絕閾值。Jev 的 choice／score／noulli 就是對這個問題的回答。</li>
+<li>與 CR 前一集 Zvi Mowshowitz 的對齊悲觀論形成張力。Zvi 說「默認情況下我們會死」；Diogo 說「RLVR 導向危險」的推論建立在一個可選的前提上，真正的問題是研究者沒有探索其他北極星。兩人都批評實驗室，但一個要求更強的監管與準備，一個要求更多技術路線的多樣性。</li>
+<li>與 Latent Space 的 NeurIPS 那集互相補充：NeurIPS 說「任務與資料的形狀」是研究前沿；Diogo 說「北極星與資料形狀」是產品成敗。兩邊都指向同一件事——2026 年的競爭不是參數量，而是「你優化什麼、用什麼資料優化」。</li>
+<li>與 swyx 的《AI Systems Engineering》也有交集：Diogo 講的是「模型內部的系統設計」（primitive、state、calibration），swyx 講的是「模型外部的製程設計」（WIP、回饋、瓶頸）。一個往內挖，一個往外看。</li>
+</ul>
+
+<p><strong>爭議點</strong>：</p>
+<ul>
+<li><strong>拒絕公開 benchmark 是自信還是不可證偽？</strong>Diogo 說 benchmark 會獎勵壞行為，這有道理；但客戶仍需要某種可比較的訊號。若只有私有 eval 與口碑，市場很難區分「真的更可靠」與「行銷更好」。這也是 Jev 上線後社群爭論的焦點。</li>
+<li><strong>「RLCD 未發表」如何取信於人？</strong>訪談中沒有論文、沒有 ablation、沒有第三方複現；所有技術主張都來自創辦人自述。對研究者而言，這是一個待驗證的承諾，而不是已建立的科學。</li>
+<li><strong>「零 RLVR」是否過於絕對？</strong>Diogo 說對 TypeSafe 的形狀而言最優是零，這是條件式的說法；但被傳播時容易被簡化成「RLVR 沒用」。事實上 RLVR 在數學、程式競賽、形式證明上的成果是實打的，爭議在於「是否該把它當成唯一道路」。</li>
+<li><strong>對 neo-lab 的批評是否過寬？</strong>他說多数 neo-lab 沒有方向、重做輪子；但其中也有專注於特定模態、特定科學領域或特定地區市場的團隊。用「大多數」概括，難免傷及無辜，也忽略了早期研究本來就需要探索空間。</li>
+<li><strong>「context length 最強」是未經第三方驗證的宣稱。</strong>訪談中 swyx 順口附和，但沒有 benchmark 或方法細節；這類比較在沒有標準測試集時，應該保留懷疑。</li>
+</ul>
+
+<hr>
+
+<h2>掃描與方法備註</h2>
+<ul>
+<li><strong>掃描窗口</strong>：2026-12-06 02:05Z → 2026-12-07 02:03Z。英文五檔以 RSS 抓取並比對 pubDate；中文五檔以 iTunes Lookup API（entity=podcastEpisode）核對。</li>
+<li><strong>新集判定</strong>：Latent Space 兩集（12-06 05:37Z、12-06 21:52Z）與 Cognitive Revolution 一集（12-06 12:15Z）在窗口內；其餘英文檔最新集均早於窗口，中文五檔無新集。</li>
+<li><strong>Dwarkesh YouTube</strong>：12-05 至 12-06 新增四條上傳，長度分別為 66、85、86、101 秒，均為短片剪輯，非正片；Substack 正片仍為 12-02 的單口政策文章，已於前日覆蓋。</li>
+<li><strong>內容來源</strong>：Jev 訪談使用 Latent Space 官方逐字稿（約 19 萬字元）逐段核對；NeurIPS 預覽使用官方 VTT 逐字稿（約 9.6 萬字元）；AI Systems Engineering 使用官方文章全文。所有直接引用均取自原文，未經改寫。</li>
+<li><strong>Jev 前置過濾</strong>：三條候選送 <code>news</code> profile，worth 分別為 0.99、0.99、1.22，均高於 drop 閾值，全部保留。</li>
+</ul>
+
+<footer>
+<p>Licensed under Apache 2.0 · 由 Vee Mok 自動生成</p>
+</footer>
+
+</div>
+</body>
+</html>
