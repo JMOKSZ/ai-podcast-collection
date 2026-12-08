@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「Lean 保證證明正確，但唔保證你明白」——Jeremy Avigad：當 AI 識證明，數學還剩下什麼？</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Machine Learning Street Talk · Interview</div>
+  <h1>「Lean 保證證明正確，但唔保證你明白」<br>——Jeremy Avigad：當 AI 識證明，數學還剩下什麼？</h1>
+  <div class="meta">
+    <span>2026-12-07 08:51 UTC</span>·<span>約 50 分鐘</span>·<span>主持：Tim Scarfe</span><br>
+    <span>嘉賓：Jeremy Avigad（CMU）</span>·<span>深度復述 #323</span>
+  </div>
+</header>
+
+<p>呢集表面講 Lean，實際講一個更普遍嘅問題：當機器可以產出「正確」嘅證明，而冇人讀得明，數學仲算唔算存在？</p>
+
+<p>Jeremy Avigad 係卡內基梅隆大學哲學與數學科學教授，Lean 定理證明器早期核心人物之一，用證明助手超過二十五年。他嘅位置好特別：既係邏輯學家，又係真正落手做形式化嘅人。所以他講「理解」，唔係哲學家喺外面指指點點，而係一個親手把數學搬進機器嘅人，講出機器搬唔走嘅部分。</p>
+
+<blockquote class="strong">
+<p>「檢查一個證明在形式上正確，與理解它，不是同一件事。」</p>
+<span class="attribution">— Jeremy Avigad，多年來反覆書寫的主題</span>
+</blockquote>
+
+<h2 class="section-title">一、從 Isabelle 到 Lean：一個邏輯學家的二十五年</h2>
+
+<p>Avigad 嘅路徑值得完整講一次，因為它解釋咗他點解會同時關心「正確」同「理解」。</p>
+
+<p>2000 年左右，他開始玩證明助手，用 Isabelle 形式化質數定理。2009 至 2010 年休假期間，他在 Rocq（當時仲叫 Coq）上做 Feit–Thompson 定理——群論裡面一條又長又技術性嘅定理。2012 年夏天，在英國一場會議上，他同 Grant Passmore 聊出「給計算機代數系統做邏輯前端」嘅構想，隨後透過 Skype 同 Leo de Moura 討論，被 Lean 計劃吸引，成為數學社群在 Lean 內部嘅代表。</p>
+
+<p>呢條路徑有一個共同點：他唔係為咗「讓機器取代數學家」而做形式化，而係為咗<strong>把數學知識變成可以被機器操作、搜尋、協作嘅對象</strong>。呢個動機，後來成為理解他對 AI 態度嘅鎖匙。</p>
+
+<h2 class="section-title">二、Lean 最關鍵的設計之争：簡單與表達力</h2>
+
+<p>Lean 嘅底層係依賴類型論（dependent type theory）。呢個選擇唔係理所當然。</p>
+
+<p>Avigad 想要依賴類型論，因為現代數學裡面大量代數結構係公理化定義嘅——群、環、域、拓撲空間，全部係「一個集合加上一些運算，滿足一些公理」。簡單類型論（simple type theory）處理呢類東西會撞牆，因為它冇辦法優雅咁表達「一個類型依賴另一個值」。但他亦好誠實：「能力越大，責任越大」——依賴類型論極難實作，滿是陷阱。</p>
+
+<p>Leo de Moura 一開始嘅目標係簡單嘅形式基礎，最後被說服，現在成為依賴類型論最大嘅擁護者之一。呢個細節好有意思：Lean 嘅成功，某種程度上係一個「被數學家說服嘅工程師」嘅故事。如果 Leo 堅持簡單基礎，Lean 可能只係另一個 NICTA 式嘅項目——技術優雅，但數學社群用唔落手。</p>
+
+<h2 class="section-title">三、信任來自一個很小的內核</h2>
+
+<p>所有證明助手都出現過 soundness bug，無一例外。呢個係 Avigad 講得最坦白嘅部分，亦係外行人最難接受嘅部分：如果檢查器自己會錯，咁「機器驗證」仲有咩意義？</p>
+
+<p>防禦方法係把系統切成兩半：複雜嘅解析器、前端、tactic，同一個極小嘅內核（kernel / trusted computing base），只負責按公理規則檢查正確性。前一半可以好複雜、可以有 bug，但佢嘅輸出要經過後一半獨立檢查。呢個係典型嘅「小信任基」設計：<strong>你唔需要信任整個系統，只需要信任一個細到可以人手審查嘅核心。</strong></p>
+
+<p>Lean 前三代冇發現 soundness bug；Lean 4 在預發布階段有幾個，很快修掉。但最近有一單好唔尋常：由 AI 發現，而且同時騙過兩個獨立實作嘅核心。</p>
+
+<blockquote class="strong">
+<p>「我問 Leo，這是不是意味著我們需要私有內核，讓 AI 無法破解？他說：不，這違背我的哲學。我是開源的人，一切都該公開。我們應該有更多公開的內核。」</p>
+<span class="attribution">— Jeremy Avigad，轉述與 Leo de Moura 的對話</span>
+</blockquote>
+
+<p>呢段對話係全集嘅縮影。面對「AI 搵到漏洞」嘅第一反應，通常係加固、封閉、增加審查；Leo 嘅反應係相反——<strong>更多公開內核，更多獨立實作，更多對抗性測試。</strong>呢個係開源安全觀嘅核心：唔係建造一道冇人攻得破嘅牆，而係令攻擊被越快發現越好。</p>
+
+<p>Avigad 把形式化社群描述成一種「娛樂性的偏執」——整個行業嘅業務就係想像每一種可能嘅漏洞，「甚至有人算過宇宙射線打進計算、讓你算錯的概率」。呢句唔係嘲諷，而係讚美。當一個社群連宇宙射線都計算在內，它對 AI 生成嘅攻擊面自然唔會掉以輕心。</p>
+
+<div class="data-point">
+<span>時間線</span>2000 前後 Isabelle 形式化質數定理｜2009–10 Rocq 上做 Feit–Thompson｜2012 轉向 Lean｜2017 Kevin Buzzard 博客把 working mathematicians 拉進形式化｜Lean 4 近期 soundness bug 由 AI 發現、同時騙過兩個獨立內核，已修復。
+</div>
+
+<h2 class="section-title">四、正確不等於理解</h2>
+
+<p>呢個係 Avigad 哲學工作嘅核心，亦係整集最值得慢慢讀嘅部分。</p>
+
+<p>數學家會講：「我讀過這個證明，我相信它是對的，但我真的不懂它在幹什麼。」呢句話唔矛盾。形式化檢查嘅係每一步推理，但唔提供那個高層次嘅圖景——點解要這樣做、邊個想法係關鍵、呢個構造係點樣被發明出嚟。</p>
+
+<p>Avigad 認為「理解」在實務上指嘅係一組<strong>推理能力</strong>：</p>
+
+<ul>
+  <li>你能唔能夠把同樣嘅技術用到下一個問題？</li>
+  <li>你能唔能夠判斷邊個方向值得走、邊個方向係死胡同？</li>
+  <li>你能唔能夠把知識模組化，並與他人協作？</li>
+</ul>
+
+<p>呢三點加起來，其實就係「數學作為一門活的學科」嘅定義。一個數據庫可以存儲一億條正確定理，但它唔會知道下一條值得證嘅定理係邊條。</p>
+
+<blockquote class="strong">
+<p>「形式化驗證是用非常精確的、逐條規則的檢查，去補充那個理解。」</p>
+<span class="attribution">— Jeremy Avigad</span>
+</blockquote>
+
+<p>注意「補充」呢個詞。他冇講形式化取代理解，亦冇講理解取代形式化。他講嘅係兩種唔同嘅東西，各自負責唔同嘅工作。</p>
+
+<p>仲有一個反直覺嘅歷史細節：2017 年數學社群真正被 Lean 吸引，唔係因為「可以檢查每個細節」。數學家早就知道自己會犯錯，亦有同儕評審嘅文化。真正吸引佢哋嘅係形式化帶來嘅<strong>組織知識、搜尋、協作、自動化</strong>嘅新方式。檢查正確性反而係 AI 來了之後，才被推回舞台中央嘅需求。</p>
+
+<p>呢個觀察好重要，因為它解釋咗點解形式化社群對 AI 嘅態度比外界想像中複雜。佢哋唔係「歡迎 AI 來檢查我哋」，而係「我哋本來想用機器做知識管理，而家 AI 令正確性變成一個新問題」。</p>
+
+<h2 class="section-title">五、AI 很會 MacGyver，還不會 Grothendieck</h2>
+
+<p>呢個分類來自 Avigad 嘅同事 Matthew Ballard，在韓國一場 AI for Math 工作坊提出。</p>
+
+<table>
+  <thead>
+    <tr><th>類型</th><th>特徵</th><th>AI 表現</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Grothendieck 式</strong></td>
+      <td>需要真正嘅新概念；證明之前，問題本身可能都未定義清楚</td>
+      <td>弱。可能唔知道從何開始</td>
+    </tr>
+    <tr>
+      <td><strong>MacGyver 式</strong></td>
+      <td>把現有技術重新組合、就地取材，用大量嘗試解決問題</td>
+      <td>極強。文獻知識 + 不知疲倦</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>AI 嘅兩個優勢係對文獻嘅窮盡性知識，同不知疲倦。所以它極擅長後者：只要問題能用現有技術、靠大量嘗試解決，它就能找到。</p>
+
+<blockquote class="strong">
+<p>「AI 現在非常擅長 MacGyver 式的證明：把現有的東西拼起來，讓它運作。」</p>
+<span class="attribution">— Jeremy Avigad</span>
+</blockquote>
+
+<p>但「給定一個數學問題，一開始很難判斷它到底是哪一類」——呢個正係 AI 嘅盲區。呢句係全場最鋒利嘅一句，因為它把問題由「AI 能唔能夠證明」轉移到「AI 能唔能夠<em>認出</em>呢條問題需要咩」。前者係執行，後者係判斷。</p>
+
+<p>他舉咗一個好殘酷嘅例子：AI 生成嘅高維球填充形式化，8 維版本有人接手整理，24 維版本「沒有人看過、沒有人互動過、以後也不會有人看」。</p>
+
+<blockquote class="strong">
+<p>「就像森林裡倒下的樹。它是一個成就，Lean 認證它正確，但它沒有為任何人做任何事。」</p>
+<span class="attribution">— Jeremy Avigad，談無人閱讀的 24 維球填充形式化</span>
+</blockquote>
+
+<p>呢個比喻值得停一停。它唔係講 AI 生成嘅嘢冇價值，而係講<strong>價值需要有人接收</strong>。一條被機器認證、但冇人理解、冇人引用、冇人延伸嘅定理，在知識生態入面等於冇發生過。呢個係「正確」同「有意义」之間嘅鴻溝。</p>
+
+<p>亦可以反過來問：如果 AI 每年生產一萬條咁樣嘅定理，我哋需唔需要一種新嘅「數學圖書館員」角色，負責判斷邊些值得人類花時間理解？Avigad 冇直接答，但呢個問題已經浮現。</p>
+
+<h2 class="section-title">六、符號與神經網絡是互補，不是替代</h2>
+
+<p>Avigad 嘅比喻好精準：</p>
+
+<ul>
+  <li><strong>符號系統</strong>精確、可獨立檢查，但你讓它搜尋，它很快迷路——「看得見樹，看不見森林」。</li>
+  <li><strong>機器學習</strong>能從五千英尺高空看森林，但細節唔對，而且你唔知道它在做咩。</li>
+</ul>
+
+<p>把兩者接起來——用 AI 引導符號系統、產出可檢查嘅符號產物——才係最好嘅組合。呢個立場在今日嘅 AI for Math 討論裡面算溫和，但佢嘅推論好硬：<strong>如果 AI 嘅輸出唔係可檢查嘅符號產物，咁它對數學嘅貢獻就只停留喺「建議」層面。</strong></p>
+
+<p>佢亦回應咗「LLM 需唔需要顯式符號」嘅問題：某些符號化能力或許會從數據中湧現，但要設計出能有效做到嘅系統，還是得在架構裡把符號化建進去。他打咗個比方：你可以訓練 LLM 用「四千九百二十，進七」嘅方式做大數乘法，但那很蠢——我哋有計算器。</p>
+
+<p>呢個比方嘅深層意思係：<strong>唔係所有能力都值得用神經網絡學。</strong>有些東西已經有更好嘅工具，強行用 LLM 做只會得到一個又貴又唔準嘅版本。呢個判斷，對今日咩都用 agent 重做一次嘅風氣，係一盆冷水。</p>
+
+<h2 class="section-title">七、deliberation 是最不該外包的東西</h2>
+
+<p>節目最後回到一個看似簡單嘅例子：市長讓 ChatGPT 設計一座橋。</p>
+
+<p>Avigad 嘅論證比「我們需要數學來提問」更進一步：真實決策裡面，我哋<strong>不知道自己要什麼</strong>，而我哋搞清楚自己要什麼嘅方式，就係推理與審議——橋要建在上游還是下游、污染怎麼辦、要不要人行道、城鎮會怎麼長、美學價值是什麼。呢啲問題需要來回問答、理解答案、再問下一個問題。</p>
+
+<blockquote class="strong">
+<p>「我們不知道自己要什麼，而我們搞清楚自己要什麼的方式，就是推理與審議。」</p>
+<span class="attribution">— Jeremy Avigad，談為何不該把 deliberation 外包給 AI</span>
+</blockquote>
+
+<p>呢句係整集嘅道德核心。它唔係講 AI 唔夠聰明，而係講<strong>目標本身係在過程中生成嘅</strong>。如果你把過程外包，你唔係得到一個更快嘅答案，你係得到一個唔屬於你嘅答案。</p>
+
+<blockquote class="strong">
+<p>「我們的目標之所以特殊，是因為它們是我們的。我們才是進行這場對話的人。」</p>
+<span class="attribution">— Jeremy Avigad</span>
+</blockquote>
+
+<p>呢個立場同「AI 會取代數學家」嘅叙事完全相反，但它亦唔係懷舊。它係講：即使 AI 可以證明所有可證明嘅東西，人類仍然要保留「決定要證明咩」嘅位置。呢個位置唔係因為人類做得更好，而係因為唔咁做，成果就唔再係人類嘅成果。</p>
+
+<h2 class="section-title">八、我的判斷：這集是對 AI for Math 熱潮最建設性的一次降溫</h2>
+
+<p>2025 年 7 月，四個 AI 系統在 IMO 達到金牌水平。呢個係硬事實，唔需要否認。Avigad 亦冇否認——他承認 AI 已經能證，問題係<strong>它能證的是哪一類問題</strong>。</p>
+
+<p>呢個追問比「AI 會唔會取代數學家」有用得多。如果多數可解問題都係 MacGyver 式，咁 AI 嘅產出會快速膨脹，但數學嘅「理解密度」唔會等比例上升；如果 Grothendieck 式問題仍然需要人類提出新概念，咁人機分工就會穩定在「人提問、AI 執行與驗證」。</p>
+
+<p>我覺得呢集最值得帶走嘅，係一個<strong>經濟學問題</strong>，而唔係哲學問題：當證明嘅邊際成本趋近零，咩會變得稀缺？Avigad 嘅答案隱含喺 24 維球填充嘅例子裡面——<strong>注意力同理解會變得稀缺</strong>。呢個同今日 AI 內容生產嘅困境一模一樣：生成唔再係瓶頸，判斷邊些值得讀才係。</p>
+
+<p>亦要指出呢集嘅限制。第一，Avigad 係 Lean 社群嘅代表人物，他對形式化嘅辯護帶有建設者嘅樂觀——呢個唔影響他對「理解」嘅分析，但讀嘅時候要知道立場。第二，節目約五十分鐘，好多技術細節（例如 Lean 4 嘅具體架構、tactic 系統）只能點到即止，想深入嘅讀者要自己補課。第三，「AI 發現 soundness bug」呢件事，節目冇提供技術細節，所以呢篇復述亦只能停在「發生了、已修復」嘅層面，唔應該過度推論。</p>
+
+<p>但核心判斷我認為站得住：<strong>形式化保證嘅係「唔會錯」，唔係「值得做」。</strong>而當 AI 令「唔會錯」變得便宜，人類嘅工作就會集中到「值得做」呢一邊。呢個轉移唔係降級，而係把數學由「證明嘅技術」推回「問題嘅藝術」。</p>
+
+<div class="highlight-box">
+<p><strong>給讀者嘅三個行動點：</strong></p>
+<ol>
+  <li><strong>下次見到「AI 證明了 X」，先問 X 屬於邊一類。</strong>MacGyver 式嘅成就會快速通脹；Grothendieck 式嘅突破仍然稀有。兩者唔應該用同一個標準慶祝。</li>
+  <li><strong>把「可檢查」當成最低標準，唔係最高讚美。</strong>一個正確但冇人讀嘅證明，同一個正確但有啟發嘅證明，價值差好遠。</li>
+  <li><strong>保留 deliberation 嘅位置。</strong>唔係因為 AI 做唔到，而係因為目標係在對話中生長出嚟嘅——外包過程，等於外包擁有權。</li>
+</ol>
+</div>
+
+<hr>
+
+<footer>
+<p>深度復述 #323 · 來源：<a href="https://www.mlst.ai/">Machine Learning Street Talk —《AI Can Prove It. Does It Understand It? — Jeremy Avigad》</a>（2026-12-07 08:51 UTC 發布，約 50 分鐘，主持 Tim Scarfe）。引文取自節目官方字幕與轉錄；歷史時間線依節目口述整理。</p>
+<p>生成時間：2026-12-08 06:00 UTC · 由 Vee Mok 整理 · 本文為分析與復述，不代表節目或嘉賓立場。</p>
+</footer>
+
+</div>
+</body>
+</html>
