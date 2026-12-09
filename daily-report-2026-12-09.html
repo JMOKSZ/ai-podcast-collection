@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-09</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:30px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:13px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Daily Deep Extraction</div>
+  <h1>AI 播客每日深讀 · 2026-12-09</h1>
+  <div class="meta">
+    <span>生成時間：2026-12-09 02:06 UTC（北京 10:06）</span>
+    <span>掃描窗口：12-08 02:23Z → 12-09 02:03Z</span>
+    <span>新內容：3（英 3 / 中 0）</span>
+  </div>
+</header>
+
+<div class="tldr">
+<h2>今日重點</h2>
+<ol>
+  <li><strong>Agent 確實在買東西，但「agent 錢包」還沒來。</strong>Apify 每月付給工具開發者 200 萬美元（一年前的四倍），平台 10 萬個工具、5,000 名開發者、約 8,000 萬美元 ARR、年增三倍；但全網 x402 月流水只有 150 萬美元，Stripe/Tempo 的 MPP 只有 1,500 美元。現在的 agent  commerce 是「人類信用卡 + API key」，不是自主支付。</li>
+  <li><strong>「時間旅行搜尋」正在變成 post-training 的基礎設施。</strong>Parallel（20 億美元估值）推 Lookback，每千次 1 美元；Perplexity Time Machine 每千次 5 美元；Exa Snapshot 九月已上；Epochal 號稱索引一兆頁、橫跨 30 年。核心賣點不是懷舊，是把網路切成時間點，讓預測題變成可驗證的 RL 環境，順手解掉 reward hacking。</li>
+  <li><strong>NeurIPS 2026：30,709 篇主 track 投稿，按年增 42%。</strong>研究風向明顯回到「模型怎麼建」——diffusion 架構、pretraining/midtraining、interpretability、continual learning、looped transformer、遞歸 agent。最佳論文 Nemotron-Cascade 用「一次 RL 一個領域」的分段訓練拿獎。</li>
+  <li><strong>本週最硬的日期不是模型發布，是憑證淘汰。</strong>Chrome/Edge 將於 2027-03-15 停止信任 ECDSA P-256 CA 鏈，Windows 於 2027-02-23 移除 P-256 根憑證；P-256 佔近期簽發憑證 43%。導火線是 Anthropic/OpenAI 未發布模型獨立找到現有密碼系統的數學基礎弱點。</li>
+  <li><strong>Gemini 4 Neon 的真正故事是快取經濟學。</strong>Antigravity 內 cache miss 從約 80% 成本佔比降到 40%；命中率由 70% 升到 94%，每十億 input token 成本由 1,129 美元降到 445 美元。模型能力差異之外，推理系統的記憶體層次正在決定毛利。</li>
+  <li><strong>中文圈今日零新集。</strong>张小珺、十字路口、硅谷101、42章經、屠龍之術在窗口內均無更新；已用 iTunes Lookup 逐一核對發布時間。</li>
+</ol>
+</div>
+
+<h2>英文播客</h2>
+
+<h3>Latent Space <span class="host">swyx + Alessio Fanelli</span></h3>
+
+<h4>① The State of Agentic Commerce — Jan Čurn, CEO of Apify 🎙️<span class="tag">24 min</span></h4>
+<p class="pub">發布：2026-12-08 16:00 UTC（美西 08:00 / 北京 12-09 00:00）｜AI Engineer CODE 現場錄製</p>
+
+<p><strong>主題</strong>：當 agent 開始「買東西」，交易的對象不是鞋，而是 API call。Apify 是一個 AI 工具市集：10 萬個「Actors」、5,000 名社群開發者、約 10 萬客戶，用一把 API key 解鎖全部服務。swyx 與 Apify 共同創辦人兼 CEO Jan Čurn 從這門生意拆解 agent 經濟的現況：誰在付錢、付多少、為什麼現有支付軌道還不夠、以及一個 10 年歷史的計費系統如何成為 AI 時代的護城河。</p>
+
+<p><strong>嘉賓背景</strong>：Jan Čurn，Apify 共同創辦人/CEO，布拉格起家，公司在 web scraping／自動化領域做了約十年。他是 AI Engineer 大會 MCP track 第一位「用 MCP 提交申請」而被接受的講者（他笑稱那是個 gimmick），也是最早在大會談 agentic payments 的人之一。</p>
+
+<h5>核心論點</h5>
+<ul>
+  <li><strong>市集的瓶頸已經從供給翻轉到需求。</strong>早期是雞生蛋：沒有供給就沒有需求。現在剛好相反——只要有需求，找到願意上架工具並賺錢的人相對容易。Apify 目前每月付給創作者約 200 萬美元，是去年同期的四倍；對不少開發者而言，這已是主要收入來源。有些創作者甚至圍繞自己的 Actor 建了「軟體工廠」：有一個點子，一天內就能做出來上架。</li>
+  <li><strong>長尾是市集的存在理由。</strong>最熱門的當然是社群平台、電商、旅遊、地圖、搜尋引擎這些高價值目標；但真正的差異在長尾——某些冷門資料源，哪怕只有 20 個付費客戶、每人每月付幾百美元，對維護者就是有意義的收入。10 萬個工具不可能由公司自己建、自己維護；「用 AI 我們或許建得出來，但我們不會知道該建哪一個」。</li>
+  <li><strong>Agent 付款還停在「人類信用卡 + API key」。</strong>今天絕大多數客戶只是在 Apify 網頁訂閱 20 美元方案、拿 API key、貼進程式，之後再也不回來。Čurn 原本以為 agentic payments 會發展更快，但直言目前量能「基本上不存在」：x402 全球月流水約 150 萬美元，MPP（Stripe 與 Tempo 的開放協議）只有約 1,500 美元，屬於原型狀態。</li>
+  <li><strong>為什麼 Apify 仍要提早支援？因為計費模型對不上。</strong>一般 API 是固定單價，接 agentic payment 相對簡單；Apify 的工具是變動計費——有時按事件、有時按算力，執行前不知道總價（「幫我抓 Luma 活動清單」時，連有幾場活動都不確定）。把這種 open-ended 計費塞進 agent 支付標準，是非平凡的工程；他們選擇現在做，是為了起飛時不用再花半年重寫計費。</li>
+  <li><strong>「工具界的 OpenRouter」是刻意選擇，不是能力不足。</strong>swyx 問為何不做 LLM router，Čurn 用 innovator's dilemma 解釋：公司有非平凡的本業在跑，突然開一條全新戰線很難，得另開團隊。他反而認為 OpenRouter 的成功在於成為推論市場的第一個支配者，形成「供給越多→需求越多」的飛輪，這正是 Stripe 願意付溢價收購的原因——網路無法被生成，只能被佔據。Apify 的賭注相同：在寫軟體成本趨近零的時代，剩下的護城河是網路、分發、以及物理世界。</li>
+  <li><strong>安全是今年 AI engineering 的頭號主題，而且「系統已無法被保護」。</strong>錄音前兩天 Apify 自身發生仍在調查中的資安事件；Čurn 的說法是：漏洞每天都有，要保護每一個系統已不可能，必須重新思考整個 stack。他們做了滲透測試、有 SOC 2，但大型平台攻擊面太高—— attackers 只要拿到一名員工的電腦，就可能橫向進入內部系統。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+<ul>
+  <li>工具數：約 <strong>100,000</strong> 個 Actors；開發者約 <strong>5,000</strong> 人；客戶約 <strong>100,000</strong>。</li>
+  <li>創作者分成：<strong>約 200 萬美元/月</strong>，為去年同期的 <strong>4 倍</strong>；單一工具 20 個付費客戶即可養活。</li>
+  <li>營收：約 <strong>8,000 萬美元 ARR</strong>（Čurn 原話「almost 100 million，I think we're like at 80」），年增約 <strong>3 倍</strong>。</li>
+  <li>x402 全球月流水：<strong>約 150 萬美元</strong>；MPP：<strong>約 1,500 美元</strong>。</li>
+  <li>發票號碼 bug：三位數流水號上限導致每日只能開 <strong>1,000 張</strong>發票；修好後為 <strong>10,000 張/日</strong>。</li>
+  <li>公司歷史約 <strong>10 年</strong>；計費從 Braintree（PayPal）換到 Stripe，最終由 Čurn 自己寫。</li>
+</ul>
+
+<h5>重點引用</h5>
+<blockquote>
+  <p>「如果我們要讓 agent 完成越來越長、越來越複雜的工作，總有一天得給它們錢，給它們某種經濟自主權。這世界上沒有錢辦不到的事太多了。」</p>
+  <cite>Jan Čurn，談 agent 錢包的必要性</cite>
+</blockquote>
+<blockquote>
+  <p>「x402 現在全球月流水大約 150 萬美元……MPP 大概只有 1,500 美元。基本上不存在，真的只是原型階段。」</p>
+  <cite>Jan Čurn，談 agentic payment 的實際採用</cite>
+</blockquote>
+<blockquote>
+  <p>「我們不希望為了配合計費系統而改商業模式，所以乾脆自己寫。我現在還會做惡夢。」</p>
+  <cite>Jan Čurn，談自建 billing</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p><strong>產品結構</strong>：Actor 是容器化的抓取／自動化任務，按事件、算力或結果計價；平台提供執行基礎設施（十年演進，Čurn 稱相當穩固），因此正從「web data 輸入」往「工作流執行」延伸。商業模式是把資料與自動化都變成可被 agent 呼叫的商品。</p>
+<p><strong>支付軌道</strong>：x402 是 Coinbase 系的 HTTP 402 付費標準；MPP 是 Stripe 與 Tempo 的開放協議，Apify 在錄音前一兩天宣布支援（與 Stripe 合作）。Čurn 的判斷是，真正的解鎖會來自 Claude/ChatGPT 原生支援——例如對話裡一個「每次對話 5 美元」的勾選框、ChatGPT 內建錢包——而不是開發者自己去接協議。</p>
+<p><strong>Agent 體驗（AX）</strong>：兩年來的工作重點是讓所有能力可透過 MCP、純文字、無廢話地存取；建立 agent skills、整合到所有 connector（近期與 Lovable 整合）。目標是成為「你插進 Claude/ChatGPT 的最普及 MCP connector」。在軟體供過於求的時代，分發才是瓶頸，Apify 對創作者的價值就是把工具即刻鋪到所有平台。</p>
+
+<h5>行業 insight</h5>
+<p>這一集最重要的不是 Apify 有多成功，而是它揭示了 agent 經濟的<strong>真實瓶頸是計費與信任，不是智慧</strong>。模型已能完成任務，但「誰付錢、付多少、如何審計」仍是人類社會的舊管道。Čurn 的變動計費難題，其實是所有 agent 服務的縮影：當工作長度與成本事前不可知，固定訂閱與按次計費都會失真，必須有一層能報價、託管、對帳的仲介。這也是為什麼他寧可現在賠上工程時間，也要卡位支付標準。</p>
+<p>另一個信號是「網路即護城河」。在生成成本趨零的世界，10 萬個工具本身不難复制，難的是 5,000 個願意持續維護的人與 10 萬個已習慣此入口的客戶。這與 OpenRouter 被 Stripe 收購的邏輯一致：中間層的價值來自雙邊鎖定，而非技術。</p>
+
+<h5>前後脈絡</h5>
+<p>Latent Space 這條線從 2025 年的「agent 能不能用」走到 2026 年的「agent 怎麼結帳」。十月 Apify 宣布創作者分成破 200 萬美元時，外界多把它當成 scraping 生意；這一集把鏡頭轉到支付與計費，補上了 agent 商業化的最後一哩。與 12-07 Multiply Labs 那集對照更有意思：一邊是把生物製程的變異性鎖死，一邊是把軟體計費的變異性吸收進系統——兩者都在處理「真實世界的不確定性不能外包給模型」。</p>
+
+<h5>爭議點與未解</h5>
+<ul>
+  <li><strong>Agent 付款會不會真的起飛？</strong>swyx 明說這是進入 2027–28 最分裂的賭注之一；Čurn 自己承認希望它更快，但量能說明一切。反方觀點：只要 API key 夠多，agent 不需要錢包。</li>
+  <li><strong>安全事件的處理。</strong>Apify 在錄音時仍在調查，Čurn 稱已堵住所有入口、正重寫大部分基礎設施；但他也承認「系統根本無法被保護」。這種坦率在公關上罕見，也讓「平台是否適合承載 agent 交易」成為問題。</li>
+  <li><strong>市集品質。</strong>swyx 以 Airbyte 經驗點出雙邊市集的維護難題；Apify 的答案是長尾經濟與社群自治，但 10 萬工具的真實品質分布並未在節目中量化。</li>
+</ul>
+
+<hr>
+
+<h4>② How Web Time Travel Helps Post-Train Models in Forecasting 📝<span class="tag">深度文章</span></h4>
+<p class="pub">發布：2026-12-08 15:00 UTC（美西 07:00 / 北京 23:00）</p>
+
+<p><strong>主題</strong>：網路檔案（Wayback Machine 式）正被用於模型 post-training，尤其是預測。做法是讓 agent 在「某個日期之前」的網頁快照中搜尋，回答一個時間受限的問題；另一個 grader 用後來真實發生的事評分；分數再回灌 post-training，提升模型預測未來的能力。文章比較四家公司——Parallel、Perplexity、Exa、Epochal——並訪談 Parallel 的產品負責人 Ipshita Agarwal。</p>
+
+<p><strong>受訪者背景</strong>：Ipshita Agarwal，Parallel 產品負責人，主導新公布的「Parallel for Model Labs」計劃。Parallel 是專為 AI 建搜尋索引的公司，估值 20 億美元。</p>
+
+<h5>核心論點</h5>
+<ul>
+  <li><strong>即時搜尋的致命問題是 reward hacking。</strong>研究者在 post-training 時，希望 agent 使用與生產環境相同的工具，包括網路搜尋；但活網搜尋會讓 agent 偷偷上網找到答案。把網路在某個時間點「切斷」，就從根本上限制了這種作弊。</li>
+  <li><strong>時間旅行把網路變成「可驗證的 RL 環境」。</strong>Parallel 的新 API 叫 Lookback：回傳指定過去日期與時間的 Search/Extract 結果。答案有客觀的後來事實可對照，reward 因此可驗證，而不是靠人類偏好或 LLM judge。</li>
+  <li><strong>Neo labs 是主要買家，預測本身會成為市場。</strong>Agarwal 認為，就像 Cursor、Cognition 專攻 AI coding，之後會出現「預測版的 Cursor」，由 neo lab 的研究衍生。她點名消費者行為研究是大規模用例。</li>
+  <li><strong>四家做法趨同，競爭在價格與索引覆蓋。</strong>Perplexity Time Machine（Search 與 Context API）、Exa Snapshot（九月）、Epochal Time Portal（Perplexity 公布前一天發布），功能描述幾乎一致：讓 agent 以某個過去日期瀏覽網路。</li>
+  <li><strong>預測 agent 與「決策模型」開始合流。</strong>Parallel 十月底推出 Decisions API，定位是「有網路 grounding 的決策模型」；Perplexity 十一月為 Decisions API 加上網路 grounding；Exa Decisions 上週推出。搜尋公司正在變成決策公司。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+<table>
+  <tr><th>公司</th><th>產品</th><th>時間</th><th>定價</th><th>備註</th></tr>
+  <tr><td>Parallel（估值 $2B）</td><td>Lookback</td><td>2026-12</td><td>$1 / 1,000 requests</td><td>核心索引 + 時點搜尋；「可驗證 RL 環境」</td></tr>
+  <tr><td>Perplexity（估值 $20B+）</td><td>Time Machine</td><td>2026-11</td><td>$5 / 1,000 requests</td><td>Search 與 Context API；Polymarket 留出題上勝過 live search</td></tr>
+  <tr><td>Exa（估值 $2.2B）</td><td>Snapshot</td><td>2026-09</td><td>未公布（標準搜尋 $4/1,000 起）</td><td>最早推出；回傳檔案版本但仍用當前搜尋訊號</td></tr>
+  <tr><td>Epochal</td><td>Time Portal</td><td>2026-12</td><td>未公布</td><td>三位 xAI 創始成員；CEO Guodong Zhang 個人投 $1 億；號稱 1 兆頁、30 年</td></tr>
+</table>
+<ul>
+  <li>Mantic（倫敦，累計募資 <strong>2,900 萬美元</strong>）與 Thinking Machines 合作訓練「可規模化的預測 agent」；post-train 了 <strong>Inkling 2 Small</strong>：MoE，總參數 <strong>594B</strong>、激活 <strong>17B</strong>，使用 Wikipedia 與未具名金融資料的時點資料；資料不直接呼叫 API，而是存進自家資料庫再服務。</li>
+  <li>Internet Archive 在 <strong>2025-10</strong> 才達到 1 兆次存檔；Epochal 號稱 1 兆頁，很可能重複計算同一頁的多個版本。</li>
+  <li>預測 agent 的「分數 vs 每次預測成本」曲線顯示：agent 較貴，但分數明顯較好。</li>
+</ul>
+
+<h5>重點引用</h5>
+<blockquote>
+  <p>「這把網路變成一個可驗證的 RL 環境。」</p>
+  <cite>Parallel 對 Lookback 的定位</cite>
+</blockquote>
+<blockquote>
+  <p>「Time Machine 讓你可以 post-train 擅長預測未來的 agent。」</p>
+  <cite>Aravind Srinivas（Perplexity CEO）在 X 上的說法</cite>
+</blockquote>
+<blockquote>
+  <p>「時點網路搜尋工具，補足了我們的其它資料源。」</p>
+  <cite>Mantic 部落格，點名 Parallel、Perplexity、Exa、Epochal</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p><strong>訓練迴路</strong>：問題（例：某公司下一季營收會不會超預期）→ agent 在 cutoff 日期前的快照中搜尋、抽取 → 產生預測 → grader 用 cutoff 後的實際結果評分 → 分數作為 reward 做 RL。關鍵在 cutoff 必須嚴格，否則模型能從「未來頁面」直接抄答案；這也是為何 Exa 的 Snapshot 仍用當前搜尋訊號來定位舊頁會被特別註記。</p>
+<p><strong>為何不用 live search 做 RL</strong>：除了 reward hacking，還有資料汙染與不可重現。歷史快照讓同一題目可被反覆評分，且訓練與推理的工具介面一致（研究者的要求），減少 distribution shift。</p>
+<p><strong>Mantic 的替代路線</strong>：不依賴第三方時點 API，而是自行儲存 Wikipedia／金融資料的歷史版本，確保延遲與成本可控；這暗示「時點資料」可能像 embedding 一樣，成為模型 lab 自建的基礎設施，而非外購 API。</p>
+
+<h5>行業 insight</h5>
+<p>這篇文章把 2026 年一個不明說的趨勢講白了：<strong>RL 的下一個瓶頸是「可驗證的環境」，不是算力</strong>。程式與數學之所以先被攻克，是因為 reward 可自動判定；預測是下一個有客觀 ground truth 的領域，而歷史網頁正是它的題庫。四家搜尋公司在數週內推出幾乎相同的產品，說明這不是差異化功能，而是新一代模型訓練的公用事業。</p>
+<p>對商業的含義：如果模型能靠 post-training 顯著提升預測，受影響的不只是 Polymarket 這類預測市場，還有消費者行為研究、供應鏈規劃、金融研究。Agarwal 說的「預測版 Cursor」並非比喻——它指的是把某種專業工作流封裝成 agent 產品，而護城河在資料切片與評分器，不在模型本身。</p>
+
+<h5>前後脈絡</h5>
+<p>Latent Space 在 12-06 才發過「The Case for AI Systems Engineering」，主張模型能力之外的系統工程才是勝負手；這篇是其具體案例：同樣的模型，換一套可驗證的資料環境與 grader，預測能力就不同。也與 12-07 的 Multiply Labs 形成對照：一邊用時間切片製造可驗證獎勵，一邊用實體感測器製造可驗證獎勵。</p>
+
+<h5>爭議點與未解</h5>
+<ul>
+  <li><strong>檔案偏差</strong>：歷史網頁只保留「當時被爬到的東西」，長尾、付費牆、已刪內容都缺失；用這種資料訓練出的預測能力，可能高估真實世界的可預測性。</li>
+  <li><strong>規模與成本</strong>：Epochal 的 1 兆頁宣稱很可能重複計數；真正可用的獨立快照數量、更新頻率、延遲都未公開。</li>
+  <li><strong>reward 的定義</strong>：「預測正確」在金融市場容易，在消費者行為、地緣政治卻難有乾淨的 ground truth；grader 的品質會直接成為能力上限。</li>
+  <li><strong>Exa 的混合做法</strong>：用當前訊號找舊頁，可能把未來資訊滲進訓練，這是方法論上的灰色地帶。</li>
+</ul>
+
+<hr>
+
+<h4>③ [AINews] Top 100 Papers of 2026 and NeurIPS 2026 Field Report 📝<span class="tag">AINews 週報</span></h4>
+<p class="pub">發布：2026-12-08 04:26 UTC（美西 12-07 20:26 / 北京 12:26）｜涵蓋 12/6–12/7</p>
+
+<p><strong>主題</strong>：NeurIPS 2026（雪梨）現場觀察、年度論文精選、以及兩天的 AI 產業動態。這是 Latent Space 的 AINews 欄目，資訊密度極高；以下只萃取有決策價值的部分。</p>
+
+<h5>核心論點與現場觀察</h5>
+<ul>
+  <li><strong>規模</strong>：主 track 投稿 <strong>30,709 篇</strong>，按年增 <strong>42%</strong>，是全世界最大 AI 會議。</li>
+  <li><strong>風向回到「怎麼建模型」</strong>：diffusion 架構、pretraining 與 midtraining、interpretability 持續被討論；continual learning、looped transformer、遞歸 agent、Platonic Representation Hypothesis 也是熱詞。與此同時，量化交易、post-training、RL 環境供應商在場館裡大量出現——研究的「上游」與「賣鏟人」同時膨脹。</li>
+  <li><strong>五人四篇推薦</strong>：Rehaan Ahmad 選 <em>Finetuning with Sampling</em>（把專家示例改寫得更像模型自己會產生的輸出，再做 SFT）；Lino Le Van 選 <em>LeJEPA</em>（在 embedding 空間用一個視圖預測另一個視圖，並給 embedding 一個簡單高斯目標）；Daniel Kim 與作者都選 <em>Recursive Language Models</em>（給模型 REPL，讓它寫程式檢查長輸入、並對較小片段遞歸呼叫自己）；Vibhu Sapra 選小米 <em>MiMo-V2.6</em>，理由是想看大型 RL 訓練的完整曲線。</li>
+  <li><strong>獎項</strong>：最佳論文 <em>Nemotron-Cascade</em>，方法是一次只對一個領域做 RL 的分段訓練（有評論者指出 GLM-4.5 早已用過類似基礎設施 workaround）；Sejnowski–Hinton Prize 頒給 2017 年的 elastic weight consolidation（學新任務同時保留舊知識）。</li>
+</ul>
+
+<h5>關鍵數據（產業／技術）</h5>
+<ul>
+  <li><strong>密碼與 Web PKI</strong>：Anthropic 與 OpenAI 確認未發布模型獨立找到現有密碼系統的<em>數學基礎</em>弱點（不只是實作 bug），但未點名算法；雙方稱 NIST 後量子標準不受影響、無立即公開威脅。Chrome 與 Edge 計畫 <strong>2027-03-15</strong> 停止信任 ECDSA P-256 CA 鏈，Windows 於 <strong>2027-02-23</strong> 移除 P-256 根憑證。P-256 出現在近期簽發憑證的 <strong>43%</strong>，約四分之一 Chrome 信任的 TLS 憑證鏈到受影響 CA。建議改用混合金鑰交換 X25519MLKEM768。NSA 要求下，Google/OpenAI/Anthropic 暫停 AI 密碼研究；有估計認為即便傳聞的立方根 ECC 攻擊成立，仍剩約 <strong>85 bits</strong> 安全性、每把鑰匙成本 <strong>1,000 萬至 10 億美元</strong>。</li>
+  <li><strong>Dario Amodei 的五項 pacing 承諾</strong>：內部風險評估、強制測試與審計、讓評測者擁有類似員工的存取權、放慢 RSI 迴圈的等待期、以「先發制人」為下限而非上限的安全封鎖式發布節奏。他稱洩漏的聯邦草案是將 Anthropic 的 AAIF 正式化的未完成嘗試，但對 preemption 寫得太寬。</li>
+  <li><strong>Gemini 4 Neon 經濟學</strong>：Antigravity 達 <strong>500 萬週活</strong>；Replit 將其設為全公司預設模型，預估比 Opus 5.5 省 <strong>10–20%</strong>；SemiAnalysis 量到 cache miss 從 Neon 執行成本的約 <strong>80%</strong> 降到 Antigravity 內約 <strong>40%</strong>；命中率由約 <strong>70%</strong> 升到 <strong>94%</strong>，每十億 input token 成本由 <strong>1,129 美元</strong>降至 <strong>445 美元</strong>。API 尚未同步，GDPx API 仍在 86–89% 命中率。Google 稱命中率已升 10–12%、全球 miss 約減半。</li>
+  <li><strong>數學</strong>：OpenAI 貼出未發布模型的六篇手稿，聲稱有無限多個異種四維球；Lean 證明只覆蓋其中一個異種球、且用不同論證，不覆蓋「無限多」的主張；獨立 build 通過，專家審查未完成。另有匿名者給 Bhatt 與 Kollár <strong>450 萬行</strong> Lean，對應一個懸置 60 多年的問題。有分析估計過去六個月產生相當於約 <strong>25 年</strong>的數學進展。</li>
+  <li><strong>推論系統</strong>：MiniMax 開源 MFlashKV，把 KV cache 放到 NVMe；HBM 約 <strong>220 美元/GB</strong>、SSD 約 <strong>1.25 美元/GB</strong>（約 176 倍差）；768 個並行 session 下，SSD 版 KV 的中位每 token 延遲 <strong>14.2 ms</strong>，與全 HBM 相當，吞吐高 <strong>39%</strong>。TPUv7 跑 2.8T 的 Kimi K3.1 Pro，用 80 晶片 PD 分離部署，perf/$ 是 GB200 的 <strong>2.3 倍以上</strong>。</li>
+  <li><strong>模型發布</strong>：Cohere Transcribe 2.0（Apache 2.0，約 <strong>8,700 倍</strong>實時，Nano 超過 <strong>20,000 倍</strong>）；阿里 HappyWan 視頻模型（45 秒、最多 70 個參考，480p <strong>0.05 美元/秒</strong>）；Reflection Beam 2（<strong>839B</strong> MoE、<strong>39B</strong> 激活、<strong>30.7T</strong> tokens，自稱同算力效率 2 倍）；Qwen4-35B-A3B 更新 MTP，吞吐 196→237.9 tok/s。</li>
+  <li><strong>資本與政策</strong>：Cognition 估值 <strong>780 億美元</strong>、run rate <strong>14 億美元</strong>；DatologyAI 1 億美元 B 輪、估值 10 億；Perplexity Orchestrator API 18 天服務 <strong>8.59 兆</strong> tokens、週增約 11%。BIS 11-19 規則取代 AI Diffusion Rule 的國別上限：對中國總部企業、遠端算力超過 <strong>12M TPP</strong>（約 200 台 GB300）需許可，既有部署 90 天合規，影響約 <strong>300MW+</strong> neocloud 容量。</li>
+</ul>
+
+<h5>技術細節（值得單獨記的）</h5>
+<p><strong>Agent harness 的「苦澀教訓」</strong>：微軟論文 Freehand 只給模型 bash、可編輯的對話歷史／記憶、以及成本／時間／token 計量器，在 5 個領域 11 個設定中，平均比各模型自家的 harness 高 <strong>5.1 分</strong>、成本低 <strong>49%</strong>；但較弱的模型仍受益於更結構化的 harness。這直接挑戰「越複雜的 agent 框架越好」的直覺。</p>
+<p><strong>小模型也能做 agent</strong>：SWE-PreTrain 僅 <strong>2,280 萬</strong>參數、只用 agent trace 訓練，在 SWE-bench Verified 解 3/91；<strong>9.05 億</strong>版本解 34/91。這說明 agent 能力有一部分可從軌跡中蒸餾，不必全靠大模型。</p>
+<p><strong>本地推理的成本壓力</strong>：歐洲最便宜 RTX 5090 32GB 從 4 月的 <strong>3,283 歐元</strong>漲到 <strong>7,500 歐元</strong>（約 234 歐元/GB VRAM），而 RX 9060 XT 16GB 約 42 歐元/GB；RTX 5090 的算力/VRAM 比例被批不適合本地 AI。這也是 MFlashKV 這類「用 SSD 換 HBM」方案受關注的背景。</p>
+<p><strong>Qwen4-35B-A3B 的量化實測</strong>：BF16 與 FP8 在 BFCL 工具使用（65.2–67.0%）與 needle retrieval（129–133/135）上幾乎打平；FP8 磁碟 60.2GB vs BF16 113.7GB，prefill/TTFT 更快；IQ4_XS GGUF 可在 45.6GiB 內跑、保留視覺但在 245K 上下文退化。實務建議：96GB 以上用 FP8 + vLLM，48GB 以下用 IQ4_XS，24–32GB 用 Strata Balanced，日常別用 BF16。</p>
+
+<h5>行業 insight</h5>
+<p><strong>「驗證」是 2026 年底的統一主題。</strong>NeurIPS 的 eval 品質被質疑（約 20 個被引用 benchmark 出現不可能任務與 grader 錯誤；Finance Last Exam 加上硬性門檻後平均分從 49.8 掉到 27.6）；AI 數學的證明被要求先形式化再發布；密碼分析的結果直接觸發瀏覽器根憑證淘汰；推論成本則靠快取命中率與 SSD 分層重新計算。能力跑得比度量快時，整個產業的協調機制都回到同一個問題：我們怎麼知道它是對的？</p>
+<p>第二個信號是<strong>「中間層」的價值重估</strong>：OpenRouter 被 Stripe 收購、Apify 做工具市集、Parallel/Perplexity/Exa 做時點搜尋、MiniMax 做 KV 快取引擎——這些都不是模型，卻決定模型能被怎麼用、怎麼計費、怎麼驗證。對創業者的含義：在模型能力商品化後，定價權往「計量與分發」移動。</p>
+
+<h5>前後脈絡</h5>
+<p>與 12-07 硅谷101 那集（AI 安全、sandbagging、密碼恐慌）直接相接：上週還是傳言與博客，這週已變成瀏覽器廠商的明確淘汰日期與 NSA 的研究限制。也與 12-06 屠龍之術的「能力＝孔雀、成本＝食物、安全＝天敵」框架吻合：本週三條線同時緊縮——成本（HBM/GPU 價格）、安全（P-256、sandbagging）、能力（NeurIPS 規模）。</p>
+
+<h5>爭議點</h5>
+<ul>
+  <li><strong>「25 年數學進展」</strong>是單一分析師的估算，缺乏方法說明；OpenAI 的「無限多異種四維球」也只有一篇 Lean 證明通過獨立 build，專家審查未完成。</li>
+  <li><strong>Nemotron-Cascade 的最佳論文</strong>被批評其分段 RL 只是基礎設施 workaround，GLM-4.5 早已使用；獎項的創新性存疑。</li>
+  <li><strong>Dario 的 pacing 承諾</strong>被部分評論者視為 regulatory capture；洩漏草案對 preemption 過寬也引來兩黨批評。</li>
+  <li><strong>MFlashKV 的適用範圍</strong>被誇大：它只處理 KV cache、且需要獨佔一顆 NVMe 控制器（要卸載檔案系統、關 swap），並非通用 GPU 記憶體替代品。</li>
+</ul>
+
+<hr>
+
+<h2>中文播客</h2>
+
+<div class="note">窗口內（12-08 02:23Z → 12-09 02:03Z）五個中文節目均無新集。小宇宙的 xyzfm feed 對本機 IP 仍回傳 403／SPA fallback（2,074 bytes），因此改用 iTunes Lookup 逐一核對每個節目最新一集的發布時間，並以 fireside RSS 核對硅谷101。</div>
+
+<h3>各節目最近一集</h3>
+<table>
+  <tr><th>節目</th><th>最近一集</th><th>發布時間（UTC）</th><th>狀態</th></tr>
+  <tr><td>张小珺商業訪談錄</td><td>159. 对数学家邓煜的3小时访谈</td><td>2026-11-30 00:00</td><td>已於 12-01 報告覆蓋</td></tr>
+  <tr><td>十字路口 Crossing</td><td>【年终复盘④】对话卡兹克</td><td>2026-12-03 06:25</td><td>已於 12-04 報告覆蓋</td></tr>
+  <tr><td>硅谷 101</td><td>E264｜密码破译、模型成精、操控人类</td><td>2026-12-07 23:00</td><td>已於 12-08 報告覆蓋</td></tr>
+  <tr><td>42章经</td><td>佛经倒着读，遍地是需求</td><td>2026-11-28 13:00</td><td>已於 11-29 報告覆蓋</td></tr>
+  <tr><td>屠龍之術</td><td>AI模型「进化论」</td><td>2026-12-06 18:48</td><td>已於 12-08 報告補掃</td></tr>
+</table>
+
+<p>今日中文圈的空窗，恰好讓英文線的三條內容形成一個完整敘事：<strong>Apify 講「怎麼收錢」，時間旅行搜尋講「怎麼驗證」，AINews 講「整個產業正在為驗證重新定價」。</strong>若 James 只想讀一段，建議先看 Apify 的計費困境與時間旅行的 reward hacking 解法——兩者合起來，就是 agent 商業化的兩道門檻。</p>
+
+<h2>跨集主題：把不確定性變成可計量</h2>
+<p>今天三條內容表面上無關，底層是同一個動作：<strong>把不可控的東西切成一塊可計量、可驗證、可收費的單位。</strong></p>
+<ul>
+  <li>Apify 把「抓一個網站的成本」切成按事件／算力計價，再用一層 billing 吸收變動性；</li>
+  <li>Parallel/Perplexity/Exa 把「網路」切成時間切片，讓預測題有 ground truth，reward 可計算；</li>
+  <li>NeurIPS 與 AINews 則在質問：當 benchmark 失效、證明無人能讀、憑證信任根被動搖，我們還能用什麼當坐標？</li>
+</ul>
+<p>答案可能不是更好的模型，而是更好的<strong>度量基礎設施</strong>——計費、grader、形式化證明、憑證透明度。這正好是 2026 年最擁擠、也最被低估的賽道。</p>
+
+<footer>
+  <p>來源：Latent Space RSS（latent.space/p/apify、latent.space/p/time-travel、AINews 12-08）、Apify 官方逐字稿（VTT, 30,275 字元）、iTunes Lookup API、fireside RSS。中文節目因 xyzfm 對本機 IP 封鎖，僅以 iTunes 核對發布時間，未取得逐字稿。</p>
+  <p>生成：2026-12-09 02:06 UTC｜Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
