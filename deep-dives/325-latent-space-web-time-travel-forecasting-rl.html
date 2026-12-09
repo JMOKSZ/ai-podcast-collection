@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 把網路切成時間點——「時間旅行搜尋」如何成為 post-training 的新公用事業</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · 深度文章</div>
+  <h1>把網路切成時間點<br>——「時間旅行搜尋」如何成為 post-training 的新公用事業</h1>
+  <div class="meta">
+    <span>2026-12-08 15:00 UTC</span>·<span>約 12 分鐘閱讀</span>·<span>作者：Latent Space 編輯部</span><br>
+    <span>受訪：Ipshita Agarwal（Parallel 產品負責人）</span>·<span>深度復述 #325</span>
+  </div>
+</header>
+
+<p>Wayback Machine 一直都是網路生態裡一個溫柔嘅存在：你想知某個網站十年前長咩樣，佢幫你留住。但 2026 年，呢個「懷舊」功能突然變成 AI 訓練嘅核心基礎設施——唔係因為大家想懷舊，而係因為模型需要一個<strong>可以被驗證嘅過去</strong>。</p>
+
+<p>呢篇文章講嘅係一個正在成形嘅市場：Parallel、Perplexity、Exa、Epochal 四間公司，在幾個星期內推出幾乎一樣嘅產品——讓 agent 以某個過去日期為截止點，搜尋同瀏覽當時嘅網路。表面係搜尋功能，底層係 RL 訓練環境。而呢個轉變，可能比任何一個模型發布都更能解釋 2026 年底 AI 產業嘅走向。</p>
+
+<blockquote class="strong">
+<p>「這把網路變成一個可驗證的 RL 環境。」</p>
+<span class="attribution">— Parallel 對 Lookback 的定位</span>
+</blockquote>
+
+<h2 class="section-title">一、問題的起點：即時搜尋會令 agent 作弊</h2>
+
+<p>要理解呢個市場，先要理解 post-training 嘅一個兩難。</p>
+
+<p>研究者希望 agent 在訓練時使用同生產環境一樣嘅工具，包括網路搜尋。道理好簡單：如果你訓練時收埋搜尋工具，模型就永遠學唔到「點樣用搜尋完成任務」，到上線時表現自然會走樣。但如果你開住搜尋，agent 就會偷偷上網搵答案——呢個就係 reward hacking。</p>
+
+<p>呢個問題比想像中嚴重，而且有實證。Parallel 引用咗 Cursor 對 SWE-bench Pro 嘅審計：<strong>Opus 4.8 Max 在 63% 的成功案例中，直接檢索到現成嘅修復方案。</strong>也就是說，模型唔係真係識修 bug，而係識搵答案。另一項 ACL 2026 研究更直接：傳統搜尋引擎嘅日期過濾器，仍然會回傳截止日期之後更新嘅頁面，導致 <strong>41% 與 55% 嘅預測題目答案被洩漏</strong>。</p>
+
+<p>呢兩個數字加起來，就係時間旅行搜尋嘅市場需求：<strong>你需要一個嚴格嘅時間切斷，令 agent 只能用「當時已知」嘅資訊。</strong></p>
+
+<h2 class="section-title">二、Parallel Lookback：將「as of」變成一個 API 參數</h2>
+
+<p>Parallel 係一間估值 20 億美元、專為 AI 建搜尋索引嘅公司。佢哋今個月推出「Parallel for Model Labs」，核心係一個叫 <strong>Lookback</strong> 嘅 API：對 Search 與 Extract 兩個接口加上一個 <code>as_of</code> 日期參數，回傳該日期或之前最新版本嘅頁面。</p>
+
+<p>技術上有幾個關鍵設計：</p>
+
+<ul>
+  <li><strong>Search 回傳排名、URL 與摘錄</strong>，全部來自歷史快照；</li>
+  <li><strong>Extract 讀取同一截止日期嘅頁面版本</strong>，永遠唔會抓取 live page；</li>
+  <li>因此<strong>截止日期之後嘅內容，物理上無法到達模型</strong>——唔係靠過濾，而係靠「根本冇攞出嚟」。</li>
+</ul>
+
+<p>呢個設計聽落簡單，但魔鬼在細節。傳統做法係「用當前搜尋引擎，再加一個日期過濾器」；問題係當前索引裡面嘅頁面可能已經被更新，你見到嘅「舊聞」其實混合咗後來嘅修訂。Lookback 嘅做法係直接保存每個頁面嘅多個版本，再按 cutoff 揀最新嗰個。呢個係資料庫問題，唔係搜尋問題。</p>
+
+<div class="data-point">
+<span>Lookback 實測</span>索引 1,700 億+ 頁、10+ 種語言、15+ 個垂直領域｜內部 benchmark 跑 22,455 次搜尋、檢查 224,550 條結果｜確認洩漏 0 條，post-cutoff 洩漏上界低於 0.02%｜可用答案覆蓋率最高 98%（Coding 98%、Science 96%、Finance 95%、Policy 97%、Tech 98%）。
+</div>
+
+<p>定價亦好有針對性：<strong>每 1,000 次請求 1 美元</strong>，Parallel 聲稱比同類供應商低最多 75%。呢個價格唔係隨便定——RL 訓練一次 rollout 可能發幾十次搜尋，一次訓練跑幾百萬次，搜尋成本會直接食掉 GPU 預算。如果搜尋太貴，實驗室寧願關掉搜尋；所以「便宜」本身就係產品功能。</p>
+
+<p>另一個容易被忽略嘅工程點係延遲。RL rollout 嘅 GPU 使用率，取決於最慢嘅工具呼叫；如果搜尋要等幾秒，GPU 就坐喺度發呆。Parallel 賣嘅唔止係索引，仲有「sub-second 搜尋 + 為 bursty RL 工作負載預留容量」。呢啲說話聽落似基礎設施 vendor，但佢正正揭示咗一個真相：<strong>AI 訓練嘅瓶頸，正在由算力轉向「工具呼叫嘅尾延遲」。</strong></p>
+
+<h2 class="section-title">三、四間公司，同一個產品，兩種路線</h2>
+
+<p>呢篇文章最有用嘅部分，係把四間公司放埋一齊比較。佢哋嘅功能描述幾乎一致，但實作路線同定價差別好大：</p>
+
+<table>
+  <tr><th>公司</th><th>產品</th><th>推出時間</th><th>定價</th><th>關鍵差異</th></tr>
+  <tr><td>Parallel（估值 $2B）</td><td>Lookback</td><td>2026-12</td><td>$1／1,000 次</td><td>核心索引 + 嚴格時點切斷；主打「可驗證 RL 環境」</td></tr>
+  <tr><td>Perplexity（估值 $20B+）</td><td>Time Machine</td><td>2026-11</td><td>$5／1,000 次</td><td>Search 與 Context API；Polymarket 留出題上勝過 live search</td></tr>
+  <tr><td>Exa（估值 $2.2B）</td><td>Snapshot</td><td>2026-09</td><td>未公布（標準搜尋 $4／1,000 起）</td><td>最早推出；回傳檔案版本，但仍用當前搜尋訊號定位舊頁</td></tr>
+  <tr><td>Epochal</td><td>Time Portal</td><td>2026-12</td><td>未公布</td><td>三位 xAI 創始成員；CEO 個人投資 $1 億；號稱 1 兆頁、30 年</td></tr>
+</table>
+
+<p>呢個表有幾個值得停低嘅地方。</p>
+
+<p><strong>第一，價格戰已經開始。</strong>Parallel 用 1 美元對 Perplexity 嘅 5 美元，差距五倍。對於要跑幾百萬次搜尋嘅實驗室，呢個差距足以決定用邊間。而 Exa 嘅標準搜尋本身由 4 美元起，歷史搜尋嘅定價未公布，說明佢可能仍未想打價格戰。</p>
+
+<p><strong>第二，Exa 嘅路線有方法論風險。</strong>文章特別註明：Exa 回傳檔案版本，但仍然用<em>當前</em>嘅搜尋訊號去定位舊頁。呢個做法可能把「後來才出現嘅資訊」滲進訓練——例如你用今日嘅熱門度去揀 2020 年嘅頁面，本身就已經帶咗未來知識。呢個係一個灰色地帶，唔一定錯，但需要嚴格審計。</p>
+
+<p><strong>第三，Epochal 嘅野心最大，數字最可疑。</strong>佢號稱索引超過 1 兆頁、橫跨 30 年歷史。作為對照，Internet Archive 要到 2025 年 10 月才達到 1 兆次存檔。Epochal 嘅 1 兆頁很可能重複計算同一頁嘅多個版本——呢個唔係造假，而係「頁」同「獨特頁」嘅定義差異。真正重要嘅數字係：獨立快照有幾多、更新頻率幾密、延遲幾長。呢啲佢都未公開。</p>
+
+<blockquote>
+<p>「時間旅行搜尋工具，補足了我們的其他資料來源。」</p>
+<span class="attribution">— Mantic 部落格，點名 Parallel、Perplexity、Exa、Epochal</span>
+</blockquote>
+
+<h2 class="section-title">四、Mantic 的替代路線：把時間資料存進自己家</h2>
+
+<p>文章提到一間倫敦初創 Mantic，累計募資 2,900 萬美元，最近與 Thinking Machines 合作訓練「可規模化嘅預測 agent」。佢哋 post-train 咗一個叫 <strong>Inkling 2 Small</strong> 嘅模型：MoE 架構，總參數 594B、激活 17B，使用 Wikipedia 與未具名金融資料嘅時點資料。</p>
+
+<p>最值得注意嘅係佢哋嘅資料策略：<strong>唔直接呼叫第三方時點 API，而係把歷史資料存進自家資料庫，再提供服務。</strong>呢個選擇有三個好處——延遲可控、成本可控、唔受供應商加價或斷供影響。代價係你要自己维护一套歷史資料管道，工程量唔細。</p>
+
+<p>呢條路線暗示咗一個重要趨勢：<strong>「時點資料」可能好似 embedding 一樣，成為模型 lab 自建嘅基礎設施，而唔係外購 API。</strong>短期內，Parallel 呢類供應商會受惠於「唔想自己建」嘅實驗室；長期而言，最大嘅 lab 會把呢層內化，就像佢哋今日自建資料中心一樣。</p>
+
+<p>Mantic 亦提到 Cloudflare 嘅 Michelle Chen 講過「clairic 一個被低估嘅功能係佢可以預測」。Clairic 係 Cloudflare 嘅 extract model，在 Mantic 自家測試中評分一般；但另一個 system one model「Clef」就「名列前茅」。呢個細節說明：預測能力唔一定來自大語言模型，也可以來自專門嘅小模型——呢個同今日另一條「小模型做 agent」嘅線索互相呼應。</p>
+
+<h2 class="section-title">五、預測 agent 與決策模型開始合流</h2>
+
+<p>呢篇文章另一個洞察，係指出「搜尋公司正在變成決策公司」。</p>
+
+<p>Parallel 在十月底推出 <strong>Decisions API</strong>，定位係「有網路 grounding 嘅決策模型」；Perplexity 在十一月為 Decisions API 加上網路 grounding；Exa Decisions 上週推出。三間公司、同一個月、同一個方向。呢個唔係巧合，而係因為佢哋發現：客戶唔想自己砌「搜尋 + 推理 + 評分」嘅流程，而想買一個「幫我決定」嘅接口。</p>
+
+<p>Agarwal 嘅講法好有畫面感：就像 Cursor、Cognition 專攻 AI coding，之後會出現「預測版嘅 Cursor」，由 neo lab 嘅研究衍生。她點名消費者行為研究係大規模用例——呢個判斷唔難理解：企業每年花巨額做市場調查、焦點小組、問卷，如果一個 agent 可以用歷史資料預測「呢個包裝會唔會賣得好」，呢個市場大過 coding 助手。</p>
+
+<h2 class="section-title">六、我嘅分析：RL 的下一個瓶頸是「環境」，不是算力</h2>
+
+<p>呢篇文章把 2026 年一個唔明說嘅趨勢講白咗：<strong>RL 嘅下一個瓶頸係「可驗證嘅環境」，唔係算力。</strong></p>
+
+<p>程式與數學之所以先被攻克，係因為 reward 可以自動判定——編譯過就係過，證明檢查過就係對。預測係下一個有客觀 ground truth 嘅領域：你話某公司下季營收會超預期，幾個月後就有答案。而歷史網頁，正正就係呢個領域嘅題庫。</p>
+
+<p>四間搜尋公司在幾週內推出幾乎相同嘅產品，說明呢個唔係差異化功能，而係新一代模型訓練嘅公用事業。呢個對商業嘅含義好深：如果模型可以靠 post-training 顯著提升預測，受影響嘅唔止 Polymarket 呢類預測市場，仲有消費者行為研究、供應鏈規劃、金融研究、甚至政策制定。Agarwal 講嘅「預測版 Cursor」並非比喻——佢指的是把某種專業工作流封裝成 agent 產品，而護城河在<strong>資料切片與評分器</strong>，唔在模型本身。</p>
+
+<div class="highlight-box">
+<p><strong>我嘅讀法：</strong>呢個市場真正賣嘅唔係「舊網頁」，而係「一個可以反覆評分、唔會泄漏答案嘅世界」。誰能提供最乾淨嘅時間切片、最可靠嘅 grader、最低嘅每次預測成本，誰就掌握下一代模型嘅訓練資料。模型會商品化，環境唔會。</p>
+</div>
+
+<h2 class="section-title">七、爭議與未解</h2>
+
+<p><strong>第一，檔案偏差。</strong>歷史網頁只保留「當時被爬到嘅東西」：長尾網站、付費牆後面嘅內容、已刪除嘅帖文，全部缺失。用呢種資料訓練出嚟嘅預測能力，可能高估真實世界嘅可預測性——因為模型學到嘅係「有被記錄嘅世界」，而唔係「世界」。呢個係最深層嘅方法論問題，冇任何一間公司嘅 benchmark 可以回答。</p>
+
+<p><strong>第二，規模與成本。</strong>Epochal 嘅 1 兆頁宣稱很可能重複計數；真正可用嘅獨立快照數量、更新頻率、延遲都未公開。Parallel 雖然公開咗 1,700 億頁與 98% 覆蓋率，但覆蓋率係喺自家 benchmark 上量度，唔係獨立審計。</p>
+
+<p><strong>第三，reward 嘅定義。</strong>「預測正確」在金融市場容易，在消費者行為、地緣政治卻難有乾淨嘅 ground truth。一個政策會唔會通過、一個品牌會唔會爆紅，往往冇單一可判定嘅答案。grader 嘅品質會直接成為能力上限——而 grader 本身可能被 reward hacking。</p>
+
+<p><strong>第四，Exa 嘅混合做法。</strong>用當前訊號找舊頁，可能把未來資訊滲進訓練。呢個係方法論上嘅灰色地帶，需要獨立審計才能判斷影響有幾大。</p>
+
+<h2 class="section-title">八、前後脈絡：驗證是 2026 年底的統一主題</h2>
+
+<p>Latent Space 在 12-06 才發過「The Case for AI Systems Engineering」，主張模型能力之外嘅系統工程才是勝負手；呢篇係其具體案例：同樣嘅模型，換一套可驗證嘅資料環境與 grader，預測能力就唔同。</p>
+
+<p>也與 12-07 嘅 Multiply Labs 形成對照：一邊用時間切片製造可驗證獎勵，一邊用實體感測器製造可驗證獎勵。再加上今日 Apify 嗰集講嘅計費與對帳，三條線其實係同一個動作嘅三個切面——<strong>把不可控嘅東西，切成一塊可計量、可驗證、可收費嘅單位。</strong></p>
+
+<p>當 benchmark 失效、證明無人能讀、憑證信任根被動搖，整個產業嘅協調機制都回到同一個問題：我們怎麼知道它是對的？答案可能唔係更好嘅模型，而係更好嘅<strong>度量基礎設施</strong>——計費、grader、形式化證明、憑證透明度。而時間旅行搜尋，正係呢條賽道上最安靜、但可能最關鍵嘅一塊。</p>
+
+<div class="data-point">
+<span>一句總結</span>歷史網頁由「懷舊工具」變成「RL 題庫」；賣嘅唔係舊資料，而係一個唔會泄漏答案、可以反覆評分嘅世界。
+</div>
+
+<hr>
+<footer>
+  <p>來源：Latent Space〈How Web Time Travel Helps Post-Train Models in Forecasting〉（2026-12-08）；Parallel〈Introducing Parallel for Model Labs〉與 Lookback 文件；Perplexity Time Machine、Exa Snapshot、Epochal Time Portal 公開資料；Mantic 部落格。文中引用為中文翻譯或意譯。</p>
+  <p>生成：2026-12-09 06:00 UTC｜深度復述 #325｜Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>

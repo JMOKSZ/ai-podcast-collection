@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「Agent 買的第一件東西，是一條 API call」——Jan Čurn 與 Apify 的 agentic commerce 現實檢查</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · AI Engineer CODE 現場</div>
+  <h1>「Agent 買的第一件東西，是一條 API call」<br>——Jan Čurn 與 Apify 的 agentic commerce 現實檢查</h1>
+  <div class="meta">
+    <span>2026-12-08 16:00 UTC</span>·<span>約 24 分鐘</span>·<span>主持：swyx</span><br>
+    <span>嘉賓：Jan Čurn（Apify 共同創辦人／CEO）</span>·<span>深度復述 #324</span>
+  </div>
+</header>
+
+<p>呢集只有二十四分鐘，卻係我近期聽過最誠實嘅一集 agent 商業化訪談。冇「agent 會重塑一切」嘅宏大敘事，只有一個做了十年網頁抓取生意嘅 CEO，坐低講清楚三件事：邊個喺度俾錢、俾幾多、以及點解現有支付軌道仲未接得住。</p>
+
+<p>最刺眼嘅一句，係 swyx 開場嗰個思想實驗：你想 agent 幫你抓 Luma 上面嘅活動清單，佢搵到一個按結果收費嘅 scraper。問題係——<strong>你連總共有幾多場活動都未知，咁應該先俾佢幾多錢？</strong>呢個唔係智力題，而係 agent 經濟最真實嘅結算難題。整個 Apify 嘅故事，基本上就係圍繞呢條問題展開。</p>
+
+<blockquote class="strong">
+<p>「如果要讓 agent 完成越來越長、越來越複雜嘅工作，總有一天要給它們錢，給它們某種經濟自主權。呢個世界太多嘢，冇錢辦唔到。」</p>
+<span class="attribution">— Jan Čurn，談 agent 錢包的必要性（意譯）</span>
+</blockquote>
+
+<h2 class="section-title">一、Apify 到底賣緊乜：一間做了十年的「工具市集」</h2>
+
+<p>要先搞清楚 Apify 唔係模型公司，亦唔係單純嘅 scraper 公司。佢係一個市集：平台上約有 <strong>10 萬個 Actor</strong>——可以把 Actor 理解成容器化嘅抓取或自動化任務，小至「抓一個網站嘅餐廳菜單」，大至「每日監控某個電商嘅價格」。目前約 <strong>5,000 名社群開發者</strong>在維護呢啲工具，服務約 <strong>10 萬名客戶</strong>。客戶買一把 API key，就可以呼叫全部服務。</p>
+
+<p>呢門生意由布拉格起家，做了大約十年。Čurn 自己嘅說法好平實：Apify 提供嘅係執行基礎設施，十年演進落嚟相當穩固；平台正由「web data 輸入」往「工作流執行」延伸。換句話講，佢哋唔只賣資料，而係賣「幫你做完一件事」嘅能力。</p>
+
+<p>但真正令呢集有價值嘅，係佢哋喺 AI 時代遇到嘅結構性變化。</p>
+
+<h2 class="section-title">二、瓶頸由供給翻轉到需求：長尾經濟才是市集的存在理由</h2>
+
+<p>所有雙邊市集開頭都要解雞蛋問題：冇供給就冇需求。Čurn 話，Apify 早期就係逐個開發者去談、逐個工具去養。但到了 2026 年，情況剛剛相反——<strong>只要有需求，搵到願意上架、願意賺錢嘅人相對容易</strong>。</p>
+
+<p>呢個判斷有數字支撐：Apify 目前每月付給創作者約 <strong>200 萬美元</strong>，係去年同期的 <strong>四倍</strong>。對唔少開發者嚟講，呢筆錢已經係主要收入來源。更誇張嘅係生產方式——有創作者圍繞自己嘅 Actor 建咗「軟體工廠」：有個點子，一日之內就做出嚟上架。</p>
+
+<p>但 Čurn 講得最動人嘅唔係頭部，而係長尾。最熱門嘅工具當然係社群平台、電商、旅遊、地圖、搜尋引擎呢啲高價值目標；但市集真正嘅差異化在於：<strong>某些冷門資料源，哪怕只有 20 個付費客戶、每人每月付幾百美元，對維護者就已經係有意義嘅收入。</strong></p>
+
+<blockquote>
+<p>「10 萬個工具不可能由公司自己建、自己維護。用 AI 我們或許建得出來，但我們不會知道該建哪一個。」</p>
+<span class="attribution">— Jan Čurn（意譯）</span>
+</blockquote>
+
+<p>呢句說話藏着一個很重要嘅組織經濟學觀點：AI 令「寫一個工具」嘅邊際成本趨近零，但<strong>「知道邊個工具值得寫」嘅知識仍然分散在幾千個人身上</strong>。市集嘅角色唔係生產工具，而係把分散嘅需求同分散嘅供給配對，並且提供一層可信嘅結算。呢個定位，比「AI 抓取平台」精準得多。</p>
+
+<div class="data-point">
+<span>規模</span>約 100,000 個 Actors｜約 5,000 名開發者｜約 100,000 名客戶｜創作者分成約 200 萬美元／月，為去年同期 4 倍｜公司營收約 8,000 萬美元 ARR，年增約 3 倍。
+</div>
+
+<h2 class="section-title">三、Agent 付款的真相：人類信用卡加一把 API key</h2>
+
+<p>呢集最值錢嘅部分，係 Čurn 對「agentic payment」嘅冷水。外界講咗兩年 agent 會自己開錢包、自己付款、自己談判價格；但 Apify 見到嘅現實係：<strong>絕大多數客戶只係上網訂閱 20 美元方案、拿一把 API key、貼進程式，之後再也不回來。</strong></p>
+
+<p>Čurn 原本都以為 agentic payments 會發展得快啲。結果呢？他直接給出兩個數字：</p>
+
+<ul>
+  <li><strong>x402</strong>（Coinbase 系嘅 HTTP 402 付費標準）全球月流水約 <strong>150 萬美元</strong>；</li>
+  <li><strong>MPP</strong>（Stripe 與 Tempo 嘅開放協議）只有約 <strong>1,500 美元</strong>。</li>
+</ul>
+
+<blockquote class="strong">
+<p>「x402 現在全球月流水大約 150 萬美元……MPP 大概只有 1,500 美元。基本上不存在，真的只是原型階段。」</p>
+<span class="attribution">— Jan Čurn，談 agentic payment 的實際採用（意譯）</span>
+</blockquote>
+
+<p>呢兩個數字要放埋一齊睇才有意思。150 萬美元聽落唔細，但放喺全球 API 經濟裡面，大概等於一間中型 SaaS 嘅月收入；而 1,500 美元，連一個工程師一日嘅成本都未必夠。也就是說，<strong>所謂「agent 經濟」目前仍然係用人類嘅支付基礎設施在跑</strong>——信用卡、訂閱、API key，紙面上係 agent 在買嘢，實際上前端仍然係人。</p>
+
+<p>咁點解 Apify 仍要提早支援？Čurn 嘅答案唔係「賭未來」，而係一個非常工程師式嘅理由：<strong>佢哋嘅計費模型同一般 API 對不上。</strong></p>
+
+<h2 class="section-title">四、變動計費：agent 商業化最難的一舊石頭</h2>
+
+<p>一般 API 係固定單價：每千個 token 幾多錢、每次請求幾多錢，接 agentic payment 相對簡單。但 Apify 嘅工具係變動計費——有時按事件、有時按算力、有時按結果。你叫佢「幫我抓 Luma 活動清單」，執行之前根本唔知有幾多場活動，自然唔知總價。</p>
+
+<p>呢種 open-ended 計費，塞進現有 agent 支付標準係非平凡嘅工程。你要先報價、再託管、執行完再對帳；中途如果抓到嘅資料比預期多十倍，邊個承擔？如果抓到一半失敗，又點樣按比例退款？Čurn 嘅選擇係：與其等標準成熟，不如現在自己做，免得起飛時要花半年重寫。</p>
+
+<p>而呢個決定嘅副作用，係一個非常好笑、但非常真實嘅故事：<strong>發票號碼用三位數流水號，上限 1,000 張，結果公司每日只能開 1,000 張發票。</strong>修好之後變成每日 10,000 張。呢個細節比任何架構圖都更能說明「agent 商業化」嘅現況——大家討論緊自主經濟，但底層仍然係一張張發票。</p>
+
+<blockquote>
+<p>「我們不希望為了配合計費系統而改變商業模式，所以乾脆自己寫。我現在還會做惡夢。」</p>
+<span class="attribution">— Jan Čurn，談自建 billing（意譯）</span>
+</blockquote>
+
+<p>Apify 嘅 billing 歷史本身就係一部小型的網路商業史：由 Braintree（後來被 PayPal 收購）換到 Stripe，最後由 Čurn 自己寫。呢條路徑揭示咗一個常被忽略嘅事實：<strong>支付唔係一個 API call，而係一套同商業模式綁死嘅帳務邏輯。</strong>當你嘅商品係「不確定成本嘅工作」，通用支付處理器就唔夠用。</p>
+
+<h2 class="section-title">五、「工具界 OpenRouter」：網路即護城河</h2>
+
+<p>swyx 問咗一個好直接嘅問題：Apify 明明有條件做 LLM router，點解唔做？Čurn 用 innovator's dilemma 解釋：公司有一條非平凡嘅本業在跑，突然開一條全新戰線好難，要另開團隊、另立 KPI。佢反而認為 OpenRouter 嘅成功，在於成為推論市場第一個支配者，形成「供給越多→需求越多」嘅飛輪。</p>
+
+<p>而 OpenRouter 嘅結局，正好證明咗呢個飛輪有幾值錢：Stripe 願意付溢價收購。Čurn 嘅解讀係——<strong>網路無法被生成，只能被佔據。</strong>喺寫軟件成本趨近零嘅時代，剩下嘅護城河係網路、分發、以及物理世界。</p>
+
+<p>Apify 嘅賭注完全一樣：10 萬個工具本身唔難複製，難嘅係 5,000 個願意持續維護嘅人，同 10 萬個已經習慣呢個入口嘅客戶。呢個同「模型能力」係兩種完全唔同嘅資產。前者可以燒錢追，後者要時間養。</p>
+
+<div class="highlight-box">
+<p><strong>我嘅讀法：</strong>Apify 真正賣嘅唔係 scraping，而係「把一個不確定嘅工作，變成一個可報價、可執行、可對帳嘅商品」。呢個能力在 agent 時代會越來越值錢，因為 agent 最缺嘅唔係智力，而係<strong>可信嘅結算層</strong>。</p>
+</div>
+
+<h2 class="section-title">六、安全：錄音前兩日，Apify 自己中招</h2>
+
+<p>呢集另一個罕見之處，係 Čurn 主動講咗一件公關上通常會避談嘅事：錄音前兩日，Apify 發生咗一宗仍在調查中嘅資安事件。</p>
+
+<p>佢嘅說法好坦白：漏洞每日都有，要保護每一個系統已經不可能，必須重新思考整個 stack。佢哋做過滲透測試、有 SOC 2，但大型平台嘅攻擊面太高——攻擊者只要拿到一名員工嘅電腦，就可能橫向進入內部系統。</p>
+
+<blockquote>
+<p>「系統根本無法被保護。」</p>
+<span class="attribution">— Jan Čurn（意譯）</span>
+</blockquote>
+
+<p>呢句說話放喺「agent 交易平台」嘅語境裡面，重量完全唔同。如果 agent 真係開始自主付款，平台唔止要保護資料，仲要保護<strong>資金流</strong>。一個被入侵嘅 Actor 可以唔止偷資料，還可以假造交易、掏空錢包、或者把惡意指令注入後續嘅 agent 工作流。Apify 嘅坦率，其實係對整個 agent 經濟嘅警告：<strong>你唔可以喺一個保護唔到自己嘅系統上面，建一個自主交易市場。</strong></p>
+
+<h2 class="section-title">七、Agent 體驗（AX）：分發才是瓶頸</h2>
+
+<p>Čurn 講咗一段好少人會喺商業訪談聽到嘅產品哲學：過去兩年 Apify 嘅工作重點，係讓所有能力可以透過 MCP、純文字、無廢話地存取。佢哋建立 agent skills、整合到所有 connector（近期與 Lovable 整合），目標係成為「你插進 Claude／ChatGPT 嘅最普及 MCP connector」。</p>
+
+<p>呢個目標聽落好似 marketing，但背後係一個冷靜嘅判斷：<strong>在軟件供過於求嘅時代，分發才是瓶頸。</strong>當每個人都可以用 AI 寫出一個 scraper，工具本身唔再稀缺；稀缺嘅係「邊個嘅工具會被 agent 第一個搵到」。Apify 對創作者嘅價值，就係把工具即刻鋪到所有平台。呢個亦解釋咗點解佢哋咁重視 MCP——MCP 唔止係技術標準，而係 agent 時代嘅分發渠道。</p>
+
+<h2 class="section-title">八、我嘅分析：agent 經濟缺的不是錢包，而是「信用」</h2>
+
+<p>聽完呢集，我反而覺得「agent 錢包」呢個講法抓錯咗重點。錢包只係一個容器；真正缺失嘅係三層基礎設施：</p>
+
+<ol>
+  <li><strong>報價層：</strong>工作開始之前，要知道大概幾多錢。對 open-ended 任務，呢層需要預測、上限、或者分階段授權。</li>
+  <li><strong>託管與對帳層：</strong>錢要先鎖住，做完才釋放；中途失敗要按進度退款。呢層係 Stripe 同銀行今日仲未為 agent 做好嘅。</li>
+  <li><strong>爭議與審計層：</strong>當 agent 話「我做完了」但結果唔對，邊個仲裁？日誌要點樣不可篡改？</li>
+</ol>
+
+<p>Apify 嘅 billing 故事，其實就係喺公司內部硬建呢三層。佢哋咁做唔係因為浪漫，而係因為別無選擇。而當一間市集要自己建結算層，就說明咗一件事：<strong>agent 商業化嘅瓶頸，唔係模型唔夠聰明，而係人類社會嘅交易制度未準備好。</strong></p>
+
+<p>另一個信號係「網路即護城河」。喺生成成本趨零嘅世界，10 萬個工具本身唔難複製，難嘅係 5,000 個願意持續維護嘅人與 10 萬個已習慣此入口嘅客戶。呢個同 OpenRouter 被 Stripe 收購嘅邏輯一致：中間層嘅價值來自雙邊鎖定，而非技術。對創業者嘅含義好清楚——如果你嘅產品只係「一個更好嘅工具」，你會被生成；如果你嘅產品係「一個更難離開嘅網路」，你才有定價權。</p>
+
+<h2 class="section-title">九、爭議與未解</h2>
+
+<p><strong>第一，agent 付款會唔會真的起飛？</strong>swyx 明說這是進入 2027–28 最分裂嘅賭注之一；Čurn 自己承認希望它更快，但量能說明一切。反方觀點好簡單：只要 API key 夠多、信用卡夠方便，agent 唔需要錢包。支持方則認為，當 agent 工作長度超出人類願意逐次授權嘅範圍，自主支付就會由「nice to have」變成「must have」。</p>
+
+<p><strong>第二，安全事件嘅處理。</strong>Apify 在錄音時仍在調查，Čurn 稱已堵住所有入口、正重寫大部分基礎設施；但他亦承認「系統根本無法被保護」。這種坦率在公關上罕見，也讓「平台是否適合承載 agent 交易」成為一個未解嘅問題。</p>
+
+<p><strong>第三，市集品質。</strong>swyx 以 Airbyte 經驗點出雙邊市集嘅維護難題；Apify 嘅答案係長尾經濟與社群自治，但 10 萬工具嘅真實品質分布並未在節目中量化。當 agent 成為主要買家，佢哋冇人類嘅耐性去試錯，品質訊號只會更重要。</p>
+
+<h2 class="section-title">十、前後脈絡：由「agent 能不能用」到「agent 怎麼結帳」</h2>
+
+<p>Latent Space 呢條線，由 2025 年嘅「agent 能不能用」走到 2026 年嘅「agent 怎麼結帳」。十月 Apify 宣布創作者分成破 200 萬美元時，外界多把它當成 scraping 生意；呢一集把鏡頭轉到支付與計費，補上了 agent 商業化嘅最後一哩。</p>
+
+<p>同 12-07 Multiply Labs 嗰集對照更有意思：一邊係把生物製程嘅變異性鎖死，一邊係把軟件計費嘅變異性吸收進系統——兩者都在處理「真實世界嘅不確定性不能外包給模型」。而今日另一篇講 web time travel 嘅文章，則從第三個角度處理同一件事：把網路切成時間點，令預測有可驗證嘅 ground truth。三條線合起來，就係 2026 年底最清晰嘅一個主題：<strong>把不可控嘅東西，切成一塊可計量、可驗證、可收費嘅單位。</strong></p>
+
+<div class="data-point">
+<span>一句總結</span>Agent 已經在買東西，但買單的仍然是人類的信用卡；真正的瓶頸是報價、託管、對帳與信任，不是模型智力。
+</div>
+
+<hr>
+<footer>
+  <p>來源：Latent Space Podcast〈The State of Agentic Commerce — Jan Čurn, CEO of Apify〉（2026-12-08，AI Engineer CODE 現場錄製，24 分鐘）；Latent Space 節目頁與章節；Apify 官方資料。文中引用為中文意譯，原始語言為英文。</p>
+  <p>生成：2026-12-09 06:00 UTC｜深度復述 #324｜Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
