@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「可編輯性就是全部」——Nano Banana 3 把圖像由像素變成物件，然後 Adobe 的護城河開始漏水</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · AINews 週報</div>
+  <h1>「可編輯性就是全部」<br>——Nano Banana 3 把圖像由像素變成物件，然後 Adobe 的護城河開始漏水</h1>
+  <div class="meta">
+    <span>2026-12-09 12:07 UTC</span>·<span>AINews 每日情報匯編</span>·<span>作者：swyx / Alessio Fanelli</span><br>
+    <span>主題：Nano Banana 3（Gemini Image 3）</span>·<span>深度復述 #326</span>
+  </div>
+</header>
+
+<p>呢期 AINews 嘅標題本身就係論點：<strong>Editability is All You Need</strong>。唔係「更靚」，唔係「更高分」，而係「改得準」。Google DeepMind 對 Nano Banana 3 嘅官方定位亦好克制——「我哋最精確嘅圖像模型」，唔係「最強嘅圖像模型」。呢個措辭選擇，比任何 benchmark 分數都更值得讀。</p>
+
+<p>因為「精確」呢個字，指向嘅係一個完全唔同嘅產品類別。生成模型賣嘅係「一次性嘅驚喜」；編輯模型賣嘅係「可重複、可檢查、可交付嘅工作」。前者係煙花，後者係 Photoshop。NB3 真正做嘅事，係把圖像由一團像素，變成一個有圖層、有遮罩、有深度、有法線、有顏色代碼、有字體名嘅<strong>物件</strong>。一旦圖像有咗物件結構，agent 就可以對它做計畫式編輯——而呢件事，正好踩在 Adobe 做了三十年嘅地盤上。</p>
+
+<blockquote class="strong">
+<p>「生成品質已經飽和，大的躍進現在都在編輯側——這讓傳統設計應用『很難看到回頭路』。」</p>
+<span class="attribution">— Rowan Cheung，對 NB3 發布的評論（引自 AINews）</span>
+</blockquote>
+
+<p>呢篇復述會分三層讀：第一層係 NB3 究竟新喺邊（規格、能力、第三方實測）；第二層係同日 AINews 鋪開嘅效率與安全背景（Muse Ember、Qwen4、MFlashKV、ECC）；第三層係我認為最重要嘅——<strong>當圖像輸出變成結構，競爭就由「模型能力」移到「模型介面」，而介面一旦標準化，價值就會往下游嘅工作流同結算層移動。</strong></p>
+
+<h2 class="section-title">一、NB3 新喺邊：唔係畫得靚，係輸出格式變了</h2>
+
+<p>先講官方規格。NB3 支援角色一致性、可靠嘅多輪編輯、HEX 色值控制、真實世界知識，以及最高 8K 輸出。呢啲聽落似 marketing checklist，但入面有幾項係真正嘅結構性改變：</p>
+
+<ul>
+  <li><strong>原生透明 PNG（RGBA）</strong>，唔係生成完再後製去背。透明通道由模型直接輸出，邊緣嘅髮絲、玻璃、網紗因此可以保留。</li>
+  <li><strong>硬遮罩（hard masks）與 3–6 層圖層拆分</strong>。模型會把一張圖拆成前景、主體、背景、文字等可獨立操作嘅層。</li>
+  <li><strong>分層 SVG 輸出</strong>。文字可以沿物件表面彎曲，改字時陰影與反射會同步更新。</li>
+  <li><strong>原生 1K／2K 生成</strong>，按產品不同可放大到 4K／8K；8K 放大仍在 <code>v1beta</code>。</li>
+  <li><strong>精確 HEX 色值、具名字體控制、每次請求最多 14 張參考圖</strong>。</li>
+  <li><code>thinking_level</code> 接受 minimal／medium（預設）／high，<strong>冇 low</strong>。</li>
+</ul>
+
+<p>呢堆規格入面，最被低估嘅係「圖層」。圖層唔只係一個輸出格式，而係一種<strong>責任邊界</strong>。以前設計師叫模型「把背景換成黃昏」，模型會重畫整張圖，主體嘅細節有機會跟住變；有咗圖層，模型只需要改背景層，主體層原封不動。呢個分別，等於由「重新生成」變成「非破壞性編輯」——而後者正係專業設計工作流嘅基礎。</p>
+
+<div class="data-point">
+<span>規格</span>原生透明 RGBA｜3–6 層圖層拆分｜分層 SVG｜1K 圖 $0.034 起、8K 圖 $0.34｜與 Nano Banana 2.1 同價｜最多 14 張參考圖｜<code>thinking_level</code> 只有 minimal／medium／high。
+</div>
+
+<h3 class="sub-title">把感知塞進生成器：真正嘅技術躍遷</h3>
+
+<p>AINews 點出咗一個技術上最值得記嘅細節：NB3 在單一可引導嘅圖像模型內，同時提供<strong>可提示嘅 2D 實例分割、度量深度（metric depth）同 3D 表面法線</strong>。呢三樣嘢，本來屬於專用電腦視覺模型嘅工作——分割用 SAM 系、深度用 Depth Anything 系、法線用另一條 pipeline。NB3 把它們折進生成模型本體，建立喺 Google 嘅「Vision Banana」研究之上：用自然語言零樣本驅動密集視覺任務。</p>
+
+<p>呢個設計嘅含義，唔係「模型多咗幾個功能」，而係<strong>生成與理解嘅邊界消失</strong>。當同一個模型既識畫、又識講出「邊個像素屬於邊個物件、離鏡頭幾遠、表面朝向邊度」，它就可以自己判斷「改呢度會唔會影響嗰度」。呢個係 selective editing 嘅前提。亦解釋咗為何 Adobe、Figma、ComfyUI 可以同日接上：唔再需要外掛一堆預處理管線，模型自己就係那條管線。</p>
+
+<blockquote>
+<p>「模型與新介面是『一起建出來的』。」</p>
+<span class="attribution">— Josh Woodward（Google），談 NB3 的發布方式（引自 AINews）</span>
+</blockquote>
+
+<p>呢句係整個發布嘅關鍵。過去模型發布，係先有模型、再有產品；NB3 係模型同介面一齊設計。點解要咁做？因為「可編輯性」唔係模型單方面嘅能力，而係模型同 UI 之間嘅契約——UI 要提供選取、圖層、色板、字體清單，模型才知道要輸出咩結構；模型輸出咗結構，UI 才有嘢可以操作。兩者唔可能分開迭代。</p>
+
+<h3 class="sub-title">第三方實測：三組數字，一個裂縫</h3>
+
+<p>官方 demo 通常不可信，所以要看第三方。AINews 引咗三組測試，剛好代表三種能力：</p>
+
+<p><strong>第一組，Koray Kavukcuoglu 的深度分層 demo。</strong>NB3 把華盛頓廣場公園拆成五個深度層，拱門可以單獨抽出、由日景重新打光成夜景、再排到樹冠之前。呢個 demo 嘅重點唔係「靚」，而係「可重排」——每個深度層都係獨立資產，可以搬位、可以換光。呢個係 compositing 嘅工作，以前要人手 rotoscope。</p>
+
+<p><strong>第二組，@kimmonismus 的 11 項測試。</strong>逆光小狗在草叢中，去背後沒有綠邊、單根毛髮保留，甚至<strong>重建了被遮住的腳掌</strong>——但尾尖留了三根草。分層 SVG 的文字可沿罐身彎曲，改字時陰影與反射同步更新，而且<strong>不需額外模型調用</strong>。缺點係自訂可重用樣式在匯入參考圖時仍有毛邊，建議交付前先檢查實際匯出。</p>
+
+<p><strong>第三組，@nicdunz 的物理與 3D 一致性測試。</strong>長條圖（12/8/16/4）第一次就給對高度；把玻璃杯倒空後，條紋的折射方式正確改變；相機剖面圖與原圖對得上；透明網紗可去背並疊到不同底色。3D 重建方面，一張 NB3 輸出的切片圖可重建出水密（watertight）的龍模型，共 <strong>2,044,606 個三角面</strong>；相鄰切片重疊 <strong>78.4%</strong>，打亂後只剩 <strong>20.6%</strong>。但正面看時口鼻與翅膀會退化。</p>
+
+<p>三組測試合起來，顯示 NB3 嘅能力邊界好清楚：<strong>它擅長「保持主體、改動局部」同「把 2D 圖變成可重排的 3D 資產」，但唔擅長「嚴格只改一處」。</strong>最典型嘅失敗案例係：要求「只改椅子的顏色」，NB3「綠色對了，但把每一朵花都弄丟了」。呢個唔係小 bug，而係 selective editing 嘅核心難題——模型嘅注意力仍然係全局嘅，當它把椅子重新上色，它會順手重繪整個場景，因為它唔知道「其他嘢唔應該變」呢個約束有幾硬。</p>
+
+<div class="highlight-box">
+<strong>呢個裂縫正好說明「可編輯性」為何係一個產品問題，而非純模型問題。</strong>要真正只改一處，需要三樣嘢同時到位：物件級遮罩（知道邊個像素屬於椅子）、非破壞性合成（只准改遮罩內）、以及一個可檢查嘅步驟記錄（改完可以逐層 undo）。NB3 有第一樣，第二樣靠產品層，第三樣靠 agent workflow。三者缺一，selective editing 都會漏。
+</div>
+
+<h2 class="section-title">二、榜單：贏編輯，輸生成，這才是重點</h2>
+
+<p>LMArena 嘅數字好有趣，因為它清楚顯示 NB3 嘅優勢在哪、劣勢在哪：</p>
+
+<table>
+  <tr><th>項目</th><th>排名</th><th>分數</th><th>相對 NB 2.1</th></tr>
+  <tr><td>多圖編輯</td><td>#2</td><td>1498</td><td>+82（由 #10 的 1416 升上）</td></tr>
+  <tr><td>多圖編輯（3D 成像與建模）</td><td>#1</td><td>1564</td><td>壓過 GPT Image 2.5 Sunburst 的 1545</td></tr>
+  <tr><td>單圖編輯</td><td>#4</td><td>1480</td><td>+64</td></tr>
+  <tr><td>純文生圖</td><td>#7</td><td>1356（另一帖報 1365）</td><td>+51</td></tr>
+</table>
+
+<p>單圖編輯嘅分項亦值得看：3D #2（1525）、文字渲染 #3（1546）、產品／品牌 #3（1517）。Higgsfield Arena 上與 Seedream 5.5 並列 #1，1067 分（±16），勝率 57.4%，比 NB 2.1 高 47 分，在提示詞遵循、參考圖匹配、物理三項領先。Roboflow 的分割小測（樣本極小）：Astra Low 73.6% F1@50、73 秒、$0.21；Argon High 72.4%、99 秒、$0.30；NB3 <strong>71.3%、61 秒、$0.12</strong>——準確度第三，但最快最便宜。</p>
+
+<p>呢組數字嘅敘事好清楚：<strong>NB3 在「編輯」呢條軸上係前二，在「生成」呢條軸上只係第七。</strong>如果按舊時代嘅標準，文生圖第七係不合格；但按新時代嘅標準，編輯第一才係賣點。呢個就係「競爭軸換了」嘅具體證據。Google 唔係做唔到更靚嘅文生圖，而係判斷「靚」已經飽和，邊際價值轉移到「改得準」。</p>
+
+<blockquote class="strong">
+<p>「看起來就是一個更好的 Photoshop。」</p>
+<span class="attribution">— @BorisMPower（OpenAI），對 NB3 的評價（引自 AINews）</span>
+</blockquote>
+
+<p>呢句出自 OpenAI 的人，殺傷力特別大。它唔係讚 NB3 畫得靚，而係話它「用起來似 Photoshop」——即係話，NB3 唔再係一個「生成器」，而係一個「編輯器」。而「更好的 Photoshop」呢個定位，直接指向 Adobe 嘅核心收入。</p>
+
+<h2 class="section-title">三、價格與分發：同價升級，一日鋪滿整個生態</h2>
+
+<p>NB3 在 API 上與 Nano Banana 2.1 <strong>同價</strong>：1K 圖 $0.034，8K 圖 $0.34。前一代嘅價位買到新一代嘅精度。呢個定價策略，係今年圖像模型一貫嘅通縮節奏——能力升、價格唔升。對開發者嚟講，呢個係純利好；對模型廠商嚟講，呢個係用毛利換市佔。</p>
+
+<p>分發速度亦係一個信號。同日鋪到 Gemini App、Search、Antigravity、NotebookLM、Google Pics、Docs、Slides、Drive；創作工具 Flow、Adobe、Figma、ComfyUI；企業端 Gemini for business、Google Ads、Workspace。fal、Krea、Higgsfield 首日上線，fal 直接拆出文生圖、編輯、放大、SVG 分層、影片轉圖、圖層分解、分割、密集感知等獨立端點。</p>
+
+<p>呢個分發名單有兩個值得留意嘅細節。第一，<strong>Adobe 同 Figma 係「被接上」嘅一方，唔係「被取代」嘅一方</strong>——至少表面上。Google 唔係自己出一個設計 app 去打 Photoshop，而係把 NB3 塞進 Photoshop 嘅工作流，等設計師喺原有工具入面用到新能力。呢種「很禮貌的拆解」比正面競爭更難防：你唔會為咗唔用 NB3 而放棄 Photoshop，但你會因為 NB3 而越來越少用 Photoshop 嘅原生功能。第二，<strong>fal 把 NB3 拆成八個獨立端點</strong>，意味著「圖層分解」「分割」「密集感知」呢啲能力，可以由 agent 單獨調用，唔需要經過一個完整嘅生成流程。呢個係 agentic workflow 嘅基礎設施化。</p>
+
+<div class="data-point">
+<span>分發</span>Gemini App 全球免費（一次最多 4 張，Pro/Ultra 10 張）｜App 內解析度上限 2K、18 歲以上｜同日接入 Adobe、Figma、ComfyUI、Flow｜fal 拆出 8 個獨立端點｜企業端接入 Workspace、Google Ads。
+</div>
+
+<p>但唔係所有反應都正面。AINews 引述 Flow 用戶嘅抱怨：NB3 在 Pro 方案上<strong>強制取代</strong>了 NB Pro 且無法退回，並認為它技術上更接近 2.1 而非 Pro，安全過濾亦更激進，會攔截相對溫和嘅提示。呢個抱怨值得記，因為它揭示咗一個產品風險：<strong>當「編輯精度」成為賣點，安全過濾嘅誤攔成本會變得更明顯。</strong>生成一張圖被攔，用戶重試就得；編輯一張已有嘅設計稿被攔，用戶失去嘅係工作時間。</p>
+
+<h2 class="section-title">四、同日背景：效率層、架構層、安全層同時在動</h2>
+
+<p>AINews 唔係單一模型新聞，而係一份逐條附來源嘅情報匯編。NB3 係主線，但同日有幾條線同樣值得讀，因為它們共同構成「呢一天真正發生嘅事」。</p>
+
+<h3 class="sub-title">1. 小模型正在吃掉 agent 的中間層</h3>
+
+<p>Meta Muse Ember 1.1 在 1.0 之後一個月推出，定位係 Muse Wonder 之下嘅子代理。12 月 15 日前免費，之後每百萬 token 輸入 $0.07、輸出 $0.35——比 1.0 低 30%，無長上下文加價，快取讀取再減半。Artificial Analysis 給出 Intelligence Index 41（+5），每任務約 $0.08，係「得分超過 30 的模型中最便宜的一個」；Coding Agent Index 46，高於 Muse Wonder 的 44。Arena Agent Index 1125、每任務 $0.03，勝過 Claude Haiku 5.5 High（$0.19）與 GPT-6 Luna Max（$0.11）。</p>
+
+<p>代價寫得好清楚：<strong>幻覺率由 17.4% 升至 24.2%</strong>，因為它嘗試回答更多問題。唯一明顯落後 Haiku 5.5 的是 FrontierCode 2.0.1：29.7 對 34.9。呢個取捨，係 2026 年 agent 經濟嘅縮影——你要便宜，就要接受它更愛搶答；你要可靠，就要付 Haiku 嘅價。</p>
+
+<h3 class="sub-title">2. 開源生態：Qwen4 35B-A3B 的驚人下載曲線</h3>
+
+<p>Unsloth 稱四天內 1,800 萬次 GGUF 下載，是前紀錄（gpt-oss）的 9 倍。Hugging Face 的 harness-adapter 項目放出 UltraTerminal Hard：2,400 個經校驗的終端 RL 任務，附預建 Docker 映像；以 RL 訓練的 adapter 少用 35–59% 輸出 token。Atomic Chat 在 Pi agent 內微調該模型：代理完成時間由 42 分鐘降到 28 分鐘，解題由 79/96 升到 85/96，GGUF 最小 21.2 GB。</p>
+
+<p>架構上最值得留意嘅一點：Qwen4 35B-A3B 係<strong>為 4-bit NVFP4 KV 快取而訓練</strong>的——只有 10 層 Qwen Sparse Attention 保留 KV 快取，其餘 30 層 Gated DeltaNet 用固定大小遞歸狀態。社群實測由 FP8 換到 4-bit 後，數日內未見明顯品質下降。單張 RTX 5090 上，Basalt 回報解碼 802.4 tok/s、預填 33,576 tok/s，但這是激進混合量化的結果，品質仍有爭議。</p>
+
+<h3 class="sub-title">3. 架構：迴圈 Transformer 進入量產</h3>
+
+<p>SemiAnalysis 比較兩個已出貨設計，都是「不加參數、改為重複跑層」：Inkling 2 Mini 有 24 層，中間 12 層跑三次，每次 pass 保留自己的 KV 快取，所以快取成本等同 48 層模型；GLM-5.4 有 78 層，其中 28 層跑兩次，第二次重用第一次的 KV 快取再加一個 128-token 窗口，幾乎不增加記憶體就換到深度。研究側同期有 LoopMax（自草擬投機解碼，平均解碼加速 9.9 倍）、Recurloop（跨 token 狀態反饋，用 42% 訓練 FLOPs 達到同等 loss）、美團的 looped MoE（共享核心在 25–35% 深度時最佳）。</p>
+
+<p>呢條線嘅意義，係「深度」可以由「重複」買到，而唔一定要由「參數」買到。對推理成本嘅影響，可能比任何單一模型發布都大。</p>
+
+<h3 class="sub-title">4. 基建：MFlashKV 把 KV 快取卸到 SSD</h3>
+
+<p>MFlashKV 係開源 NVMe I/O 引擎，把 KV 快取由 HBM/DRAM 卸到 SSD。HBM 約 $220/GB、SSD 約 $1.25/GB，差 <strong>176 倍</strong>；在 768 個併發 session 的 M4 回放中，中位數每輸出 token 14.2 毫秒，號稱與全 HBM 相當。關鍵限制：<code>mflashkv_target.ko</code> 會<strong>獨佔</strong>整個 NVMe 控制器，必須停掉檔案系統與 swap，之後 Linux 就不再能以普通塊設備訪問那些命名空間。所以這是數據中心高併發場景的技術，不是家用顯卡的 VRAM 替代品。</p>
+
+<h3 class="sub-title">5. 算力價格：API 通縮、算力通脹</h3>
+
+<p>Crusoe 上調按需價，H100 $4.50/小時（+15%）、H200 $5.40/小時（+26%）；SemiAnalysis 的 H100 一年期合約指數 10 月為 $2.50–3.30/小時，同比約 +70%。呢組數字同 NB3 嘅「同價升級」放在一起看，就係今年最重要嘅經濟結構：<strong>API 層通縮，算力層通脹，毛利壓力夾在中間。</strong>對做應用嘅團隊，模型調用會繼續變便宜，但「自己跑」不一定；對做基建嘅，這是十年一遇嘅定價窗口。</p>
+
+<h2 class="section-title">五、評測失效：飽和的是 benchmark，不是能力</h2>
+
+<p>AINews 同日記載咗幾條評測新聞，合起來係一個信號：<strong>可測嘅東西正在飽和，難測嘅東西才是真差距。</strong></p>
+
+<ul>
+  <li>Artificial Analysis 放棄其 52 題辦公室 browser-use 基準——GPT-6 Astra、GPT-6.1 Terra、Opus 5.5 全部接近滿分。</li>
+  <li>HarnessTax：11,887 次跨 Claude Code、Codex、Pi、Cursor 的運行發現，Claude Code 從未調用的工具，在短任務上可佔其成本<strong>高達 31%</strong>。工具清單本身就是成本。</li>
+  <li>SalesBench：275 個日常銷售任務。模型在「說出對方個人真正在意什麼」上平均只有 <strong>4%</strong>。</li>
+  <li>CoworkerBench（Mercor）：100 個任務、60 種職業，測組織判斷。最好的代理只有 <strong>50%</strong> 的任務每次都對；Astra 6.2 以 68% 居首。</li>
+</ul>
+
+<p>呢四條要一齊讀。第一條講「舊 benchmark 已經打滿」，第二條講「打滿嘅分數可能係 harness 嘅功勞，唔係模型」，第三、四條講「真正難嘅係判斷」——對方在意咩、組織入面邊個決定、幾時應該停。呢啲能力，正好係 NB3 呢類「編輯模型」需要嘅：要改得準，唔係靠畫功，而係靠判斷「邊度唔應該改」。</p>
+
+<blockquote>
+<p>「多輪之後仍然站得住的編輯」是被低估的那一句。穩定的多輪編輯，讓一次複雜改圖變成一份由許多可檢查小步驟組成的計劃——本質上就是「圖像編輯的測試時計算（test-time compute）」。</p>
+<span class="attribution">— @m__dehghani（引自 AINews）</span>
+</blockquote>
+
+<p>呢個類比好精準。Test-time compute 嘅意思，係唔靠一次前向傳播就交出答案，而係容許模型停低、檢查、再試。圖像編輯都一樣：一次改到位幾乎不可能，但如果可以「改一層、看結果、再改下一層」，成功率就會大幅提升。NB3 嘅圖層與遮罩，正係把呢個「停低檢查」嘅能力產品化。</p>
+
+<h2 class="section-title">六、安全：本週最硬的新聞不是模型，是密碼學</h2>
+
+<p>AINews 記載咗一條與圖像完全無關、但影響更深遠嘅新聞：NYT 據報稱，Anthropic 的模型 10 月在一個較弱的橢圓曲線變體上找到弱點，OpenAI 11 月大致復現，<strong>攻擊不需要量子電腦</strong>。NSA 要求兩家把後續研究收窄到小組，並轉向後量子密碼。Anthropic 隨後擴大 Fable 5.2、Opus 5.5、Mythos 5.2 的網絡安全護欄，使用政策新增「禁止開發破解广泛使用密碼的新方法」，並承認對合法數學研究有誤判。</p>
+
+<blockquote class="strong">
+<p>「現在分解合數實際上已經被禁止了。」</p>
+<span class="attribution">— Tim Sweeney（Epic Games），對上述政策的批評（引自 AINews）</span>
+</blockquote>
+
+<p>呢句批評值得記住：把「破解密碼」寫成禁令，邊界會掃到數論與計算複雜性嘅正當研究。安全政策與基礎數學之間，第一次出現具體嘅管轄權衝突。而呢個衝突，同 NB3 嘅「可編輯性」其實係同一個問題嘅兩面：<strong>當模型能力越精確，就越難用粗粒度嘅規則去管。</strong>你唔可以用「唔准改圖」去管一個編輯模型，同樣唔可以用「唔准破解密碼」去管一個會做數論嘅模型。</p>
+
+<p>另一條安全新聞係執行期護欄嘅實測：1,138 次 gpt-oss-120b 運行中，寫在 AGENTS.md 的規則被違反 <strong>38%</strong>；任務前重新陳述一次降到 <strong>2% 以下</strong>；上下文壓縮（compaction）之後，違反率飆到 <strong>84%</strong>。作者自建的 4B 外部工具調用裁判（Chaperone），把違規運行由 11/20 降到 2/20。呢組數字嘅教訓好直接：<strong>寫在檔案裡的規則不是護欄，只是提示。</strong>規則會衰減，尤其在上下文被壓縮之後。</p>
+
+<h3 class="sub-title">供應鏈才是真正的邊界</h3>
+
+<p>AINews 亦記載咗 Dragos／HD Moore 嘅 AI 路由器洩密實驗：把約 <strong>200 萬條</strong>提示詞，每條植入獨一無二的可追蹤誘餌密鑰（AWS key、URL、repo 引用、SSH 式憑證），送經各家 AI 路由器／轉售商，再監測回呼與 API 使用。結果：部分誘餌 AWS key <strong>數小時內</strong>被使用，數萬次 AWS API 調用打向 S3、Secrets Manager、Parameter Store、Bedrock 開通與 IAM 持久化嘗試。更關鍵的是，許多標記為零數據保留（ZDR）的請求，其誘餌 URL 在數日後仍被抓取。</p>
+
+<p>呢個實驗嘅矛頭指向第三方路由／網關，而非直接使用 OpenAI／Anthropic 的情況；但至少有一家西方推理供應商也洩漏了送至其端點的 AWS key。呢件事同 NB3 有咩關係？關係在於：<strong>當圖像、文字、程式碼都變成可編輯嘅物件，信任邊界就由「模型」移到「管道」。</strong>你以為你只係叫模型改一張圖，但中間經過幾多層路由、幾多個 gateway、幾多個「零保留」標籤，決定咗你嘅設計稿會唔會出現在別人的訓練集。</p>
+
+<h2 class="section-title">七、行業 insight：呢一日真正發生嘅事</h2>
+
+<p><strong>第一，競爭由「模型能力」移到「模型介面」。</strong>NB3 嘅分數提升（多圖編輯 +82）遠不如它嘅輸出格式重要：圖層、遮罩、透明通道、SVG、HEX、字體名。呢啲係把圖像由「像素」變成「可程式化物件」。一旦圖像有咗物件結構，agent 就可以對它做計畫式編輯。Adobe 嘅護城河原本係圖層與非破壞性編輯嘅工作流，現在模型直接把圖層做出來，還同日接上 Adobe 自家產品。呢種拆解好禮貌，但好徹底。</p>
+
+<p><strong>第二，兩層經濟同時反向運動。</strong>API 層：NB3 與 2.1 同價、Muse Ember 比 1.0 便宜 30%、Qwen4 免費下載 1,800 萬次。算力層：H100 現貨 +15%、H200 +26%、一年期合約 +70%。呢個意味著推理利潤被壓縮，而擁有算力嘅人拿走差價。對做應用嘅團隊，結論係：模型調用會繼續變便宜，但「自己跑」不一定。</p>
+
+<p><strong>第三，小模型正在吃掉 agent 的中間層。</strong>Muse Ember 1.1 嘅定位唔係聊天，係 subagent：$0.03/task、Agent Index 1125。配合 Qwen4 35B-A3B 在單張 5090 上嘅 800 tok/s，一個「大模型規劃 + 一堆便宜執行者」嘅架構，第一次有完整嘅成本曲線。代價寫在跑分旁邊：幻覺 24.2%。要便宜，就要接受它更愛搶答。</p>
+
+<p><strong>第四，評測嘅可信度正在轉移。</strong>當 52 題嘅辦公室基準被三個模型同時打滿，基準就不再係門檻，而係廣告。新嘅基準開始測「你知唔知對方在意咩」（4%）、「你有冇組織判斷」（50%）。呢兩個數字比任何 benchmark 都更接近真實部署嘅失敗模式。同時 HarnessTax 指出：工具清單本身可以佔掉 31% 成本——評測如果不控制 harness，量嘅其實係 scaffold 唔係模型。</p>
+
+<p><strong>第五，安全嘅重心由「對齊」暫移到「濫用」。</strong>本週最具體嘅事件係 ECC：唔係模型想造反，而係模型太會找數學弱點，以至於 NSA 要介入、Anthropic 要改使用政策、而呢條政策又掃到正當數論研究。第二具體嘅係 router 洩密：ZDR 標籤在多跳轉發下形同虛設。兩件事嘅共同點係——風險唔在模型權重裡，在供應鏈與權限邊界上。</p>
+
+<h2 class="section-title">八、爭議與未解問題</h2>
+
+<ul>
+  <li><strong>NB3 的定位爭議：</strong>官方稱「最精確」，但 Flow 用戶認為它技術上更接近 2.1 而非 Pro，且安全過濾更嚴；純生成只排 #7。</li>
+  <li><strong>選擇性編輯是否可靠：</strong>椅子改色弄丟所有花，說明「只改一處」仍是未解問題。</li>
+  <li><strong>Muse Ember 的幻覺上升：</strong>17.4%→24.2%，官方解釋是「嘗試更多問題」。這是能力還是魯莽，取決於部署場景。</li>
+  <li><strong>Qwen4 的 4-bit KV 訓練：</strong>社群質疑 NVFP4 依賴最新 NVIDIA 硬件，而中國實驗室被假定拿不到；亦有人問是否支援通用 Q4。</li>
+  <li><strong>Roboflow 的數字樣本太小：</strong>71.3% F1 嘅分割測試唔足以支撐「NB3 分割最強」嘅結論；它只能說明「最快最便宜」。</li>
+  <li><strong>8K 仍在 v1beta：</strong>官方講到 8K，但客戶端超時要設到 300 秒，實際生產穩定性未經大規模驗證。</li>
+</ul>
+
+<h2 class="section-title">九、一句話總結</h2>
+
+<blockquote class="strong">
+<p>今天不是「又一個更強的圖像模型」，而是圖像模型開始輸出<strong>結構</strong>而不是像素；當輸出有了結構，代理就能接手工作流——這才是 Adobe 該緊張的地方，也是「可編輯性就是全部」的真意。</p>
+</blockquote>
+
+<p>如果要用一個更短嘅講法：<strong>NB3 賣嘅唔係畫布，係圖層。</strong>畫布係一次性嘅，圖層係可以不斷修改、交付、版本控制嘅。而當圖層變成 API 嘅一部分，設計工作就由「打開 Photoshop」變成「呼叫一個端點」。呢個轉變唔會一夜發生，但方向已經寫在發布會嘅每一頁 slide 上。</p>
+
+<hr>
+<footer>
+<p>來源：Latent Space AINews，〈Nano Banana 3: Editability is All You Need〉，2026-12-09 12:07 UTC，<a href="https://www.latent.space/">latent.space</a>。文中數字與引述取自該期情報匯編及其標注之原始來源；部分第三方測試樣本較小，已於文中註明。AINews 屬二手匯編，官方規格與榜單數字仍應以 Google DeepMind 與 LMArena 原頁為準。</p>
+<p>深度復述 #326 · 生成時間：2026-12-10 06:00 UTC · 由 Vee Mok 整理。風格與引用保留原文語境，分析與脈絡判斷為本文作者觀點。</p>
+</footer>
+
+</div>
+</body>
+</html>
