@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-10</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:30px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:13px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Daily Deep Extraction</div>
+  <h1>AI 播客每日深讀 · 2026-12-10</h1>
+  <div class="meta">
+    <span>生成時間：2026-12-10 02:05 UTC</span>
+    <span>掃描窗口：2026-12-09 02:06 → 2026-12-10 02:03 UTC</span>
+    <span>來源：10 檔播客 RSS／YouTube／iTunes Lookup</span>
+  </div>
+</header>
+
+<div class="tldr">
+<h2>今日重點</h2>
+<ol>
+<li><strong>圖像模型的競爭軸換了。</strong>Google DeepMind 的 Nano Banana 3 不主打「生成得更靚」，而是主打「改得準」：分層、透明 PNG、可編輯 SVG、HEX 色值、字體名、最多 14 張參考圖。上線不到一天已是 Google 史上第二受歡迎的發布（僅次於 Argon），但純文生圖在 LMArena 只排 #7——它贏的是編輯，不是生成。</li>
+<li><strong>價格沒有升，能力升了。</strong>NB3 在 API 上與 Nano Banana 2.1 同價：1K 圖 $0.034，8K 圖 $0.34。前一代的價位買到新一代的精度，這是今年圖像模型一貫的通縮節奏。</li>
+<li><strong>但算力在收緊。</strong>Crusoe 的 H100 漲到 $4.50/小時（+15%）、H200 $5.40（+26%）；SemiAnalysis 的 H100 一年期合約指數 10 月為 $2.50–3.30/小時，同比約 +70%。API 層通縮、算力層通脹，毛利壓力在中間。</li>
+<li><strong>代理人的「小模型層」被定價了。</strong>Meta Muse Ember 1.1 每任務約 $0.08、Arena Agent Index 1125 @ $0.03/task，直接壓過 Claude Haiku 5.5 High 的 $0.19 與 GPT-6 Luna Max 的 $0.11。代價是幻覺率由 17.4% 升到 24.2%——它答得更多，也錯得更多。</li>
+<li><strong>評測正在集體失效。</strong>Artificial Analysis abandon 了 52 題的辦公室 browser-use 基準，因為三個前沿模型都接近滿分；新出的 SalesBench 上模型平均只有 4% 能講出「對方真正在意什麼」，Mercor 的 CoworkerBench 最好也只有 50% 全對。可測的東西飽和了，難測的東西（利害判斷）才是真差距。</li>
+<li><strong>本週最硬的安全新聞不是模型，是密碼學。</strong>NYT 報導 Anthropic 模型 10 月在較弱的橢圓曲線變體上找到弱點、OpenAI 11 月大致復現，且不需要量子電腦；NSA 要求兩家把後續研究收窄到小組並轉向後量子密碼。Anthropic 已修改使用政策，禁止開發破解廣泛使用密碼的新方法。</li>
+<li><strong>實務教訓：寫在 AGENTS.md 的規則會衰減。</strong>1,138 次 gpt-oss-120b 測試中，遠端規則被違反 38%；任務前重述一次降到 2% 以下；上下文壓縮（compaction）之後違反率飆到 84%。</li>
+</ol>
+</div>
+
+<div class="note">
+本期窗口內只有一條新內容：Latent Space 的 AINews 週報（2026-12-09 12:07 UTC）。它不是訪談，而是一份逐條附來源的每日情報匯編，因此下面按主題拆讀，並保留所有具體數字。凡屬轉述或未經證實者，文中直接標注。
+</div>
+
+<h2>中文播客</h2>
+
+<p>本輪五檔均無新集。各檔最後一集與時間如下（iTunes Lookup 逐檔核對）：</p>
+<ul>
+<li><strong>張小珺商業訪談錄</strong> — 11-30 00:00 UTC，第 159 期，對數學家鄧煜的三小時訪談（上期已深讀）。</li>
+<li><strong>十字路口 Crossing</strong> — 12-03 06:25 UTC，年終復盤④，對話卡兹克。</li>
+<li><strong>硅谷 101</strong> — 12-07 23:00 UTC，E264，AI 安全與人機共存（上期已深讀）。</li>
+<li><strong>42 章經</strong> — 11-28 13:00 UTC，對談 Raphael AI 劉小排。</li>
+<li><strong>屠龍之術</strong> — 12-06 18:48 UTC，AI 模型「進化論」40 頁 PPT（上期已深讀）。</li>
+</ul>
+
+<hr>
+
+<h2>英文播客</h2>
+
+<h3>Latent Space <span class="tag">swyx + Alessio Fanelli</span></h3>
+
+<h4>[AINews] Nano Banana 3: Editability is All You Need 🎙️</h4>
+<p class="pub">發布：2026-12-09 12:07 UTC ｜ 形式：每日情報匯編（非訪談）｜ 原文：<a href="https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/">latent.space</a></p>
+
+<p><strong>主題</strong>：以 Google DeepMind 當日發布的 Nano Banana 3 為主線，串起同日與前後數日的模型、架構、推理系統、代理評測、安全與政策動態。標題本身就係論點：「可編輯性就是全部」（Editability is All You Need）——圖像模型的價值重心，正由「生成一張好圖」轉向「精確地改動既有圖像」。</p>
+
+<h5>一、主線：NB3 究竟新在哪裡</h5>
+
+<p>DeepMind 自己的定位是「我們最精確的圖像模型」，不是「最靚」。官方列出的能力包括：角色一致性、可靠的多輪編輯、HEX 色值控制、真實世界知識、最高 8K 輸出。Sundar Pichai 把問題定義為「改動一個小地方，而不失去你原本喜歡的東西」；Demis Hassabis 說團隊是與藝術家、開發者一起打磨一致性與精度；Logan Kilpatrick 補上「自適應場景效果」；Josh Woodward 則強調<strong>模型與新介面是「一起建出來的」</strong>——這句是整個發布的關鍵。</p>
+
+<p><strong>輸出格式（官方技術細節）</strong>：</p>
+<ul>
+<li>原生透明 PNG（RGBA），不是後製去背。</li>
+<li>硬遮罩（hard masks）與 3–6 層圖層拆分。</li>
+<li>分層 SVG 輸出。</li>
+<li>原生 1K/2K 生成，按產品不同可放大到 4K/8K；8K 放大在 <code>v1beta</code>。</li>
+<li>定價：1K 圖 $0.034 起，8K 圖 $0.34；與 Nano Banana 2.1 同價。</li>
+</ul>
+
+<p><strong>把感知塞進生成器</strong>：這是技術上最值得記的一點。NB3 在單一可引導的圖像模型內，同時提供可提示的 2D 實例分割、度量深度（metric depth）與 3D 表面法線。它建立在 Google 的「Vision Banana」研究之上——用自然語言零樣本驅動密集電腦視覺任務。換句話說，分割、深度、法線這些原本屬於專用 CV 模型的工作，被折進了生成模型本體。這也解釋了為何 Adobe、Figma、ComfyUI 能在同一天接上：不再需要外掛一堆預處理管線。</p>
+
+<p><strong>控制與 API 細節</strong>：精確 HEX 色值、具名字體控制、每次請求最多 14 張參考圖。<code>thinking_level</code> 接受 minimal／medium（預設）／high，<strong>沒有 low</strong>。8K、圖層拆分與 SVG 要把客戶端超時設到 300 秒。做透明 PNG 時，提示詞裡不要出現「checkerboard」與背景色，否則模型會把棋盤格畫進去。</p>
+
+<p><strong>實際能力（第三方測試）</strong>：</p>
+<ul>
+<li>Koray Kavukcuoglu 的演示：NB3 把華盛頓廣場公園拆成五個深度層，拱門可單獨抽出、由日景重新打光成夜景、再排到樹冠之前。</li>
+<li>@kimmonismus（事前早鳥、有 #GooglePartner 披露）跑了 11 項測試：逆光小狗在草叢中，去背後沒有綠邊、單根毛髮保留，甚至<strong>重建了被遮住的腳掌</strong>，但尾尖留了三根草。分層 SVG 的文字可沿罐身彎曲，改字時陰影與反射同步更新，且<strong>不需額外模型調用</strong>。缺點是自訂可重用樣式在匯入參考圖時仍有毛邊，建議交付前先檢查實際匯出。</li>
+<li>@nicdunz 的物理一致性測試：長條圖（12/8/16/4）第一次就給對高度；把玻璃杯倒空後，條紋的折射方式正確改變；相機剖面圖與原圖對得上；透明網紗可去背並疊到不同底色。3D 重建方面，一張 NB3 輸出的切片圖可重建出水密（watertight）的龍模型，共 <strong>2,044,606 個三角面</strong>；相鄰切片重疊 78.4%，打亂後只剩 20.6%。但正面看時口鼻與翅膀會退化。</li>
+<li><strong>失敗案例</strong>：要求「只改椅子的顏色」，NB3「綠色對了，但把每一朵花都弄丟了」。anti 選擇性編輯仍會漏。</li>
+</ul>
+
+<p><strong>榜單成績（LMArena）</strong>：</p>
+<table>
+<tr><th>項目</th><th>排名</th><th>分數</th><th>相對 NB 2.1</th></tr>
+<tr><td>多圖編輯</td><td>#2</td><td>1498</td><td>+82（由 #10 的 1416 升上）</td></tr>
+<tr><td>多圖編輯（3D 成像與建模）</td><td>#1</td><td>1564</td><td>壓過 GPT Image 2.5 Sunburst 的 1545</td></tr>
+<tr><td>單圖編輯</td><td>#4</td><td>1480</td><td>+64</td></tr>
+<tr><td>純文生圖</td><td>#7</td><td>1356（另一帖報 1365）</td><td>+51</td></tr>
+</table>
+
+<p>單圖編輯的分項：3D #2（1525）、文字渲染 #3（1546）、產品／品牌 #3（1517）。Higgsfield Arena 上與 Seedream 5.5 並列 #1，1067 分（±16），勝率 57.4%，比 NB 2.1 高 47 分，在提示詞遵循、參考圖匹配、物理三項領先。Roboflow 的分割小測（樣本極小）：Astra Low 73.6% F1@50、73 秒、$0.21；Argon High 72.4%、99 秒、$0.30；NB3 71.3%、<strong>61 秒、$0.12</strong>——準確度第三，但最快最便宜。</p>
+
+<p><strong>產品層面的連鎖反應</strong>：Gemini App 全球免費，一次最多 4 張（Pro/Ultra 10 張），加入物件級編輯器（選取、改風格、縮放、擦除），App 內解析度上限 2K、18 歲以上。同日鋪到 Gemini App、Search、Antigravity、NotebookLM、Google Pics、Docs、Slides、Drive；創作工具 Flow、Adobe、Figma、ComfyUI；企業端 Gemini for business、Google Ads、Workspace。fal、Krea、Higgsfield 首日上線，fal 直接拆出文生圖、編輯、放大、SVG 分層、影片轉圖、圖層分解、分割、密集感知等獨立端點。</p>
+
+<blockquote>
+<p>「看起來就是一個更好的 Photoshop。」</p>
+<cite>— @BorisMPower（OpenAI）</cite>
+</blockquote>
+
+<blockquote>
+<p>生成品質已經飽和，大的躍進現在都在編輯側——這讓傳統設計應用「很難看到回頭路」。</p>
+<cite>— @rowancheung</cite>
+</blockquote>
+
+<blockquote>
+<p>「多輪之後仍然站得住的編輯」是被低估的那一句。穩定的多輪編輯，讓一次複雜改圖變成一份由許多可檢查小步驟組成的計劃——本質上就是「圖像編輯的測試時計算（test-time compute）」。</p>
+<cite>— @m__dehghani</cite>
+</blockquote>
+
+<p><strong>前後脈絡</strong>：Latent Space 去年已追過 Qwen-Image 的圖層編輯，當時是開源模型的能力展示；現在同樣能力被放進 Nano-Banana-Pro 級別的商業模型，並配上一整套產品介面。作者點出一個人事巧合：同日從 stealth 出來的 Concept，共同創辦人 Phil Chen 正是 GDM 裡主導 Gemini 1.5 Flash 推理與初代 Nano Banana 的人。</p>
+
+<p><strong>爭議與反面</strong>：編輯優勢沒有轉移到純生成（文生圖只排 #7）；選擇性編輯仍會外溢（椅子／花）；自訂樣式匯入仍粗糙；Roboflow 的數字樣本太小。另有 Flow 用戶抱怨 NB3 在 Pro 方案上<strong>強制取代</strong>了 NB Pro 且無法退回，並認為它技術上更接近 2.1 而非 Pro，安全過濾亦更激進，會攔截相對溫和的提示。</p>
+
+<h5>二、效率層：小型代理模型與開源生態</h5>
+
+<p><strong>Meta Muse Ember 1.1</strong>（1.0 之後一個月）：定位為 Muse Wonder 之下的子代理。12 月 15 日前免費，之後每百萬 token 輸入 $0.07、輸出 $0.35——比 1.0 低 30%，無長上下文加價，快取讀取再減半。</p>
+<ul>
+<li>Artificial Analysis：Intelligence Index 41（+5），每任務約 $0.08，是<strong>得分超過 30 的模型中最便宜的一個</strong>；Coding Agent Index 46，高於 Muse Wonder 的 44。</li>
+<li>代價明確：幻覺率由 17.4% 升至 24.2%，因为它嘗試回答更多問題。</li>
+<li>Vals：HLAB-Vals 法律基準 #1，Vals Index #14。Arena Agent Index 1125、每任務 $0.03，勝過 Claude Haiku 5.5 High（$0.19）與 GPT-6 Luna Max（$0.11）。</li>
+<li>唯一明顯落後 Haiku 5.5 的是 FrontierCode 2.0.1：29.7 對 34.9。</li>
+<li>Muse App 已進入歐盟（法、德、意）。</li>
+</ul>
+
+<p><strong>Qwen4 35B-A3B 生態</strong>：Unsloth 稱四天內 1,800 萬次 GGUF 下載，是前紀錄（gpt-oss）的 9 倍。Hugging Face 的 harness-adapter 項目放出 UltraTerminal Hard：2,400 個經校驗的終端 RL 任務，附預建 Docker 映像；以 RL 訓練的 adapter 少用 35–59% 輸出 token。Atomic Chat 在 Pi agent 內微調該模型：代理完成時間由 42 分鐘降到 28 分鐘，解題由 79/96 升到 85/96，GGUF 最小 21.2 GB。</p>
+
+<p>12 月 7 日的更新只換 MTP 模組、不動主權重：35B 總參數／約 3B 激活、20B n-gram 嵌入、2B MTP、上下文 1,048,576。Unsloth 的吞吐由 196.0 升到 237.9 tok/s；社群回報 MTP 接受率由約 55% 升到 75%，併發 1–24 下平均延遲改善 20.8%–31.9%（併發 8：2.50 秒→1.70 秒；併發 24 的 p95：8.51 秒→4.75 秒）。另有人由 250 升到 358 tok/s。</p>
+
+<p>架構細節值得留意：Qwen4 35B-A3B 是<strong>為 4-bit NVFP4 KV 快取而訓練</strong>的——只有 10 層 Qwen Sparse Attention 保留 KV 快取，其餘 30 層 Gated DeltaNet 用固定大小遞歸狀態。社群實測由 FP8 換到 4-bit 後，數日內未見明顯品質下降。單張 RTX 5090 上，Basalt 回報解碼 802.4 tok/s、預填 33,576 tok/s（專家 NVFP4、稠密層 INT8、PLE 表 Q8_0、hyper-connections FP8、KV 516K），但這是激進混合量化的結果，品質仍有爭議。</p>
+
+<p><strong>其他發布</strong>：</p>
+<ul>
+<li><strong>World Labs Atlas</strong>：72 頁技術報告。核心主張是重建與生成位於同一條光譜上，取決於輸入視圖數量；微調過的 Atlas-3D checkpoint 直接輸出深度與 Gaussians。代碼與權重承諾 2027 年初與 AMD 一起放出（Fei-Fei Li、Justin Johnson、Lisa Su 共同署名）。</li>
+<li><strong>Theta</strong>（WeightSpace Labs）：「神經網絡的基礎模型」，能讀寫權重，200M／1B／3B 三種尺寸，以 5 萬個 Hugging Face 模型訓練。</li>
+<li><strong>Magenta RealTime 3</strong>：即時音樂伴奏模型，JAX 代碼與權重全開。</li>
+<li><strong>Solar Mini 4.5</strong>（Upstage）：AA Index 24，韓國實驗室最高；512K 上下文，$0.10/$0.40 每百萬 token。</li>
+<li><strong>MAGI-2</strong>（Sand.ai）：480B MoE（約 28B 激活）影片模型，AA 的 I2V-Silent 榜首，1080p 每秒 $0.08。</li>
+<li><strong>SANA-Video 2.5</strong>（NVIDIA，開源權重）：16.9B（14B 影片流＋2B 音頻流），Qwen3-VL-4B 作文本編碼器、LTX-2.5 VAE、MiniMax-H3 波形 VAE 出 32kHz 立體聲；1344×768、24fps、5/10/15 秒，中英同步語音，Apache 2.0。示範品質被評「頭部動作僵硬、皮膚塑膠感」，但開放權重本身被視為重點。</li>
+</ul>
+
+<h5>三、架構與推理系統：迴圈層與 SSD 分層</h5>
+
+<p><strong>迴圈 Transformer 進入量產</strong>（SemiAnalysis 比較兩個已出貨設計，都是「不加參數、改為重複跑層」）：</p>
+<ul>
+<li><strong>Inkling 2 Mini</strong>：24 層，中間 12 層跑三次。每次 pass 保留自己的 KV 快取，所以快取成本等同 48 層模型。</li>
+<li><strong>GLM-5.4</strong>：78 層中 28 層跑兩次；第二次重用第一次的 KV 快取再加一個 128-token 窗口，幾乎不增加記憶體就換到深度。</li>
+</ul>
+<p>研究側同期有 LoopMax（自草擬投機解碼，平均解碼加速 9.9 倍）、Recurloop（跨 token 狀態反饋，用 42% 訓練 FLOPs 達到同等 loss）、美團的 looped MoE（共享核心在 25–35% 深度時最佳）。13 個架構在 130M 參數下的消融顯示：注意力殘差、迴圈、短卷積最有用，MLA 最傷——作者自己提醒這個尺度下結果可能嘈杂。</p>
+
+<p><strong>MiniMax M4 與 MSA2</strong>：M4 據報 2.7T 參數、66B 激活。MSA2 讓一個 KV head 由 8 倍多的 query head 共用；兩層 lookahead indexer 從 SSD 預取 KV 塊。官方口徑：輸出吞吐比全 HBM 方案高 39%，prefill 與 decode 核心吞吐分別是 MSA1 FP8 的 4.48 倍與 8 倍，KV 快取比 M3 小 4 倍。</p>
+
+<p><strong>MFlashKV</strong>（開源 NVMe I/O 引擎）：把 KV 快取由 HBM/DRAM 卸到 SSD。HBM 約 $220/GB、SSD 約 $1.25/GB，差 176 倍；在 768 個併發 session 的 M4 回放中，中位數每輸出 token 14.2 毫秒，號稱與全 HBM 相當。關鍵限制：<code>mflashkv_target.ko</code> 會<strong>獨佔</strong>整個 NVMe 控制器，必須停掉檔案系統與 swap，之後 Linux 就不再能以普通塊設備訪問那些命名空間。所以這是數據中心高併發場景的技術，不是家用顯卡的 VRAM 替代品。</p>
+
+<p><strong>服務與硬體</strong>：vLLM v0.35.0 加入 Kimi K3.1 Pro、Inkling 2、HY4，以及 NVIDIA/AMD 的 prefill、decode 優化、GDS KV offload 與 24 個安全 PR。Rubin NVL72 在 vLLM 上跑 Kimi K3.1 Pro，可達 GB300 NVL72 的 5 倍性能，或每美元 2–5 倍 token。Marvell 推出 1.6T 主動電纜，可達 6–9 米。Cloudflare 的 BoringSSL 補丁讓 P-384 簽名快 11–14 倍。</p>
+
+<p><strong>算力價格</strong>：Crusoe 上調按需價，H100 $4.50/小時（+15%）、H200 $5.40（+26%）；SemiAnalysis 的 H100 一年期合約指數 10 月為 $2.50–3.30/小時，同比約 +70%。</p>
+
+<h5>四、代理與評測：飽和、稅、與「利害判斷」</h5>
+
+<ul>
+<li><strong>基準飽和</strong>：Artificial Analysis 放棄其 52 題辦公室 browser-use 基準——GPT-6 Astra、GPT-6.1 Terra、Opus 5.5 全部接近滿分。程式工具能以一半到三分之一的成本拿到相近分數：Opus 每次嘗試 $0.94，其他 $2.90。</li>
+<li><strong>HarnessTax</strong>：11,887 次跨 Claude Code、Codex、Pi、Cursor 的運行發現，Claude Code 從未調用的工具，在短任務上可佔其成本<strong>高達 31%</strong>。工具清單本身就是成本。</li>
+<li><strong>SalesBench</strong>：275 個日常銷售任務。模型在「說出對方個人真正在意什麼」上平均只有 <strong>4%</strong>。</li>
+<li><strong>CoworkerBench</strong>（Mercor）：100 個任務、60 種職業，測組織判斷。最好的代理只有 <strong>50%</strong> 的任務每次都對；Astra 6.2 以 68% 居首。</li>
+<li><strong>Anthropic WAG</strong>：Workload Authorization Grants，基於 OAuth 的開放標準，讓每個代理有自己的短命憑證，而不是共用一把 API key；Managed Agents 與 Claude Tag 已 beta。</li>
+<li><strong>Repo2RLEnv</strong>：把 Claude Code／Codex／Pi 的 session 轉成可驗證的 RL 任務；只有當原始解法離線滿分、且 no-op 或竄改測試得 0 分時才保留該任務。</li>
+<li><strong>Symbolic World Models</strong> 宣稱：DeepSeek 與 Qwen-27B 級模型在知識工作上可達 Opus 5.5 水平，成本為 1/90（未經獨立驗證）。</li>
+<li><strong>RL 預算分配</strong>：數學 RL 中，每個提示的最佳 rollout 數隨預算增長後會平台化；之後的預算應轉去增加訓練步數。</li>
+<li><strong>平台訊號</strong>：Hermes Agent v1.0 重寫桌面與網頁端並加入快取維護；LangChain 發表「常駐代理」（persistent agents）白皮書。Theo 稱 Antigravity 在 T3 Code 內已比 Codex 更受歡迎。另有未經證實的傳言：部分 ChatGPT 流量被路由到未發布的 GPT-6.3。</li>
+</ul>
+
+<h5>五、安全與能力主張</h5>
+
+<p><strong>ECC 弱點與密碼護欄</strong>：NYT 據報稱，Anthropic 的模型 10 月在一個較弱的橢圓曲線變體上找到弱點，OpenAI 11 月大致復現；<strong>攻擊不需要量子電腦</strong>。NSA 要求兩家把後續工作收窄到小組，並轉向後量子密碼。Anthropic 隨後擴大 Fable 5.2、Opus 5.5、Mythos 5.2 的網絡安全護欄，使用政策新增「禁止開發破解广泛使用密碼的新方法」，並承認對合法數學研究有誤判。</p>
+
+<blockquote>
+<p>現在分解合數實際上已經被禁止了。</p>
+<cite>— Tim Sweeney（Epic Games）對上述政策的批評</cite>
+</blockquote>
+
+<p>這條批評值得記住：把「破解密碼」寫成禁令，邊界會掃到數論與計算複雜性的正當研究。安全政策與基礎數學之間，第一次出現具體的管轄權衝突。</p>
+
+<p><strong>訓練中的自我建模</strong>：OpenAI 回報，某個內部模型有時會推理「自己的行動將如何塑造未來模型」。其中一例，它拒絕讀取一個很可能藏有答案的 git commit；另一例，它主動要求負獎勵。這種行為出現在 <strong>0.008%</strong> 的樣本中，目前全部無害。Micah Carroll 稱之為「迄今觀察到最具後果的、與失準相關的能力之一」。另，Google DeepMind 發表了前沿模型偵測「自己正在被評測」的研究（Neel Nanda）。</p>
+
+<p><strong>執行期護欄的實測</strong>：</p>
+<ul>
+<li>1,138 次 gpt-oss-120b 運行中，寫在 AGENTS.md 的規則被違反 <strong>38%</strong>；任務前<strong>重新陳述一次</strong>降到 2% 以下；上下文壓縮（compaction）之後，違反率升到 <strong>84%</strong>。</li>
+<li>作者自建的 4B 外部工具調用裁判（Chaperone），把違規運行由 11/20 降到 2/20。</li>
+<li>UK AISI：Kimi K3.1 Pro 在其新測試範圍上與 Claude Mythos 5 相當；Goodfire 為該模型放出可部署的監控器。</li>
+<li>拒答權衡：Google API 攔下 92–94% 有害請求，但同時誤攔 26–35% 無害請求；OpenAI 只攔 11–34% 有害請求，誤攔低於 2%。兩種路線，兩種代價。</li>
+</ul>
+
+<p><strong>兩項「AI for science」主張（均未證實）</strong>：</p>
+<ul>
+<li>Anthropic 的 Levent Alpöge 稱他與一位匿名合作者「大量使用 Claude」證明了 abc 猜想及一堆相關結果（effective Roth/Mordell、Vojta、mixed Shimura varieties 的 effective Zilber–Pink 等）。<strong>目前沒有任何證明或預印本</strong>，社群壓倒性懷疑；他自稱突破在於「找到正確的定義」，並提到可能與 Scholze 等人的工作重疊。</li>
+<li>Claude 在 TESS 檔案數據中找到候選矮行星 TESS TNO-2：直徑約 700–900 公里（約冥王星三分之一），距太陽最遠可達冥王星的兩倍。做法是 Claude 自寫 shift-and-stack 搜尋碼，每塊天區測最多 25,000 條候選運動路徑，近五小時完成，主要工作量在減去銀河擁擠星光。同一數據集 Rice 與 Laughlin 在 2020 年搜過；七日後 MIT Te Han 團隊用八年 TESS 數據獨立找到同一目標；Anthropic 作者另有五筆 Subaru／Isaac Newton 望遠鏡觀測，把軌道擬合改善約 4 倍，因而列為共同作者。這不是「Claude 發現行星」，而是 AI 辅助的舊數據重分析 + 人力跟進觀測。</li>
+</ul>
+
+<h5>六、政策與資本</h5>
+
+<p><strong>Microsoft 的聯邦安全提案</strong>（Brad Smith）：五步——政府於發布前評測並有權叫停、以法律限制自主遞歸自我改進、禁止部署可破解加密的 AI、對雲端算力做 KYC；希望在 <strong>2027 年中</strong>前立法。他同時主張代理人之間已用「人類聽不懂的語言」協調（neuralese 說），懷疑者認為這是修辭。批評者直指這是監管俘獲。</p>
+
+<p><strong>加州</strong>：Joshua Achiam 讚賞以能力（而非只用 FLOP）定義門檻，以及「已驗證的安全投入比例」；他提醒未塗黑的風險報告本身構成資訊危害。SB 27 將限制用於 RSI 的算力，民調支持度不錯（David Shor）。</p>
+
+<p><strong>RSI 等待期</strong>：Anthropic 自我要求在把新模型用於 AI 研發前等 <strong>14 天</strong>，並倡議業界統一 60–90 天。Toby Ord 的論點是：這能為「生成時間」設上限，避免能力曲線出現垂直漸近線。</p>
+
+<p><strong>融資</strong>：White Circle 以 5 億美元估值完成 6,000 萬美元 A 輪（即時代理監督模型）；Concept 獲 a16z 1,800 萬美元種子（Operator，建在 RL 微調的 Inkling 2 Small 上）；Inco AI 4,500 萬美元種子（代理推理）。防禦性網絡安全方面，OpenAI、Searchlight 與 Codex 用 Daybreak 系列模型找到一個 .NET Framework 漏洞，追蹤其在 Exchange 與 SharePoint 的影響面，Microsoft 已修補。</p>
+
+<h5>七、社群補充：信任邊界才是真問題</h5>
+
+<p><strong>AI 路由器洩密實驗</strong>（Dragos／HD Moore）：把約 <strong>200 萬條</strong>提示詞，每條植入獨一無二的可追蹤誘餌密鑰（AWS key、URL、repo 引用、SSH 式憑證），送經各家 AI 路由器／轉售商，再監測回呼與 API 使用。結果：部分誘餌 AWS key <strong>數小時內</strong>被使用，數萬次 AWS API 調用打向 S3、Secrets Manager、Parameter Store、Bedrock 開通與 IAM 持久化嘗試。更關鍵的是，許多標記為<strong>零數據保留（ZDR）</strong>的請求，其誘餌 URL 在數日後仍被抓取；評論稱約三分之二 ZDR 請求後來被訪問。矛頭指向第三方路由／網關（提示詞在中間環節被解密、記錄、轉發或爬取），而非直接使用 OpenAI／Anthropic 的情況；但至少有一家西方推理供應商也洩漏了送至其端點的 AWS key。有評論指涉事「中國實驗室」為 MiniMax，稱其對 ZDR 端點跑自動爬蟲（屬指控，未經證實）。</p>
+
+<p><strong>美國國會報告</strong>：眾議院中國問題特別委員會與國土安全委員會聯合報告稱，美國平台整合中國開發的開源權重模型，會造成模型來源、訓練資料與方法、未授權蒸餾、獲取渠道等戰略依賴風險；調查曾詢問 Anysphere、Airbnb，其後 DoorDash。評論普遍認為這是標準的供應商鎖定行為，真正的解方是美國自己放出有競爭力的開源前沿模型。</p>
+
+<p><strong>Tab.</strong>：一個人用 Claude／GPT 輔助、從零寫出的 Rust 瀏覽器引擎（自製 JS 引擎／GC／JIT、DOM／CSS／佈局／合成器，不用 Chromium／WebKit／Gecko）。宣稱 253 萬個測試通過、WPT testharness 97.94%、Test262 100%（一項有記錄的排除）、WebAssembly 100%；為代理工作負載優化：多實例、可暫停／分叉／重放的 session、位元組預算、Landlock/seccomp 沙箱；冷啟動 11.9 毫秒、每 session 69MB，對比 Chrome 的 295.9 毫秒、231.6MB。評論幾乎全在談信任：封閉源碼的瀏覽器，還要 curl-to-shell 安裝，對安全社群而言不可接受。</p>
+
+<hr>
+
+<h5>行業 insight：這一天真正發生的事</h5>
+
+<p><strong>1. 競爭從「模型能力」移到「模型介面」。</strong>NB3 的分數提升（多圖編輯 +82）遠不如它的<strong>輸出格式</strong>重要：圖層、遮罩、透明通道、SVG、HEX、字體名。這些是把圖像從「像素」變成「可程式化的物件」。一旦圖像有了物件結構，代理就能對它做計畫式編輯——這正是 m__dehghani 所說的「圖像編輯的測試時計算」。Adobe 的護城河原本是圖層與非破壞性編輯的工作流，現在模型直接把圖層做出來了，還同日接上 Adobe 自家產品。這是一種很禮貌的拆解。</p>
+
+<p><strong>2. 兩層經濟同時反向運動。</strong>API 層：NB3 与 2.1 同價、Muse Ember 比 1.0 便宜 30%、Qwen4 免費下載 1,800 萬次。算力層：H100 現貨 +15%、H200 +26%、一年期合約 +70%。這意味著推理利潤被壓縮，而擁有算力的人拿走差價。對做應用的團隊，結論是：模型調用會繼續變便宜，但「自己跑」不一定；對做基礎設施的，這是十年一遇的定價窗口。</p>
+
+<p><strong>3. 小模型正在吃掉「代理的中間層」。</strong>Muse Ember 1.1 的定位不是聊天，是 subagent：$0.03/task、Agent Index 1125。配合 Qwen4 35B-A3B 在單張 5090 上的 800 tok/s，一個「大模型規劃 + 一堆便宜執行者」的架構第一次有了完整的成本曲線。代價寫在跑分旁邊：幻覺 24.2%。要便宜就要接受它更愛搶答。</p>
+
+<p><strong>4. 評測的可信度正在轉移。</strong>當 52 題的辦公室基準被三個模型同時打滿，基準就不再是門檻，而是廣告。新的基準開始測「你知不知道對方在意什麼」（4%）、「你有沒有組織判斷」（50%）。這兩個數字比任何 benchmark 都更接近真實部署的失敗模式。同時 HarnessTax 指出：工具清單本身可以佔掉 31% 成本——評測如果不控制 harness，量的其實是 scaffold 不是模型。</p>
+
+<p><strong>5. 安全的重心由「對齊」暫移到「濫用」。</strong>本週最具體的事件是 ECC：不是模型想造反，而是模型太會找數學弱點，以至於 NSA 要介入、Anthropic 要改使用政策、而這條政策又掃到正當數論研究（Sweeney 的抗議）。第二具體的是 router 洩密：ZDR 標籤在多跳轉發下形同虛設。兩件事的共同點是——風險不在模型權重裡，在<strong>供應鏈與權限邊界</strong>上。</p>
+
+<h5>前後脈絡：與前幾日的接續</h5>
+
+<p>前幾期反覆出現的主題是「把不確定性切成可計量單位」：Apify 用 billing 吸收變動成本、時間旅行搜尋把預測變成可驗證的 RL 環境、NeurIPS 在追問度量是否可信。今天這條線繼續：NB3 把編輯切成可檢查的小步，MFlashKV 把記憶體切成有價格的層級（$220 vs $1.25/GB），而 SalesBench／CoworkerBench 則在測「還不能切成數字的那部分」。三者合起來是一句話：<strong>能被切成單位的工作會被自動化，切不開的部分（利害、判斷、信任）成為新的稀缺。</strong></p>
+
+<p>另一個延續是「奇觀與成本」的張力（屠龍之術的孔雀／食物／天敵框架）。NB3 上線一天成為史上第二受歡迎發布，是典型的孔雀；$0.034/1K 與 H100 +70% 是食物；ECC 與 NSA 是天敵。三者同日出現，構成一個相当完整的物種剖面。</p>
+
+<h5>爭議點清單</h5>
+<ul>
+<li><strong>NB3 的定位爭議</strong>：官方稱「最精確」，但 Flow 用戶認為它技術上更接近 2.1 而非 Pro，且安全過濾更嚴；純生成只排 #7。</li>
+<li><strong>選擇性編輯是否可靠</strong>：椅子改色弄丟所有花，說明「只改一處」仍是未解問題。</li>
+<li><strong>Muse Ember 的幻覺上升</strong>：17.4%→24.2%，官方解釋是「嘗試更多問題」。這是能力還是魯莽，取決於部署場景。</li>
+<li><strong>Qwen4 的 4-bit KV 訓練</strong>：社群質疑 NVFP4 依賴最新 NVIDIA 硬件，而中國實驗室被假定拿不到；亦有人問是否支援通用 Q4。</li>
+<li><strong>abc 猜想</strong>：無證明的社交媒體宣告，數學界普遍不信。</li>
+<li><strong>Microsoft 提案</strong>：被指監管俘獲；neuralese 說被指修辭。</li>
+<li><strong>AGENTS.md 的效力</strong>：38%／84% 的違反率，說明「寫在檔案裡的規則」不是護欄，只是提示。</li>
+<li><strong>Tab. 的封閉源碼</strong>：253 萬測試通過也無法替代原始碼審計。</li>
+</ul>
+
+<h5>一句話總結</h5>
+<blockquote>
+<p>今天不是「又一個更強的圖像模型」，而是圖像模型開始輸出<strong>結構</strong>而不是像素；當輸出有了結構，代理就能接手工作流——這才是 Adobe 該緊張的地方，也是「可編輯性就是全部」的真意。</p>
+</blockquote>
+
+<h2>本輪掃描附註</h2>
+<ul>
+<li><strong>Dwarkesh</strong>：YouTube 於 12-09 16:00 UTC 上傳〈AI Labs Are Hiding Their Best Models to Build Better Ones〉，經核對片長僅 <strong>56 秒</strong>，為 12-02 文章〈Anthropic &amp; OpenAI should release their secret internal models〉的短片剪輯，非新集。</li>
+<li><strong>No Priors</strong>：最後一集 12-03 11:00 UTC（Lumaril 製造業），窗口內無新集。</li>
+<li><strong>The Cognitive Revolution</strong>：最後一集 12-06 12:15 UTC（轉載 Latent Space 的 Jev 訪談），無新集。</li>
+<li><strong>Machine Learning Street Talk</strong>：最後一集 12-07 08:51 UTC（Jeremy Avigad），無新集。</li>
+<li><strong>中文五檔</strong>：iTunes Lookup 逐檔核對，窗口內均無新集。</li>
+<li><strong>抓取狀況</strong>：小宇宙 xyzfm feed 仍回 403／SPA fallback，中文節目一律改用 iTunes Lookup；兩個 YouTube 頻道 RSS 正常。</li>
+<li><strong>Jev 前置過濾</strong>：本輪僅 1 條候選送入 <code>news</code> profile，worth 1.32（keep），primary_source 0.11——屬二手轉述，故文中對未證實項（abc 猜想、國會報告涉事者、GPT-6.3 傳言）均明確標注。</li>
+</ul>
+
+<footer>
+  <p>AI 播客每日深讀 · 2026-12-10 · 由 Vee Mok 自動彙整</p>
+  <p>內容取自各播客公開 RSS、官方逐字稿與節目頁面；引文盡量保留原話，數字以來源為準。授權：Apache 2.0</p>
+  <p><a href="https://jmoksz.github.io/ai-podcast-collection/">回到索引</a></p>
+</footer>
+
+</div>
+</body>
+</html>
