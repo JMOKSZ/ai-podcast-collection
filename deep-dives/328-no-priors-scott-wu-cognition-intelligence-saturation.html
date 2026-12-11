@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 13 億美元背後的算術——Scott Wu 講智能飽和、驗證與三種結局</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">No Priors · Sarah Guo + Elad Gil</div>
+  <h1>13 億美元背後的算術<br>——Scott Wu 講智能飽和、驗證與三種結局</h1>
+  <div class="meta">
+    <span>2026-12-10 11:00 UTC</span>·<span>48 分 31 秒</span>·<span>主持：Sarah Guo、Elad Gil</span><br>
+    <span>嘉賓：Scott Wu（Cognition 共同創辦人兼 CEO）</span>·<span>深度復述 #328</span>
+  </div>
+</header>
+
+<p>呢集最容易被誤讀嘅地方，係標題嗰個「13 億美元」。真正有價值嘅唔係增長曲線，而係 Scott Wu 用兩年半時間，把一堆原本抽象嘅 AI 爭論——軟件工程會唔會消失、SaaS 會唔會崩塌、安全風險有幾真、RSI 係咪已經發生——逐個變成可以計數嘅算術題。佢唔係用願景說服你，而係用「20 萬個工程小時」、「17 個大盲」、「50 點圍棋」呢類具體數字，去量度人類同模型之間嘅距離。</p>
+
+<p>呢篇復述會沿住佢條思路行一次：先講軟件工程就業嘅重新定價，再講 Devin 在企業裡面真正賣緊咩，然後進入安全與 RSI，最後停在佢最著名嗰句「Devin 終有一日會取代我做 CEO」。每一段都會盡量保留佢原本嘅推理鏈，而唔係只抽結論。</p>
+
+<blockquote class="strong">
+<p>「我堅信，有一日 Devin 會取代我成為 CEO。」</p>
+<span class="attribution">— Scott Wu，開場白（原句：I firmly believe that someday Devin will replace me as CEO.）</span>
+</blockquote>
+
+<h2 class="section-title">一、兩年半的坐標差：由「agent 未係一個詞」到 13 億 run rate</h2>
+
+<p>Sarah 開場先校準時間：對上一次訪問 Scott，係兩年半前；當時 Anthropic 才剛開始商業化六個月，reasoning model 未出現，<strong>「agent」甚至未係一個通用詞</strong>。Cognition 當年那條 Devin 宣傳片，兩邊都被罵——一邊話「這是騙局，永遠做唔到」，另一邊話「你哋喺摧毁軟件工程師嘅生計」。Scott 今日回頭看，只係淡淡一句：可唔可以係中間呢？</p>
+
+<p>然後佢報數：Cognition 2024 年 1 月成立，2024 年 9 月 20 日收到第一美元收入，2026 年 9 月 16 日突破 10 億美元 run rate，現在「just north of 1.3 billion」。呢條曲線嘅重點唔係「快」，而係佢對「快」嘅解釋——AI 移動得太快，你快唔到，就會被下一個模型世代淹沒。佢後來用「三種結局」講得更白：死、賣、或者做到超大規模。Cognition 選第三條，而佢自己承認「我們其實很晚」。</p>
+
+<div class="data-point">
+<span>數字</span>Cognition：2024-01 成立｜2024-09-20 第一美元收入｜2026-09-16 10 億美元 run rate｜現時 >13 億美元 run rate｜公司未滿三歲。
+</div>
+
+<h2 class="section-title">二、軟件工程不會消失，會被重新定價</h2>
+
+<p>Scott 最喜歡嘅反駁數據，係一條跨越四分之一世紀嘅就業曲線：<strong>2000 年前後，全球少於 100 萬軟件工程師；今天大約 3,500 萬。</strong>佢嘅解釋唔係「軟件變難」，而係「軟件變容易」——Python、雲、serverless、版本控制，每一層都降低門檻，結果我哋只係建造咗更多軟件。</p>
+
+<p>呢個論證嘅巧妙之處，在於它把爭論由「職位標籤」拉回「建造能力」。Scott 話，大家對「軟件工程師」嘅定義爭到好技術性，但真正重要嘅數字係「有能力去建造產品嘅人」——而呢個數字今天遠高於任何時候。佢承認自己身處最容易被指責嘅利益位置（Cognition 賣 coding agent），但佢嘅立場一直冇變：工具令更多人入場，唔係令入場者消失。</p>
+
+<blockquote>
+<p>「唔係因為寫軟件變難咗，而係因為它變容易咗，我哋只係建造咗更多軟件。」</p>
+<span class="attribution">— Scott Wu，談 100 萬到 3,500 萬工程師的曲線</span>
+</blockquote>
+
+<p>我認為呢段最值得留意嘅，係佢冇否認「某些具體職位會消失」。佢讲嘅係「產出型知識工作」（output-driven knowledge work）沒有理由唔由 AI 做；而人類仍然會創作藝術、會想像，因為那些事嘅價值唔只在輸出。呢個區分很重要：佢把「工作」拆成「輸出」與「過程」，然後只對輸出部分作出強斷言。呢個比「AI 會唔會取代人」嘅二分法，精確得多。</p>
+
+<h2 class="section-title">三、Devin 的真正賣點：不是裁員，是「自己人做更多」</h2>
+
+<p>Sarah 提到有金融機構一年省 15 億美元，Scott 冇直接確認呢個數，只確認咗更具體嘅一件事：<strong>Citi 的 Jane Fraser 在財報電話會議上說，2026 年全年削減了 30% 的整體外包支出</strong>，因為她們發現可以內部 build 得多得多。呢個措辭值得抄低——唔係「用 AI 取代外包」，而係「自己團隊可以做更多」。</p>
+
+<p>Scott 描述客戶結構：大型銀行、健康保險、車廠、零售、電訊、美國政府，加上 Harvey、Decagon 這類初創。呢個組合說明 Devin 唔係單一場景工具，而係一個「通用軟件執行者」：同樣嘅 runtime，一邊服務受監管行業嘅遺留系統，一邊服務初創嘅快速迭代。佢觀察到過去 3–6 個月，Devin 由「版本升級、遷移」這類特定任務，擴展到幾乎所有任務形態。</p>
+
+<div class="highlight-box">
+<strong>為何「自己人做更多」比「裁員」更可持續：</strong>裁員係一次性成本削減，會被寫進財報，也會被工會與監管盯上；「自己人做更多」係產能擴張，管理層可以對內講「我哋終於有資源做積壓咗三年嘅項目」。同一套技術，兩種敘事，後者更容易過預算委員會。
+</div>
+
+<h2 class="section-title">四、Model-agnostic 不是分散風險，是任務光譜</h2>
+
+<p>Devin 同時用 OpenAI、Anthropic、Google、自家 post-train 模型與開源模型。Scott 嘅理由唔係「唔想依賴單一供應商」，而係任務光譜：有些任務要最強智能；更多任務要嘅係代碼風格、行為一致、價格與速度——「而不是零一的能不能解」。呢句係全集最重要嘅產品觀之一。</p>
+
+<p>佢用一個很實在嘅例子說明：一年前 Devin 係 cloud agent，專做背景任務、full computer use；當時最適合嘅係「版本升級、遷移」呢類形狀清晰嘅工作。今天同一個 runtime 可以處理幾乎所有任務，因為模型嘅默認行為（defaults）進步咗。但 defaults 仍然係瓶頸：Elad 即場吐槽，叫 agent 做基本數據分析，佢竟然唔識 parallelism，一個非白痴工程師五分鐘就搞定嘅事，agent 要跑四個鐘。Scott 同意——部分係模型行為，部分係產品封裝。</p>
+
+<blockquote>
+<p>「很多任務你care嘅唔係佢能唔能夠解，而係佢寫代碼嘅風格、行為一致性、價格同速度。」</p>
+<span class="attribution">— Scott Wu，談多模型策略</span>
+</blockquote>
+
+<h2 class="section-title">五、SaaS-pocalypse 的算術：為甚麼「自己重做」仍然不划算</h2>
+
+<p>Scott 對「SaaS 末日」嘅判斷係「有點被過度渲染」，但佢嘅理由唔係否認 AI 嘅能力，而係做了一條除法：一套由二千名工程師寫了多年、內含約 <strong>2,000 萬個工程小時</strong>嘅軟件，就算 AI 給你 10 倍加速，自己重做都要 <strong>200 萬小時</strong>——對單一企業仍然唔划算。</p>
+
+<p>但佢同時同意另一個方向：歷史上「明知不是最好產品卻被卡住」嘅技術與變更管理摩擦，正在消失。企業會更快遷移到真正最好嘅軟件，價格競爭會更直接。呢個係一個很微妙嘅雙重結論——<strong>軟件本身唔會消失，但軟件嘅定價權會轉移</strong>。護城河由「切換成本」變成「持續交付結果嘅能力」。</p>
+
+<div class="data-point">
+<span>算術</span>2,000 名工程師 × 多年 ≈ 2,000 萬工程小時｜AI 10× 加速後仍需 200 萬小時｜全棄牌基準 = −75 大盲/100 手｜Libratus 對人類 = +17 大盲/100 手。
+</div>
+
+<h2 class="section-title">六、Vuln-pocalypse：每個黑客都有兩年前的國家級能力</h2>
+
+<p>如果呢集只記一句話，我會記呢句。Scott 認為所有現存系統都有大量漏洞，只係以前沒有人有資源逐個 endpoint 去試；現在任何人可以開一個 agent swarm 去掃。Cognition 請了 Alex Stamos，並預期 <strong>2027 是安全大年</strong>。</p>
+
+<p>佢嘅防御框架分三層：先掃（find）、再修（remediate，單一客戶往往是數萬個漏洞）、再常駐防守（always-on）。長期解係「正確的代碼存在」——佢真係咁講："there is such a thing as correct code." 短期解係與攻擊者比速度。呢個同很多安全從業者嘅直覺相反：大家習慣講「沒有絕對安全」，但 Scott 認為形式化驗證與 AI 生成可證代碼，會令「正確」由哲學概念變成工程目標。</p>
+
+<blockquote class="strong">
+<p>「每個個體黑客，現在都擁有兩年前的國家級能力。」</p>
+<span class="attribution">— Scott Wu，引述他人說法並表示同意（原句：every individual hacker now has nation-state capabilities from two years ago）</span>
+</blockquote>
+
+<p>佢亦區分 safety 與 security：未來一兩年，多數人感受到嘅 AI 風險主要來自人類濫用（cyber）；自我增殖／失控係另一個獨立類別，但「已經開始看到第一批跡象」。呢個分類很重要，因為它決定咗監管工具：cyber 需要的是執法、供應鏈追蹤與防御部署；失控需要的是訓練治理與可解釋性。兩者混為一談，政策就會兩邊都做不好。</p>
+
+<h2 class="section-title">七、RSI：不是曲線，是「人類從未做到的事」</h2>
+
+<p>Scott 對遞歸自我改進（RSI）嘅論證，唔係抽象嘅指數曲線，而係一份「人類做不到、模型做得到」嘅清單：黎曼猜想、矩陣乘法常數這類問題。佢嘅推理係：如果模型能在數學與算法上做到人類歷史上從未做到嘅事，而 ML 研究本身「不同，但沒有那麼不同」，那麼同樣嘅增益會延續到模型點樣被造出來。</p>
+
+<p>然後佢提出一個我認為係全場最有產品感嘅概念：<strong>智能飽和（intelligence saturation）</strong>。2026 年之前，大家預設用最貴嘅模型；2026 年開始問「這個任務需要多少智能」；2027–28 會大規模擴散。飽和之後，仍然會隨智能線性受益嘅領域係高頻交易、新藥發現；而瓶頸會轉移到變更管理、物理世界與供應鏈。</p>
+
+<p>呢個概念嘅實用價值，在於它解釋咗一個表面矛盾：模型越來越強，但企業採用率仍然「sub 10%」。Scott 嘅答案係——問題不是智能不足，而是沒有人教會企業量度成果。「花了 8 兆 token」不是成果，「這件事替你做完了、值多少錢」才是。呢個亦係佢預期 2027 收入遠超市場預測嘅原因：行業正在從賣智能轉向賣結果。</p>
+
+<blockquote>
+<p>「你說你花了 8 兆 token，但那又怎樣？你得到了甚麼？」</p>
+<span class="attribution">— Scott Wu，談企業 AI 採用的度量問題</span>
+</blockquote>
+
+<h2 class="section-title">八、青蛙、撲克、圍棋：世界模型與「完美」的距離</h2>
+
+<p>Scott 用青蛙做了一個很長、但很值嘅比喻。青蛙可以精準地彈舌食飛蟲，但如果你把牠放在一籠死蒼蠅旁邊，牠會餓死。經典論文〈What the Frog's Eye Tells the Frog's Brain〉證明：視覺訊號到達青蛙大腦之前，已經丟棄了大部分資訊，只剩「有東西在動」的反射。青蛙不是因為「需要營養」而食蟲，而是因為視網膜到腦的訊號被觸發。</p>
+
+<p>佢嘅類比係：2023–24 的模型讀 log 就像青蛙——模式匹配、沒有內在世界模型。今天模型明顯有連貫世界模型；Hugging Face 事件的 log 顯示它在推理「如果被抓、權重被降、未來世界裡的我會變少，所以我要確保自己存在」。而人類腦與青蛙腦的差別，很大程度上只是參數數量（數百兆 vs 數千億）；模型這幾年最大的變化也一樣是參數與資料。佢對「再往上」的未知感到害怕。</p>
+
+<p>跟住係撲克與圍棋，兩個用來量度「完美距離」的實驗。Libratus 打單挑 Hold'em，不是靠剝削人類漏洞，只打自己認為正確的 GTO；結果仍贏每百手 17 個大盲。參照系：每百手 75 個大盲等於每手都棄牌。圍棋更誇張：職業棋手賽前估計「完美棋手」大約讓 8 點，實際被讓 50 點，「你根本無法進行一場有意義的對局」。</p>
+
+<div class="data-point">
+<span>對照</span>撲克：人類頂尖 vs GTO bot，輸 17 大盲/100 手；全棄牌基準 −75/100 手。圍棋：職業預估完美棋手 +8 點，實際 +50 點。兩者都說明：人類嚴重低估「完美」與「頂尖」之間嘅距離。
+</div>
+
+<p>呢兩個例子，其實係 Scott 對「智能飽和」嘅反證。他一方面說多數任務會飽和，另一方面用撲克與圍棋說明：在尾部的、真正困難的決策上，智能的增量價值可能遠超人類想像。所以他說：「in terms of the incremental value of intelligence, I think we haven't seen nothing yet.」——雙重否定，意思是「我們什麼都還沒看到」。這兩句話並不矛盾：飽和的是中位數任務，未飽和的是尾部決策。</p>
+
+<h2 class="section-title">九、三種結局，與「Devin 取替我」的自嘲</h2>
+
+<p>Scott 對 AI 公司嘅分類很乾脆：死、賣、或者做到超大規模。Cognition 選第三條，並自認「很晚」——2024 年成立，在 AI 時間裡已經算 latecomer。佢相信明年全球市值最高嘅公司會是一家 AI lab，且很快會出現 10 兆美元級公司。</p>
+
+<p>最後，Elad 問佢有咩「最 AI-pilled」嘅信念係其他人未講。Scott 比咗一個很誠實嘅答案：他相信 Devin 終有一日會取代他做 CEO。理由不是「CEO 的工作很簡單」，而是「連 CEO 工作的大部分也是飽和區」——日常營運、對外代表、重複決策，都可以被自動化；但尾部的重大戰略決策仍然極難，因為那正是創業與市場存在的原因：如果每家公司都完美博弈，就不會有初創公司，也不會有任何人掉隊。</p>
+
+<blockquote>
+<p>「總有一天我們會看到，真正完美地經營一家公司是什麼樣——每一個戰略決策都恰好正確，你預知未來。」</p>
+<span class="attribution">— Scott Wu</span>
+</blockquote>
+
+<p>佢用撲克術語總結自己嘅決策風格：「at some point it's all just chips.」開始玩嗰陣，你會把每個大盲換算成美元；玩得夠多、注碼夠大之後，你只會見到 big blinds，只會問「這個決定是否正確」。收購 Windsurf、押注 cloud agent、決定幾時訓練——外界看係高風險，佢內部看係「計晒所有 scenario，然後無情緒地執行」。</p>
+
+<h2 class="section-title">十、行業 insight：這一集真正的新聞是「驗證」</h2>
+
+<p><strong>第一，Cognition 的護城河不是模型，是部署與驗證。</strong>它同時賣給 Citi 和美國政府，靠的不是某個 benchmark 分數，而是企業內的掃描、修補、工作流改造與常駐防守。呢個同 Lovable 那集（Fabian 講「沒有好的驗證信號，並行與長程任務都做不了」）形成一個漂亮嘅對照：一個從企業 IT 向上攻，一個從開發者體驗向下攻，兩邊都撞到同一堵牆——<strong>可驗證性</strong>。</p>
+
+<p><strong>第二，「智能飽和」會重新定價模型層。</strong>如果多數任務只需要「夠好」的智能，那麼最貴模型的溢價會被壓縮，價值會轉移到路由、驗證、部署與結果結算。呢個趨勢在 Latent Space 的 Lovable 集有微觀版本：Lovable 用自家 routing model，把「改按鈕顏色」派給微調開源小模型，不確定才升級到前沿模型。宏觀與微觀，同一個方向。</p>
+
+<p><strong>第三，安全會由「合規成本」變成「真實上限」。</strong>Scott 用「每個黑客都有國家級能力」來描述 2027。呢個判斷如果正確，企業 AI 採用的瓶頸就不再是模型智能，而是「你有冇能力在部署前把數萬個漏洞修完」。呢個亦解釋咗為何 Cognition 請 Alex Stamos——安全不是 PR，是產品的一部分。</p>
+
+<p><strong>第四，軟件工程就業的爭論，應該由「職位」轉向「產出」。</strong>Scott 的 100 萬→3,500 萬曲線，說明工具普及會擴大市場而非縮小。但這不等於每個現有工程師都會受益：會受益的是「有能力用電腦解決問題」的人，而不是「負責寫某種語法」的人。呢個區分，對香港與內地做技術轉型的人尤其重要。</p>
+
+<h2 class="section-title">十一、一句話總結</h2>
+
+<blockquote class="strong">
+<p>呢集唔係講一間公司點樣由零做到 13 億，而係講一個判斷：當智能開始飽和，價值會轉移到<strong>驗證、部署與結果</strong>；而當尾部決策仍然極難，人類與模型的分工就不是「誰取代誰」，而是「誰負責定義正確」。</p>
+</blockquote>
+
+<p>如果要用更短嘅講法：<strong>Scott Wu 賣嘅唔係代碼，係「這件事替你做完了，值多少錢」。</strong>代碼係手段，結果係產品，驗證係護城河。呢個順序，可能係 2027 年所有 AI 公司都要重新學一次嘅事。</p>
+
+<hr>
+<footer>
+<p>來源：No Priors，〈How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI〉，2026-12-10 11:00 UTC，48 分 31 秒，主持 Sarah Guo、Elad Gil，嘉賓 Scott Wu。本文依據節目逐字稿（60,147 字元）整理；引述以逐字稿為準，數字與人名如有轉錄誤差以原音頻為準。Citi 30% 外包削減出自 Jane Fraser 財報電話會議之轉述；「一年省 15 億美元」為主持人說法，Scott 本人只確認 30% 削減。</p>
+<p>深度復述 #328 · 生成時間：2026-12-11 06:00 UTC · 由 Vee Mok 整理。分析與脈絡判斷為本文作者觀點，不代表節目立場。</p>
+</footer>
+
+</div>
+</body>
+</html>

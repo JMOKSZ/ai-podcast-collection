@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「軟件是軟的」——Lovable CTO 講 7,000 萬個項目背後的工程真相</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space × Syntax.fm · AIE Code 現場</div>
+  <h1>「軟件是軟的」<br>——Lovable CTO 講 7,000 萬個項目背後的工程真相</h1>
+  <div class="meta">
+    <span>2026-12-10 21:51 UTC</span>·<span>36 分 24 秒</span>·<span>主持：swyx、Alessio、Scott Tolinski</span><br>
+    <span>嘉賓：Fabian Hedin（Lovable 共同創辦人兼 CTO）</span>·<span>深度復述 #329</span>
+  </div>
+</header>
+
+<p>呢集表面上係講一間「vibe coding」公司點樣做到 13 億美元估值、6 億 ARR、7,000 萬個項目、每月 10 億次訪問；但如果你只聽到呢啲數字，就會錯過真正有價值嘅部分。Fabian Hedin 花咗大部分時間講嘅，其實係一堆唔性感嘅工程問題：點樣驗證 agent 嘅輸出、點樣喺模型換代時唔使重寫 harness、點樣用 output token 而唔係 message 去定價、點樣用一個工程師一星期重寫 Vite。</p>
+
+<p>而全場最反直覺嘅一句，係佢對「為未來模型建造」嘅否定。大部分 AI 初創都會講「我哋為下一代模型設計」；Fabian 講嘅相反——<strong>為今天能用的東西建造</strong>。因為佢真係試過為未來過度投資，然後被現實懲罰。呢個教訓，比任何增長數字都更值得抄低。</p>
+
+<blockquote class="strong">
+<p>「我們最初想：好，我去造這個東西，然後它會造出其他一切，我們就完成了。它老實說沒有真的成功。」</p>
+<span class="attribution">— Fabian Hedin，談「最後一件軟件」的原始設想</span>
+</blockquote>
+
+<h2 class="section-title">一、「最後一件軟件」失敗了，但方向是對的</h2>
+
+<p>Lovable 嘅起點口號係「the last piece of software」，有兩層意思：對 Fabian 個人而言，係他最後一次寫軟件；對用戶而言，係你最後一件需要嘅軟件——之後一切按需生成。呢個願景聽落很宏大，但 Fabian 好誠實：2023 年嘅現實只能做簡單前端原型，靠 regex 由模型回覆裡抽代碼，「它老實說沒有真的成功」。</p>
+
+<p>佢哋嘅選擇唔係等到模型變強才做，而係先做產品、等模型追上。呢個決定在事後看很正確，但 Fabian 補充咗一個重要條件：你要捕捉當下模型嘅智能，應用到一個具體場景（在 Lovable 是「任何人都能寫軟件」），同時保持架構可塑。跳過今天嘅巨大機會去為未來優化，很危險。</p>
+
+<p>swyx 開場就講，Lovable 係「歷史上增長最快的 coding agent／軟件工廠之一」。但 Fabian 全場都在把注意力拉回工程：呢個產品唔係一個 wrapper，而係一個包含 agent runtime、雲端託管、數據庫、支付、分析、A/B 測試嘅「軟件工廠」。呢個定位很重要，因為它解釋咗為何 Lovable 唔怕 ChatGPT 或 Claude 直接寫代碼——那些工具寫完代碼之後，「之後呢」仍然是用戶自己要解決嘅問題。</p>
+
+<div class="data-point">
+<span>規模</span>$13B 估值｜$600M ARR｜7,000 萬+ 用戶項目｜每月 10 億+ 訪問｜80% 用戶目標是為他人創造價值／變現｜工程團隊分佈斯德哥爾摩與倫敦。
+</div>
+
+<h2 class="section-title">二、由 regex 抽代碼，到可 fork 的 agent runtime</h2>
+
+<p>Fabian 展示咗一條很清楚嘅演化線：最初係「一個 prompt、一個回應、用 regex 抽出代碼、render 到 preview」；然後開始 hill-climbing，最早嘅優化係在知識庫上做 RAG——把整個平台所有 app 嘅錯誤聚合成知識，當某個庫嘅最新版本與模型訓練資料不一致時，就把正確文檔注入。呢個係典型嘅「唔等更強模型，先把模型不知道的當下事實餵進去」。</p>
+
+<p>今天嘅架構複雜得多：多個 agent 互相通訊、agent 可以使用電腦、可以 fork agent、fork 電腦、並行跑。Fabian 講，你可以有<strong>大約 100 個 agent 同時解同一個問題</strong>，探索不同方案，然後合併回一個答案。呢個設計嘅前提，唔係模型夠聰明，而係<strong>驗證信號夠好</strong>。</p>
+
+<blockquote>
+<p>「只要你能驗證自己在做甚麼，你就可以開始 scale out。如果你對 agent 在做甚麼沒有好信號，你很難做任何並行或長程任務。」</p>
+<span class="attribution">— Fabian Hedin，談多 agent 並行的前提</span>
+</blockquote>
+
+<h2 class="section-title">三、驗證才是多 agent 的真正瓶頸</h2>
+
+<p>呢段係全場技術含量最高嘅部分。Fabian 把驗證分兩層：</p>
+
+<ul>
+  <li><strong>代碼層驗證：</strong>build error、type error、test suite。呢啲相對容易，亦係 Lovable 可以大規模並行嘅基礎。因為寫代碼嘅輸出可以被機械檢查，所以 100 個 agent 可以同時試。</li>
+  <li><strong>商業層驗證：</strong>Lovable 80% 用戶係來「為他人創造價值／變現」；真正嘅驗證係「有沒有人付錢」。呢個比跑 TypeScript 難得多，因為它涉及市場、定價、轉化、留存。</li>
+</ul>
+
+<p>Fabian 嘅折衷方案很聰明：用產品指標（轉化、留存、收入）當外層 reward，讓 agent 在「改文案、改 onboarding、改產品結構」呢個空間裡 fan out。呢個等於把「商業驗證」拆成一堆可實驗嘅小改動，再用真實用戶行為做 signal。呢個思路，比單純叫 agent「寫一個更好嘅網站」務實得多。</p>
+
+<div class="highlight-box">
+<strong>為甚麼這對所有 agent 產品都重要：</strong>大部分 agent demo 都在展示「能生成」，但生產環境嘅失敗模式係「生成了一個邏輯上有效、但商業上無效的東西」。Lovable 嘅做法係把驗證由「代碼正確」擴展到「產品有效」，呢個係 agent 由 demo 走向生意嘅必經之路。
+</div>
+
+<h2 class="section-title">四、Kill CMS：用少量原語覆蓋長尾</h2>
+
+<p>Fabian 兩年前寫過一份內部 memo，名叫〈Kill CMS〉。論點係：你不需要傳統 CMS。有動態內容就用數據庫，沒有就寫進文件；編輯體驗用自然語言加 preview 已經更好。佢今日補一句：Lovable 沒有 CMS，但提供了 CMS 嘅功能。</p>
+
+<p>呢條思路延伸成一個產品哲學：用少量原語（frontend hosting、backend hosting、React 模板、Postgres）覆蓋長尾，而唔係 no-code 那種 schema 式金絲雀籠。Fabian 講得很白：以前 no-code 一離開 golden path 就要寫代碼；現在你只需要提供基礎原語，其餘交給 agent。呢個分別，等於由「配置一個系統」變成「生成一個系統」。</p>
+
+<blockquote>
+<p>「你可以用這個數據庫，或者直接把內容寫進文件。你不需要傳統 CMS 那個編輯體驗，因為自然語言加 preview 已經是更好的編輯體驗。」</p>
+<span class="attribution">— Fabian Hedin，談〈Kill CMS〉memo</span>
+</blockquote>
+
+<h2 class="section-title">五、Drafts、視覺編輯與「品味的並行搜尋」</h2>
+
+<p>Lovable 嘅 Drafts 本質係 fork preview，讓用戶同時開十個方向；視覺編輯讓你直接改字、改色。Fabian 觀察到，真正嘅瓶頸唔係生成速度（模型已經夠快），而係用戶要在多個方向之間快速切換、比較。所以他們優化嘅係「切換成本」，而唔係「生成速度」。</p>
+
+<p>呢個係一個被低估嘅產品洞察：當生成變得便宜，稀缺嘅係<strong>選擇</strong>。用戶唔係需要一個更快嘅生成器，而係需要一個更好嘅「比較與決定」介面。Drafts 就係把「並行搜尋」由模型層搬到用戶層——唔係 agent 幫你試十個方案，而係你可以在十個方案之間快速切換，用你嘅品味做最終判斷。</p>
+
+<h2 class="section-title">六、AI slop 是設計 eval 問題，不是模型問題</h2>
+
+<p>面對「生成嘅網站都長一樣」嘅批評，Fabian 嘅回答很直接：slop 唔係一開始就是 slop，而係太多人做同一件事之後，你開始認得它、認得裡面沒有努力。Lovable 嘅對策係讓設計團隊建立大型 eval set，對「用戶沒有明確意見時的初始方向」做有意見嘅干預——「我們不會做紫色 slop」。</p>
+
+<p>呢個其實係把設計品味蒸餾成默認值。當用戶有明確意見，就跟用戶；當用戶沒有意見，就由一個受過設計訓練嘅團隊預先設定「甚麼是好看」。呢個做法嘅前提，係承認「品味可以被操作化」——唔係完全形式化，而係用 eval set 把一群設計師嘅判斷變成可重複嘅偏好。呢個比單純 prompt engineering 更接近「把品味變成基礎設施」。</p>
+
+<blockquote class="strong">
+<p>「Slop 不是一開始就是 slop。是當太多人做同一件事，你開始認得它，認得裡面沒有努力。」</p>
+<span class="attribution">— Fabian Hedin，談 AI 生成設計的同質化</span>
+</blockquote>
+
+<h2 class="section-title">七、定價被模型性格打穿：由 message credit 到 output token</h2>
+
+<p>Fabian 講了一個很具體、很少人會公開講嘅教訓：Lovable 早期用「一個 message 一個 credit」定價。然後新模型出來，模型變得更囉嗦，毛利率直接被吃掉。佢嘅原話大意是：我們一直想給用戶最好嘅模型，所以有時真的虧很多錢。後來改成按實際 output token 計價，才能在模型之間切換而不破產。</p>
+
+<p>呢個案例嘅意義，遠超定價策略。它說明<strong>模型的行為差異會變成財務風險</strong>：同一個產品邏輯，換一個模型，成本結構就變。對任何做 agent 產品嘅團隊，呢個都係一個必須預先設計嘅問題——你要麼把模型行為標準化，要麼把定價綁定到實際消耗。</p>
+
+<div class="data-point">
+<span>定價</span>早期：1 message = 1 credit｜新模型更 verbose → 毛利被吃｜現在：按實際 output token 計價｜目的：在模型之間切換而不破產。
+</div>
+
+<h2 class="section-title">八、Harness 要圍繞模型，而不是相反</h2>
+
+<p>Fabian 提到頻繁「de-harnessing」：為某個模型深度優化嘅 harness，下一代模型一來就報廢。做法係保持適配速度、不要過度轉向（oversteer）單一模型。同時他們有自家 routing model：改按鈕顏色這類簡單請求，路由到微調過嘅開源小模型；不確定才升級到最強模型。對用戶是更快更便宜，對公司是毛利。</p>
+
+<p>呢個同 Scott Wu 講嘅「智能飽和」係同一個現象嘅兩面。Scott 從企業採購角度講：2026 年開始問「這個任務需要多少智能」；Fabian 從產品實現角度講：用 routing model 把請求按難度分派。兩者都指向同一個結論——<strong>前沿模型唔會消失，但它的使用會變得有選擇性</strong>。最貴嘅模型不再是默認，而是例外。</p>
+
+<blockquote>
+<p>「我們做了很多 de-harnessing。你不可以過度轉向某一個模型，因為下一代一來，所有優化都會被丟出窗外。」</p>
+<span class="attribution">— Fabian Hedin，談 harness 與模型換代</span>
+</blockquote>
+
+<h2 class="section-title">九、用 Rust 重寫 Vite：一週、一個工程師、Orange Juice</h2>
+
+<p>呢個係全場最「工程師浪漫」嘅故事，但佢嘅經濟邏輯很硬。Lovable 每個 preview 嘅記憶體佔用要乘以每天百萬級別；本地開發你唔在意幾百 MB，乘以一百萬次就要在意。一位工程師（Rafa）提出重寫 Vite，Fabian 第一反應是打開 Vite 源碼叫他等等；一週後已經有可用版本。專案其後開源，叫 Orange Juice。</p>
+
+<p>為何可以咁快？Fabian 嘅解釋係：build tool 是可驗證嘅——輸入輸出對得上就得。呢類重寫對 agent 特別友好，因為你有明確嘅正確答案。佢亦提到，未來會有更多公司 fork 開源項目為自己優化，再用 AI 持續 rebase upstream。呢個係一個很重要嘅預測：<strong>開源軟件會由「共用」變成「共用 + 本地特化」</strong>，而 AI 降低咗維護 fork 嘅成本。</p>
+
+<div class="data-point">
+<span>工程</span>Rust 版 Vite：1 位工程師、約 1 週做出可用版本｜專案開源名：Orange Juice｜動機：preview 記憶體 × 每日百萬次｜瓶頸判斷：DRAM 供應，而非架構。
+</div>
+
+<h2 class="section-title">十、真正的白鯨是現實世界：幫你開公司、開戶、給 agent 附屬卡</h2>
+
+<p>Fabian 講「software is soft」——軟件係軟嘅，可以改。下一個 frontier 唔係代碼，而係商業能力：幫你註冊公司（愛沙尼亞有很好嘅 API）、開銀行戶口、給你一張卡、再給你的 agent 一張附屬卡。呢啲「不能只靠寫代碼」嘅事，才是下一步要投資嘅地方。</p>
+
+<p>呢個願景聽落很發散，但其實有一條很清楚嘅邏輯：Lovable 嘅用戶 80% 係來變現嘅。如果你嘅產品幫人由「有一個想法」走到「開一間公司、收第一筆錢」，那麼你賣嘅就唔係網站，而係<strong>創業流程</strong>。網站只是入口，支付、合規、銀行、稅務才是留存。呢個亦係為何 Fabian 說下一個 frontier 需要「同人傾」——因為現實世界有 API 覆蓋唔到嘅部分。</p>
+
+<blockquote class="strong">
+<p>「軟件是軟的。下一個 frontier 是現實世界：幫你註冊公司、開銀行戶口、給你一張卡，再給你的 agent 一張附屬卡。」</p>
+<span class="attribution">— Fabian Hedin，談 Lovable 的下一步</span>
+</blockquote>
+
+<h2 class="section-title">十一、補貼戰與 DRAM：兩個很誠實的答案</h2>
+
+<p>主持問，Codex 與 Claude Code 都在補貼訂閱，Lovable 唔受益，為何用戶仍然選你？Fabian 冇否認補貼，只係把比較錨定在「取代一個人類開發者」：請他建站要幾千美元、要等幾天、他還不可靠；Lovable 更快、有時更好、便宜幾個數量級。ChatGPT／Claude 能寫代碼，但之後嘅託管、數據庫、分析、部署仍要你自己接——Lovable 賣嘅係「之後呢」。</p>
+
+<p>另一個很誠實嘅答案，係關於規模化嘅瓶頸。Fabian 說：「我們被世界上 DRAM 的數量卡住，而不是被架構卡住。」呢句在 2026 年嘅語境下特別有意思：當所有人都在討論模型能力，Lovable 嘅瓶頸卻係記憶體供應。呢個提醒我哋，agent 產品嘅成本結構唔只在 token，還在每一個 sandbox、每一個 preview、每一台被 fork 嘅電腦。</p>
+
+<h2 class="section-title">十二、行業 insight：Lovable 其實在賣「之後呢」</h2>
+
+<p><strong>第一，Lovable 的定位不是 coding tool，是 software factory。</strong>它把 Stripe、Wix、Squarespace、WordPress 壓成一個 agent 介面：前端、後端、數據庫、支付、分析、A/B 測試。呢個解釋咗為何它唔怕 ChatGPT 寫代碼——代碼只是第一步，托管、部署、商業化才是長期價值。</p>
+
+<p><strong>第二，驗證能力決定 agent 產品的上限。</strong>Lovable 可以並行 100 個 agent，前提是 build/type 層可驗證；它可以做商業層 fan out，前提是把轉化、留存、收入當 reward。呢個同 Scott Wu 講嘅「企業賣結果而非賣智能」完全一致：<strong>能驗證的結果，才是可交付的產品。</strong></p>
+
+<p><strong>第三，模型換代會懲罰過度優化。</strong>de-harnessing、routing model、按 output token 定價，三個做法都係同一個原則：不要把公司綁死在某一個模型的行為上。呢個對所有 agent 初創都係一個警告——你今日為某個模型調到最好嘅 prompt，可能就是你明日嘅技術債。</p>
+
+<p><strong>第四，AI slop 是品牌問題，也是 eval 問題。</strong>Lovable 用設計團隊建立 eval set，對「用戶沒有意見時」的默認方向做干預。呢個做法嘅深層意義，係承認「品味」可以被部分操作化。當生成變得便宜，品牌就係「默認值」——你唔會做紫色 slop，呢句本身就是一個 brand promise。</p>
+
+<p><strong>第五，下一個戰場是現實世界。</strong>軟件可以 fork、可以重寫、可以生成；但公司註冊、銀行開戶、支付合規、稅務，仍然需要人與制度。Fabian 把呢啲稱為下一個 frontier，其實係把 Lovable 由「工具」推向「基礎設施」。呢條路更難，但護城河更深。</p>
+
+<h2 class="section-title">十三、一句話總結</h2>
+
+<blockquote class="strong">
+<p>Lovable 賣嘅唔係「vibe coding」，而係「由想法到收第一筆錢」嘅整條路；它嘅護城河唔係模型，而係驗證、托管、支付與 Business-in-a-box 嘅整合。</p>
+</blockquote>
+
+<p>如果要用更短嘅講法：<strong>Fabian 講嘅係「軟件是軟的」，但生意是硬的。</strong>軟件可以一週重寫，模型可以一代換一次；真正難嘅係驗證、定價、分發與現實世界嘅接口。呢個順序，可能係所有 AI 應用公司都要重新學一次嘅事。</p>
+
+<hr>
+<footer>
+<p>來源：Latent Space × Syntax.fm，〈Inside Lovable: Engineering the $13B Vibe Coding Machine〉，2026-12-10 21:51 UTC，36 分 24 秒，NeurIPS 悉尼 AI Engineer Code 現場錄音，主持 swyx、Alessio Fanelli、Scott Tolinski，嘉賓 Fabian Hedin。本文依據節目逐字稿（40,877 字元）整理；引述以逐字稿為準，數字與人名如有轉錄誤差以原音頻為準。$13B 估值、$600M ARR、7,000 萬項目、10 億月訪問為節目開場所述；主持提及「20 plus billion」為現場誇張說法，Fabian 本人亦稱其為誇張。</p>
+<p>深度復述 #329 · 生成時間：2026-12-11 06:00 UTC · 由 Vee Mok 整理。分析與脈絡判斷為本文作者觀點，不代表節目或公司立場。</p>
+</footer>
+
+</div>
+</body>
+</html>
