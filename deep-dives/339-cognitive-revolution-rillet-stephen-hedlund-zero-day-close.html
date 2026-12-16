@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「你可以一邊看劇一邊做的，就係 agent 嘅菜」——Rillet 的零天結算與按結果收費</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">The Cognitive Revolution · 單集</div>
+  <h1>「你可以一邊看劇一邊做的，<br>就係 agent 嘅菜」——Rillet 的<br>零天結算與按結果收費</h1>
+  <div class="meta">
+    <span>2026-12-15 16:00 UTC</span>·<span>約 80 分</span>·<span>主持：Nathan Labenz</span><br>
+    <span>嘉賓：Stephen Hedlund（Rillet 財務與成長負責人）</span>·<span>深度復述 #339</span>
+  </div>
+</header>
+
+<p>企業財務系統是 AI 落地最慢、也最賺錢的一塊。Rillet 自稱「agentic ERP」，最近完成 <strong>1 億美元 C 輪、估值 10 億美元</strong>。Stephen Hedlund 在這集裡把「agent 不是加在 UI 上的聊天框，而是替代整個工作流」講到了操作層級：零天結算、確定性帳務核心與機率性 agent 的分層、agent 專屬的權限與審計軌跡，以及從按座位收費遷移到按結果收費。</p>
+
+<p>但這集最好聽的部分不是產品宣言，而是一個會計人對「工作」的具體分類。他給了一個比任何認知複雜度框架都好用的判準：<strong>最容易自動化的任務，是我可以一邊看劇一邊做的那些。</strong>這句話把整場訪談從「AI 能不能做財務」拉回到一個可操作的現實問題：哪些工作本來就只是人的手在動，哪些工作才真正需要判斷。</p>
+
+<h2 class="section-title">一、ERP 的歷史成本：不是軟體貴，是「這隻野獸」重構了你的公司</h2>
+
+<p>Stephen 的職涯起點是用 SAP 管全球帳。2014 年他進 Walmart 企業財務，第一個故事就很能說明問題：全球最大公司用 SAP 管帳，當時「還在用傳真跟銀行調頭寸」。不是他們不想換，而是規模本身使 ERP 變成一個「由顧問團隊親手塑形、只為這家公司而生」的東西：成本從數百萬到數億美元，加上龐大的內部團隊。</p>
+
+<p>他在 Walmart 做過 SAP Treasury 墨西哥上線——「一年多的專案、幾百人參與」，只因為美國本部已在用同一套，墨西哥必須整合。之前他在一家公司實作 NetSuite：原定 9–12 個月，實際 18 個月。這些細節讓他對「切換成本」的描述有質感，而不是顧問話術。</p>
+
+<p>他補充一個很好的長尾數據：到了 2026 年，Intuit QuickBooks 還有一半客戶在用 desktop 版。這是 25 年前開始的互聯網浪潮留下的長尾。這說明企業軟體的「採用曲線」有多長——AI 不會因為 demo 好看就把這條長尾剪短，它得真的把切換成本打下來。</p>
+
+<h2 class="section-title">二、把財務工作按「有多容易自動化」分三層</h2>
+
+<p>他的判準非常身體化：</p>
+
+<blockquote class="strong">
+<p>「The way I think about it, maybe to oversimplify it, is the tasks that are easiest to automate are the ones where I like to watch a show while I'm doing it.」</p>
+<span class="attribution">— Stephen Hedlund，The Cognitive Revolution，2026-12-15（最容易自動化的是「我可以一邊看劇一邊做」的那些任務）</span>
+</blockquote>
+
+<p>這個判準測的是「意識投入」：重複、無聊、需要離開電腦去數錢那種。比「認知複雜度」的分類更誠實，因為很多財務工作看起來需要專業，實際上只是需要耐心與細心。</p>
+
+<p>具體的中間層例子是<strong>現金對帳</strong>：每一筆銀行收支都要配對到一張發票。agent 現在做得很好——掃描金額、日期、memo（例如銀行備註寫 Salesforce）、比對發票，還能給 confidence score（「99% 確定」或「25%，可能是這三張之一」），人只覆核例外。</p>
+
+<p>另一個例子是<strong>分攤</strong>（allocation）：一張一百萬美元的 Salesforce 帳單分給四個部門，要抓薪資系統的人頭數、建表、按比例分攤——原本是人手半天到三天，現在 agent 做，人核可。</p>
+
+<p>高階任務——設計 board deck 的敘事、決定策略、把散落在各處的默會知識拼成一個「要講什麼故事」的判斷——目前還留在人手上。他的說法是：模型可以幫你分析財務、讀 email、草擬 base deck，但「故事」需要一個知道什麼重要、什麼不重要的人。</p>
+
+<h2 class="section-title">三、零天結算的實際數字：99.7% 自動、87% 客戶月底剩不到 1%</h2>
+
+<p>這是全集的數字核心，也是所有宣傳的來源：</p>
+
+<div class="data-point">
+  <span>數字</span>
+  <strong>99.7%</strong> 的交易由 Continuous Close 自動過帳（Rillet 自述）；a16z 對 <strong>56 家</strong> Rillet 客戶的分析：<strong>87%</strong> 的客戶月底只剩下不到 <strong>1%</strong> 的分錄需要人覆核；Mercor 用 <strong>3 人</strong>財務團隊把 ARR 從 20 億做到「剛過 30 億」（Stephen 說法；Mercor 對外稱 30 億 run rate，屬公司自報）。
+</div>
+
+<p>客戶的反饋被濃縮成一句：「hey I closed my books today on the first day」——之前要等 3、5、10 天，現在月初第一天就結完。Nathan 的類比很到位：整家公司都在 real time（sales real time、engineering real time、marketing real time），只有 finance 像「哦，我 10 天後回你」。Stephen 說這就是 zero-day close 要解的「最後一個非同步部門」。</p>
+
+<p>他給的 ROI 說法也很簡單：如果每月省 10 天、等於 80 小時，那你要拿這 80 小時做什麼？這個問題把討論從「省幾個 FTE」拉到「財務能不能變成即時決策部門」。當帳是即時的，CFO 問的問題會變——不再只是「上月賺多少」，而是「這一週的現金與收入結構是什麼」。</p>
+
+<h2 class="section-title">四、分層架構：哪些必須確定性，哪些可以機率性</h2>
+
+<p>這一集對「AI 在財務裡如何被信任」的拆解，比一般「agents will do the work」的說法細得多：</p>
+
+<ol>
+  <li><strong>確定性核心：</strong>收入確認（rev rec）的計算「always deterministic，happens the same way every single time」。它不會讓 agent 自由發揮。</li>
+  <li><strong>機率性建議：</strong>agent 可以讀合約、分析收款率，提出「30% 的客戶最後沒付錢，所以你應該少認列 30% 收入」這種 policy 建議——但<strong>不會自動改</strong>，要人下指令。</li>
+  <li><strong>權限與審計：</strong>agent 在 Rillet 裡有獨立的 permissions、approvals、materiality thresholds；可以用「這個 agent 只能碰 revenue、那個只能碰 payable、那個只能碰 treasury」的方式切分存取；每個 agent 的動作都有完整的 audit trail，甚至能看它如何算出一個數字。</li>
+</ol>
+
+<p>他對 materiality threshold 的解釋值得記住：傳統上一個會計會說「超過 100 美元的傳票我要看」，另一家公司可能說「低於 1 萬元的不用看」。agent 的優勢是<strong>不會累</strong>——它可以 review 全部交易，所以公司可以把 threshold 調低、帳更準。他類比自駕車：「開得比人好，但誰負責的問題隨之而來。」</p>
+
+<p>這一段回答了很多人對「AI 做帳」的直覺恐懼：不是把權限整包交給一個機率模型，而是把「確定性的計算」和「機率性的建議」分離，並給 agent 比人類更細的權限顆粒度。這其實就是 Harbor 那集講的「verifier 是核心」在財務領域的版本：真正值錢的不是會寫數字的模型，而是能定義「什麼算對」的可審計規則。</p>
+
+<h2 class="section-title">五、切換成本正在塌陷：60 秒的 Stripe 整合，與「會想住兩間房子嗎」</h2>
+
+<p>他的例子：NetSuite 實作原本 9–12 個月，實際 18 個月；Rillet 的 Stripe 整合「60 秒」。把資料從 SAP／NetSuite 搬出來，agent 在幾分鐘內完成（含 review 與 audit trail），過去要 3–10 天。</p>
+
+<p>關於「要不要新舊系統並行」——這個企業換系統最常見的過渡儀式——他說早期客戶會要求，現在不做了：</p>
+
+<blockquote class="strong">
+<p>「Would you wanna live in two houses at once?」</p>
+<span class="attribution">— Stephen Hedlund（你願意同時住兩間房子嗎）</span>
+</blockquote>
+
+<p>他預測未來 6–12 個月，ERP、CRM 這類複雜系統的切換成本都會戲劇性下降；真正變得重要的不是「實作」，是 agent 的實作與維護：新系統上線、新業務單位成立，你要「配置 agent」，就像以前配置軟體一樣。這會催生一個新的內部職能——他所說的「finance engineering」（或 accounting engineering）：專門建與維護 agent 的人。</p>
+
+<p>這個判斷與他前面「QuickBooks 一半客戶還在用 desktop」的觀察形成有趣對照：長尾不會一夜消失，但頭部企業的轉換速度可能比上一輪雲端快得多。兩種速度並存，正是 AI 採用的典型形狀。</p>
+
+<h2 class="section-title">六、定價：座位要死，但「按結果」還沒贏</h2>
+
+<blockquote class="strong">
+<p>「Future pricing will not be able to be on seats, frankly.」</p>
+<span class="attribution">— Stephen Hedlund（講直白點：未來的定價不可能按座位）</span>
+</blockquote>
+
+<p>他的邏輯很清楚：當財務團隊是 3 個人、而公司做到 30 億 ARR，按座位收費就是在嚴重少收；而且未來「你會有不同的 agent 做不同任務，你不會想為每個 agent 買一個座位」。</p>
+
+<p>Rillet 現在收 base fee，並且在測 outcome-based：按「幫你收回多少現金」抽成、或按「取代掉多少人力成本」定價（原本一個 10 萬美元的人，現在 agent 只要 2 萬美元 token，差額是你的價值）。他也誠實說難點：token 模式下重度用戶付最多，但如果「價值」說不清，就收不到錢；他拿 AWS 與信用卡手續費做類比。</p>
+
+<p>這段與 42 章經 12-12（沈愛翔：SaaS 從記錄系統變成經營執行系統、按 token／訂閱／結果）以及十字路口 12-13（戴嘉潤：項目制轉向 license／流量）幾乎可以直接拼成一張圖。中文圈和美國兩邊，在同一個月、用同一組詞，描述了同一個遷移：<strong>把計價基礎從「誰在用」換成「被處理了多少／產出了多少」。</strong></p>
+
+<p>他還問了一個很有畫面感的問題：「Will we start branding software as handmade software?」——手工軟體會不會變成下一個「手沖咖啡」？這與 Harbor 那集的 taste／verifier 主題意外地合拍：當 AI 讓標準化產出變便宜，剩下昂貴的是帶有判斷與簽名的部分。</p>
+
+<h2 class="section-title">七、agent-to-agent：MCP 的細節、Amazon 的封鎖、與「等於沒有網站」</h2>
+
+<p>Nathan 問「MCP 到 A2A 到 AGNTCY，這些協議到底重不重要？」Stephen 的回答是「很重要，因為它取決於 API／MCP 上到底開放了什麼」。他舉了兩個實際例子：MCP 初期不能傳 PDF——所以 agent 可以幫你寫信，但不能附上發票 PDF，只能繞（Drive link）。他自己用 Grok 建一個 project management 工具時，想新增欄位，得到「你要自己去 UI 建」——「那一刻我很煩，因為終於有件事我的 agent 做不了」。</p>
+
+<p>於是他把採購標準講成一句可以直接記住的話：</p>
+
+<blockquote class="strong">
+<p>「Not just 'Do you have an MCP connector?' but 'Can an agent do everything a human can do in the platform?'」</p>
+<span class="attribution">— Stephen Hedlund（不是問「你有沒有 MCP connector」，而是問「agent 能不能做人能做的所有事」）</span>
+</blockquote>
+
+<p>他點名 JPMorgan、Amazon、Delta 都在限制外部 agent（Amazon 限制 agent 購物；Delta 不讓 agent 買機票）。他的判斷是這「基本上等於 2000 年沒有網站」——而且他補了一個商業上的實務觀察：agent 的購買行為會改變 upsell 的可能（人會順手加購，agent 不會），所以「你不能再用同樣的方式在 agent 面前賣東西」。</p>
+
+<p>這裡其實講了一個被低估的轉折：AI 時代的「網站」不是網頁，而是「agent 能否完整執行人類在平台上的所有操作」。如果一個平台只開放讀取、不開放寫入，它對 agent 來說就等於一個展示櫥窗，而不是一個可交易的場所。這會讓「API 完整性」直接變成分銷能力。</p>
+
+<h2 class="section-title">八、服務業：EY 與 KPMG 會被改成什麼樣</h2>
+
+<p>Nathan 問得很直接：這些顧問公司一邊推 AI 平台、一邊收實作費，但平台越能自我部署，顧問就越沒生意，他們怎麼辦？Stephen 的預測是：服務公司未來會有約 <strong>50% 的收入來自 forward-deployed 模式</strong>——不再是「來一群顧問做專案」，而是「派 forward-deployed controllers／engineers／marketers 進公司，幫你建 agent」。</p>
+
+<p>理由很現實：他估計「只有 1–2% 的人真的懂怎麼把這些工具用好到能建 agent」；這也是為什麼 Claude Code、Cursor 出了這麼久，工程以外的工作流影響仍有限。換句話說，瓶頸不是模型能力，而是組織內部的吸收能力；顧問業未來的價值是把這種吸收能力「駐場」進去。</p>
+
+<p>這段與 42 章經、十字路口對「服務業轉型」的判斷高度一致，可交叉印證。更值得記住的是他的「finance engineering」新職能：當系統上線不再是專案，而是持續配置 agent，企業內部會需要一群人專門維護評測、權限、審計與流程變更——這其實就是 Manifest 那集的 verifier 工作在企業裡的對應職位。</p>
+
+<h2 class="section-title">九、爭議與未解</h2>
+
+<ol>
+  <li><strong>「零天結算」的樣本。</strong>他說「I don't know anyone that's achieved a zero-day close outside of Rillet」，但同時說「只在小部分客戶看到」。這句話本身就是樣本不足的自白。87% 的數據來自 a16z 對 56 家的分析（二手），且「剩不到 1% 分錄」不等於「零天結算」。</li>
+  <li><strong>agent 機率性 vs 可控性。</strong>他把確定性計算與機率建議分開，這是對的；但他沒有解「當 agent 的建議錯了、而人已經習慣批准」的長期漂移問題——這正是 Harbor 那集的 verifier 問題在財務的鏡像。</li>
+  <li><strong>公開市場不會 real time。</strong>Nathan 問「公開市場會不會從季度到月到週到即時」，Stephen 第一反應是「that's a little bit terrifying」——因為股價會因為當日收入而下挫。他區分了「投資人／董事會可以更即時」與「公開市場不該」。這個區分值得記住，因為它是 AI 財務透明度辯論裡少見的清醒聲音。</li>
+  <li><strong>「AI 讓 CFO 不敢不採用」。</strong>他的說法是「now you might get fired for not adopting AI tools」，與 2023–24 年「換系統會丟工作」的風險結構完全反轉。這是一個可觀察的組織行為假設——若真如此，ERP 的替換曲線會比上一個雲端週期陡得多。</li>
+  <li><strong>Mercor 的數字屬公司自報。</strong>3 人財務團隊對 30 億 ARR 是很強的敘事，但樣本單一、且「ARR」與「實收」口徑可能不同；把它當作方向而非證明較安全。</li>
+</ol>
+
+<h2 class="section-title">十、值得抄下來的句子</h2>
+
+<blockquote>
+<p>「The way I think about it, maybe to oversimplify it, is the tasks that are easiest to automate are the ones where I like to watch a show while I'm doing it.」<br><span class="attribution">— Stephen Hedlund</span></p>
+</blockquote>
+
+<blockquote>
+<p>「Sales is running in real time, and finance is like, 'Yeah, I'll get back to you in 10 days.'」<br><span class="attribution">— Stephen Hedlund</span></p>
+</blockquote>
+
+<blockquote>
+<p>「So instead of it taking four weeks, eight weeks to build that Stripe integration, we literally do it in 60 seconds.」<br><span class="attribution">— Stephen Hedlund</span></p>
+</blockquote>
+
+<blockquote>
+<p>「Future pricing will not be able to be on seats, frankly.」<br><span class="attribution">— Stephen Hedlund</span></p>
+</blockquote>
+
+<blockquote>
+<p>「Not just 'Do you have an MCP connector?' but 'Can an agent do everything a human can do in the platform?'」<br><span class="attribution">— Stephen Hedlund</span></p>
+</blockquote>
+
+<blockquote>
+<p>「Now you might get fired for not adopting AI tools, or for not thinking about your business differently.」<br><span class="attribution">— Stephen Hedlund</span></p>
+</blockquote>
+
+<blockquote>
+<p>「Would you wanna live in two houses at once?」<br><span class="attribution">— Stephen Hedlund</span></p>
+</blockquote>
+
+<hr>
+
+<p>如果只記一句，記這個：<strong>財務不會被一個更聰明的模型取代，它會被一套「確定性核心 + 機率性代理人 + 獨立審計」的架構重寫。</strong>零天結算的意義不是會計師失業，而是財務從「月底才存在的後台」變成「每天都在的即時系統」；當帳是即時的，按座位收費、按年實作、按專案顧問這些商業模式都會一起鬆動。Rillet 的 99.7% 只是一個樣本，但它指向的結構——把計算與判斷分開、把權限給 agent 也給審計、把定價從座位移到結果——比任何單一數字都更值得記住。</p>
+
+<footer>
+  <p>來源：The Cognitive Revolution，〈The Zero-Day Close: Rillet's Stephen Hedlund on Agentic ERP, Real-Time Books &amp; Outcome Pricing〉，2026-12-15 16:00 UTC，約 80 分。主持：Nathan Labenz；嘉賓：Stephen Hedlund（Rillet 財務與成長負責人）。本文依節目音頻轉錄、公開節目筆記與同日每日深讀報告整理，非逐字稿；英文引文保留原口語片段，中文長句為意譯並已在文中標註。99.7%、87%／56 家、Mercor 30 億 ARR 等數字分別為 Rillet 自述或 a16z 二手轉述，文中已標明。</p>
+  <p style="margin-top:0.5rem;">深度復述 #339 · 生成於 2026-12-16 · <a href="../index.html">返回播客日報</a> · Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
