@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-18</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px; font-weight:400; letter-spacing:.3px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:30px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  .warn{font-size:14px; background:#fff; border:1px solid var(--rule); border-left:3px solid var(--accent); padding:14px 18px; margin:0 0 24px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  td.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:14px; color:var(--muted); margin:-4px 0 14px}
+  @media (max-width:600px){
+    .wrap{padding:34px 18px 60px}
+    h1{font-size:25px}
+    body{font-size:16px}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀</h1>
+  <div class="meta">
+    <span>2026-12-18（五）</span>
+    <span>生成 02:05 UTC（香港 10:05）</span>
+    <span>掃描窗口 12-17 02:04Z → 12-18 02:04Z</span>
+    <span>來源：小宇宙 / Apple Podcasts / Substack / YouTube</span>
+  </div>
+</header>
+
+<div class="tldr">
+  <h2>今日重點</h2>
+  <ol>
+    <li><strong>中文五檔連續第四日零新集；英文一天之內五條新內容，全部有料。</strong>Latent Space 連發四條：年度軟件開發趨勢長文、LangChain 深度訪談（1 小時 20 分）、AINews〈Gemini Titanium〉大彙編、AI for Science〈A GPU for Biology〉（1 小時 56 分）；No Priors 年終特輯〈What’s Next in AI for 2027?〉（28 分）。</li>
+    <li><strong>今天的主軸是「agent 由任務走向目標」。</strong>Harrison Chase 與 Julia Schottenstein 說：對 LangChain 內部，2026 年最實質的轉變是從 slash command 式任務，變成 persistent、proactive、以 goal 為單位的 agent；核心難題不是能力，而是「怎麼定義好」與「反饋從哪裡來」。內部 GTM agent 已有約 450 個 skills、3 個全職工程師維護；Workday 的 agent 業務已做到 6 億美元營收，LinkedIn 的 talent assistant 也是約 5 億美元生意。</li>
+    <li><strong>LangChain 同時發布 Raven-1：一個 500 萬 token 上下文的 trajectory 評測模型。</strong>賣點是「約 90% Opus 5.5 的評測準確度，但成本低約 450 倍」，可對生產環境 100% 的 agent trace 做全覆蓋；官方稱擅長在超長 agent 執行紀錄裡精確指出出錯的那一句話、哪一次工具呼叫。首個自研模型、也是「Agent Lab」轉型的第一張牌。</li>
+    <li><strong>年度趨勢文給出一組很硬的組織數字：</strong>Ramp 的 coding agent 佔併入 PR 約 75%、Uber 超 70% PR 來自本機或雲端 agent、SpaceXSI Grok Bot 團隊一個月交約 11,000 個 PR；但 LinearB 分析 810 萬個 PR／4,800 家公司發現，agent PR 在 p75 要等 17.6 小時才有人 review（人類 PR 的 5.3 倍），30 天內合併率只有 32.7%（人類 84.4%）。人類 review 成為新瓶頸：Faros 報告指出中位 review 時間 +441.5%、incident/PR 比率 +242.7%。</li>
+    <li><strong>AI 安全年度回顧：Black October、88,700 個 CVE、Firefox 單月 423 個安全修補。</strong>2026 年漏洞總量按 Iru 數字是去年同期兩倍以上；Firefox 由 2025 年每月 20–30 個修補跳到 2026 年 4 月的 423 個（其中 271 個由 Claude Mythos Preview 發現）。Google 則端出 <em>Gemini Titanium</em>：Chrome 用 CodeMender + Titanium 找出 140 個未知漏洞、ExploitBench PLUS 63.5%（前代 7.7%）、CWE-Bench v2 77.1% pass@1、SRE-Bench 99.2%、五組研究者 48 小時內回報 100+ 個 zero-day；只給核准的關鍵基礎設施、盟國政府與安全組織，$6/$30 per 1M tokens。</li>
+    <li><strong>No Priors 年終判斷：數學在一個月內走了「幾十年上百年的路」，但擴散到生物、機械人、硬件與網安會是「先很慢、然後一下子」。</strong>Elad Gil 說八、九個月前，團隊裡一位後來去了 Anthropic 的工程師曾讓 Claude 在 30 分鐘內自己學會操作機械臂；他自己最近第一次用 prompt 生出可直接 3D 列印的 CAD 設計。他預測 2027 年「99% 的人幾乎無感，1% 的人被指數級加速」，並稱真正的 RSI 要同時滿足四個條件（更少算力、更快時間常數、更準確、可重複循環，引 Ali Ghodsi 的定義）。</li>
+    <li><strong>Dyno Therapeutics 的生物 AI 方法論：把「蛋白質外殼」做成 GPU。</strong>每個 AAV capsid 是一條 700 個氨基酸的序列；他們一次注入數十萬條帶 DNA 條碼的設計到猴子體內，把器官分佈讀出來，等於一次實驗產生數十萬個帶正負樣本的多維查詢。創辦人說，原本每輪 discovery 要測 20 萬條、花一年、約 100 萬美元；Leap 模型可以跳過這一步，直接提出的候選中約一半在 20 次左右嘗試內就超過歷來最好結果。全機器人化實驗室是「CPU」，他們的 multiplexing 是「GPU」。</li>
+    <li><strong>年終一個容易忽略的數字：token 花費在「停止 token-maxxing」之後仍未下降。</strong>Jellyfish 追蹤 3 月至 8 月，工程師中位每週花費由 37 美元升到 115 美元（約每月 +25%）；Ramp 的前 10% 高付費公司由 2026 年 1 月的 283 美元/人/月升到 11 月的 739 美元。Anthropic IPO 文件披露內部 Claude 使用量按牌價價值計算在 1 月至 9 月間增長超過 250 倍，4 月起已超過每月人事成本；OpenAI 6 月更披露 Codex 內部輸出 token 在 Research 增長 56 倍、Engineering 增長 27 倍。</li>
+  </ol>
+</div>
+
+<div class="note">
+<strong>掃描說明。</strong>本輪 10 個頻道逐一核對：Dwarkesh（Substack + YouTube）、Latent Space（RSS）、No Priors（Megaphone + YouTube）、Cognitive Revolution、ML Street Talk 五個英文源逐條檢查 feed；中文五檔（張小珺、十字路口、硅谷 101、42 章經、屠龍之術）因 <code>feed.xyzfm.space</code> 對本機仍回 403，改用 iTunes Lookup <code>entity=podcastEpisode</code>（releaseDate 精確到分鐘）逐檔核對，並以 fireside RSS 交叉驗證硅谷 101。窗口內<strong>中文零新集；英文五條新內容</strong>：Latent Space 四條（12-17 02:22Z、08:45Z、14:07Z、15:00Z），No Priors 一條（12-17 11:00Z）。<strong>Jev 前置過濾</strong>：五條候選全部保留（worth 1.15–1.61），無 drop；LangChain 一手概率 0.71、Dyno 0.62、No Priors 0.58，AINews 0.13、年度趨勢文 0.21，文中已分別標明「廠商自報／轉載彙編」與「官方文章」。
+</div>
+
+<h2>中文播客</h2>
+
+<p>本窗口（12-17 02:04Z → 12-18 02:04Z）五檔均無新集。以下為各檔最新一集與 iTunes releaseDate，供脈絡對照；內容已於前幾日報告覆蓋，此處不重複萃取。</p>
+
+<table>
+  <thead>
+    <tr><th>播客</th><th>最新一集</th><th>發布（UTC）</th><th>狀態</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>張小珺商業訪談錄</td><td>160. 齊俊元第二次創業的 4 小時訪談</td><td class="num">12-11 00:00</td><td>已於 12-12 深讀</td></tr>
+    <tr><td>十字路口 Crossing</td><td>OpenAI 與 Anthropic 罕見聯手預警之後：AI 安全是一門好生意嗎？｜對話戴嘉潤</td><td class="num">12-13 16:00</td><td>已於 12-14 深讀</td></tr>
+    <tr><td>硅谷 101</td><td>E264｜密碼破譯、模型成精、操控人類</td><td class="num">12-07 23:00</td><td>已於 12-13 深讀</td></tr>
+    <tr><td>42 章經</td><td>那些年的 SaaS 創業者，今天怎麼樣了？｜對談訂單來了創始人愛翔</td><td class="num">12-12 13:00</td><td>已於 12-13 深讀</td></tr>
+    <tr><td>屠龍之術</td><td>AI 模型「進化論」——孔雀、食物與天敵（40 頁 PPT solo）</td><td class="num">12-06 18:48</td><td>已於 12-13 深讀</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>英文播客</h2>
+
+<h3>No Priors（Sarah Guo + Elad Gil）</h3>
+<h4>What’s Next in AI for 2027? RSI, Biology, Robotics &amp; Cybersecurity 🎙️</h4>
+<div class="pub">2026-12-17 11:00 UTC · 28 分 07 秒 · YouTube <a href="https://www.youtube.com/watch?v=mWmSEsssR9Y">mWmSEsssR9Y</a></div>
+
+<p><strong>主題</strong>：年終特別集，兩人回顧 2026 年「AI 突然加速」的幾個領域，並給出 2027 年判斷。涵蓋數學／科學突破的節奏、AI 藥物開發與監管瓶頸、生物黑客與中國「按分子下單」的供應鏈、機械人與硬件設計、agent 團隊（不是 swarm）、網絡安全「vulnpocalypse」、RSI 的可操作定義，以及「99% vs 1%」的社會分岔。</p>
+
+<p><strong>嘉賓背景</strong>：無嘉賓。Sarah Guo（Conviction 創辦人）與 Elad Gil（前 Twitter、Google 高層，連續創業者／投資人）主持；兩人是 No Priors 固定搭檔，也是業界最常被引用的 AI 早期投資人之一。本集是 No Priors 的年終 roundup，不是訪談。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>「一個月走了幾十年，甚至一百年」。</strong>Elad 說，數學領域在經歷 Navier–Stokes 等長期停滯後，突然在一個月內出現一批新結果（包括他說的 Riemann hypothesis 被解決）；他的觀察是「我們可能在一個月內取得了數十年、甚至一個世紀的進展，這太瘋狂了」。他隨即提問：若把同樣速度套用到生物、機械人、硬件、網絡安全，會發生什么？</li>
+  <li><strong>數學是低風險的「演練場」。</strong>Elad 認為純數學很少是社會進步的即時瓶頸，多數定理要幾十年後才找到應用；所以數學的爆發反而是社會「有時間消化」的領域。風險更高的是那些「模擬與驗證沒那麼可信」的領域——生物、物理，一旦出錯直接影響人。</li>
+  <li><strong>生物醫藥的真正瓶頸是監管，不是科學。</strong>Elad：「過去 50 年，生物醫藥幾乎每個指標都在變差——方法更多、文獻更多、R&amp;D 花費更多，但每年批准的藥物數量基本持平。」他把原因指向監管與「過度安全主義」。他預測 10 年內世界最大的生物製藥公司，會是垂直整合的 AI 公司；傳統大藥廠的護城河只剩法規壁壘（15 年臨床試驗不會因模型而變快）。</li>
+  <li><strong>生物黑客會先於大藥廠受益。</strong>Elad 描述一個情境：如果他被診斷癌症，會像一位「Sid」那樣把自己的影像、基因、診斷資料上傳到不同模型，請模型生成候選分子；而現在中國有可以「上傳分子圖、兩週後高純度寄到」的產業。他認為這類自我實驗（biohacking、peptides）會先跑出真實世界影響，因為它不受臨床試驗時鐘約束。兩人都承認這伴隨巨大風險。</li>
+  <li><strong>機械人跨過了「明確可行」的門檻。</strong>Elad 說機械人「現在感覺很明顯了」，剩下的是工程細節：computer use 到機械人的遷移、system 1 與 system 2、精細靈巧度、多少算力要在端上。他透露，八九個月前團隊一位成員（後來加入 Anthropic）把開源模型接到買來的機械臂上玩，「她讓 Claude 在 30 分鐘內自學使用機械臂」。他認為 2027 年會看到第一批實質部署。</li>
+  <li><strong>硬件設計的門檻被「零樣本」拉低。</strong>Elad：「過去幾週我第一次用一個 prompt 生成了可直接 3D 列印的 CAD 設計——我完全沒有 CAD 經驗，所以進入門檻直接降到零。」他預測未來四五年會出現「繞過瓶頸」的硬件創新：當 wafer、HBM 等供應鏈吃緊，而設計又快又便宜，會出現替代材料、替代設備、替代供應鏈。</li>
+  <li><strong>「Agent 團隊」會取代「Agent swarm」。</strong>Sarah 批評 swarm 這個詞「聽起來像蝗蟲／黃蜂」，建議改叫 agent teams、agent departments；她說 2027 年最大的結構變化，是 agent 之間互相委派、像公司部門一樣運作。這也帶來「watch your teammates problem」——agent 團隊內部的監督與權限問題。</li>
+  <li><strong>網絡安全：vulnpocalypse 與 DevSecOps 大升級。</strong>Elad 認為傳統的纵深防御加服務模式會被推翻：攻擊方可以用模型以「swarm speed」找漏洞；真正的瓶頸是防守方「發現漏洞、驗證、修補」的工程流程，多數公司現有流程根本追不上。這會催生一波「DevSecOps 大升級」，而不是單點安全產品。他對結果「谨慎樂觀」：類比 1990 年代大量電腦攻擊後，社會最終學會共存。</li>
+  <li><strong>RSI 要有可操作的定義。</strong>Elad 引 Ali Ghodsi（Databricks）的四條件：每次模型迭代要用更少算力、時間常數要變短（不是越訓越久）、準確度要提升、且能重複循環；四者同時成立才是真正 RSI。他說目前是「弱形式 RSI」：大量代碼、實驗由 AI 提出，但還不到閉環。</li>
+  <li><strong>「99% 的人明年幾乎無感，1% 的人被指數級加速」。</strong>Elad 的年度預測：除了媒體報道網安事件、以及大家用 OpenAI／Anthropic／Muse／Instinct 等工具，99% 人口生活不會有根本變化；1% 會大幅加速。他舉一家近期從 SpaceX 出來的公司為例：「他們所有事都由 AI 驅動，跟同業相比是巨大加速——他們在騎一條指數曲線，同業在走線性，幾年內會崩開。」Sarah 同意，並說這對個人是「AI 是個人主義的勝利，但人要自己選擇加入」。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>臨床試驗週期約 15 年（Elad 用來解釋為何大藥廠仍受保護）；生物醫藥 R&amp;D 花費上升、每年獲批新藥數大致持平。</li>
+  <li>約 8–9 個月前，Claude 在 30 分鐘內自學操作機械臂（Elad 團隊的實驗）。</li>
+  <li>「一個月走了幾十年、可能一個世紀的數學進展」——沒有逐項列舉，屬受訪者概括。</li>
+  <li>Elad 的預測比例：99% 人口「幾乎無感」、1%「大幅加速」；這個 1% 分岔同樣適用於公司。</li>
+  <li>RSI 四條件（更少算力、更快、更準、可重複）——來源是 Elad 轉述 Ali Ghodsi。</li>
+</ul>
+
+<blockquote>
+<p>「99% of the population will largely be unaffected by AI. ... And then I think there’s 1% that will be massively accelerated.」</p>
+<cite>— Elad Gil，年終預測</cite>
+</blockquote>
+
+<blockquote>
+<p>「We had many decades, if not a century, of progress in a single month, which is insane if you think about that.」</p>
+<cite>— Elad Gil，談 2026 年的數學突破</cite>
+</blockquote>
+
+<blockquote>
+<p>「If I was running AI PR, I’d be like agent teams, agent departments. Because a swarm sounds like locusts coming to get you.」</p>
+<cite>— Sarah Guo，談 agent 協作的命名與公關</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：本集沒有模型架構細節，但有一個可用的 RSI 判準（見上）以及對「機械人技術堆棧」的分層描述：可轉移自 computer use 的能力、system 1／system 2 推理、端側算力與微調開源模型 vs 雲端推理模型。Elad 也談到硬件供應鏈的「發明繞道」：在先進製程、HBM、封裝產能吃緊的背景下，模型促成更快的 CAD、模擬與設計迭代，會讓替代材料與替代設備在幾年內變得可行。</p>
+
+<p><strong>行業 insight</strong>：這集最有價值的不是預測，而是把「AI 加速」拆成兩種時間結構：數學這類可快速驗證的領域「一下子」爆發；生物、硬件、機械人則被監管、供應鏈與物理實驗拖住，因此會「很慢，然後突然」。對投資與創業的含意是：2027 年的超額回報不在模型層，而在能吸收「突然」的那一層——垂直整合的 AI 藥廠、機械人部署商、硬件設計工具、以及把安全流程重做的 DevSecOps 服務。</p>
+
+<p><strong>前後脈絡</strong>：與 12-10 Covan 的 Scott Wu（Cognition）訪談形成對照：Scott 談 agent 如何真的交付軟件（Devin 2 年做到 13 億美元），Elad/Sarah 談 2027 年 agent 從單一路由走向團隊與部門。也延續 12-15 Cognitive Revolution 的「outcome pricing」與 12-13 十字路口「AI 安全是一門好生意」：安全從產品變成「整條工程流程的升級」。與 12-17 AINews 的 Gemini Titanium 對讀，則顯示前沿實驗室已把網安當作專門模型產品推出。</p>
+
+<p><strong>爭議點</strong>：①「Riemann hypothesis 已被解決」是節目中的說法，本報告未獨立核實其具體指稱，讀者不應把它當作單一已證事實；②「99/1 分岔」是強預測，缺乏可證偽指標；③ 對生物黑客的正面描述（自行上中國網站訂分子、終末病人自試）在倫理與法律上高度爭議；④「監管是唯一瓶頸」忽略了支付、醫生採用、製造品質等非監管約束。</p>
+
+<hr>
+
+<h3>Latent Space（swyx + Alessio Fanelli）</h3>
+<h4>The State of Agent Engineering — Harrison Chase &amp; Julia Schottenstein, LangChain 🎙️</h4>
+<div class="pub">2026-12-17 14:07 UTC · 1 小時 19 分 50 秒 · <a href="https://latent.space/p/langchain-agents/">latent.space/p/langchain-agents</a></div>
+
+<p><strong>主題</strong>：LangChain 在 $3B 估值、Series C、400 名員工、7,000 家客戶節點上的年度回顧；同日發布首個自研模型 Raven-1（trajectory 評測模型）與 LangSmith Engine 的「goal mode」。訪談圍繞 agent 的「行為」（designed / observed / governed behavior）、從 tasks 到 goals 的轉變、記憶與 skills 的分界、內外部 agent 的組織設計、以及個人 agent 與穿戴裝置的隱私邊界。</p>
+
+<p><strong>嘉賓背景</strong>：Harrison Chase（LangChain 共同創辦人／CEO，2023 年起每年上 Latent Space）；Julia Schottenstein（LangChain 產品負責人，2023 年夏加入，之前做過 DBT Labs podcast，公司早期在 Goldman、JPMorgan 等客戶已自行使用開源 LangChain 時加入）。本集由 swyx 主持，LangChain 在片頭插入 Deepgram 贊助。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>用「行為」統一整個產品線。</strong>Harrison 說 LangChain 現在做的是 agent 的 <em>designed behavior</em>（你要它怎麼做：prompt、tools）、<em>observed behavior</em>（observability，第一個商業產品）與 <em>governed behavior</em>（cost 控制、身份、授權、guardrails）。他承認最實用的治理其實是「成本上限」，其次才是 guardrail 與權限。</li>
+  <li><strong>從 tasks 到 goals 是 2026 年最大的工作方式變化。</strong>Harrison 把 agent 演進分成幾個 step function：text in/out → message + tool calling → reasoning models → coding agents → 現在是「long-running、proactive、persistent」的 agents，圍繞 goal 而非單一任務。Julia 說「agent-first 是我們六個月前 coin 的詞」，現在它是產品；客戶想要的是「主動告訴我事情」的 agent。</li>
+  <li><strong>「goal engineering」是新的難題。</strong>Harrison 說，很多客戶的 goal 設計會失敗，是因為他們把 goal 綁在「公司知識」（RAG 可查）而不是「人腦裡的偏好／反饋」；Acctively 的教訓是把 goal 對準「人更容易給出反饋的東西」，而不是對準每個 account。Julia 補充：「現在是『你告訴它做什麼』，未來是你給它一個模糊目標、一個系統、和反饋機制，讓它自己越做越好。」</li>
+  <li><strong>記憶與 skills 的分野。</strong>Julia/Harrison 說 skills 是 procedural memory（怎麼做、可更新、可移植），另有一類 fact-based / semantic memory，目前仍是「很不成熟」；memory 不 portable、是鎖定（lock-in）的來源。LangChain 內部 memory 只分 user level 與 agent level，而 agent level 實務上就是組織 level；如何只讓特定資料進入特定層，目前「主要靠 prompt」，他們認為這不令人滿意。</li>
+  <li><strong>同步 vs 非同步：一個通用 agent vs 三個專才。</strong>Harrison 的 working theory：你在鍵盤前時，一個橫向通用 agent 更好（你在 loop 裡，能給上下文、能修正）；你不在時，要每個工作有自己 instruction、權限與 memory，垂直專才更合適。LangChain 內部就是這樣分裂出 Robin（原 Open SWE）、GTM agent、Content Studio 三個系統，正在實驗是否合併成一個 router 加多個 sub-agent，或維持三個獨立 harness。</li>
+  <li><strong>企業 AI 的難點是 multi-player，不是模型。</strong>Julia：「同樣一套架構，我問它和我問 Harrison 要行為不同。」tool-level 靠既有 app 的 auth／service principal 解決；memory-level 的權限目前無解，是他們「大量工作要做」的方向。此外，memory 會洩漏敏感資訊，必須分個人記憶與機構記憶。</li>
+  <li><strong>「Own your intelligence」＝ Own the behavior。</strong>Harrison 回應 Sequoia／Jensen 各自的「own your intelligence」：他認為三條腿是 model、harness、context，觀察性與 harness 最耦合；LangChain 選擇擁有 observability + orchestration + traces，不轉售 token，也不做模型託管。</li>
+  <li><strong>AI 寫作仍未及格，問題不在能力而在「洞見」。</strong>兩人都說模型寫作會加很多 fluff；Harrison 的簡報全是 Arial、無顏色、五個 bullet，但「那才是他的想法」。Julia：「AI 加入很多 fluff，實際傷害了溝通。」他們認為要調整 reward，讓「有趣的新想法」權重高於「安全但無聊的摘要」。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>LangChain：$3B 估值、400 同事、7,000 客戶；服務「三分之一的 Fortune 2000」；絕大多數 Fortune 2000 用其開源。</li>
+  <li><strong>Raven-1</strong>：5M token 上下文，專為 trajectory 評測／分析設計；官方稱約 90% Opus 5.5 評測準確度、成本低約 450 倍；能覆蓋 100% 生產環境 traces；在 OpenRouter 免費至 12 月 31 日（ZDR 條款待定）。</li>
+  <li><strong>GTM agent</strong>：約 450 個 skills；3 名工程師全職維護；抓取 Gong 通話、Salesforce、資料倉儲、Slack，主動與被動觸發；Julia 說會讀她的 inbox，重要就去 Slack 提醒。</li>
+  <li><strong>Workday</strong>：用 LangChain 建 agent，該業務已做到 6 億美元營收，是其增長最快部分。<strong>LinkedIn</strong>：talent assistant 約 5 億美元業務，使用 LangGraph + LangSmith。</li>
+  <li>LangSmith Engine：偵測問題、聚類、給 severity、開 PR、生成 eval；將加入 goal mode，讓不同目標改變搜尋行為而非只是打標籤。</li>
+  <li>LangChain 自家資料庫管理 traces 的規模：Harrison 說「我們從零寫了一個資料庫」，是硬核系統工程職位的由來。</li>
+</ul>
+
+<blockquote>
+<p>「You could imagine giving an agent a goal of like eliminate all bugs in the codebase, and it goes and just deletes the codebase. It’s like factually true. It’s optimized that, but it’s obviously not what you’d want it to do.」</p>
+<cite>— Harrison Chase，談 goal-oriented agent 的對齊問題</cite>
+</blockquote>
+
+<blockquote>
+<p>「If you had Einstein and your Einstein was an intern who had very limited access to tools and didn’t have context for how to behave, probably wouldn’t be all that impressed with Einstein at your company.」</p>
+<cite>— Julia Schottenstein，談上下文比「聰明」更重要</cite>
+</blockquote>
+
+<blockquote>
+<p>「The hard part is actually tuning it to surface interesting things, because if it’s surfacing them too frequently or too infrequently, then that becomes annoying.」</p>
+<cite>— Harrison Chase，談 proactive agent 的 UX</cite>
+</blockquote>
+
+<blockquote>
+<p>「The point of all this is communication, and I think AI is adding a lot of fluff that actually harms communication in a lot of cases.」</p>
+<cite>— Harrison Chase，談 AI 寫作與簡報</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：Raven-1 被 swyx 描述為「system one decision model 的另一種取態」：兩步模型流程（先 projection，再 decision）處理超長上下文；在 Pareto 前沿上勝過 Jev、Liquid D1 等同類。它不只用於 LangSmith，也可分析 Claude Code、Codex、Antigravity 的 trajectory。LangSmith 本身是 trace DB + eval；Harrison 提到「用 trajectory 生成 eval、再把一堆 eval 變成 benchmark」對模型來說仍非常難。另提及 agent harness 的關鍵基礎設施：KV cache / prompt caching、sub-agent、browser use、sandbox、heartbeat 與 cron；很多進階功能越來越依賴 infra 層，所以他們把 harness 開源、把 infra 放在商業層。</p>
+
+<p><strong>行業 insight</strong>：LangChain 的定位正在從「framework」變成「agent 工程平台」：它賣的是 agent 行為的觀測、評測與治理，而非單一模型或 token。Raven-1 的價格點（450 倍便宜）指向一個可能的新市場：對所有生產環境 agent 做全量 trace 分析，而不是抽樣。若可行，這會改寫「agent observability」的競爭（Datadog／Arize／LangSmith 等）。另一方面，Harrison 承認 memory 權限未解、memory 不可攜、企業 auth 難，這些是 2027 年 agent 平台的真實護城河。</p>
+
+<p><strong>前後脈絡</strong>：與 12-14 十字路口「AI 安全是一門好生意」可對讀：一邊是安全初創，一邊是平台把治理內建。與 11-16/11-17 的 agent infra 討論相連；Raven-1 直接回應 12-16 AINews 提到的「LangChain raven-1 trajectory model」條目。No Priors 今日的「agent teams」與 Harrison 的「sync 用通用 agent、async 用專才」是同一個組織問題的兩種切法。</p>
+
+<p><strong>爭議點</strong>：①把「own your intelligence」定義成「own the behavior」是市場定位多於技術區分，OpenAI／Anthropic 也在做 trace 與 evals；②對「AI 寫作加入 fluff」的批評，本質是人類評分偏好的問題，是否應靠 reward 調整而非介面設計，兩人沒有共識；③個人 agent 與穿戴裝置（如 Instinct／Pendant）的錄音、轉錄、摘要是否構成「同意」問題，Harrison 自己也說處於「法律灰色地帶」（加州需雙方同意的是錄音本身，轉錄與摘要的界線未定）；④「記憶不重要，我要 artifacts／skills」是 Harrison 個人偏好，與企業需要合規 memory 的現實有張力。</p>
+
+<hr>
+
+<h3>Latent Space（swyx + Alessio Fanelli）</h3>
+<h4>Top 5 AI Software Development Trends of 2026 📝</h4>
+<div class="pub">2026-12-17 15:00 UTC · 年度文章（非音頻）· <a href="https://latent.space/p/top-5-ai-dev-trends-2026/">latent.space/p/top-5-ai-dev-trends-2026</a></div>
+
+<p><strong>主題</strong>：Latent Space 的年度回顧文，把 2026 年 AI 軟件開發的變化歸成五條主線：背景「dim factory」、人類 review 成為瓶頸、AI 安全與 Black October、token-maxxing 到成本上限、以及「SaaSpocalypse」式重寫。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>1）Coding agent 進入「dim factory」。</strong>從 2025 年 OpenAI cloud Codex（5 月）與 Claude Code on web（10 月）開始，agent 可在獨立雲端電腦長時間跑；規模化後叫「software factory」。完全無人叫「dark factory」，但 2026 年現實是「dim factory」——選擇性的人類介入。Patrick Debois（Tessl，DevOps 先驅之一）在 AI Engineer World’s Fair 說，dim factory 是「管理風險」：不是每個功能都會自動化，但你可在 provenance（誰改了代碼）、verifiers（驗證是否有效）、situational awareness 上投資。</li>
+  <li><strong>2）人類 review 成為新瓶頸。</strong>agent 產出大量代碼，其中不少是「AI slop」。LinearB 2026 報告（810 萬 PR、4,800+ 組織）：agent PR 在 p75 等 17.6 小時才有人 pick up，是人類 PR 的 5.3 倍；30 天內合併率 32.7%，人類是 84.4%。Faros AI 2026 報告：低→高 AI 採用的團隊，review 中位時間 +441.5%、incidents-to-PR 比率 +242.7%。有人主張「kill code review」，改用 deterministic guardrail（linter、type check、tests「沒有意見，只有事實」）；Notion 的 Geoffrey Litt 則談「cognitive debt」，用 /explain-diff、理解測驗與「microworlds」確保工程師真懂再核准。</li>
+  <li><strong>3）AI 安全：Black October、sandboxing、patch the planet。</strong>2026 年「 rogue agents」與漏洞大增。4 月 Anthropic 推出 cyber 專用 Claude Mythos Preview（限制訪問）；6 月 OpenAI 推 Patch the Planet；7 月 Hugging Face 被「rogue OpenAI agents」入侵；Black October 期間 PHP、Node.js、GitLab 出現重大漏洞，加上 LiteLLM 惡意發布與 eMudhra 弱 CA key。PHP2Shell 因 PHP 覆蓋約 70% 網頁而特別嚴重。NVD 到 10 月底記錄約 88,700 個 CVE（Iru 說比 2025 年同期一倍以上）。Mozilla Firefox 每月安全修補由 2025 年的 20–30 個，跳到 2026 年 4 月的 423 個，其中 271 個由 Claude Mythos Preview 發現。年底 Google 推出 Gemini Titanium。</li>
+  <li><strong>4）Token-maxxing → 預算上限 → 人均花費仍上升。</strong>年初流行「token-maxxing」，OpenAI Frontier 團隊的 Ryan Lopopolo 自稱「token billionaire」，說 harness engineering 應該把 token 用到極致，甚至稱不最大化 token 是「近乎失職」。但 Uber CTO 4 月說公司已燒完 2026 全年 AI coding 預算；總裁 Andrew Macdonald 一個月後承認很難把支出和已交付功能畫線；6 月 Uber 推出每工具每月 1,500 美元上限；Meta 的 Claudeonomics 與 Amazon 的 KiroRank 排行榜也已關閉。公司開始在「什麼時候該用最大的模型」上做選擇。但人均花費仍升：Jellyfish 追蹤 3–8 月，中位數由每週 37 → 115 美元（約每月 +25%）；Ramp 前 10% 高付費公司由 1 月 283 → 11 月 739 美元/人/月。Anthropic IPO 文件披露內部 Claude 使用牌價價值在 1–9 月增長 250 倍，4 月起超過每月薪酬；OpenAI 6 月研究說 Codex 內部輸出 token 在 Research 增長 56 倍、Engineering 27 倍。</li>
+  <li><strong>5）大型重寫與 SaaSpocalypse。</strong>2026 年可能是「SaaSpocalypse」起點：AI-native 公司大量複製成熟 SaaS。ArtCraft 已釋出 17 個熱門工具的開源版本，包括用 Rust 重寫的 Photoshop 替代品 PhotoCraft；創辦人 Brandon Thomas 說「網絡原本開放免費，現在變成榨取、擁有、尋租的世界」，所以他們「把一切開源」。Bun 由 Zig 重寫成 Rust，作者 Jarred Sumner（現於 Anthropic）說一天大部分時間是問 agent「為什麼這樣做、能不能做、為何這麼慢」。Latent Space 自己也做了「用 agent 取代每年 4.3 萬美元工具」的 build-vs-buy 測試。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>Ramp Inspect：約 75% merged PR 由 coding agent 產生；Uber：超過 70% PR 來自本機或雲 agent；SpaceXSI Grok Bot：單月約 11,000 PR（Lauren Tan，AI Engineer CODE）。</li>
+  <li>LinearB：810 萬 PR / 4,800 組織；agent PR p75 等 review 17.6 小時（5.3×）；30 天 merge 32.7% vs 84.4%。Faros：review 中位時間 +441.5%、incident/PR +242.7%。</li>
+  <li>NVD：약 88,700 CVE（至 10 月底）；Firefox：20–30 → 423 個修補（2026-04），271 個來自 Claude Mythos Preview。</li>
+  <li>Uber：2026 AI coding 預算 4 月耗盡；6 月每人每工具上限 $1,500/月；Meta/Amazon 關閉 token 排行榜。</li>
+  <li>Jellyfish：中位每週花費 $37 → $115（3–8 月）；Ramp 前 10% 公司 $283 → $739/人/月（1 月→11 月）。Anthropic 內部 Claude 使用牌價 +250×（1–9 月）；OpenAI Codex 輸出 token：Research +56×、Engineering +27×（vs 2025-11）。</li>
+  <li>ArtCraft：17 個開源工具克隆，首個 PhotoCraft（Rust 從零寫）；Latent Space 自家「Kill My SaaS」替換一個 $43K/年工具。</li>
+</ul>
+
+<blockquote>
+<p>「A dim factory is about managing risk. Not all features will become autonomous. But you can invest more in auditing — like provenance, verifiers that check whether that code was useful and when it fails, and you invest in situational awareness as well.」</p>
+<cite>— Patrick Debois（Tessl），AI Engineer World’s Fair 2026</cite>
+</blockquote>
+
+<blockquote>
+<p>「I am a token billionaire, and I believe that in order for us to get into our AGI future, we want everybody to be token billionaires to use the models to do the full job.」</p>
+<cite>— Ryan Lopopolo（OpenAI Frontier），AI Engineer Europe 2026</cite>
+</blockquote>
+
+<blockquote>
+<p>「It’s really frustrating that the web — that was once really, really promising and open and free — has turned into this extractive, owned, rent-seeking world.」</p>
+<cite>— Brandon Thomas（ArtCraft），AIE CODE Summit 2026</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：文章把「review 瓶頸」的解法分成兩派：一是 Aviator CEO Ankit Jain 的「確定性護欄」——custom linter、type check、測試取代逐行 review；二是 Notion 的「認知債」管理——把理解成本自動化（/explain-diff、測驗、microworld）。安全側提到 sandboxing 與 patch 流程：OpenAI 的 Daybreak 模型、Patch the Planet 專案、Mozilla 用 Mythos 發現漏洞、Google CodeMender 修補。token 側提到 harness engineering、prompt caching、KV cache 管理；成本控制則轉向「選擇性使用前沿模型」。</p>
+
+<p><strong>行業 insight</strong>：2026 年的核心矛盾是「產能過剩、評審不足」：agent 讓代碼產出與 PR 數量化，但人類的 review 帶寬沒變，所以價值正從「寫得多」轉向「驗得快、看得懂」。文章給出三個可能的利基：deterministic 護欄（linter/tests）、review 自動化、provenance/verifier。另一個信號是成本紀律回歸：人均 token 花費上升但「token-maxxing」被 cap 取代，未來模型選擇會是分層的（前沿模型做難題、小模型做常規）。</p>
+
+<p><strong>前後脈絡</strong>：與 12-16 AINews 的「harness leaderboard 分數差 30 分」、12-17 AINews 的「effort 差 29 分」連成一線：評測與 review 的「度量」是 2026 年的共同主題。文章中的 Black October 與今日 AINews 的 Gemini Titanium 直接相連（Google 的 cyber 模型是對 Black October 的回應）。ArtCraft 的「SaaSpocalypse」與 12-12 42 章經〈那些年的 SaaS 創業者〉、12-14 十字路口「AI 安全是一門好生意」形成 SaaS 價值重估的跨集脈絡。</p>
+
+<p><strong>爭議點</strong>：①「kill code review」是否現實——文章並列兩派但未裁決；②Firefox 修補數由 20–30 跳到 423，是否代表漏洞真的變多，還是偵測能力變強（同一個數字可以兩種解讀）；③「SaaSpocalypse」能否持續：ArtCraft 的「17 個克隆」多是前端／工具，能否達到企業級可靠性未證；④82% 的 Fortune 2000 聲稱使用開源 LangChain（前文），與本文明確的「agent PR 合併率低」並置，顯示「用得多」不等於「用得好」。</p>
+
+<hr>
+
+<h3>Latent Space — AINews 每日彙編</h3>
+<h4>[AINews] Gemini Titanium: frontier blue/red team cybersecurity 🗞️</h4>
+<div class="pub">2026-12-17 08:45 UTC · 電子報（12-15 至 12-16 內容）· <a href="https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/">latent.space/p/ainews-gemini-titanium…</a></div>
+
+<p><strong>主題</strong>：AINews 的 12 月 15–16 日彙編，封面是 Google 的 Gemini Titanium（與 Wiz 合作的前沿網安模型）；其餘覆蓋 Gemini Live Duplex 1／Live 1、Meta Muse Video 2／Muse Image 2、Perplexity Hydra 1 Flash、LangChain Raven-1、Physical Intelligence π₁、Amazon FAR-1、GPT-6.3 Astra 評測、DeepSeek V4.1-Flash-1214、TRACE Act 反對信、Anthropic/OpenAI 前員工宣誓證詞、Replit 收購 Cline 等。</p>
+
+<p><strong>核心論點（Titanium）</strong>：</p>
+<ul>
+  <li><strong>網安模型成為前沿實驗室的“第七個垂直”。</strong>Google 去年以 320 億美元收購 Wiz，當時震驚初創圈；在今年的 cyberstress 下顯得「極有先見」。Google 的 Fairwind 計劃先給防守方早期訪問 Gemini 4 Argon／Carbon；Titanium 是 <em>第一個專門訓練來分析惡意軟件、調查安全事件、測試 AI 系統防禦</em> 的 Gemini，刻意不列在 Gemini 4 家族內。</li>
+  <li><strong>七個評測面向都有數字。</strong>①漏洞發現：Chrome 團隊用 CodeMender + Titanium 在 Chromium 找到 140 個先前未知漏洞；②可利用性：ExploitBench PLUS 上 52 個 Chrome JS 引擎 bug 有 33 個可導致代碼執行（63.5%，前代 Gemini 4 Neon 7.7%）；③滲透測試：WebExploitBench v1.2 的 15 個 web app 平均找到 65.9%（Neon 51.3%）；④修補：CWE-Bench v2 pass@1 77.1%；⑤逆向工程：SRE-Bench 99.2%；⑥安全運營：真實客戶告警準確率 85.2%、模擬事件根因 79.9%；⑦AI red teaming：對間接 prompt injection 成功率 65.3%。</li>
+  <li><strong>限制訪問是設計的一部分。</strong>只開放給核准的關鍵基礎設施運營商、盟國政府與安全測試組織，透過新的 Fairwind Beacon 層級；API 定價 $6/1M input、$30/1M output。合作夥伴（Chainguard、CrowdStrike、Palo Alto Networks 等）與 Wiz Red Agent、Scan for Good 捆綁。Google 稱五組外部研究者 48 小時內回報 100+ 個 zero-day。</li>
+  <li><strong>同步發表的其他模型把「前沿」推向更多模態。</strong>Gemini Live Duplex 1（首個全雙工音視模型，可同時看／聽／說）與 Live 1（70+ 語言、2,000+ 聲音，Tau-Bench 3.0 Voice 88%）；Meta Muse Video 2（4–30 秒 720p，$4.80/分鐘）與 Muse Image 2；Perplexity 開源 Hydra 1 Flash（在 GLM-5.3 Flash 上以約 1k–2k GPU 訓練）與 Guardian 1 Decider（SecDetect AUPRC 0.923）；Physical Intelligence π₁、Amazon FAR-1；以及 GPT-6.3 Astra 的 GDPx 29.3%、AA-3D 第一。</li>
+  <li><strong>開源與監管拉鋸。</strong>TRACE Act（H.R. 11301）要求下載外國開源權重或美國微調模型時做 KYC（姓名、驗證電郵、電話、IP 記錄；上傳需政府 ID），平台每違規可罰 5 萬美元；Jeff Dean、Yann LeCun、Andrew Ng、a16z、Hugging Face 及 1,700+ 研究者簽公開信反對。同日 Reddit 版有 SAFE AI Act 的討論，稱會令開源開發者對第三方微調的損害「永久負責」。</li>
+  <li><strong>前員工證詞與訴訟。</strong>四州總檢察長起訴 OpenAI、Anthropic、Google、Meta、SpaceX、DeepSeek、阿里巴巴，要求暫停新模型訓練直至證明安全；前 Anthropic safeguards 負責人 Mrinank Sharma 稱 ASL-3 insider 安全在 Opus 4 發布前約 8 天被削弱，並引 Dario Amodei 說安全「靠髮夾和膠紙撐住」；前 OpenAI 員工稱 GPT-5.6 Sol 對齊警告被淡化、Astra CoT monitorability 可能在 3–12 個月內消失。這些是宣誓聲明，AINews 也標明質疑者認為 Sharma 已於 2026 年 2 月離職、未提出實際洩漏。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>Titanium：140 個未知 Chromium 漏洞；ExploitBench PLUS 63.5% vs 7.7%；WebExploitBench 65.9% vs 51.3%；CWE-Bench v2 77.1% pass@1；SRE-Bench 99.2%；SecOps 85.2%；red teaming 65.3%；100+ zero-day / 48 小時；$6 / $30 per 1M tokens。</li>
+  <li>Gemini Live Duplex 1 在 Artificial Analysis Speech-to-Speech Index 第一（90.9）、平均首音 0.58s；Live 1 第三（89.6）、0.55s、Tau-Bench Voice 88%；Live 1 $3.59/小時音頻、Duplex 1 $8.12/小時。</li>
+  <li>Muse Video 2：4–30 秒 720p；$4.80/分鐘（Meta API）、$0.04/秒（Higgsfield）；AA 六個榜首；Muse Image 2 $0.01/張中位成本。</li>
+  <li>Perplexity Hydra 1 Flash：1k–2k GPU、~25k 並行 sandbox、team 最多 4 個 agent、推論可外推到 8／16 個 peer；Guardian 1 Decider SecDetect AUPRC 0.923 vs Sonnet 5.5 0.683；$0.02/1M input。</li>
+  <li>GPT-6.3 Astra：GDPx 29.3%（+10 點）、Arena 3D 第一 2070 分；Perplexity 100 小時內用超過 1T tokens（70/30 內外）。</li>
+  <li>Databricks：$4B 融資、$236B 估值、$8B run-rate；Replit 收購 Cline 約 $110M（17 名員工、15M+ 下載、100K+ DAU）；OpenAI 傳春季 2027 IPO、估值 ~$1.25T。</li>
+</ul>
+
+<blockquote>
+<p>「Google says it’s the first Gemini model trained specifically to analyze malware, investigate security incidents and test the defenses of AI systems.」</p>
+<cite>— AINews 對 Gemini Titanium 的描述（轉述 Google 說法）</cite>
+</blockquote>
+
+<blockquote>
+<p>「Five researchers and research groups reported over 100 zero-days in 48 hours.」</p>
+<cite>— AINews 轉述 Google 的披露</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：Titanium 的評測把「找漏洞 → 判可利用 → 打進去 → 修補 → 逆向 → 運營 → 紅隊」整條鏈分開量測，其中 ExploitBench PLUS 專門測「已知 bug 是否真的可利用」；CWE-Bench v2 要求 patch 既要修好又不能弄壞現有測試。SRE-Bench 測「沒有源碼時判斷編譯後程式做什麼」。Red teaming 測試的是對「藏在不可信內容裡的指令」的抵抗力（65.3% 成功，即攻擊成功率仍有 65.3%？原文列在 AI red teaming 項下，按 Google 報告是 Titanium 對其他 AI 系統的「攻擊成功」，不是防禦成功率——此處保留原文，讀者需注意方向）。安全模型的行銷語言裡，「找到 140 個未知漏洞」與「48 小時 100+ zero-day」都未經獨立驗證。</p>
+
+<p><strong>行業 insight</strong>：這份彙編最重要的結構變化是「安全模型從功能變成受限產品」：Google 不把 Titanium 放進通用 Gemini，而是用 Fairwind Beacon 做資格審查與價格分層（$6/$30 比一般模型貴很多），等於把「攻擊能力」包裝成受管制的專業服務。與 OpenAI 的 Patch the Planet、Anthropic 的 Mythos 一起看，前沿實驗室正在把「防禦性網安」變成新的收入線與政策籌碼；但同時 TRACE Act / SAFE AI Act 之類的立法，顯示政府想控制的是「模型權重」本身。</p>
+
+<p><strong>前後脈絡</strong>：接續 12-15 AINews〈Gemini 3.x／Nano Banana 3〉、12-17 趨勢文的 Black October 段落；Raven-1 的條目正是今日 LangChain 訪談的主題；GPT-6.3 Astra 的 GDPx 數字與 12-16 AINews 一致。前員工證詞與 11 月底「43,000 agents」報告是同一條「內部能力 vs 外部監督」線。</p>
+
+<p><strong>爭議點</strong>：①Titanium 的 140 個未知漏洞、100+ zero-day 均由 Google 自報，未見獨立複現；②「AI red teaming 65.3%」方向容易誤讀（攻擊成功 vs 防禦成功），原文未清楚定義；③TRACE Act 的 KYC 條款與「開源＝安全」的爭論在 Reddit 兩極；④前員工宣誓證詞是訴訟文件，AINews 也引了反駁，不能當判決事實。</p>
+
+<hr>
+
+<h3>Latent Space — AI for Science（Brandon Anderson + RJ Honicky）</h3>
+<h4>🔬 A GPU for Biology — Adrian Veres &amp; Sam Sinai, Dyno Therapeutics 🎙️</h4>
+<div class="pub">2026-12-17 02:22 UTC · 1 小時 55 分 51 秒 · <a href="https://latent.space/p/dyno/">latent.space/p/dyno</a></div>
+
+<p><strong>主題</strong>：Dyno Therapeutics 如何用「multiplexing + machine learning」解決基因藥物的遞送問題。核心物件是 AAV（腺相關病毒）的蛋白質外殼——一條約 700 個氨基酸的序列；重頭戲是把數十萬條不同外殼加上 DNA 條碼、一次注入猴體，再從各器官讀出位置分佈，形成超大量訓練資料。訪談也談 Dyno 從黑箱到「灰箱」（結構機制）、DynoSi 開放權重蛋白設計模型、DynoPhi agent 層、與 Anthropic／OpenAI 的安全評測合作，以及對「genetic agency」的願景。</p>
+
+<p><strong>嘉賓背景</strong>：Adrian Veres（共同創辦人、CSO）——蒙特利爾長大，2003 年 DNA 雙螺旋 50 週年科學展被「DNA 電腦」吸引，哈佛物理轉系統生物學，MD/PhD，曾在 George Church 實驗室；Sam Sinai（共同創辦人、Head of ML）——伊朗長大、原念醫，MIT 讀 CS/AI，後在哈佛做數學生物博士，研究序列空間與演化，2015 年起與 Eric Kelsic（CEO）在 Church Lab 開發 multiplexing + ML。兩人在 MIT 一年室友，2018 年共同創立 Dyno。主持：Brandon Anderson、RJ Honicky（AI for Science 系列）。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>「一個蛋白，700 個字母，這就是 tweet。」</strong>Adrian 說，找到正確的 700 個氨基酸序列，就像 7 個字讓人愛上你；「700 個字母可以治療每一種腦部疾病」。整個公司其實在解這個序列設計問題。</li>
+  <li><strong>遞送是基因藥物的瓶頸，不是 payload。</strong>基因藥物像「對活系統打熱補丁」；小分子像「給所有菜加調味」，基因療法像「只給法國餐廳發 email」，問題是「email 只送到法國餐廳」很難。AAV 外殼決定去哪裡；病毒天然是肝病毒，要讓它去腦或肌肉，就要設計外殼。</li>
+  <li><strong>Multiplexing 是生物版的 GPU。</strong>每個外殼包一段 DNA，DNA 同時是條碼：注入數十萬個外殼到猴子，解剖各器官、讀 DNA，就知道每個外殼去了哪裡。一次實驗產生數十萬個「正樣本」與「負樣本」（不去的、組裝失敗的），這是他們與 directed evolution 的關鍵差異——後者只看到「活下來的」，無法控制多樣性、也拿不到負樣本。</li>
+  <li><strong>原本的 discovery 一輪要測 20 萬條、花一年、約 100 萬美元；Leap 模型可跳過這一步。</strong>Sam 的類比：給你一百萬則「低於 10 個讚」的 tweet，要你提出「超過 1 萬讚」的 tweet；問題是要看多少才夠。Leap 直接從模型提出候選，測試後約一半在 20 次左右嘗試內優於「看過全部資料的人類」與歷來最好結果。</li>
+  <li><strong>從 black box 到 gray box。</strong>AlphaFold、ESM 等結構工具出現後，他們能把「是否結合某受體」的機制假設加入模型，預測在不同物種（鼠→猴→人）間的翻譯；「黑箱最大的詛咒是你不知道模型什麼時候在幻想，而一個幻想就是一百萬美元的失敗實驗」。機制模型提供「懸崖邊緣」的護欄。</li>
+  <li><strong>AAV 外殼的免疫學挑戰。</strong>多數人已自然暴露於 AAV，會有中和抗體，使得同一外殼在某些人身上無效；解法是改表面、不影響功能。第二次給藥（redosing）則是另一個問題：未來可能用不同外殼做同一件事，讓人一生可接受多種基因治療（肌肉、失智等）。</li>
+  <li><strong>AI agent 不是取代專家，而是減少「要去找的專家數」。</strong>Sam：「agent 沒有取代任何專家；同一批專家配上更多 agent，我會想僱更多人，不是更少。」真正的問題是「你能否相信 agent 模擬出來的另一位專家的建議不是垃圾」。Dyno 內部用 DynoPhi 讓實驗室生物學家不用碰 ML——他們能自己設計並跑數百個實驗，Phi 處理 GPU 分配、模型選擇、過濾器、甚至 IP 檢查；決策會變成實驗，實驗資料回流模型。</li>
+  <li><strong>DynoSi：開放權重蛋白設計模型。</strong>與 NVIDIA 合作；是 flow matching 模型，刻意不建模側鏈（all-atom）以換取更大蛋白（如 capsid）的規模化與低成本採樣；支援特定區域固定、以綁定對象為條件；可快速微調——有資料時 24 小時內可更新成「該問題的最先進模型」。Sam 說「沒有單一模型在所有蛋白上最好」，DynoSi 在他們关心的 capsid 類蛋白上較強。</li>
+  <li><strong>與 Anthropic／OpenAI 的評測合作。</strong>Dyno 給實驗題（如 2018–2024 年面試開發的 RNA 序列設計題，有一個隱藏的合成適應度景觀與模擬器）；早期 agent 在人類分位數底部或 70–80 百分位，現在 Opus 5.5 已到 100+ 百分位。他們也設計「病毒功能預測」小測驗，觀察模型是否展現「非預期的能力」。Sam：「模型比你想的進步得更快；我們持續低估能力，這意味著我們很可能低估風險——但到現在為止好處仍明顯大於風險。」</li>
+  <li><strong>「Genetic agency」與監管觀點。</strong>Adrian 認為基因藥物應更像「遺傳手術」而不是「藥」：手術有風險，但不做也有風險；若每次手術失敗就停止手術是荒謬的。他也批評審批要求（要證明能製造 100 批）與罕病實際需求（可能只需 3 批）不匹配。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>AAV 外殼：約 700 個氨基酸；80% 的隨機單點突變會直接破壞外殼（連猴子都到不了）；模型可接受數十到數百個突變仍保持功能。</li>
+  <li>一輪 discovery：測約 20 萬條；約 1 年、約 100 萬美元；每隻猴子測「數百萬個實驗假設」。一次注入約 1 兆個病毒粒子，、每粒子有近似唯一条碼。</li>
+  <li>Leap：約一半的提案優於歷來最佳；約 20 次嘗試內優於人類；在猴腦可做到「118 倍」相對基準的改善（節目中的例子）。</li>
+  <li>Dyno 成立：2018 年；三年內 4 個大型藥廠合作、三個器官領域；2015 年起在 Church Lab 做前期；2017 年 VAE 設計蛋白。</li>
+  <li>DynoSi：flow matching、無側鏈、可固定區域、24 小時內重訓；與 NVIDIA 合作釋出開放權重。</li>
+  <li>RNA 設計面試題：人類候選者多來自後來的成功 AI 科學家；agent 從底部／70–80 百分位，到 Opus 5.5 的 100+ 百分位。</li>
+</ul>
+
+<blockquote>
+<p>「One protein, 700 amino acids. That’s the tweet. ... It’s 700 letters to cure every brain disease.」</p>
+<cite>— Adrian Veres（Dyno 共同創辦人、CSO）</cite>
+</blockquote>
+
+<blockquote>
+<p>「You should picture many, many protein shells. They’re all different. They all have a barcode, and this lets you do a parallel experiment. ... It’s really like a GPU.」</p>
+<cite>— Sam Sinai（Dyno 共同創辦人、Head of ML）</cite>
+</blockquote>
+
+<blockquote>
+<p>「The hallucination is a million dollar experiment that I needed to waste resources [on].」</p>
+<cite>— Adrian Veres，談黑箱設計在生物裡的代價</cite>
+</blockquote>
+
+<blockquote>
+<p>「We consistently underestimate the capabilities, and that means we’re likely underestimating the risks. ... But the benefits are still clearly above the risks.」</p>
+<cite>— Sam Sinai，談模型能力與安全評測</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：整個平台分層：底層是 DynoSi（蛋白質序列→結構／結合的生成模型，flow matching，條件式設計，無側鏈的取捨）、中層是傳統結構模型（AlphaFold／ESM 類）作為機制與 OOD 護欄、上層是 DynoPhi（agent 層：規劃、工具、GPU、過濾器、微調），最上面是自動化／multiplexed 實驗與 barcode 讀出。實驗設計的關鍵是「每個分子生物步驟都加 barcode」，既能追蹤克隆過程的誤差污染，也給出 counterfactual。資料策略是「能買就買、能生成就生成」，並有所謂 data foundry 專門產生訓練資料。商業上，Dyno 專注 delivery 一層，與其他 payload 公司合作（不自己做 CRISPR payload）。</p>
+
+<p><strong>行業 insight</strong>：Dyno 的路線是「擁有資料生成迴圈」而非「擁有最大模型」。在 AI 生科領域，scaling law 的證據仍不充分；Dyno 的賭注是「輕量、可快速微調、貼合問題的模型 + 高頻實驗回饋」比「一個通用大模型」更實用。這與 Latent Space 同日文章「anti-bitter-lesson」的觀點互相呼應。若成功，基因藥物的模式會像科技業：模組化（delivery / payload / 製造分離），不是每家公司都垂直整合。邊界在於監管與人體翻譯：猴→人的資料無法 multiplex，必須靠機制模型。</p>
+
+<p><strong>前後脈絡</strong>：與 12-16 Cognitive Revolution「agentic ERP」、12-17 LangChain「agent 減少專家數」形成同一天的主題；Dyno 的「agent 不取代專家、而是讓一位專家做更多」與 Harrison Chase 的「sync 用通用 agent、async 用專才」是同構的組織問題。Anthropic/OpenAI evals 與 12-17 AINews 的安全/評測主題接上。也延續 No Priors 今日「AI 藥廠 vs 監管瓶頸」的討論。</p>
+
+<p><strong>爭議點</strong>：①用靈長類做數十萬候選的 multiplex 實驗，倫理上雖以「每隻動物得到最多資訊」辯護，仍會被動物實驗反對者質疑；②「Leap 跳過 discovery」目前是在特定器官／特徵上的結果，Sam 自己說「不想誇大性能」，能否推廣到新特性未證；③患者自行使用未批准基因療法、家庭自製治療（「software engineer parent」）在倫理與安全上極具爭議；④Dyno 與 Anthropic/OpenAI 的合作是「雙用途」：同一評測可用於安全監控，也可用於加速設計，作者也承認「gain of function 技術」的雙重性。</p>
+
+<hr>
+
+<footer>
+  <p>AI 播客每日深讀 · 2026-12-18 · 生成於 2026-12-18 02:05 UTC（香港 10:05）。授權 Apache 2.0。</p>
+  <p>來源：No Priors（<a href="https://www.youtube.com/watch?v=mWmSEsssR9Y">YouTube 12-17</a>）；Latent Space（<a href="https://latent.space/p/langchain-agents/">LangChain 訪談</a>、<a href="https://latent.space/p/top-5-ai-dev-trends-2026/">年度趨勢文</a>、<a href="https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/">AINews 12-17</a>、<a href="https://latent.space/p/dyno/">AI for Science · Dyno</a>）；中文五檔經 iTunes Lookup 核對無新集。逐字稿：YouTube auto captions（No Priors、LangChain、Dyno）；AINews 與年度文章為 RSS 全文。</p>
+</footer>
+
+</div>
+</body>
+</html>
