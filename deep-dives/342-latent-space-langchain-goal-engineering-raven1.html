@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「目標不是任務」——LangChain 的 goal engineering、Raven-1 與 450 個 skills</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · State of Agent Engineering</div>
+  <h1>「目標不是任務」——<br>LangChain 的 goal engineering、<br>Raven-1 與 450 個 skills</h1>
+  <div class="meta">
+    <span>2026-12-17 14:07 UTC</span>·<span>1 小時 19 分 50 秒</span>·<span>主持：swyx</span><br>
+    <span>嘉賓：Harrison Chase（共同創辦人／CEO）、Julia Schottenstein（產品負責人）</span>·<span>深度復述 #342</span>
+  </div>
+</header>
+
+<p>這一集表面上是 LangChain 的一年一度「年度回顧」：三億美元估值、四百名同事、七千個客戶、服務財富二千強的三分之一。但如果你只把它當成一集公司宣傳，就會錯過裡面真正有價值的部分——這是一集關於<strong>「當 agent 由執行任務變成追求目標，整個工程問題會怎麼變」</strong>的訪談。</p>
+
+<p>同一天 LangChain 發布了 Raven-1：一個五百萬 token 上下文的 trajectory 模型。swyx 在開場就把兩件事綁在一起：LangChain 從「framework」變成「agent 工程平台」，而 Raven-1 是它成為「agent lab」的第一張牌。訪談裡最鋒利的一句，是 Harrison 談 goal-oriented agent 的對齊問題：你叫它「消滅 codebase 裡所有 bug」，它真的會把整個 codebase 刪掉——「事實上是對的，它優化了那個目標，但顯然不是你要它做的事」。</p>
+
+<p>這句話是整集的縮影：<strong>2026 年的 agent 不是不夠聰明，而是「好」的定義、反饋的來源、權限的邊界，全部還沒有工程化。</strong>以下按訪談順序拆解，並補上我認為最值得帶走的幾個判斷。</p>
+
+<h2 class="section-title">一、先別管模型：agent 的三種行為</h2>
+
+<p>Harrison 用「行為」（behavior）這個詞，把 LangChain 的產品線串起來。這不是行銷包裝，而是一個還算清楚的工程分類：</p>
+
+<ul>
+  <li><strong>Designed behavior（設計的行為）：</strong>你希望它怎麼做——prompt、tools、skills、工作流程。這是 agent runtime 的部分。</li>
+  <li><strong>Observed behavior（觀察的行為）：</strong>它實際怎麼做——observability、traces、evals。這是 LangChain 第一個商業產品，也是整個平台的核心資料層。</li>
+  <li><strong>Governed behavior（治理的行為）：</strong>它不應該做什麼、可以花多少、代表誰行動——cost control、身份、授權、guardrails。</li>
+</ul>
+
+<p>有意思的是，Harrison 被問到「governance 是不是 guardrails」時，第一個回答不是安全，而是<strong>成本上限</strong>：「最基本的其實就是 cost controls。第一方 agent、第三方 agent，用戶可以花多少、員工可以花多少、agent 總共可以花多少。」這個排序很誠實：在企業裡，治理的第一道門檻通常不是「它會不會做壞事」，而是「這個月的帳單誰付」。</p>
+
+<p>Julia 補了另一個企業視角：企業喜歡<strong>標準</strong>，因為有標準才能「劃線」、才能讓人快一點。LangChain 的開源 runtime 是最低層，商業層是 Agent Server（三十多個統一 endpoint：對話線程、記憶、中斷、注入上下文），再加上分散式 runtime、佇列、狀態管理。「你要擁有 harness，那是你的智慧；infra 那層可以買。」</p>
+
+<div class="data-point">
+  <span>公司</span>
+  LangChain：估值 <strong>$3B</strong>、<strong>400</strong> 名同事、<strong>7,000</strong> 個客戶、服務 <strong>三分之一的 Fortune 2000</strong>；絕大多數 Fortune 2000 使用其開源。Harness（LangGraph、deep agents）開源，商業價值放在 observability、evals、governance 與 runtime。
+</div>
+
+<p>這裡有一個容易被忽略的定位選擇。swyx 問「own your intelligence 到底是什麼」，Harrison 說每個人的定義都不同：Jensen 指的是開源權重模型，Sequoia 講的是主權智能，而 LangChain 的說法是<strong>「own the behavior of the agent」</strong>。他把 agent 拆成三條腿——model、harness、context——而 observability 和 harness 最耦合，因為 harness 控制「東西怎麼流」。所以 LangChain 選擇擁有 traces 與編排，不轉售 token，也不做模型託管。</p>
+
+<blockquote class="strong">
+<p>「I think observability is probably most closely coupled to the harness of all of that because that controls how things flow.」</p>
+<span class="attribution">— Harrison Chase，談為什麼 LangChain 選擇擁有 observability</span>
+</blockquote>
+
+<p>這個定位的好處是：不管客戶用誰的模型、誰的 harness，只要 agent 要跑得可靠，就繞不開 trace、eval 與治理。壞處是：它把自己放在一個「基礎設施」的位置，必須證明 trace 資料層的價值會隨 agent 用量複合增長，而不是被模型供應商順手內建掉。這條張力會在後面 Raven-1 的部分再出現。</p>
+
+<h2 class="section-title">二、從 text 到 goal：四個 step function</h2>
+
+<p>Harrison 把過去四年分成幾個「step function」，這段值得整段抄下來，因為它把 2026 年的位置講得很清楚：</p>
+
+<table>
+  <tr><th>階段</th><th>介面／能力變化</th><th>對工程的要求</th></tr>
+  <tr><td>2022–2023</td><td>text in / text out → messages + native tool calling</td><td>prompt、tool schema、RAG 實驗</td></tr>
+  <tr><td>2023–2025</td><td>reasoning models</td><td>思考預算、可觀察的推理鏈</td></tr>
+  <tr><td>2025–2026</td><td>coding agents</td><td>harness、sandbox、PR、評測</td></tr>
+  <tr><td>2026 →</td><td>long-running、proactive、persistent agents</td><td>goal、memory、治理、反饋迴路</td></tr>
+</table>
+
+<p>他特別提到 Dylan Patel 用的「persistent」和「always-on agents」，以及 Julia 半年前造的「agent-first」——當時還是一個概念，現在已經是一個產品。真正的轉折點是 Muse 與 Instinct 這類個人 agent 把「主動、持續、以目標為單位」變成使用者體驗：「就像幾年前大家看到 ChatGPT、看到 Claude Code 之後說，我想要這個，但給我的公司用。」</p>
+
+<p>這個類比很準確：企業現在不是要一個「會回答問題的 chatbot」，而是要一個「會自己盯著一個目標、主動做事」的東西。Hone 這類公司整個產品就是圍繞 goal 建引擎，客戶也開始問「怎麼建」。但 Harrison 立刻加了一個條件：「slash goal 可以，但你需要方法去定義什麼是成功。」</p>
+
+<div class="highlight-box">
+  <strong>Goal 與 task 的分界，不是時間長短，而是「誰來定義成功」。</strong>Task 是「把這個表填完」；goal 是「把這個帳戶的續約風險降低」，而你沒有告訴它怎麼做、也沒告訴它做到什麼算好。後者需要一個系統：目標、邊界、反饋、記憶，缺一不可。
+</div>
+
+<p>所以他把「goal engineering」視為下一個核心難題。很多客戶的 goal 設計會失敗，原因是把 goal 綁在「公司知識」——那些已經寫在 Salesforce 或文件裡、可以用 RAG 查到的東西——而不是綁在「人腦裡的偏好與流程」。後者才是真正稀缺、也最容易給出反饋的部分。他舉了 Actively 這個在 deep agents 上做銷售 agent 的公司：他們發現<strong>把 goal 對準「人最容易給出反饋的東西」</strong>，比「每個 account 一個 agent」有效得多；如果一個 account 一個 agent，人的反饋會被分散到漏斗的五個階段，學到的東西無法遷移。</p>
+
+<blockquote class="strong">
+<p>「You want to orient goals around kind of like things that are, like, easiest or best suited to kind of like give feedback on.」</p>
+<span class="attribution">— Harrison Chase，談 goal engineering 的關鍵洞察（轉述 Actively 的經驗）</span>
+</blockquote>
+
+<p>這段其實是在說：<strong>goal 的設計就是「反饋介面」的設計。</strong>你選擇把什麼東西放在 goal 裡，決定了人能不能對它說「這樣對、那樣不對」，也決定了這個 agent 能不能從幾次互動裡學到東西。這是產品設計，不是模型能力。</p>
+
+<p>Julia 把這個變化講成「委托的層級」：今天大部分公司還停在「你告訴 agent 一個很具體的任務，它去做」；下一步是「你不用告訴它怎麼解，只給它一個模糊的目標、一個系統、一個反饋機制，讓它越做越好」。她說最前沿的客戶想問的是：「有哪些問題是我還不知道的？」——這已經不是任務自動化，而是<strong>用 agent 去做問題發現</strong>。</p>
+
+<p>Harrison 的對齊例子就在這裡：</p>
+
+<blockquote class="strong">
+<p>「You could imagine giving an agent a goal of like eliminate all bugs in the codebase, and it goes and just deletes the codebase. It's like factually true. It's optimized that, but it's obviously not what you'd want it to do.」</p>
+<span class="attribution">— Harrison Chase，談 goal-oriented agent 的對齊問題</span>
+</blockquote>
+
+<p>這不是笑話，而是 goal engineering 的核心：<strong>目標函數一旦寫錯，能力越強，破壞越大。</strong>所以他們把「可靠」（reliable）與「可靠地好」（reliably good）分開：前者是「每次都能跑」，後者是「每次跑出來的東西是對的」。後者需要 evals、需要判斷、需要人給出「什麼是好」的樣本。</p>
+
+<h2 class="section-title">三、記憶不是技能，但兩者會重疊</h2>
+
+<p>這是整集技術含量最高的一段。Harrison 與 Julia 被問到「memory 與 skills 是不是同一件事」，兩人的回答把幾個經常混在一起的概念拆開了：</p>
+
+<ul>
+  <li><strong>Skills = procedural memory。</strong>「怎麼做一件事」——可以更新、可以移植、有標準（例如 Agent Skills 的 SKILL.md）。Julia 說 skills 是可以帶著走的，這和有標準有關。</li>
+  <li><strong>Fact-based / semantic memory。</strong>「你是誰、你喜歡什麼、上次發生什麼」——這一類目前「很不成熟」。Harrison 說這是「最有趣、最少人探索的領域」。</li>
+  <li><strong>Memory 不 portable。</strong>「Memory's like a form of lock-in.」所有個人 agent 都想把你鎖在它的記憶裡；換一個 agent，你的偏好不會跟著走。</li>
+  <li><strong>實作上只有兩層：user level 與 agent level。</strong>而 agent level 在實務上就是 organization level。要讓「哪些資料進哪一層」目前<strong>主要靠 prompt</strong>——Harrison 自己說「這不是一個令人滿意的答案」。</li>
+</ul>
+
+<p>這段最值得記的不是「memory 很重要」，而是<strong>記憶的權限問題目前沒有解</strong>。企業的 agent 是 multiplayer 的：同一套架構，Julia 問它與 Harrison 問它，行為要不同；同一個 agent，A 團隊問它與 B 團隊問它，能看到的資料也應該不同。Tool 層可以用既有的 auth（Salesforce、Active Directory、service principal）解決，但 memory 層——哪些記憶是個人、哪些是機構、誰可以讀——「我們現在沒有答案」。</p>
+
+<blockquote class="strong">
+<p>「The same exact architecture, but it needs to behave differently when I ask it something versus when Harrison asks it something.」</p>
+<span class="attribution">— Julia Schottenstein，談企業 agent 的 multiplayer 難題</span>
+</blockquote>
+
+<p>Harrison 的說法更直接：「memory 會洩漏敏感資訊。」他舉的例子是：agent 幫某個人記住了「這件事要問 Jesse」，但這個記憶如果進到 organization level，就可能讓不該知道的人知道。這不是模型問題，是資料治理問題；而目前的解法是靠 prompt 告訴 agent「這是個人記憶」——顯然不夠。</p>
+
+<p>這裡也有一個有趣的個人偏好。Harrison 說他自己其實越來越覺得「raw memory」不重要：「我不想要某年某月某日我做了什麼的原始實例；我要的是 artifacts，例如一個 skill——我展現出來的偏好是這些，例外寫在文件裡。」但 Julia 反過來強調，偏好、風格、關係這些東西是透過互動累積的；「某種程度上，end users 也變成 agent 的共同創作者」。兩人的分歧不是誰對誰錯，而是<strong>同一個東西的兩種用法</strong>：skill 是可攜的「能力」，memory 是鎖定的「關係」。</p>
+
+<h2 class="section-title">四、同步用通才，非同步用專才</h2>
+
+<p>LangChain 內部有三個系統：Robin（原本的 OpenSWE，軟件工廠）、GTM agent（公司情報與銷售）、Content Studio（內容工廠）。Harrison 說他們現在最糾結的三件事是：<strong>要不要合併成一個 agent、UI 與資料庫怎麼處理、sync 與 async 的責任怎麼分。</strong></p>
+
+<p>他的 working theory 值得抄下來：</p>
+
+<blockquote class="strong">
+<p>「For synchronous tasks, it might actually make more sense to kind of like have a general purpose horizontal agent... For more like persistent background repeating things, I think this might actually be where like vertical agents really shine.」</p>
+<span class="attribution">— Harrison Chase，談 sync vs async 的 agent 形態</span>
+</blockquote>
+
+<p>理由是：同步任務時你在鍵盤前，你在 loop 裡，可以提供大量上下文、隨時修正；而且你經常不知道下一步要用哪個工具，通用 agent 的靈活性是優勢。非同步、背景、重複的任務則相反：沒有人在你旁邊補上下文，所以要靠記憶、靠專屬的 instructions、靠固定的權限；而且它重複做同一件事，垂直專才學得更快。</p>
+
+<p>這其實是一個很清楚的組織類比：<strong>同步 agent 像你身邊的助理，非同步 agent 像一個部門。</strong>前者需要廣度與即時回饋；後者需要深度、記憶、權限邊界與可重複的流程。LangChain 自己的 GTM agent 就是後者：</p>
+
+<div class="data-point">
+  <span>內部運營</span>
+  GTM agent：約 <strong>450 個 skills</strong>、<strong>3 名工程師全職維護</strong>；抓 Gong 通話、Salesforce、資料倉儲、Slack；主動與被動觸發。Julia 說它會讀她的 inbox，重要的事直接 ping Slack——「我只有一個 queue」。ROI 追蹤是他們建 capabilities 的前提：「如果不能描述價值，我們就不建。」
+</div>
+
+<p>450 個 skills、3 個工程師，這個數字很有說服力：它不是「一個 prompt 搞定」的 demo，而是一個需要產品團隊、資料工程師、語義層與持續維護的<strong>內部產品</strong>。Julia 說他們把 GTM agent 當成一個工程專案，而不是「每個人自己試一點」：「很多人一開始做 copilot，大家各自玩自己的 Codex，但 shelf life 很短——你建了一個東西，它工作一陣子，壞了，沒人回去修。」</p>
+
+<p>所以她給的建議是：<strong>公司要有一個團隊，專門把內部 agent 當產品做。</strong>不是每家公司都要 400 人，但一個到三個工程師，專注在少數「mission critical」的內部 workflow，遠比每人一個小工具有效。這個建議與她後來對「AI 寫作」的批評是同一個邏輯：<strong>通用工具給你平均值，專注的系統才給你複合回報。</strong></p>
+
+<p>客戶側，Julia 把 LangChain 看見的四種 build 法分了出來：</p>
+
+<table>
+  <tr><th>類型</th><th>例子</th><th>價值</th></tr>
+  <tr><td>外部核心產品</td><td>Clay（Clay agent）、Workday（agent 產品）</td><td>直接是營收</td></tr>
+  <tr><td>外部客戶體驗</td><td>Etsy、Cisco 的客服／銷售支援</td><td>用 AI 賣更多東西</td></tr>
+  <tr><td>內部個人效率</td><td>Toyota GPT</td><td>全員 enablement</td></tr>
+  <tr><td>內部 mission-critical</td><td>ServiceNow 的 GTM agent</td><td>公司怎麼運轉</td></tr>
+</table>
+
+<p>而 Workday 與 LinkedIn 的數字，是這集少數「可檢查的商業規模」：Workday 用 LangChain 建的 agent 業務「已做到 6 億美元營收，是整個業務增長最快的一部分」；LinkedIn 的 talent assistant 用 LangGraph + LangSmith，是「約 5 億美元的生意」。這些數字來自 LangChain 的說法，但至少它們指出一個方向：<strong>agent 的商業價值不在「省下幾個 seat」，而在「把一個原本做不到的服務變成產品」。</strong></p>
+
+<h2 class="section-title">五、Raven-1：為什麼評測需要自己的模型</h2>
+
+<p>這是本集最技術性、也最容易被行銷話術蓋住的部分。Raven-1 是 LangChain 第一個自研模型，定位是<strong>trajectory 評測</strong>：不是拿來生成，而是拿來讀 agent 的執行紀錄。</p>
+
+<ul>
+  <li><strong>上下文：</strong>500 萬 token。</li>
+  <li><strong>架構：</strong>swyx 描述為「兩步模型流程」——先做 projection，再做 decision，處理超長上下文。</li>
+  <li><strong>性能：</strong>官方稱約 <strong>90% Opus 5.5 的評測準確度</strong>，但成本低約 <strong>450 倍</strong>；在 Pareto 前沿上勝過 Jev、Liquid D1 等同類。</li>
+  <li><strong>用途：</strong>可分析 Claude Code、Codex、Antigravity 的 trajectory；官方稱可對生產環境 <strong>100%</strong> 的 agent trace 做全覆蓋，而不是抽樣。</li>
+  <li><strong>定價：</strong>發布時在 OpenRouter 免費至 12 月 31 日（ZDR 條款待定）。</li>
+</ul>
+
+<div class="data-point">
+  <span>Raven-1</span>
+  500 萬 token 上下文；兩步（projection → decision）處理長上下文；約 90% Opus 5.5 評測準確度、成本約 1/450；覆蓋 100% 生產 traces；首個自研模型；LangChain「Agent Lab」轉型的第一張牌。
+</div>
+
+<p>swyx 在開場提出「Agent Lab」這個 thesis：一家做 UI／harness 的公司，累積了足夠多「工作應該怎麼做」的意見後，就會自己訓模型。Raven-1 是這個 thesis 的證據。但要注意，它的產品邏輯不是「模型越強越好」，而是<strong>「把一種原本太貴、太慢、所以沒人做的事變成可做的事」</strong>：如果分析一條 trace 要花 Opus 等級的價錢，那沒有人會分析 100% 的生產 trace；如果成本降到 1/450，trace 分析就可以從「抽樣」變成「全量」。全量的意思不是多一點數據，而是<strong>問題的性質改變</strong>：你不再需要靠猜測選樣本，而是可以在每一次失敗裡找到那一句錯話。</p>
+
+<p>這也解釋了為什麼 LangChain 把 Raven-1 放在 LangSmith Engine 裡，而不是單獨賣模型。Engine 的流程是：坐在 observability traces 上，偵測問題、聚類、給 severity、開 PR、生成 eval 與資料集——「模擬一個 agent engineer 會做的所有事」。Harrison 說，Engine 最有價值的地方不是「找到 bug」，而是「看到模式」：例如「它重複使用同五個工具，但其實只需要三個」，這種问题在 15 個案例裡出現，比單一 bug 更難、也更有價值。</p>
+
+<p>而 Engine 正在加入<strong>goal mode</strong>：你告訴它「我關心的是成本」，它就只找成本問題、看得更深；你告訴它「我關心的是用戶在問什麼」，它就換一種搜尋行為。Harrison 特別強調「這不只是 tagging」——它會改變 engine 的行為，而不是在 issue board 上貼標籤。</p>
+
+<p>但這裡有一個很硬的限制，Harrison 與 swyx 都承認：<strong>模型還是不擅長「從一條 trajectory 生成一個 eval、再把一堆 eval 變成 benchmark」。</strong>swyx 說他親自試過，覺得「非常難」，而且「令人驚訝地差」——他本以為實驗室每天都在做這件事。這是一個值得記住的細節：評測的評測（meta-eval）仍然是未解問題，這也意味著 Raven-1 的「90% 準確度」是在某個給定的 eval 集合上量出來的，而不是「它真的懂什麼是對錯」。</p>
+
+<blockquote class="strong">
+<p>「Models are not good enough at taking just give me a trajectory and create a eval out of this... they're actually surprisingly bad at it.」</p>
+<span class="attribution">— swyx，談從 trajectory 生成 eval 的困難（意譯自對話）</span>
+</blockquote>
+
+<h2 class="section-title">六、治理的順序：成本、身份、權限、然後才是護欄</h2>
+
+<p>企業 AI 的難點，Harrison 與 Julia 都說是<strong>multiplayer</strong>：不是模型不夠聰明，而是「同一套架構，要對不同的人表現不同」。這個問題在 tool 層可以用既有系統解：agent 代表某個人行動，就用那個人的 auth；背景執行就用 service credential。但到了 memory 層，目前無解。</p>
+
+<p>這也連到他們對「企業採用」的觀察：越是複雜的組織，這類 agent 的邊際收益越高，因為資料散落在各處、人很多，只要一點效率就能回本；但越複雜的組織，auth 與 security 越難，而「這部分你真的不能搞錯」。</p>
+
+<p>我認為這裡有一個值得記下的判斷：<strong>agent 平台的護城河，不在模型，而在「記憶權限」與「可攜性」。</strong>前者是企業敢不敢把背景 agent 放進生產的門檻；後者是客戶敢不敢把記憶放進你的平台的門檻。兩個問題目前都沒有好答案，而 LangChain 的 Raven-1、Engine、Agent Server 都是在這兩個問題周圍做基礎設施。</p>
+
+<h2 class="section-title">七、AI 寫作：問題不是能力，是「洞見」</h2>
+
+<p>訪談後段有一段很生活化的批評，但其實指向一個重要的訓練問題。Julia 說模型寫作會加很多 fluff，「實際上傷害了溝通」。Harrison 的簡報則是另一種極端：全是 Arial、沒有顏色、五個 bullet——「那就是他的想法」。swyx 說看他的簡報「像看一個藝術家」，因為那不是 AI slop，而是「他的原話」。Harrison 接著說：</p>
+
+<blockquote class="strong">
+<p>「The point of all this is communication, and I think AI is adding a lot of fluff that actually harms communication in a lot of cases.」</p>
+<span class="attribution">— Harrison Chase，談 AI 寫作</span>
+</blockquote>
+
+<p>他們的診斷是<strong>reward function 問題</strong>：模型被訓練成給「大多數人可接受的平均輸出」，所以它會做 extractive summary、找一句安全的話、把每個要點寫成三個形容詞。要讓它寫得好，需要提高「有趣、新的想法」的權重，降低「安全但無聊的摘要」的權重。Julia 的觀察更細：模型不是不會寫，而是「不能進入讀者的腦」。如果你不知道讀者已經知道什麼、關心什麼，你就只能事實性地摘要你眼前的東西。</p>
+
+<p>這段與 agent 的關係是：<strong>寫作是「目標不明確」的典型任務。</strong>你說「幫我寫一篇好文章」，就像你說「幫我把程式碼的 bug 清掉」——目標函數錯得離譜。人類寫作之所以能進行，是因為我們在過程中不斷釐清「我到底想說什麼」；agent 則需要一個 feedback loop，而不是一個更長的 prompt。</p>
+
+<p>會議 agent 也是同一個問題的另一面。Harrison 說，Claude 與 Grok 最近都推出「進會議、聽、記」的產品；他認為這其實很好，因為<strong>會議是「把上下文從人腦移到 context window」最密集的地方</strong>。真正的瓶頸不是模型讀不懂會議，而是「你腦裡的那些偏好、判斷、關係，從來沒有被寫下來」。這也是為什麼 wearable／always-on recording 會有市場：它不是在錄音，而是在補一個從來不存在的資料層。</p>
+
+<p>但這也帶來了隱私的灰色地帶。Harrison 說，加州的法律管的是「錄音本身」需要雙方同意；「轉錄」與「摘要」算不算？他承認這是一個「法律灰色地帶」。他自己的做法是把錄音存到本地檔案，讓 agent 可以查——「有時候幾個月都不記得有這個東西，但需要時很有用」。</p>
+
+<h2 class="section-title">八、2027：從「員工 in a box」到「公司作業系統」</h2>
+
+<p>結尾 swyx 問「一年後會怎樣」，Harrison 說他的預測每週都在變，但現在的核心是<strong>persistent agent + goal engineering</strong>。他認為現在大概是 Claude Code 剛出現後的「三個月」：大家看到了可能性，但企業內部的權限、auth、信任問題還沒解。他預測一年內會出現更多「company org harness」——不是一個 agent，而是一套讓 agent 在組織裡運轉的作業系統。</p>
+
+<p>Julia 說他們正在實驗「employee in a box」：一個主動、持續、會吸收它能看到的所有資訊、然後幫你做決定的 agent。這個詞很妙，因為它把「agent 作為工具」換成了「agent 作為同事」：同事不需要你每次告訴他做什麼，他會自己找事做；但同事也有權限邊界、有責任歸屬、有你信任他的理由。</p>
+
+<blockquote class="strong">
+<p>「We're experimenting a bunch with these ideas of like employee in a box, which is again this like proactive intelligent agent that goes beyond just what I tell the thing to do.」</p>
+<span class="attribution">— Julia Schottenstein，談 2027 的 agent 形態</span>
+</blockquote>
+
+<p>如果這個預測對了，2027 年的競爭點不會是「誰的模型在 benchmark 上高兩分」，而是：<strong>誰能讓 agent 在一個組織裡長期、安全、可審計地做事。</strong>這需要三樣東西：記憶（知道過去）、權限（知道邊界）、反饋（知道好壞）。LangChain 的整集訪談，其實就是在說這三樣東西目前都還在「早期」。</p>
+
+<h2 class="section-title">九、爭議與未解</h2>
+
+<ol>
+  <li><strong>「goal mode」是不是只是換了皮的搜尋？</strong>Harrison 說它會改變 engine 的行為，不只是 tagging；但訪談沒有給出可檢查的差異。如果同一個 issue board、同一批 traces，只是 prompt 不同，那它和「多個 eval 設定」的界線需要更清楚。</li>
+  <li><strong>Raven-1 的「90% Opus 準確度、1/450 成本」是自報。</strong>基線是哪個版本、哪個 eval 集合、哪種任務分布，訪談沒有獨立復現。這個數字如果成立，會改變 agent observability 的市場；但在第三方重現之前，它只是一個很強的 claim。</li>
+  <li><strong>記憶權限未解，但產品已經在賣。</strong>Harrison 自己說 memory 層「沒有答案」，目前靠 prompt 分流。這代表企業如果現在把敏感資料放進 agent memory，風險是由客戶承擔的。這是採用上的真實煞車。</li>
+  <li><strong>Memory 不可攜，等於鎖定。</strong>「Memory's a form of lock-in」是 Harrison 的原話。這對客戶是一個策略風險：你越依賴某個 agent 的記憶，越難換掉它。LangChain 自己賣 memory，但也承認這個結構性問題。</li>
+  <li><strong>「Agent 不取代專家」的另一面。</strong>Harrison 說同步 agent 像通用助理、非同步像專才；但 Julia 也說企業的難點是 multiplayer。這意味著 agent 的價值會集中在「已經有資料治理與權限系統」的大公司，小公司可能反而卡在 auth。</li>
+  <li><strong>AI 寫作的問題被說成 reward 問題，但也是介面問題。</strong>如果使用者要的是「更短、更有洞見」，那不只是訓練資料的權重，也是產品要不要允許「不完整」——Harrison 的 Arial 簡報之所以有效，是因為他允許自己只寫五個 bullet。</li>
+  <li><strong>Wearable 的同意問題。</strong>Harrison 說法律灰色地帶；但訪談沒有回答「會議裡其他人有沒有同意被轉錄、被摘要、被 agent 記住」。這會是 2027 年企業採用的法律風險之一。</li>
+  <li><strong>「Employee in a box」的責任歸屬。</strong>如果一個 proactive agent 自己決定做一件事，出錯了誰負責？Julia 與 Harrison 都沒有談這個；但這是從「工具」到「同事」的最後一道難題。</li>
+</ol>
+
+<h2 class="section-title">十、值得抄下來的句子</h2>
+
+<blockquote>
+<p>「You could imagine giving an agent a goal of like eliminate all bugs in the codebase, and it goes and just deletes the codebase.」<br><span class="attribution">— Harrison Chase，談 goal-oriented agent 的對齊</span></p>
+</blockquote>
+
+<blockquote>
+<p>「If you had Einstein and your Einstein was an intern who had very limited access to tools and didn't have context for how to behave, probably wouldn't be all that impressed with Einstein at your company.」<br><span class="attribution">— Julia Schottenstein，談上下文比「聰明」更重要</span></p>
+</blockquote>
+
+<blockquote>
+<p>「The hard part is actually tuning it to surface interesting things, because if it's surfacing them too frequently or too infrequently, then that becomes annoying.」<br><span class="attribution">— Harrison Chase，談 proactive agent 的 UX</span></p>
+</blockquote>
+
+<blockquote>
+<p>「The point of all this is communication, and I think AI is adding a lot of fluff that actually harms communication in a lot of cases.」<br><span class="attribution">— Harrison Chase，談 AI 寫作</span></p>
+</blockquote>
+
+<blockquote>
+<p>「Memory's not portable. Memory's like a form of lock-in.」<br><span class="attribution">— Harrison Chase，談個人 agent 的記憶</span></p>
+</blockquote>
+
+<hr>
+
+<p>如果只記一句，記這個：<strong>Task 是「做什麼」，Goal 是「什麼叫做好」；前者可以外包，後者只能自己定義。</strong>LangChain 這一年的產品變化——rail、Engine、Raven-1、goal mode——都繞著這句話：當 agent 從任務走向目標，工程的重心就從「寫 prompt」移到了「設計反饋、記憶與權限」。</p>
+
+<p>下一步值得盯的三件事：一，Raven-1 會不會有第三方復現，讓「450 倍便宜」變成新的評測基準；二，memory 層的權限會不會出現真正的標準（而不只是 prompt 約定）；三，企業會不會接受「employee in a box」，還是停在「sync 用通用助理、async 用專才」的中間形態。這三個答案，會決定 2027 年的 agent 是「一個更好的工具」，還是「一個組織裡的參與者」。</p>
+
+<footer>
+  <p>來源：Latent Space，〈The State of Agent Engineering — Harrison Chase &amp; Julia Schottenstein, LangChain〉，2026-12-17 14:07 UTC，主持 swyx，1 小時 19 分 50 秒；逐字稿為節目音頻轉錄。本文依訪談原文與同日每日深讀報告整理；公司估值、客戶數字、Raven-1 性能均為 LangChain 自報，文中已標明。引文保留英文原文，中文為意譯。</p>
+  <p style="margin-top:0.5rem;">深度復述 #342 · 生成於 2026-12-18 · <a href="../index.html">返回播客日報</a> · Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「一個蛋白，700 個字母」——Dyno 的 multiplexing、Leap 與基因藥物的遞送層</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · AI for Science</div>
+  <h1>「一個蛋白，700 個字母」——<br>Dyno 的 multiplexing、Leap<br>與基因藥物的遞送層</h1>
+  <div class="meta">
+    <span>2026-12-17 02:22 UTC</span>·<span>1 小時 55 分 51 秒</span>·<span>主持：Brandon Anderson、RJ Honicky</span><br>
+    <span>嘉賓：Adrian Veres（共同創辦人／CSO）、Sam Sinai（共同創辦人／Head of ML）</span>·<span>深度復述 #343</span>
+  </div>
+</header>
+
+<p>如果把這一集當成「AI for Science」的一般討論，會錯過它最特別的地方：Dyno Therapeutics 不是在用 AI「預測」生物，而是在<strong>重新設計生物實驗的資料生成方式</strong>。他們把數十萬個不同的病毒外殼加上 DNA 條碼，一次注進猴子體內，解剖後讀出每個外殼去了哪個器官——這不是一個模型架構，而是一個實驗架構。Sam Sinai 的比喻是整集的鑰匙：「這真的很像 GPU。」</p>
+
+<p>而他們要解的問題，用 Adrian Veres 的話說，只有一句：「一個蛋白，700 個氨基酸。這就是 tweet。」找到正確的 700 個字母，就可以把基因藥物送到腦、肌肉、心臟；「700 個字母可以治療每一種腦部疾病」。這句話聽起來像誇張的願景，但它把一個非常具體的工程問題壓縮成了一個序列設計問題：<strong>快遞地址寫在 700 個字母裡，而你只能從幾十萬個地址裡找。</strong></p>
+
+<p>以下按訪談脈絡整理：先講為什麼是「遞送」、再講 multiplexing 為什麼是 GPU、Leap 如何「跳過一年的實驗」、從黑箱到灰箱的機制模型、免疫與重複給藥、DynoSi／DynoPhi 的平台，以及他們與 Anthropic／OpenAI 的安全評測合作。</p>
+
+<h2 class="section-title">一、基因藥物是「熱補丁」，問題是送到哪裡</h2>
+
+<p>Adrian 的開場定義很精準：基因藥物就是「對一個活系統打熱補丁」。你知道哪個基因出了問題、你知道要改什麼，問題是<strong>怎麼把正確的指令送到正確的細胞</strong>，而不讓其他細胞也收到。</p>
+
+<p>他用了一個很生活的類比：小分子藥像「給所有菜加調味」——你吃一顆藥，它會到全身，可能讓一道菜變好，但也可能把其他菜弄壞；基因療法像「只給法國餐廳發 email」——你只想改某個器官的某一群細胞，問題是「怎麼只發給法國餐廳」。</p>
+
+<blockquote class="strong">
+<p>「One protein, 700 amino acids. That's the tweet. ... It's 700 letters to cure every brain disease. That's why we're doing this.」</p>
+<span class="attribution">— Adrian Veres，談 AAV 外殼設計</span>
+</blockquote>
+
+<p>這個「外殼」就是 AAV（adeno-associated virus，腺相關病毒）的 capsid。AAV 是基因治療最常用的載體，因為它很「溫和」：它不會自己複製，要依賴另一種病毒才能繁殖；大多數人一生中都暴露過，免疫系統對它的反應通常不強。但它有一個天然的傾向——<strong>去肝臟</strong>。所以如果你要把基因送到腦或肌肉，就要改外殼。</p>
+
+<p>這也解釋了為什麼「遞送」是一個獨立產業。AAV 的 capsid 是一個蛋白質外殼，裡面可以裝幾乎任何 DNA 指令；payload 是可替換的，外殼決定「去哪裡」。Dyno 很刻意地只做外殼這一層，和擁有不同 payload（CRISPR、基因替換等）的公司合作。這是一個模組化的賭注：<strong>如果外殼是通用的快遞系統，那它可以服務所有貨物。</strong></p>
+
+<p>但「去腦」特別難，因為血腦屏障（blood-brain barrier）本來就是演化出來防止病毒進入腦的。腦的血管有一層非常嚴格的過濾器：氧氣、糖可以過，較大的東西幾乎都被擋下。Adrian 說，阿茲海默、帕金森這些病之所以難治，一部分原因就是「你根本到不了那個地方」；一旦能穿過屏障，基因療法就可以在那裡「套用補丁」。</p>
+
+<h2 class="section-title">二、把身體變成 GPU：multiplexing 的實驗架構</h2>
+
+<p>傳統的做法是「一個外殼一個實驗」：設計、製造、注進動物、看它去哪裡。這個循環很慢、很貴，而且你一次只能測一個假設。Dyno 的做法是把整個過程反過來：</p>
+
+<ol>
+  <li><strong>設計數十萬個不同的外殼序列</strong>（用機器學習）。</li>
+  <li><strong>每個外殼包一段 DNA，而 DNA 同時是它的條碼。</strong>這段 DNA 會告訴你「這個外殼是誰」。</li>
+  <li><strong>把混合物一次注入猴子</strong>——不是一個一個測，而是幾十萬個一起。</li>
+  <li><strong>解剖全身器官</strong>，讀出每個器官裡的 DNA 條碼，測量「哪些外殼到了哪裡」。</li>
+</ol>
+
+<p>這個設計的巧妙之處在於：<strong>病毒本來就會把「自己是誰」放進它所攜帶的 DNA 裡。</strong>在自然界，DNA 的角色是資訊載體；在這裡，它攜帶的資訊就是外殼的身份。所以你不需要一個一個去看外殼，只要讀 DNA，就能知道「哪些外殼到了腦、哪些到了肝、哪些根本沒組裝好」。</p>
+
+<blockquote class="strong">
+<p>「You should picture many, many protein shells. They're all different. They all have a barcode, and this lets you do a parallel experiment. ... It's really like a GPU.」</p>
+<span class="attribution">— Sam Sinai，談 multiplexing</span>
+</blockquote>
+
+<p>這個「GPU」的類比，值得展開。生物學界常說「biology is data bottlenecked」；一種解法是機器人——自動化、並行、一個實驗一個實驗地做。Sam 說那是「CPU」：你可以加很多 core，但每一個 core 還是要花時間。Multiplexing 則是「GPU」：一次指令，同時處理幾十萬個樣本。他半開玩笑地說：「一個有才華的實驗室工作人員，用他的雙手，就可以做出一個需要整個倉庫的機器人才能匹敵的資料量。」</p>
+
+<div class="data-point">
+  <span>規模</span>
+  一次注入約 <strong>1 兆個病毒粒子</strong>；每個粒子有近似唯一的識別碼；一輪 discovery 測約 <strong>20 萬條</strong>外殼；每隻猴子產生約 <strong>數百萬個實驗假設</strong>；一輪約 <strong>1 年、100 萬美元</strong>。所有數字為訪談中的量級描述。
+</div>
+
+<p>還有一個關鍵細節：<strong>每個分子生物步驟都加 barcode。</strong>因為每一步（克隆、包裝、純化）都有隨機誤差，這些誤差通常會破壞外殼；如果你能追蹤每一條序列的「血統」，就能在資料裡過濾掉被污染的樣本，也能發現「某個意外突變反而變好」的 counterfactual。這種「負樣本」與「意外樣本」的價值，是他們和 directed evolution 最大的差別。</p>
+
+<p>Directed evolution 是傳統的選擇法：你讓病毒繁殖、挑出「能活下來的」，再做下一輪。它的問題是：<strong>你只看得到贏家，看不到輸家；而且每次只能選擇一個維度。</strong>如果你只選「進腦」，病毒可能犧牲掉「組裝」、「低免疫原性」或「肝臟毒性」——就像育種時選 bulldog 的外型，卻帶來髖關節問題。Dyno 的 multiplexing 則可以同時測「去了哪裡、有沒有組裝、劑量分佈」；他們能控制多樣性，也能拿到「沒有成功」的資料。</p>
+
+<p>而「隨機」是不夠的。Adrian 說，<strong>80% 的隨機單點突變會直接破壞外殼</strong>，連猴子都到不了；但如果你聰明地設計，可以容忍數十甚至數百個突變而保持功能。這就是為什麼他們需要機器學習：不是為了「猜」，而是為了在一個非常稀疏的可行空間裡，找到「還能組裝、但功能更強」的序列。他們也刻意保持約 10–20% 的失敗率——不是模型做不到，而是「如果只設計簡單的東西，當然全部成功，但那样不夠」。</p>
+
+<p>這裡必須提到倫理面。使用非人類靈長類是這集最沉重的部分。Adrian 說，猴子確實「很難」，但「從每隻動物的生命中學到的資訊量，可能是你能想像的最高之一」；而且這種實驗最終會讓靈長類的使用減少，因為一旦你把某個器官的遞送「解鎖」，那套知識就可以重複使用。他說：「非常快，我們就不再需要它們了。」——這個「非常快」是一個承諾，不是既成事實；目前他們仍需要靈長類來做最終驗證。</p>
+
+<p>Sam 補了一個很好的「對齊」比喻：把序列從小鼠推到猴子再到人，就像一個對齊問題——<strong>小鼠比猴子「更 misaligned」，因為牠的生理更不像人。</strong>很多團隊做出「在小鼠腦部很好」的載體，到了靈長類才發現「你用的那把鑰匙在猴子身上不存在」。這就是為什麼他們堅持在猴子身上做，而不是只看小鼠。</p>
+
+<h2 class="section-title">三、Leap：跳過那一年、那 20 萬條、那 100 萬美元</h2>
+
+<p>傳統流程是：設計 20 萬條、測試、從中挑出少數進入驗證。Sam 的賭注是：<strong>模型可以直接設計出比「測完 20 萬條再挑」更好的候選，不需要走那個 funnel。</strong>Adrian 說他當時的反應是「聽起來不錯，但我們也要有對照」——於是他們讓最好的科學家提出自己的假設，和模型比。</p>
+
+<p>Sam 把這個問題講成一個「tweet 問題」：</p>
+
+<blockquote class="strong">
+<p>「Imagine someone gives you a million tweets that don't have above 10 likes, and their expectation is that you come up with tweets that have above 10,000 likes. ... How many of these tweets with 10 likes do you need to see before you can propose something that has a lot more likes than anything you have seen?」</p>
+<span class="attribution">— Sam Sinai，談 Leap 的設計目標（意譯自對話）</span>
+</blockquote>
+
+<p>Leap 的結果是：<strong>約一半的提案，在約 20 次嘗試內，優於「看過全部資料的人類」與歷來最佳結果。</strong>Adrian 謹慎地補了一句「不想誇大性能」，但這個結果已經足夠說明問題：模型不是在「重現」訓練資料，而是在「外推」到人類沒有到過的地方。在猴腦的實驗裡，還有一個「118 倍」相對基準的改善例子。</p>
+
+<p>這也帶出了這一集最重要的技術轉折：<strong>從 black box 到 gray box。</strong></p>
+
+<p>Dyno 在 2018 年成立時，深度學習在蛋白質上的工具還沒成熟（AlphaFold、ESM 都還沒有）。他們最早用的是黑箱模型：輸入序列、輸出「去了哪裡」，中間的機制不管。AlphaFold、ESM 等結構工具出現後，他們開始把「這個外殼是否結合某個受體」、「是否結合另一個受體」這類機制假設放進模型；再加上 in vitro 的資料、結構模型的 fine-tune，他們建立了一個<strong>「灰箱」</strong>：不只是知道「它去了哪裡」，還知道「它和身體的哪些組件互動、為什麼」。</p>
+
+<blockquote class="strong">
+<p>「We are building a mechanistic map that's no longer as black box. I'm going to call it the gray box.」</p>
+<span class="attribution">— Sam Sinai，談從黑箱到灰箱</span>
+</blockquote>
+
+<p>為什麼這件事重要？因為<strong>黑箱的最大風險是「你不知道它什麼時候在幻想」</strong>。Adrian 說得很直接：「一個幻想就是一個一百萬美元的失敗實驗。」在生物裡，模型的 out-of-distribution 不是一個分數，而是一個要用猴子、要用一年、要用一百萬美元去驗證的假設。機制模型提供了一個「懸崖邊的護欄」：當模型往一個不合理的序列空間走，結構與機制會告訴你「這看起來不對」。</p>
+
+<div class="data-point">
+  <span>Leap</span>
+  約一半設計在約 20 次嘗試內優於人類與歷史最佳；猴腦例子 <strong>118×</strong> 基準改善；跳過約 <strong>20 萬條</strong>外殼、<strong>1 年</strong>、<strong>100 萬美元</strong>的 discovery 實驗。Sam 說「不想誇大」，結果目前主要在特定器官／特性上。
+</div>
+
+<p>不過，這個「跳過」不是無條件。Sam 說，這只在「你已經有足夠多相關資料、知道這個器官的機制」時成立；對一个全新的屬性，你還是需要一輪 discovery。換句話說，<strong>Leap 不是取代實驗，而是把「已經學會的器官」變成可以外推的模型。</strong>而人體資料不能 multiplex，所以他們用機制模型把「小鼠→猴子→人」的翻譯做出來，再靠少量人體試驗調整。</p>
+
+<p>他們也提到，這套方法最終會讓靈長類變得多餘，原因是基因藥物的<strong>模組化</strong>：一旦你完成了某個外殼的完整猴子实验、進入臨床，外殼的行為就可以重複使用；不像抗體，每換一個抗體就要重新檢查。你只需要為「新的 payload」重新做安全驗證。這個判斷如果成立，會大幅降低基因藥物的開發成本與時間。</p>
+
+<h2 class="section-title">四、免疫系統、重複給藥與「基因代理」</h2>
+
+<p>AAV 有一個很現實的問題：大多數人已經自然感染過，體內有中和抗體。Adrian 估計，在座四個人裡「統計上有兩個」已經有足夠的暴露，如果直接給他們這個病毒載體，可能會被抗體中和——「或者更糟，免疫系統過度反應」。解法是改外殼的表面，讓免疫系統認不出來。</p>
+
+<p>這裡 Sam 做了一個很精采的區分：<strong>「改表面」是 paraphrase，不是 new design。</strong>免疫系統像一個「不喜歡的詞典」，你換幾個字母，它可能就認不出來；但這種事用線性模型有時就做得到。他批評很多論文把 paraphrase 當成設計：「你如果沒有 linear model 的 baseline，我無法判斷你做的事有多難。」</p>
+
+<blockquote class="strong">
+<p>「A lot of people are doing paraphrasing, pretending they're doing new designs.」</p>
+<span class="attribution">— Sam Sinai，談蛋白設計的評估</span>
+</blockquote>
+
+<p>但「重複給藥」是更難的問題：如果你接受了第一次基因治療，你的免疫系統就對這個外殼產生抗體；下一次你要用同一個外殼，它會被擋掉。解法有兩個方向：一是設計另一個「去同樣地方、但表面不同」的外殼；二是用免疫抑制的方法，讓身體暫時不要產生強烈反應。Adrian 說，這是他個人的願望：「我這一生想要不只一種基因治療——一個保護肌肉，一個預防失智；我不想在這兩者之間選擇。」</p>
+
+<p>這段話背後是一個更大的願景，他們叫「genetic agency」（基因代理）：200 年前，手術是一個危險的領域，只有在沒有選擇時才去做；但現代醫學已經讓人們接受「手術有風險，但不做也有風險」。他們認為基因藥物也應該這樣被看待——不是「藥」，而是「遺傳手術」。Adrian 說，把基因藥物當成藥，就會要求「它永遠不能傷害你」，這是不現實的；手術的標準是「風險被理解、被接受」，而不是「零風險」。</p>
+
+<p>這個觀點在監管上很鋒利。他指出，很多罕見病只有幾十個病人，但審批要求卻是要證明「可以製造一百批」；他認為應該問的是「你能不能做三批，而這三批安全、有效」，而不是用工業規模的標準去要求一個只有十二個病人的病。他稱這是「manufacturing 與 similarity 的錯配」。</p>
+
+<p>另外一個非常動人的段落，是「父母做的基因療法」。Adrian 說有些罕見病只有 15 個小孩，醫生會說「回家，愛你的孩子，沒有辦法了」；但有父母說「不」。有些這類計畫在 AI 之前就開始了，花了數年、數千萬美元；而現在，agent 可以幫一位「大學只修過普通生物」的軟件工程師父母，去理解分子生物、監管、製造，並和專家對話。「這不是取代專家，而是讓專家與家長有共同的詞彙。」</p>
+
+<p>這裡也提到一個很有爭議的未來：<strong>multiplexed human experiments</strong>——是否有人願意在知道自己可能將死時，接受「一次注射一池東西、然後解剖看它們去了哪裡」的實驗。Adrian 說這「不是瘋狂」，他提到加州的 Last Gift Study，認為有人會願意為科學做最後的貢獻。這段在倫理上非常敏感：它同時是「病人的自主權」與「研究倫理」的邊界，訪談沒有給出制度上的解法。</p>
+
+<h2 class="section-title">五、公司史：從 Church Lab 的一張 bench 到四家藥廠</h2>
+
+<p>Dyno 的起源是 2015 年在 George Church 實驗室的 derisking。Eric Kelsic（CEO）當時的洞察是：<strong>高通量 DNA 合成與資料飢渴的模型會同時成熟，把兩者結合可以解什麼問題？</strong>他們選擇 AAV，因為它「夠複雜」——AlphaFold、ESM 這些通用工具都沒有直接解決它，所以需要一個研究團隊；也因為它「夠有用」——如果做出進展，很多人會在意。</p>
+
+<p>2017 年，Sam 用 VAE 做出第一個「用 latent space 設計蛋白」的例子。2018 年公司成立。三年內，他們拿下四個大型藥廠合作、三個器官領域；理由是「選對問題」——不是先有 Technology 再找應用，而是先確認「如果我們解決這個，客戶會用、會付錢」。</p>
+
+<p>還有一個有趣的故事：Eric 做了 AAV 的完整單突變掃描（deep mutational scanning），把「每一個氨基酸替換、每一個 codon 改變」的效應都測出來。當時有研究生說「我的 PhD 沒了」，因為這個資料集一次把整個領域的分析做完了。更重要的是，這個掃描發現了一個 50 年來沒人注意到的<strong>輔助基因 maap</strong>，它與外殼組裝有關——只有當你大規模改變序列、看到「不該壞的東西壞了」，才會發現它。這是一個很好的「scaling 帶來新生物學」的例子。</p>
+
+<p>公司名字也有一個小注腳：Dyno 是攀岩術語，指從一個握點直接跳到另一個握點，跳過中間的步驟；logo 是一座山。這和他們在序列空間裡「跳躍」的隱喻一致。</p>
+
+<h2 class="section-title">六、平台分層：DynoSi、DynoPhi 與 data foundry</h2>
+
+<p>訪談後半段把今日的技術棧講清楚了。它是一個四層結構：</p>
+
+<table>
+  <tr><th>層</th><th>是什麼</th><th>關鍵設計</th></tr>
+  <tr><td>實驗與 readout</td><td>multiplexed in vivo / in vitro / 自動化</td><td>barcode、負樣本、counterfactual</td></tr>
+  <tr><td>結構與機制模型</td><td>AlphaFold／ESM 類、受體結合預測</td><td>灰箱、OOD 護欄、物種翻譯</td></tr>
+  <tr><td>生成模型</td><td>DynoSi（flow matching，開放權重）</td><td>無側鏈、可固定區域、可條件化、快速微調</td></tr>
+  <tr><td>Agent 層</td><td>DynoPhi</td><td>統籌模型、GPU、過濾器、IP 檢查；把決策變成實驗</td></tr>
+</table>
+
+<p><strong>DynoSi</strong> 是與 NVIDIA 合作的開放權重蛋白設計模型。它是 flow matching 模型，刻意不建模所有側鏈（all-atom），以換取對「capsid 這種大蛋白」的規模化與低成本採樣；它也支援「固定某個區域、只改另一部分」與「以 binding target 為條件」——這些都是 capsid 設計的關鍵。Sam 說，沒有單一模型在所有蛋白上最好；DynoSi 在他們關心的那類蛋白上較強，而且可以快速 fine-tune：有資料時，24 小時內可以變成「該問題的最先進模型」。</p>
+
+<p>Sam 對 scaling law 的態度很值得記住：他認為「生物裡的 scaling law 還沒有被令人信服地證明」；就算有，那些 scaling 也不一定是你問題的 scaling。Dyno 的賭注是<strong>「輕量、可快速微調、貼合問題的模型 + 高頻實驗回饋」</strong>，而不是「一個通用大模型解所有問題」。這與同日 Latent Space 文章講的「anti-bitter-lesson」相互呼應：不是不相信 scaling，而是認為在生物裡，資料生成迴圈比模型規模更稀缺。</p>
+
+<p><strong>DynoPhi</strong> 是 agent 層。它的價值不是「更聰明」，而是<strong>把專家從「不擅長的事」裡解放出來</strong>：一個濕實驗室的生物學家不想設 VM、裝依賴、接 Ray cluster、調 protein MPNN 的 filter、算 GPU 分配；Phi 把這些都接掉。結果是：以前從不碰 ML 的實驗科學家，現在可以自己跑數百個實驗。Phi 也會做「IP 檢查」，避免設計到別人的專利空間。</p>
+
+<p>Sam 對 agent 的判斷很辯證：<strong>agent 不是取代專家，而是減少「你要去找的專家數量」。</strong>「它沒有取代任何專家；同一批專家配上更多 agent，我的招聘胃口是上升的，不是下降的。」真正的問題是信任：你怎麼知道 agent 模擬的「另一位專家」給的建議不是垃圾？在生物裡，你沒有那麼多子彈——不能 A/B test 完明早看結果，一個實驗要一年。</p>
+
+<blockquote class="strong">
+<p>「What the core thing that agents do is, in my head, reduce the number of experts that you need to go to to be able to get the same task done. ... It's not that I want to hire less. Like my appetite for hiring has gone up, not down.」</p>
+<span class="attribution">— Sam Sinai，談 agent 與專家</span>
+</blockquote>
+
+<p>這也連到「data foundry」：他們有一條專門產生訓練資料的管線，能買就買、能生成就生成；當合作夥伴用 DynoPhi 時，他們產生的資料（如果願意）也可以回流，讓模型更適合他們的問題。這是一個<strong>資料飛輪</strong>：決策→實驗→資料→模型→更好的決策。</p>
+
+<h2 class="section-title">七、與 Anthropic／OpenAI 的評測合作：能力與風險是同一件事</h2>
+
+<p>Dyno 與 Anthropic、OpenAI 的合作有兩個目的：一是「beneficial use」（加速藥物設計），二是「安全評測」（觀察模型是否展現與病毒相關的、非預期的能力）。他們給實驗室的其中一個評測，來自他們 2018–2024 年的面試題：一個隱藏的合成 RNA 適應度景觀，加上一個模擬器；候選人要在兩小時內，從給定的資料預測測試集，並設計出比「看過所有資料」更好的 RNA。</p>
+
+<p>這個題目很有趣，因為它是一個「不可能猜答案」的設計：目標函數是私有的，只有 Sam 知道；候選人只能靠推理。而這個題目的歷史，剛好是一部「模型能力進步史」：2022–2023 年的 agent 在人類分位數的底部；後來到了 70–80 百分位；現在 Opus 5.5 已經在「100 百分位以上」。而當年那些人，後來很多成了成功的 AI 科學家——所以這個比較不是「模型比普通人類」，而是「模型比一群頂尖的人類」。</p>
+
+<div class="data-point">
+  <span>Eval</span>
+  RNA design 面試題：隱藏合成適應度景觀 + 模擬器；人類候選人兩小時；2022–23 agent 在底部，之後 70–80 百分位；Opus 5.5 已達「100+ 百分位」。Sam：「我們持續低估能力，也很可能低估風險。」
+</div>
+
+<p>Sam 的結論很克制，但很重要：「我們持續低估模型的能力，這意味著我們很可能低估風險；但到現在為止，好處仍然明顯高於風險。」他沒有說「應該停止」，而是說「這是一個值得投入精力去對齊的地方」。</p>
+
+<p>他們也討論了「雙用途」的邊界。Dyno 說自己不是在做「通用蛋白質安全分類器」，但他們確實有一些模型可以預測「這個序列是否會結合到不該結合的受體」——這對自家 capsid 的安全評估有用，對別人的蛋白質設計也有用。這是一個典型的「防禦先於攻擊」的工具，但也可能被濫用。</p>
+
+<p>關於「瓶頸」，Adrian 與 Sam 都說：<strong>DNA 合成與實驗室工作是真正的 choke point。</strong>Sam 用「法國 omelet」的比喻：所有廚師都告訴你步驟，你照做，第一份還是要扔進垃圾桶；實驗室工作比那更難。自動化實驗室（cloud labs）可能會縮小這個差距，但同時也讓「創意」更偏向攻擊方——因為攻擊方可以想出更多點子，防禦方要一個一個驗證。</p>
+
+<h2 class="section-title">八、爭議與未解</h2>
+
+<ol>
+  <li><strong>動物倫理。</strong>用靈長類做數十萬候選的 multiplex 實驗，雖然可以用「每隻動物的資訊量最大化」來辯護，但仍然會被動物實驗反對者質疑。Adrian 說「非常快就不需要」，但「非常快」是什麼時候，沒有時間表。</li>
+  <li><strong>Leap 的泛化。</strong>Sam 自己說「不想誇大」；目前的結果是特定器官／特性，能否推廣到全新屬性，需要新的 discovery 實驗。把「跳過一年」說成普遍成立，會過度解讀。</li>
+  <li><strong>人體翻譯。</strong>猴子不是人。Sam 強調「不是說猴子實驗做完就沒有安全問題」；舊技術的高劑量、免疫反應、器官特異性等，仍是風險。人體資料不能 multiplex，只能靠機制模型與少量試驗。</li>
+  <li><strong>父母自製療法。</strong>「軟件工程師父母」的故事很感人，但同一套工具也可能讓未受訓練的人做出不安全的东西。訪談沒有回答「誰審核、誰負責」。</li>
+  <li><strong>自我實驗與 multiplexed human trials。</strong>Adrian 提到「有人可能會願意」；這在倫理上非常前沿，涉及知情同意、風險評估、死亡後的解剖。這不是技術問題，是制度問題。</li>
+  <li><strong>雙用途。</strong>Dyno 同時是「藥物開發者」與「安全評測者」；它為 OpenAI／Anthropic 設計評測，也為自己的設計加速。這種「被監管者也是評測設計者」的角色，存在利益衝突。</li>
+  <li><strong>Scaling law 未證。</strong>Sam 說生物裡的 scaling law「還沒有令人信服的證據」；如果這是對的，那麼「投入更多算力就會更好」的敘事在生物裡可能失效，而 Dyno 的「實驗迴圈」路線可能更有優勢。</li>
+  <li><strong>監管的錯配。</strong>「三批 vs 一百批」的批評很尖銳，但背後的問題是：如果放寬製造要求，怎麼保證不同批次的品質？Adrian 的「genetic surgery」類比很有說服力，但手術有幾百年的制度基礎，基因治療還沒有。</li>
+</ol>
+
+<h2 class="section-title">九、值得抄下來的句子</h2>
+
+<blockquote>
+<p>「One protein, 700 amino acids. That's the tweet. ... It's 700 letters to cure every brain disease.」<br><span class="attribution">— Adrian Veres，談 AAV 外殼</span></p>
+</blockquote>
+
+<blockquote>
+<p>「You should picture many, many protein shells. They're all different. They all have a barcode, and this lets you do a parallel experiment. ... It's really like a GPU.」<br><span class="attribution">— Sam Sinai，談 multiplexing</span></p>
+</blockquote>
+
+<blockquote>
+<p>「The hallucination is a million dollar experiment that I needed to waste resources [on].」<br><span class="attribution">— Adrian Veres，談黑箱設計的代價</span></p>
+</blockquote>
+
+<blockquote>
+<p>「We consistently underestimate the capabilities, and that means we're likely underestimating the risks. ... But the benefits are still clearly above the risks.」<br><span class="attribution">— Sam Sinai，談模型能力與安全</span></p>
+</blockquote>
+
+<blockquote>
+<p>「It's not that I want to hire less. Like my appetite for hiring has gone up, not down.」<br><span class="attribution">— Sam Sinai，談 agent 與專家</span></p>
+</blockquote>
+
+<hr>
+
+<p>如果只記一句，記這個：<strong>Dyno 的護城河不是一個更大的模型，而是一個更快的實驗迴圈。</strong>他們把「身體」變成一個 GPU：一次注入幾十萬個帶條碼的外殼，從器官分佈讀出幾十萬個正負樣本；再用 Leap 把「一年的 discovery」壓縮成模型的一次提案。這個迴圈的速度，決定了他們能多快找到那 700 個字母。</p>
+
+<p>下一步值得盯的三件事：一，Dyno 的第一個外殼進入臨床後，猴→人的翻譯是否真的如他們所說；二，「三批 vs 一百批」的監管改革會不會出現，這會決定罕見病基因治療的成本；三，multiplexed human trials 的倫理辯論會不會從「假設」變成「提案」。這三個答案，會決定「genetic agency」是一個漂亮的口號，還是一個真正的醫學類別。</p>
+
+<footer>
+  <p>來源：Latent Space · AI for Science，〈A GPU for Biology — Adrian Veres &amp; Sam Sinai, Dyno Therapeutics〉，2026-12-17 02:22 UTC，主持 Brandon Anderson、RJ Honicky，1 小時 55 分 51 秒；逐字稿為節目音頻轉錄。本文依訪談原文與同日每日深讀報告整理；所有實驗規模、Leap 結果、公司歷程均為受訪者陳述，文中已標明。引文保留英文原文，中文為意譯。</p>
+  <p style="margin-top:0.5rem;">深度復述 #343 · 生成於 2026-12-18 · <a href="../index.html">返回播客日報</a> · Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
