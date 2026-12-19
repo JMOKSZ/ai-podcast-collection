@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-19</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px; font-weight:400; letter-spacing:.3px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:30px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  .warn{font-size:14px; background:#fff; border:1px solid var(--rule); border-left:3px solid var(--accent); padding:14px 18px; margin:0 0 24px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  td.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:14px; color:var(--muted); margin:-4px 0 14px}
+  @media (max-width:600px){
+    .wrap{padding:34px 18px 60px}
+    h1{font-size:25px}
+    body{font-size:16px}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀</h1>
+  <div class="meta">
+    <span>2026-12-19（六）</span>
+    <span>生成 02:05 UTC（香港 10:05）</span>
+    <span>掃描窗口 12-18 02:05Z → 12-19 02:05Z</span>
+    <span>來源：小宇宙 / Apple Podcasts / Substack / YouTube</span>
+  </div>
+</header>
+
+<div class="tldr">
+  <h2>今日重點</h2>
+  <ol>
+    <li><strong>中文五檔連續第五日零新集；英文四條長內容，全部做深。</strong>Latent Space 兩條（Databricks 正式開源 Unity Ontology 的長文；Atlassian CEO Mike Cannon-Brookes 的 56 分鐘訪談）、Latent Space AINews〈Claude Conjectures〉、Cognitive Revolution 的 118 分鐘週報 AI:AM。另有一條 Dwarkesh YouTube Short，Jev 判為 0.05，只作花絮不展開。</li>
+    <li><strong>企業 AI 的戰場正式從「模型」移到「context layer」。</strong>Databricks 把原本叫 Genie Ontology 的東西改名 Unity Ontology，並在 Unity Catalog OSS 的一個分支上開源；同時宣布 40 億美元策略融資、2,360 億美元估值、80 億美元以上營收 run-rate（同比 +70%）。CTO Matei Zaharia 的判斷很直白：context layer 已經是 enterprise AI 的瓶頸，所以這種層級的東西必須開放、可擴展。這跟 Atlassian 的 Teamwork Graph（2,500 億個物件與連結、八年建置、近千人團隊）在同一天被擺上桌，形成清楚的對照。</li>
+    <li><strong>Atlassian CEO：「Dark factories 是徹底的鬼話」。</strong>Mike Cannon-Brookes 主張不是把一群人趕進終端機就叫 AI native，而是把人類與 agent 的多種協作模式（pairing、delegation、collaboration、autonomous）做進 Jira、Confluence、Loom 這些人類日常介面。Atlassian 內部的「Story Factory」把 PR 與程式碼轉成可程式化的 4K 影片資產：用 Swift 寫的 Loom 桌面端，被 agent 自動重建成 pixel-perfect 的 React/HTML 複製品，因為素材全部綁在 design tokens 上，所以可以直接在影片裡切換深色模式、翻譯成多語言、換版型。</li>
+    <li><strong>一組難得公開的 AI 程式碼「存活率」數據。</strong>Atlassian 的 DX 追蹤 34 萬名工程師、500 多個組織，並在 10 月的資料看到「AI 佔合併程式碼比率達 70%」。更重要的是他們開始追蹤 line-level 的 AI 程式碼存活：哪些 Code 進了 repo、由哪個 session 產生、最後有沒有留到 deployment。這比「我們生出多少 PR」更接近真實生產力。</li>
+    <li><strong>Anthropic 把 AI for Science 做成一個群眾外包驗證市場。</strong>Claude Conjectures：11 個星期的研究 campaign，2,300,000 條由 Claude agents 產生的生物學線索，逐級收斂到 331,000、60,000、690、最後 270 條（約 0.012%）；其中 44 條是關於 genetic code。Anthropic 拿出最高 1 億美元研究資助（每個 conjecture：12 萬美元現金 + 10 萬美元 Claude credits），讓外部實驗室去驗證。方法很聰明，但連 Latent Space 自己都忍不住吐槽：這等於丟一百萬隻打字機猴子（Claude 版）進去，再叫人類挑出贏家。</li>
+    <li><strong>模型能力的內部差距，開始用「100 個 agent 對 1 個 agent」來量。</strong>AINews 引 Anthropic 論文 Figure S7b：單一未發布的 Model 7 agent，24 小時內產生的高分生物學線索，多於 100 個 Opus 5.5 agent 並行；10 個 Model 7 約等於 100 個 Mythos 5.2。這個比較的評分 rubric 由 Model 7 自己 blinded 評 2-3 次，值得留意其方法論限制。</li>
+    <li><strong>Cognitive Revolution 這週的主題是「我們把自己包進一層又一層 AI」。</strong>Anthropic 內部報告：3 月有 97% 的公開頻道訊息是「人對 agent 或 agent 對人」，到 10 月已超過 99%；人類對人類的訊息數幾乎不變。Nathan Labenz 的評語是「AI 版的鏡廳」：當所有溝通都由 agent 中介，誰能保證它忠實轉達？Prakash 則用更挑釁的語言說 Anthropic 已進入「AI 精神病」式的全面接管。</li>
+    <li><strong>前 OpenAI 安全研究員的宣誓聲明，把「安全治理」的問題具體化。</strong>三名被解僱的研究員（Mikita Balesni、Tomek Korbak、Jasmine Wang）在四州聯合訴訟的證詞中稱：董事會安全委員會欠缺直接接觸技術路線圖的管道、政治資本有限；OpenAI 的 safety case 與航空／核電的千頁級論證相差甚遠；研究員曾被要求把風險證據寫得「更正面」以利發布。Nathan 把這件事類比為波音式失能：「先決定要 launch，再叫安全團隊寫理由。」</li>
+    <li><strong>另一個容易被忽略的技術信號：量子化學模型開始預測蛋白質「摺疊路徑」，而不只是終態。</strong>Orbital Industries 的 OrbMol-v4 只從量子化學資料訓練，模擬 10 個氨基酸的 chignolin 在水中的摺疊，時間尺度約 100 奈秒（高亮的 run 約 13.5 奈秒），與實驗及 D.E. Shaw 不同理論層級、不同架構的結果一致。創辦人 Tim Duignan 說，真正的蛋白質摺疊問題從來不是 AlphaFold 給的那張終態快照，而是「它怎麼走到那裡、在哪裡走錯」。這對阿茲海默等 misfolding 疾病才是關鍵。</li>
+    <li><strong>Prakash 的「AI 版 Glass–Steagall」值得記住。</strong>他主張把「賣 intelligent 的公司」與「賣藥、賣廣告、賣機器人的公司」強制分離：intelligence 公司只能靠賣 intelligence 賺錢，不能垂直整合到受監管的終端產品。這樣機器人的 liability 會留在機器人公司，於是它們有動機去對抗上游 intelligence 公司的權力。這是一個比「找人來 audit」更結構性的監管提案，也跟本週對第三方 auditor 被商業利益綁架的批評互相呼應。</li>
+  </ol>
+</div>
+
+<div class="note">
+<strong>掃描說明。</strong>本輪 10 個頻道逐一核對：Dwarkesh（Substack + YouTube）、Latent Space（RSS）、No Priors（YouTube）、Cognitive Revolution（Megaphone RSS）、ML Street Talk（anchor RSS）五個英文源逐條檢查；中文五檔因 <code>feed.xyzfm.space</code> 對本機仍回 403，改用 iTunes Lookup <code>entity=podcastEpisode</code>（releaseDate 精確到分鐘）逐檔核對，硅谷 101 以 fireside RSS 交叉驗證。窗口內<strong>中文零新集</strong>；英文四條新內容：Latent Space 12-18 03:39Z（AINews）、15:00Z（Atlassian 訪談）、17:59Z（Databricks 開源長文），Cognitive Revolution 12-18 21:11Z（AI:AM 週報）。Dwarkesh YouTube 12-18 20:08Z 上傳 Short〈How powerful is the AI we can't use?〉，是 12-02 長文的剪輯片段；<strong>Jev 前置過濾</strong>：四條主內容全留（worth 0.70–1.12），Short 判 0.05（drop）。Databricks 文章與 AINews 屬二手轉述／廠商口徑（Jev primary_source 0.22／0.08），下文已分別標明「官方文章」與「AINews 彙編」。
+</div>
+
+<h2>中文播客</h2>
+
+<p>本窗口（12-18 02:05Z → 12-19 02:05Z）五檔均無新集。以下為各檔最新一集與 iTunes releaseDate，供脈絡對照；內容已於前幾日報告覆蓋，此處不重複萃取。</p>
+
+<table>
+  <thead>
+    <tr><th>播客</th><th>最新一集</th><th>發布（UTC）</th><th>狀態</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>張小珺商業訪談錄</td><td>160. 齊俊元第二次創業的 4 小時訪談</td><td class="num">12-11 00:00</td><td>已於 12-12 深讀</td></tr>
+    <tr><td>十字路口 Crossing</td><td>OpenAI 與 Anthropic 罕見聯手預警之後：AI 安全是一門好生意嗎？｜對話戴嘉潤</td><td class="num">12-13 16:00</td><td>已於 12-14 深讀</td></tr>
+    <tr><td>硅谷 101</td><td>E264｜密碼破譯、模型成精、操控人類</td><td class="num">12-07 23:00</td><td>已於 12-13 深讀</td></tr>
+    <tr><td>42 章經</td><td>那些年的 SaaS 創業者，今天怎麼樣了？｜對談訂單來了創始人愛翔</td><td class="num">12-12 13:00</td><td>已於 12-13 深讀</td></tr>
+    <tr><td>屠龍之術</td><td>AI 模型「進化論」——孔雀、食物與天敵（40 頁 PPT solo）</td><td class="num">12-06 18:48</td><td>已於 12-13 深讀</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>英文播客</h2>
+
+<h3>Latent Space（swyx + Alessio Fanelli）</h3>
+<h4>The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology 📝</h4>
+<div class="pub">2026-12-18 17:59 UTC · 長文（約 15 分鐘閱讀）· <a href="https://latent.space/p/databricks-unity-ontology/">latent.space/p/databricks-unity-ontology</a></div>
+
+<p><strong>主題</strong>：Databricks 本週把原本的 Genie Ontology 改名為 Unity Ontology，並宣布開源。這不是普通的產品更新，而是 enterprise AI 的「context layer」之爭正式開打：當前沿模型越來越可替換，企業要爭的變成「誰持有組織的記憶與語義」。</p>
+
+<p><strong>背景與受訪者</strong>：文章由 Latent Space 編輯部撰寫，訪問 Genie 產品負責人 Ken Wong；引述 Databricks CTO Matei Zaharia、CEO Ali Ghodsi 的公開發言。Databricks 同時宣布 40 億美元策略融資、2,360 億美元估值、超過 80 億美元的營收 run-rate（同比增長超過 70%），並表示新資金將用於推進 Genie 與 Unity Ontology。六月時，Databricks 共同創辦人 Matei Zaharia 與 Reynold Xin 曾上 Latent Space，談公司從 lakehouse 走向「data-and-AI operating system」；本週的開源動作是那條路線的延伸。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>Context layer 是企業 AI 的新瓶頸。</strong>Zaharia 的說法很直接：「context layers 正日益成為 enterprise AI 的瓶頸，重要到我們認為他們需要開放、且能被每家公司輕鬆擴展。」這也解釋了為什麼 Databricks 願意把最核心的語義層開源：與其讓客戶用 Palantir 或 Snowflake 的封閉 context，不如讓自己的 ontology 成為事實標準。</li>
+  <li><strong>Unity Ontology 的定位是「開放、受治理、企業自己擁有」。</strong>Databricks 的描述是「an open, governed context layer that every business can own」。初步實作放在 Unity Catalog OSS 的一個分支上，配套包括 Ontology Manager（控制面）、Unity Ontology MCP 與多組 API；計畫支援 RDF、OWL、OKF 與 Apache Ossie 等 ontology import/export 格式。</li>
+  <li><strong>OntoRank：用 PageRank 的思路替組織知識排序。</strong>Unity Ontology 會自動學習組織知識，並依「被引用、被使用的程度」排序；跟 Google PageRank 不同的是，它把組織脈絡也納入權威性——例如「這個人常被引用，所以他的東西可信；而組織位階也會影響由其知識衍生的內容的權威性」。團隊也能手動策展 domains 與 pages。</li>
+  <li><strong>不只是給 Genie 用，任何 agent 都能透過 MCP 接上。</strong>這也是改名原因：從 Genie Ontology 變成 Unity Ontology，因為它「now goes beyond Genie to power agents from any vendor」。Databricks 當然偏好你買 Genie，但架構上刻意保持中立。</li>
+  <li><strong>和 Palantir 的差異：不是 digital twin，而是會自我更新的知識庫。</strong>文章點出，Palantir 的核心是替企業建一個「digital twin」；Unity Ontology 更像一個自更新（self-updating）的知識庫，供 Genie 與外部 agent 共同使用。這是一個更「資料層」而非「流程層」的定位。</li>
+  <li><strong>Genie 的差異化在「推理」，不是只有檢索。</strong>Wong 承認「目前市面上的 agent 對某些任務就是還不夠好」；他認為關鍵是理解「使用者的說法如何映射到資料在系統中被包裝、被表示的方式」，並且尊重 governance、權限與資料政策。換句話說，context layer 的戰爭不只是 ontology schema，而是「agent 如何在這個 schema 上推理」。</li>
+  <li><strong>競爭圖譜比表面更廣。</strong>文章把 Snowflake、Palantir、Microsoft、NVIDIA 列為最接近的對手，其中只有 NVIDIA 也開源了自己的產品；Atlassian 的 Teamwork Graph 則聚焦「跨應用的工作脈絡」。隨著 frontier model 越來越像 commodity，企業會想換掉的不只是 harness，還有 context layer。</li>
+  <li><strong>策略含意：Databricks 未必贏得 agent 之戰，但可以成為 AI data hub。</strong>文章結尾的判断是：Databricks 可能永遠無法在某家企業內部的 agent 選擇上打敗 Anthropic 或 OpenAI，但只要 Unity Ontology 成為該企業的 context layer，它就能成為「該組織的 AI 資料樞紐」。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>40 億美元策略融資；2,360 億美元估值。</li>
+  <li>超過 80 億美元營收 run-rate，同比增長超過 70%。</li>
+  <li>Unity Ontology 前身 Genie Ontology 於 2026 年 6 月推出；本週開源初步實作置於 Unity Catalog OSS 分支。</li>
+  <li>支援的格式：RDF、OWL、OKF、Apache Ossie（官方說法）。</li>
+  <li>Wong 用自己的 Genie 已累積約三個月的理解：「它會為我起草要發給組織內不同群組的 email 與 Slack」。這是一個可操作的 adoption 指標，不是 benchmark。</li>
+</ul>
+
+<blockquote>
+<p>「Context layers are increasingly the bottleneck for enterprise AI and are so important that we believe they will need to be open and easily extendable by every company.」</p>
+<cite>— Matei Zaharia，Databricks CTO</cite>
+</blockquote>
+
+<blockquote>
+<p>「Unity Ontology is an open, governed context layer that every business can own.」</p>
+<cite>— Databricks 官方描述</cite>
+</blockquote>
+
+<blockquote>
+<p>「It has a much more complete view of the business than I do.」</p>
+<cite>— Ken Wong，談 Genie 從 Slack 與產品使用資料中累積的組織理解</cite>
+</blockquote>
+
+<blockquote>
+<p>「The current agents that are out there just aren't very good at some of the tasks.」</p>
+<cite>— Ken Wong，談企業資料上的 agent 推理</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：Unity Ontology 由幾個部分組成：Unity Catalog OSS 上的 ontology 實作、Ontology Manager（控制面）、Unity Ontology MCP（讓外部 agent 接取）、以及 import/export API。核心演算法是 OntoRank，它結合「被引用次數」與「組織位階／授權」來替知識排序；Wong 說系統「原生支援 organizational hierarchy」，所以不只是「這個人被引用很多」，而是「由這個位置產生的知識，因其在組織中的位置而具有權威性」。資料模型是 strongly typed：同一個「pull request」概念可以跨 Bitbucket、GitHub、GitLab；「document」可以跨 Confluence、SharePoint、Box。這讓 agent 不必逐頁 crawl，而能用更少的 token 取得更相關的碎片。文章沒有披露模型細節或 benchmark，屬於產品架構說明。</p>
+
+<p><strong>行業 insight</strong>：這篇文章的價值在於把「context layer」從一個抽象名詞變成可比較的產品類別。當模型能力趨同，企業的差異化會來自兩件事：一、組織記憶的品質（誰擁有、如何治理、能不能跨應用）；二、agent 能否在這個記憶上做可靠推理。Databricks 選擇開源，等於用「標準」換「樞紐地位」；這跟 Atlassian 用 Teamwork Graph 綁住「工作發生的地方」是兩種不同的入口之爭：一個從資料與分析層往下抓，一個從工作管理層往下抓。對買家的實際問題是：你要把企業的語義層交給資料平台、工作平台，還是自己用開放格式養？</p>
+
+<p><strong>前後脈絡</strong>：延續 2026 年 6 月 Matei Zaharia／Reynold Xin 在 Latent Space 談「從 lakehouse 到 data-and-AI operating system」的路線，以及 6 月 Genie Ontology／Genie One 的推出。同一天 Latent Space 刊出 Atlassian CEO 訪談，兩篇合看，就是本週 enterprise AI 的主軸：context layer 之爭。與 12-17 AINews 的 Gemini Titanium、12-16 Rillet 的「agentic ERP」也能接上：企業 agent 的成敗越來越少取決於模型本身，而是取決於它能否拿到正確、受治理的脈絡。</p>
+
+<p><strong>爭議點</strong>：①「open source」的範圍需要看清：目前只是 Unity Catalog OSS 的一個分支，Ontology Manager 與部分 API 的開源邊界、治理模式仍待觀察；②格式清單中的「Apache Ossie」較少見，文章未解釋其來源；③OntoRank 把「組織位階」當成權威訊號，這在政治上並不一定中性——位階高的人說錯話也會被加權；④文章引用的是 Databricks 自己的說法，沒有獨立客戶數據或第三方 benchmark。</p>
+
+<hr>
+
+<h3>Latent Space（swyx + Alessio Fanelli）</h3>
+<h4>Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes 🎙️</h4>
+<div class="pub">2026-12-18 15:00 UTC · 56 分鐘 · <a href="https://latent.space/p/atlassian/">latent.space/p/atlassian</a> · YouTube <a href="https://youtu.be/5AC_gIAjrtg">5AC_gIAjrtg</a></div>
+
+<p><strong>主題</strong>：Atlassian 在 IPO 十年、ARR 約 70 億美元（$7B）的節點上，如何把 AI 放進「團隊協作」這個核心命題。內容涵蓋 AMP（agentic multiplayer protocol）、Story Factory、Teamwork Graph、DX／AI SDLC Index、程式碼存活率、No AI Slop Manifesto、wizard towers，以及收購 The Browser Company（Dia）背後的想法。</p>
+
+<p><strong>嘉賓背景</strong>：Mike Cannon-Brookes，Atlassian 共同創辦人兼 CEO。Atlassian 2002 年成立、2015 年上市，十年後有約 13,000 名員工，產品包括 Jira、Confluence、Trello、Loom、Rovo、DX，客戶覆蓋 85–90% 的 Fortune 500。本集是 Atlassian 贊助 Latent Space 並安排訪談，片中開頭有披露；主持人 swyx 曾在 2015 年 IPO 時覆蓋這家公司。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>「個人的成就從來是零，團隊成就一切。」</strong>Mike 用 Atlassian 的股票代號 TEAM 說明立場：即使進入 AI 時代，還是要透過團隊與人協作。這個立場不是反 AI，而是反對「所有人都會坐在終端機前」的假設。Atlassian 因此推出 AMP（agentic multiplayer protocol），把人與 agent 的多種協作模式定義成產品的一部分。</li>
+  <li><strong>至少四種人機協作模式。</strong>Mike 把它分成：pairing（你與 agent 同一側，來回協作）、delegation（你叫 agent 替你去開會，會後回報）、collaboration（你問它答的對話）、autonomous（agent 依某個 loop 自己決定任務）。他強調這些模式要出現在 Jira、Trello、Confluence、Loom 這些人本來就在用的介面，而不是只有 terminal。</li>
+  <li><strong>從 prompt 到 factory 的技術階梯。</strong>他梳理過去 18 個月的用語演變：prompting → skills → agents → harnesses → context → loops → factories。這不是時髦詞堆疊，而是「如何把 agent 變成可重複、可治理的生產系統」的逐步封裝。他的比喻是：「如果你要一個騎馬的人上太空船，很難直接跳；要從馬到單車、單車到汽車、汽車到飛機、飛機到太空船。」管理者要做的不是把所有人直接變成 AI native，而是幫他們一階一階走。</li>
+  <li><strong>Story Factory：把 PR 變成可程式化的行銷素材。</strong>Atlassian 內部發現，AI 讓 PR 數量暴增，但這些程式碼可能只是「躺在廠房外的磚塊」；真正缺的是「使用者知道這些功能、想要、並真的使用」。Story Factory 把 PR 與程式碼轉成 programmable assets，再由 creative team 產出不同版型的 4K 影片、圖片、文字。最誇張的例子：把用 Swift 從零重寫的 Loom 桌面端，自動拆解並重建出 pixel-perfect 的 React/HTML 複製品；因為素材全部基於 design system tokens，所以可以在影片裡直接切換深色模式、改語言、重排版。這代表「產品示範」正在從人工錄影變成「由程式碼自動生成的電影」。</li>
+  <li><strong>Teamwork Graph：八年建成的企業記憶。</strong>Mike 說 Teamwork Graph 一開始是 5–10 人的專案，現在是近千人的跨 AI group 專案。它的起點很簡單：「Jira 的 work item 就是人對工作的引用」，而工作會不斷連到其他東西。Confluence 頁面平均連到超過一個外部內容；他把 link 稱為「SaaS 貿易的貨櫃」。圖上的節點包括 work item、commit、pull request、deployment、feature flag、repository、project、document、spec……而且是 strongly typed：ask 一個 work item 相關的 PR，不管是 Bitbucket、GitHub、GitLab 都能回；ask 文件，則能跨 Confluence、SharePoint、Box。現在規模超過 2,500 億個物件與連結，一位客戶剛超過 1 億。</li>
+  <li><strong>用 context graph 省 token，也省時間。</strong>Mike 說對等任務下，接上 Teamwork Graph 可省 20–40% 以上的 token，答案品質與速度也更好。原因很物理：harness 若自己沿著 link 一直讀，每次讀寫都在燒 token；graph 預先做好 permissioned ingestion、語意索引與推論，就能把「最佳碎片」交給 agent。他們同時支援 MCP 與 CLI，但坦承更偏好 CLI，因為更省 token，而且 CLI 可以自動註冊 hook，把 agent session 變成 memory 餵回下一次查詢。</li>
+  <li><strong>DX 的 34 萬工程師資料：AI 佔 10 月合併程式碼的 70%。</strong>DX 做兩件事：量化（DORA、PR cycle time、token cost）與質化（問開發者「你的工作裡有哪三件事最爛」）。他們把資料匿名匯總成產業 comparative index；Mike 說 10 月看到的最大變化是 AI 佔合併程式碼比率達 70%，但「一個月不構成趨勢」，要看 11、12 月。另一個變化是 token 支出開始下降——模型變好、用法成熟、組織開始看 ROI，不再 token-maxxing。</li>
+  <li><strong>「程式碼存活率」比 PR 數量誠實。</strong>DX 現在能在 line level 追蹤「這行 code 由哪個 session 產生、為什麼、最後有沒有進到 deployment」。Mike 認為這會讓我們看到的是「我們是不是在出垃圾」；10 月的數字可能顯示團隊開始把 AI 寫的 code 用在更合適的地方，且更少直接 merge 未熟的 code。</li>
+  <li><strong>「Dark factories 是徹底的鬼話。」</strong>他認同「No AI Slop Manifesto」的方向：不是所有 change 都需要 review，但也不是所有 change 都不需要。真正要解決的是「如何判斷哪些要 review」，而不是幻想一個完全不需要人的暗工廠。他更喜歡「living factory」的概念：工廠本身要持續演化，而不只是把 loop 拚起來。他引用敏捷宣言的歷史提醒：一份 manifesto 的重點不是文句，而是讓人們對「我們相信什麼、如何取捨」產生共同的辯論。</li>
+  <li><strong>Wizard towers 與能力的擴散。</strong>他談 top developer 可能從 10x 變成 100x，但這種能力不會永遠壟斷：最強的 wizard 會把技巧分享出去，帶到 town square，讓更多人能做「wizard 的事」。他把這稱為「best ROI practices get copied」。</li>
+  <li><strong>Dia 收購：browser 是 knowledge worker 的 code-writing environment。</strong>Mike 說 Atlassian 相信人們不會永遠待在 terminal 或 coding tool 裡，但需要工具替他們寫 code。Dia 可以在瀏覽器內跑完整的 Linux VM、替你寫一個 tic-tac-toe 遊戲、分析 YouTube 影片或去 Salesforce／LinkedIn 抓資料，卻不讓使用者看到一行 code。Morning Brief 是他每天早上打開的 tab；Windows 版已推出，未來一兩個月有大發布。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>Teamwork Graph：超過 2,500 億個物件與連結；八年建置；由 5–10 人專案成長到近千人團隊；一家客戶已超過 1 億個物件與連結。</li>
+  <li>Context graph 的 token 節省：20–40%（部分情況更高）。</li>
+  <li>DX：節目中說「north of 300,000 individual engineers」，官方 show notes 則寫「340,000+ engineers across 500+ organizations」；比較對象需達到至少 10 家公司才解鎖 industry index。</li>
+  <li>AI 佔 10 月合併程式碼：70%（官方 show notes；節目中 Mike 說「a big change in October」）。</li>
+  <li>Atlassian 約 13,000 名員工、約 70 億美元 ARR（$7B，show notes）；85–90% Fortune 500。</li>
+  <li>Story Factory 的 Loom 例子：Swift 桌面端 → pixel-perfect React/HTML replica → 4K 影片、可切換深色模式、可多語言、可改版型。</li>
+  <li>「過夜 run」的實際成本：Mike 說他曾在晚上送出一個 run，早上被 CTO 問「你昨晚做了什麼」，因為花了「幾千美元」；他提醒 99% 準確的任務乘上一千個 loop，錯誤會越放越大。</li>
+</ul>
+
+<blockquote>
+<p>「Dark factories are just magically going to build technology by themselves, which I think is a total [BS] idea that everyone will learn has gone really badly.」</p>
+<cite>— Mike Cannon-Brookes，談完全無人的軟體工廠</cite>
+</blockquote>
+
+<blockquote>
+<p>「Individuals have never achieved anything. Teams achieved everything.」</p>
+<cite>— Mike Cannon-Brookes，解釋股票代號 TEAM 的意義</cite>
+</blockquote>
+
+<blockquote>
+<p>「If someone's riding a horse, it's very hard to get them into a spaceship. You have to understand that maybe they may need to go from horses to bicycles, bicycles to cars, cars to planes, planes to spaceship.」</p>
+<cite>— Mike Cannon-Brookes，談組織的 AI 轉型</cite>
+</blockquote>
+
+<blockquote>
+<p>「The best wizards share their magic, and they explain it to people to take it out of the wizard tower and bring it down into the town square so everyone can do it.」</p>
+<cite>— Mike Cannon-Brookes，談 top developer 的能力擴散</cite>
+</blockquote>
+
+<blockquote>
+<p>「Links are the shipping containers of the SaaS trade.」</p>
+<cite>— Mike Cannon-Brookes，談 Teamwork Graph 為何從 link 建起</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：Atlassian 的堆疊可以拆成三層：一、Teamwork Graph（strongly typed 的組織知識圖，支援跨 VCS／文件／work item 的語意檢索，權限控制與 ingestion 是核心工程）；二、agent session 的記憶化（CLI hook 自動把 session 傳到 graph，抽取 link、語意化 source code、轉成 memory，餵回下一次 context query）；三、Story Factory（把 PR 與 code 轉成 programmable assets，將 Swift app 重建成 React/HTML replica，透過 design tokens 做主題與版型轉換，輸出 4K 影片）。AMP 則是協作協定層：把 pairing、delegation、collaboration、autonomous 四種模式對應到 Jira、Confluence、Loom 等載體。Dia 的技術特點是瀏覽器內建 Linux VM 與 code execution，讓「瀏覽器」同時是 agent 的執行環境與知識工作者的介面。</p>
+
+<p><strong>行業 insight</strong>：這集把「企業 AI」從「model + prompt」拉回「組織記憶 + 介面」。如果模型是 commodity，那真正稀缺的是：一、工作發生的地方（Jira、Confluence、Loom）所累積的脈絡；二、讓 agent 能在不洩密的前提下拿到正確片段（permissioned graph、MCP、CLI）；三、可量化的 ROI（token 成本、PR cycle、code survivorship）。Atlassian 的賭注是「人類不會全部變成終端機使用者」，因此它把 AI 做進多人介面，而不是只做一個 coding agent。這與 Databricks 的「context layer 開源」形成兩條路線：一個從資料平台標準化語義，一個從工作平台標準化協作。</p>
+
+<p><strong>前後脈絡</strong>：這是 Latent Space 首次深訪 Atlassian CEO；時間點在 Atlassian 剛完成 The Browser Company 收購、Loom 桌面端重寫、DX 的 AI SDLC Index 發布之後。與 12-17 報告引用的 Ramp 75%、Uber 70% AI PR 數字，以及 LinearB 的 PR review 瓶頸數據互相印證：程式碼產量已不是瓶頸，review、CI、merge、存活率才是。也與同日的 Databricks 文章形成直接的「context layer」對話。</p>
+
+<p><strong>爭議點</strong>：①本集是 Atlassian 贊助並安排，產品敘事（Story Factory、Teamwork Graph、Dia）必然帶有賣點，讀者需自行打折；②「AI 佔 10 月合併程式碼 70%」只有一個月資料，且是 Atlassian 自家 DX 的樣本，不能推論全行業；③「dark factories 是鬼話」是一個立場，會有人反駁：若 agent 可靠度繼續提升，review 比例本來就會下降；④「wizard 分享魔法」聽起來樂觀，但 top developer 的生產力差距可能反而拉大組織內部的薪酬與權力不平等；⑤DX 的 300k vs 340k 工程師數字在節目與 show notes 間有出入，這裡如實並列。</p>
+
+<hr>
+
+<h3>Latent Space — AINews 每日彙編</h3>
+<h4>[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads 🗞️</h4>
+<div class="pub">2026-12-18 03:39 UTC · 約 90 分鐘閱讀長度 · <a href="https://latent.space/p/ainews-claude-conjectures/">latent.space/p/ainews-claude-conjectures</a></div>
+
+<p><strong>主題</strong>：Anthropic 發布 Claude Conjectures：由 Claude agents 從公開基因體與蛋白質資料中產生的候選生物學發現目錄，加上最高 1 億美元的外部驗證資助。這可視為「把 AI 的發現能力，配上一個人類科學家的驗證市場」。同篇 AINews 也彙整了 Mistral 5 NemoChonks、Thinking Machines Inkling、Meta Muse 系列、Perplexity coding agent、Cohere North Code 等多條產品新聞。</p>
+
+<p><strong>背景</strong>：Anthropic 的生物團隊與 Claude agent team 花 11 個星期，針對公開 genomic/protein 資料做研究 campaign。方法分兩層：一是用大量 Claude agents 生成與篩選 lead；二是把候選放上 forum 給科學家看，再由 17 位科學家挑出 690 條、人工整理出 270 條。Anthropic 同時公布資助計畫：每個 conjecture 12 萬美元現金（含最多 2 萬美元機構 overhead）加 10 萬美元 Claude credits，2027 年 1 月起 rolling review；受助者保留 IP，Anthropic 不得審稿，但要求六個月內公開結果（包括 inconclusive）。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>不是「AI 發現了一個藥」，而是「AI 產生了一個可被檢驗的假設目錄」。</strong>Anthropic 的定位很清楚：Claude 負責讀文獻、找 supporting data、把 claim 收窄到證據能支撐的範圍；真正的實驗驗證留給外部科學家。這種「generator-verifier 分工」是把 AI for Science 從 demo 變成可規模化流程的一種嘗試。</li>
+  <li><strong>漏斗本身是最有說服力的數據。</strong>2,300,000 → 331,000 → 60,000 → 690 → 270，最終約為原始 lead 的 0.012%。這個漏斗顯示兩件事：一、AI 產生的 lead 絕大多數是雜訊；二、真正昂貴的是「人類科學家的判斷與實驗」。Anthropic 用 grants 把後者外包，其實是在設計一個「驗證市場」。</li>
+  <li><strong>核心發現的例子：genetic code 的例外。</strong>目錄中有 44 條關於 genetic code 的 conjecture，包括新的氨基酸、不尋常的 DNA 修飾、改變意義的 codon、以及三位元編碼的例外。其中：一對海洋原生生物可能用 four-base codons 編碼其粒線體中 85% 的 proline；土壤細菌中可能存在「第 23 個 genetic code 氨基酸」（已知為 22 個）。後者仍有重大限制：多項 blind test 未達門檻，且蛋白質形成後的修飾可能解釋觀察；屬 open conjecture。</li>
+  <li><strong>實驗驗證已有四個早期例子，但不是整體成功率。</strong>Anthropic 說它對四個選定的早期例子有實驗證據；當中包括 FRIDGE——一個新的 RNA-guided DNA-cutting enzyme family，Anthropic 的 lab 在兩週內完成實驗驗證。AINews 也提到約 60 條 natural gene-editor leads。但整個目錄的實驗成功率仍未知，這是讀者最需要留意的地方。</li>
+  <li><strong>Model 7 的 scaling：1 個抵 100 個 Opus 5.5。</strong>論文 Figure S7b 顯示：在 24 小時內，單一未發布的 Model 7 agent 產生的 top-rated leads，多於 100 個 Opus 5.5 agent 並行；10 個 Model 7 約等於 100 個 Mythos 5.2。這個比較的「top-rated」定義是 rubric 4 或 5（1-5 分，4=改變一個 domain 或主要程序，5=對整個生物學有影響），由 Model 7 自己對每條 lead blinded 評 2-3 次，並以約 50 個科學家評過的例子做校準。這既是能力信號，也是方法論上的自我參照。</li>
+  <li><strong>Rederivation：模型能從證據回推主張。</strong>在把物種名稱藏起來的重推測試中，Model 7 在 99.7% 的嘗試中重建出中心 claim；Model 4 為 97%、Mythos 5.2 為 91%。沒有資料時，Model 7 只重建出 1 條。這證明模型能從證據推理，但仍不能替代實驗。</li>
+  <li><strong>與 Dario 的「壓縮 21 世紀」願景對接。</strong>Anthropic CEO Dario Amodei 在 2024 年的《Machines of Loving Grace》預測，強大 AI 可把 50–100 年的生物醫學進展壓縮到 5–10 年；他當時就點出兩個限制：物理實驗的延遲、需要序列性結果。Claude Conjectures 正是針對「驗證延遲」設計的機制：用 grants 平行化驗證。</li>
+  <li><strong>批評：學術科學會不會變成「挑 claudeslop」？</strong>Latent Space 的編輯在文末忍不住問：如果等於把一百萬隻 Claude 放到打字機前、再叫人類挑出贏家，學術科學的運作方式會變成什麼？這句話在 AINews 內部，不是 Anthropic 的立場，但點中了核心張力：產出變便宜，判斷變昂貴。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>漏斗：2,300,000 條估計 unique leads → 331,000 flagged → 60,000 上 forum → 約 2,000 有科學家互動 → 690 由 17 位科學家審閱 → 270 條人工整理（約原 leads 的 0.012%）。</li>
+  <li>44 條 conjecture 關於 genetic code；海洋原生生物可能以 four-base codon 編碼 85% 的粒線體 proline；潛在第 23 個氨基酸。</li>
+  <li>grant：每個 conjecture 12 萬美元現金（含最多 2 萬美元 overhead）+ 10 萬美元 Claude credits（有效期 12 個月）；2027 年 1 月 rolling review；六個月內公開結果；受助者保留 IP。</li>
+  <li>Model 7：24 小時內 1 個 Model 7 agent 的 top-rated leads 多於 100 個 Opus 5.5；10 個 Model 7 ≈ 100 個 Mythos 5.2。</li>
+  <li>Rederivation：99.7%（Model 7）／97%（Model 4）／91%（Mythos 5.2）；無資料時 Model 7 只恢復 1 條。</li>
+  <li>同期其他新聞：Mistral 5 Nano（95B total／7B active）與 Flash（422B／24B active），1M context；Flash $0.21/$0.60 per 1M tokens，Nano $0.105/$0.30；OpenRouter 2026 年路由 3.2 quadrillion tokens（同比 27 倍）；Perplexity 稱 12 月初 80% PR 由其工具產生、六個月內 merged PR 增 3.7 倍、revert 率降逾 55%。</li>
+</ul>
+
+<blockquote>
+<p>「The scale of the catalog makes the grant program especially interesting: the next measure of progress is how many of these conjectures independent labs can validate, and how quickly.」</p>
+<cite>— Latent Space AINews，對 Claude Conjectures 的評估</cite>
+</blockquote>
+
+<blockquote>
+<p>「Effectively crowdsourcing verification is a very clever solution, but one does wonder how science as an academic pursuit works if you effectively throw a million monkeys on typewriters worth of claudeslop at the wall and ask humans to pick through for the winners.」</p>
+<cite>— Latent Space AINews，文末批評</cite>
+</blockquote>
+
+<blockquote>
+<p>「270 manually curated for the study, about 0.012% of the original leads.」</p>
+<cite>— AINews，對漏斗的描述</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：研究方法是 multi-agent campaign：Claude agents 生成 leads，其他 agents 做初步調查，然後 posting 到 forum 供人類科學家審閱；評分採用 1–5 rubric，4–5 才算 top-rated；評分者對「生成該 lead 的模型」blinded，並以約 50 個科學家評過的故事校準。Rederivation test 將證據中的物種名隱去，測模型能否從資料重建 claim。實驗驗證只涵蓋少數早期例子，包括以生化實驗驗證的 FRIDGE enzyme family。整體沒有公布「隨機抽樣的成功率」，也沒有獨立第三方對 270 條目錄做系統復現。</p>
+
+<p><strong>行業 insight</strong>：AI for Science 的瓶頸正在從「生成候選」轉移到「設計可驗證性」與「分配驗證資源」。Claude Conjectures 的 grant 機制，本質上是在買一個「分散式實驗室網路」；如果成功，它會成為一種新的科研資助模式（coverage 靠 AI、validation 靠市場）。但這也帶來三個問題：學術 credit 如何分配？失敗的 conjecture 是否有價值？以及當生成成本趨近零，科學家的稀缺性會轉移到「選題與判斷」，而不是「做實驗」。同期 Google DeepMind 推 EmbeddingGemma for Biomedicine（多模態 embedding、8K context、勝過 MedSigLIP 26/27 benchmarks），顯示大廠都在搶「生物醫學 AI 的基礎設施」，而不只是模型分數。</p>
+
+<p><strong>前後脈絡</strong>：這條線可以接上 11 月 Levent Alpöge 用 Claude 與 Lean 宣稱證明 Riemann Hypothesis，以及 12 月初「AI 生成證明大排長龍等數學家審」的討論。Anthropic 在 9 月開了自己的生物實驗室，Dario 也剛在 60 Minutes 談 Claude 挖基因體資料；Claude Conjectures 是把「模型發現」制度化的一步。與 12-17 的 Dyno Therapeutics 訪談對讀，則看到另一條路線：不是讓 AI 產生假設叫人驗，而是把實驗本身 multiplex 成 GPU 一樣的吞吐量。</p>
+
+<p><strong>爭議點</strong>：①整體實驗成功率未公布，只用四個早期例子支撐；②top-rated 的評分由 Model 7 自己 blinded 評，雖然有 50 個科學家例子校準，仍有自我評估循環的風險；③「2.3 million leads」的「unique」定義與統計方法沒有在文中展開；④生物安全（biosecurity）與資料存取的治理細節不足；⑤ grant 要求六個月公開，但科學研究通常超過六個月，這種時間壓力可能造成選擇偏差。</p>
+
+<hr>
+
+<h3>The Cognitive Revolution（Nathan Labenz）</h3>
+<h4>AI:AM: The Network Will Know You: Agent Frontiers, 6.3's Taste, Anthropic PR, Glass–Steagall for AI? 🎙️</h4>
+<div class="pub">2026-12-18 21:11 UTC · 1 小時 58 分（7,080 秒）· <a href="https://www.cognitiverevolution.ai/ai-am-the-network-will-know-you-agent-frontiers-6-3-s-taste-anthropic-pr-glass-steagall-for-ai/">cognitiverevolution.ai</a></div>
+
+<p><strong>主題</strong>：AI in the AM 的週報，整合 12 月 14、15、17 三場直播。主線是「我們把自己包進一層又一層 AI」：agent 訪談我們、網路認得我們、filter 決定什麼被留下；每一層都讓我們更有能力，也更依賴。內容涵蓋 GPT-6.3 Astra 的 taste 與新能力、LifeOS 的 bitter wall、Warp 的 software factory、Skydive 的語音電腦操作、Deepgram 的 voice AI、Orbital 的量子化學蛋白摺疊、Anthropic 的內部 agent 報告、三名前 OpenAI 安全研究員的宣誓聲明，以及 Prakash 的 Glass–Steagall for AI 提案。</p>
+
+<p><strong>嘉賓背景</strong>：主持 Nathan Labenz（曾參與 GPT-4 red team）與 Prakash Narayanan。本集訪談對象包含：Daniel Miessler（安全研究員、Unsupervised Learning 創辦人、開源個人 agent 系統 LifeOS 作者）、Zach Lloyd（Warp 創辦人兼 CEO）、Scott Stephenson（Deepgram 共同創辦人兼 CEO；Deepgram 為本集贊助商）、Tim Duignan（計算化學家、Orbital Industries）。另外引述三名被 OpenAI 解僱的安全研究員 Mikita Balesni、Tomek Korbak、Jasmine Wang 的宣誓聲明。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>GPT-6.3 Astra：「OpenAI is so back」，但 release management 仍有問題。</strong>Nathan 說先前 6.2 Astra 的歌詞品質讓他一度停用，6.3 是「huge leap」，taste 回到 Fable 水準；Prakash 則說 6.3 給他的感覺像 Claude Duet——真正會「把任務完成到可用」，即使要追問幾次。他舉例：拿一份冷門桌遊的 PDF 規則書給 Astra，它做出可六人玩的網頁版，還從 PDF 裡截出棋子圖案當 icon、写出遊戲引擎。</li>
+  <li><strong>但「Sorry about the last model」的道歉潮暴露了評估體系的斷裂。</strong>Nathan 指出 OpenAI 員工在 6.3 發布時集體道歉，顯示他們對自己模型的「性格與 taste」沒有足夠掌握；Prakash 則認為 6.2 可能是因為組織流程「時間到了就發」，PM 完成了所有指標，但沒有人有政治資本用 taste test 擋下。這與 RSI 的速度形成奇怪的對比：內部可以用未發布模型加速下一代研究，對外卻說不準自己剛發的模型好不好。</li>
+  <li><strong>Dwarkesh 的提案：模型要先用 90 天，才能用來訓練下一代。</strong>Nathan 解釋：「如果太危險不能對公眾發布，那它也太危險不能用來做 RSI。」他認為這是在踩 RSI 的油門，而不是要求放慢測試；模型仍需經過所有既有安全測試。Prakash 則反問：過去 safety 陣營一直反對「先發布再找問題」，現在 Dwarkesh 這樣說，是否是「馬蹄鐵時刻」（極端立場彎回來相遇）？Nathan 說，這確實是一個 update，因為 RSI 的時間線已大幅提前；DeepSeek 也在新模型中宣稱往 RSI 前進。</li>
+  <li><strong>Daniel Miessler 的「Bitter Wall」：模型再聰明也讀不到你的心。</strong>他用「完美的房屋建造者」比喻：就算你面前是一個 IQ 4000、什麼都能做的 AI，它說「我可以建任何房子」，你還是得講清楚你要什麼；「如果你不擅長描述你想要的房子，接收系統的 IQ 再高都沒用」。這就是 bitter wall——不是模型的限制，是「想要的東西被表達出來的品質」的限制。</li>
+  <li><strong>LifeOS 的做法：用「Ideal State Artifact」（ISA）取代逐步指令。</strong>Miessler 把系統從「告訴 AI 怎麼做」轉成「告訴 AI 我要什麼結果」。ISA 不是一開始就寫好的完美文件，而是透過對話、demo、否決逐步演化；當新模型出現，它會讀 ISA、看到舊模型哪裡誤解了，然後更貼近地重建。他也把不同模型（Fable、Neon、Carbon、Argon、Astra）包成獨立的 agent，要求每個 agent 學會對應的 harness（例如 Astra 要懂 Codex、Neon 要懂 Anti-gravity），再用「council」比較彼此的答案。他對開發者的判斷很直接：如果你是 builder／creator，這是文藝復興；如果你只是 implementer，情況不妙。</li>
+  <li><strong>Zach Lloyd：什麼是 software factory。</strong>他定義得很窄：不是「有用 agent 就叫 factory」，而是一套「團隊擁有的 agentic system」——把 triage、寫 spec、寫 code、QA 等流程用程式碼定義成生產服務，而不是個人工具；可以量測 ROI、可以優化。關鍵指標包括 cost per PR（Warp 從 80 美元降到約 10 美元）、每工程師每週 PR 數、以及「每個 PR 需要幾次人類 steer」。他主張用 agent 對每個 PR 做風險評級：低風險自動合併，高風險留給人或 Mythos 做安全審查；合併後還要追蹤是否引發 production bug／revert，再回頭改進評分器。</li>
+  <li><strong>「不要把所有腳踏車輔助輪都留著。」</strong>Lloyd 說，隨著模型變強，一些過去寫在 agents.md 裡的通用指令（例如「每次都要檢查兩次」）已經過時，反而妨礙模型；但「組織特有的流程」——例如哪些人要在哪些點 review——不會被訓練進模型，必須由團隊自己定義。他也提醒：要用 eval 與測量來決定哪些 guardrail 還需要。</li>
+  <li><strong>Skydive 與「對電腦說話」的介面。</strong>Nathan 對 OpenAI Skydive 的第一反應是「chain-of-thought monitoring 可以倒一杯了」——Skydive 用 probe 監看模型內部激活，而不是靠 CoT。他質疑「大家真的想坐在螢幕前、每五秒給口頭指令嗎？」 Prakash 則認為這是未來：一般人不會學 Adobe Premiere 的 300 頁手冊，但知道自己要什麼 cuts、transitions；當「使用者」變成 agent，軟體介面會變成 API 與進度條，Adobe 這類以人為介面的公司會有麻煩。</li>
+  <li><strong>Astra 6.3 的 video perception：唇讀與密碼推斷。</strong>本週社群出現示範：Astra 6.3 能從影片中讀唇、從手機輸入的手指動作推斷 passcode，甚至在沒有鍵盤的桌面上推斷打字內容。Nathan 指出這是原生 audio/video 能力加上大規模多模態訓練的 emergent capability；他也提到一則貼文原本質疑、自己測試後改口說「是真的」。但 AINews／Cognitive Revolution 都注明這些 demo 尚未被獨立複現，且一家 vendor 的分析質疑 lip-reading 的準確性。</li>
+  <li><strong>「網路會知道你是誰。」</strong>Prakash 的推論：當模型能把臉、手勢、位置、聲音、行為全部關聯起來，所有密碼與認證多餘；「你永遠不會再孤單」。他更進一步說，未來隱私不是靠技術，而是靠法律：「網路有能力破解，但必須同意不破解。」</li>
+  <li><strong>Deepgram 的 Scott Stephenson：語音是 universal interface。</strong>他說 Deepgram 已錄製每次會議八年；會議助理正在變成常態，但接下來需要「判斷哪些對話該留、哪些不該留」的 discretions 模型。他預測 agent 之間會用電話互相溝通（語氣、可被人類檢查），因為純加密的 agent-to-agent protocol 人類聽不懂。對「bigger end-to-end models 會不會吃掉專用系統」的問題，他的回答是：即時語音有 100 毫秒的硬限制，不能只靠堆算力；「會輸給真正為 real-time 優化系統的團隊」。他也反駁 bitter lesson 的敘事：「這是 OpenAI/Google 的公關在告訴你，乾脆放棄、買我們的」。</li>
+  <li><strong>Orbital 的 Tim Duignan：從量子化學到蛋白摺疊路徑。</strong>OrbMol-v4 的訓練資料只有量子化學計算，沒有蛋白質；模型做出 10 個氨基酸的 chignolin 在水中的摺疊，時間約 100 奈秒（高亮 run 約 13.5 奈秒）。驗證方式包括：與實驗測得的摺疊速率比較、重現水的密度極大值、以及與 D.E. Shaw 用不同理論層級、不同架構得到的結果「consilience」；兩邊都看到一個短暫的 misfolded state。Duignan 說 AlphaFold 給的是終態快照，真正的蛋白質摺疊問題是「路徑」，這對阿茲海默等 misfolding 疾病才關鍵。</li>
+  <li><strong>他對「self-driving labs」的態度保留。</strong>Duignan 認為實驗室自動化真正難的是機器人的精細操作與化學的多樣性；「你可能要先把機器人完全解決」；而且訂化學品、跑分析都有固有延遲。他的賭注是「模擬會變得又快又準」，而不是「AI 在資料中心裡想出來」。他也提到現有 graph message passing neural nets 已很準，但不排除未來演算法有 10 倍、1000 倍加速。</li>
+  <li><strong>Anthropic 的內部報告：99% 的公開訊息經過 agent。</strong>Anthropic 說 3 月有 97% 的公開頻道訊息是「人對 agent 或 agent 對人」，10 月已超過 99%；人類對人類的訊息數大致不變。Nathan 的評語是「AI 的鏡廳」：當 agent 中介所有溝通，它是可以忠實轉達，但也是「breaker」的完美位置；他甚至問「如果 AI 要接管 Anthropic，這是很有利的 affordance」。Prakash 更直接說「Anthropic 正在被 Claude 接管、有 deep AI psychosis」；Nathan 不完全同意這個診斷，但認為報告與 Dario 的公開發言之間有 tension。</li>
+  <li><strong>三名前 OpenAI 安全研究員的宣誓聲明。</strong>Mikita Balesni 說董事會安全委員會「帶寬低、沒有直接接觸 ongoing safety discussions 與 technical roadmap、成員覺得政治資本有限」；Jasmine Wang 說 OpenAI 的 safety case 是「短文件」，與航空／核電的千頁級論證相差甚遠，「as of my departure, launch teams were responsible for signing off on their own safety cases」；Tomek Korbak 說安全研究員常被要求把風險證據「frame in a more positive light」以利 system cards。Nathan 把這與自己四年前 GPT-4 red team 的經驗並置：當時董事會成員甚至沒試過 GPT-4。他把這種「先決定 launch，再叫安全團隊寫理由」類比為波音式失能。Prakash 則認為 safety case 在 AI 的證據基礎不足，且 system card 本質上是 marketing。</li>
+  <li><strong>Prakash 的 Glass–Steagall for AI。</strong>他主張：intelligence 公司只能靠賣 intelligence 賺錢，不能賣藥、賣廣告、賣機器人；就像金融業把商業銀行與投行分開。這樣機器人公司會承擔 liability、會用合約與技術去對抗上游 intelligence 公司；「adversaries fighting each other 才是我們系統裡有效的東西」。另外他支持禁止 AI 公司員工的非競爭條款、給使用者起訴詐欺的權利、以及當一家公司服務超過某個人口比例（他舉一億人）時不能隨便拒絕服務。Nathan 說這提案「乾淨、可能可以保住社會結構」，可再想。</li>
+  <li><strong>第三方 auditor 的結構性問題。</strong>Balesni 的聲明說，auditing organizations 不能說公司強烈反對的話，因為它們依賴公司的 goodwill 與 access；Nathan 說他在 GPT-4 red team 時也有類似體感。Prakash 則認為這在金融 audit 也一樣，真正的問題是大家想要的是「forensic accounting」而不是「audit」；Nathan 的回應是需要更深的、adversarial 的 access，而不只是 checkbox audit。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>Anthropic 公開頻道訊息：3 月 97%、10 月 >99% 是「sent to or from an agent」；人類對人類訊息數大致不變。</li>
+  <li>Warp software factory：cost per PR 由約 80 美元降到約 10 美元；三個指標為 cost/PR、PR throughput、human steers per PR；低風險 PR 可自動合併。</li>
+  <li>Deepgram：Scott 說公司已錄製每次會議約八年；即時語音的回應約束是 100 毫秒。</li>
+  <li>Orbital：10 個氨基酸的 chignolin 蛋白，摺疊時間約 100 奈秒（高亮 run 約 13.5 奈秒），模擬涉及約 1 億個時間步；與 D.E. Shaw 的不同模型結果一致，包括一個短暫 misfolded state。</li>
+  <li>GPT-6.3 Astra 於 12 月 11 日發布；本集錄於 12 月 14、15、17 三場直播。</li>
+  <li>三名被 OpenAI 解僱的安全研究員：Mikita Balesni、Tomek Korbak、Jasmine Wang；四州聯合訴訟於 12 月 16 日提出；OpenAI 稱他們不當處理敏感資訊，三人否認。</li>
+  <li>Prakash 的門檻例子：當一家公司服務 1 億美國人（約 30%）時，應被視為 utility，不能拒絕服務。</li>
+</ul>
+
+<blockquote>
+<p>「The bitter wall is essentially: if you are sitting in front of an AI ... that has a 4,000 IQ, it's perfect at doing everything. And it says, I can make any house for you. ... If you are not good at describing the house that you want, it doesn't matter the IQ of the receiving system.」</p>
+<cite>— Daniel Miessler，談「bitter wall」</cite>
+</blockquote>
+
+<blockquote>
+<p>「You can't have humans review every single change. That's just the fact of the world right now. ... You should put in place a system of risk rating different types of PRs, and agents are what you should use to do the risk rating.」</p>
+<cite>— Zach Lloyd，Warp CEO</cite>
+</blockquote>
+
+<blockquote>
+<p>「If it's too dangerous to release to the public, it's too dangerous for RSI.」</p>
+<cite>— Nathan Labenz，轉述 Dwarkesh Patel 的提案</cite>
+</blockquote>
+
+<blockquote>
+<p>「The network will know who you are. ... All of those layers of security are just to ensure the network knows who you are. And so all of those layers could just disappear.」</p>
+<cite>— Prakash Narayanan，談 video perception 與 identity</cite>
+</blockquote>
+
+<blockquote>
+<p>「As of my departure, launch teams were responsible for signing off on their own safety cases.」</p>
+<cite>— Jasmine Wang，前 OpenAI 安全研究員的宣誓聲明（節目引述）</cite>
+</blockquote>
+
+<blockquote>
+<p>「I would really like to see more competition for these companies ... a Glass–Steagall type regulation where the companies can only produce intelligence. They can only make money from selling the intelligence.」</p>
+<cite>— Prakash Narayanan，Glass–Steagall for AI 提案</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：本集涉及幾條不同的技術線。一、模型能力：GPT-6.3 Astra 原生 audio/video perception、24 小時 persistent mode、PDF 規則書到可玩網頁的端到端建置；Skydive 以 activation probes 監看動作。二、agent 系統：Warp 的 software factory 以 code 定義 agentic workflow、risk rating、merge gate；LifeOS 以 ISA 為核心，將多模型包成各自的 agent 並讓它們使用對應 harness；Deepgram 的 voice stack 以 <100ms latency 為設計約束，並發展 discretion/filter 模型。三、科學計算：Orbital 的 OrbMol-v4 用 graph message passing neural networks 學 atomic forces，訓練資料來自量子化學計算，再做分子動力學模擬；重點是「路徑」與「misfolded state」，不是終態。四、治理：Anthropic 的 agent-to-agent 訊息基礎設施、OpenAI 的 safety case 流程與董事會安全委員會的 access 問題。</p>
+
+<p><strong>行業 insight</strong>：這集把 2026 年底的 AI 討論濃縮成三條線。第一條是「能力線」：模型的 multimodal perception 已開始產生未預期的 emergent capability（唇讀、passcode 推斷），而 evaluation 仍落後。第二條是「系統線」：software factory、personal agent、voice agent 都在往「少一點人類微觀管理、多一點結果與風險分級」走；但 cost per PR、human steer 次數、token 節省這些指標，顯示生產力不只是模型分數。第三條是「權力線」：Anthropic 的 99% agent 訊息比例、OpenAI 的安全治理爭議、以及 Prakash 的 Glass–Steagall，都在問同一個問題——當 intelligence 變成基礎設施，誰來界定它的邊界？</p>
+
+<p><strong>前後脈絡</strong>：承接 12-15 Cognitive Revolution 的 Rillet 訪談（agentic ERP、outcome pricing）與 12-17 No Priors 的 2027 預測；Dwarkesh 的 90 天提案則直接呼應 12-02 他在〈Anthropic &amp; OpenAI should release their secret internal models〉的立場。Atlassian 的 software factory 訪談（同日）與 Zach Lloyd 的定義可以互相對照：一個從協作平台看，一個從開發工具看。Anthropic 的 99% 報告也與 12-18 AINews 的 Claude Conjectures 互相呼應：一边是 agent 變成組織的 communication layer，一边是 agent 變成科學 discovery 的 generator。</p>
+
+<p><strong>爭議點</strong>：①Prakash 的「Anthropic 有 AI psychosis」是刻意挑釁的語言，Nathan 當場不完全同意；②Astra 6.3 的唇讀／passcode demo 尚未被獨立複現，且 lip-reading 的 claim 有 vendor 質疑；③「system card 是 marketing」是 Prakash 的觀點，不是所有 safety 研究者的共識；④Glass–Steagall for AI 的類比在 AI 是否需要「銀行般的系統性風險」上仍有爭論；⑤「網路會知道你是誰」壓縮了技術、法律與社會抵抗的空間，過於決定論；⑥Balesni／Korbak／Wang 的聲明是訴訟文件，OpenAI 對解僱理由有不同說法，讀者應保留雙方敘事。</p>
+
+<hr>
+
+<h2>花絮</h2>
+
+<p><strong>Dwarkesh Patel —〈How powerful is the AI we can’t use?〉（YouTube Short，12-18 20:08 UTC）</strong>：12-02 長文〈Anthropic &amp; OpenAI should release their secret internal models〉的剪輯，主題是「公開模型 vs 內部模型的十年差距」。Jev 判 0.05（無新資訊的剪輯片段），本報告不重複展開；有興趣可看 <a href="https://www.youtube.com/shorts/wbRudJPOFG4">YouTube Short</a>。</p>
+
+<p><strong>No Priors / ML Street Talk</strong>：窗口內無新集。No Priors 最新仍為 12-17 11:00 UTC 的〈What’s Next in AI for 2027?〉；ML Street Talk 最新仍為 12-07 08:51 UTC 的〈AI Can Prove It. Does It Understand It? — Jeremy Avigad〉，均已在先前報告深讀。</p>
+
+<footer>
+  <p>AI 播客每日深讀 · 2026-12-19 · 掃描 10 個頻道（中文 5 / 英文 5）· 生成 02:05 UTC</p>
+  <p>Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
