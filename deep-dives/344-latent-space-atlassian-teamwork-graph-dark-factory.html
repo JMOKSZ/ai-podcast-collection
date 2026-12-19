@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「Dark factories 是徹底的鬼話」——Atlassian 的 Teamwork Graph、70% 合併碼與協作介面之戰</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · Enterprise AI</div>
+  <h1>「Dark factories 是徹底的鬼話」——<br>Atlassian 的 Teamwork Graph、70% 合併碼<br>與協作介面之戰</h1>
+  <div class="meta">
+    <span>2026-12-18 15:00 UTC</span>·<span>56 分鐘</span>·<span>主持：swyx</span><br>
+    <span>嘉賓：Mike Cannon-Brookes（Atlassian 共同創辦人／CEO）</span>·<span>深度復述 #344</span>
+  </div>
+</header>
+
+<p>這集最容易記住的是標題那句話：「Dark factories are total bullshit.」但如果只停在「Atlassian CEO 反對全自動軟體工廠」，會錯過整集真正有價值的部分。Mike Cannon-Brookes 不是在談模型能力，而是在談<strong>工作發生的地方</strong>：Jira、Confluence、Loom、Trello。他的論點是，AI 不會把人全部趕進終端機，而是會變成一種新的「團隊成員」，出現在人類本來就在用的介面裡；所以要解決的不是「怎樣讓 agent 寫更多 code」，而是「怎樣讓 agent 拿到正確的組織脈絡、讓團隊看見它做了什麼、以及怎樣衡量它到底有沒有效」。</p>
+
+<p>這場訪談的背景很特別：Atlassian 上市十年，ARR 約 70 億美元，員工約 13,000 人，85–90% 的 Fortune 500 是客戶；同一週他們剛完成 The Browser Company（Arc／Dia）的收購，Loom 桌面端用 Swift 重寫，DX 的《AI SDLC Index》發布，還有一份《No AI Slop Manifesto》在開發者圈子流傳。整集由 Atlassian 贊助並安排，片頭有披露——這件事要記住，因為後面所有「我們的產品如何解決問題」的段落，都同時是產品敘事與產業判斷。以下先整理他的框架，再談技術細節與數字，最後列出可以反駁的地方。</p>
+
+<h2 class="section-title">一、TEAM：個人從未成就任何事</h2>
+
+<p>開場從 2015 年 IPO 說起。swyx 當年寫過 Atlassian 的看多報告，那時公司年營收約 3 億美元；十年後是 70 億 ARR。Mike 用股票代號解釋公司的核心信念：</p>
+
+<blockquote class="strong">
+<p>「Individuals have never achieved anything. Teams achieved everything.」</p>
+<span class="attribution">— Mike Cannon-Brookes，解釋股票代號 TEAM 的意義</span>
+</blockquote>
+
+<p>這句話可以當成一個立場宣言，而不是否定個別天才。Mike 的意思是：即使 top developer 的產出可能從 10 倍變成 100 倍，真正把東西送到顧客手上的仍然是團隊——規格、審查、部署、支援、銷售。所以 Atlassian 的賭注是「協作層」不會消失，反而會因為 agent 加入而變得更複雜：你要知道哪個 agent 做了什麼、它依據哪個決策、哪個人批准了它、最後哪個版本進了 production。</p>
+
+<p>這也解釋了為什麼他們推出 AMP（agentic multiplayer protocol）。名字裡的「multiplayer」是關鍵：不是「一個人配一個 agent」，而是「多個人與多個 agent 在同一個工作物件上協作」。Mike 把它拆成至少四種模式：</p>
+
+<ul>
+  <li><strong>Pairing：</strong>你與 agent 在同一側，來回修改，像結對編程。</li>
+  <li><strong>Delegation：</strong>你叫 agent 替你去開會、去問某個人、去整理某個 thread，會後回報。</li>
+  <li><strong>Collaboration：</strong>你問它答、你丟需求它提案的對話式協作。</li>
+  <li><strong>Autonomous：</strong>agent 依某個 loop 自己決定下一步，人只在特定節點介入。</li>
+</ul>
+
+<p>他強調這些模式要出現在 Jira、Trello、Confluence、Loom 這些人本來就在用的介面，而不是只有 terminal。這句話背後是一個產品判斷：<strong>如果 AI 的價值只在 terminal，那 Atlassian 的護城河就會被 coding agent 繞過；如果 AI 的價值在「工作如何被組織、被記憶、被批准」，那 Atlassian 反而擁有最豐富的 context。</strong></p>
+
+<h2 class="section-title">二、從 prompt 到 factory：不是時髦詞，是封裝的階梯</h2>
+
+<p>Mike 梳理了過去 18 個月的用語演變：prompting → skills → agents → harnesses → context → loops → factories。他反對把這些當成行銷詞，因為每一個詞都對應一層新的封裝：prompt 是單次指令；skills 是可重用能力；agent 是能選工具、能循環的執行者；harness 是讓 agent 穩定工作的外殼；context 是它每次能看到的組織記憶；loops 是把多個步驟接成可重複的流程；factory 則是把整個流程變成可度量、可治理的生產系統。</p>
+
+<p>他的轉型比喻很具體：</p>
+
+<blockquote class="strong">
+<p>「If someone's riding a horse, it's very hard to get them into a spaceship. You have to understand that maybe they may need to go from horses to bicycles, bicycles to cars, cars to planes, planes to spaceship.」</p>
+<span class="attribution">— Mike Cannon-Brookes，談組織的 AI 轉型</span>
+</blockquote>
+
+<p>這個比喻的重點是「不要跳級」。管理者不能因為看到 top developer 用 agent 做出驚人成果，就叫所有 13,000 人直接變成 AI native；大部分人需要的是從「騎馬」到「單車」的過渡工具：在他們原本的工作介面裡，給他們一個能安全委派任務的 agent，而不是一個需要自己寫 prompt、自己接 MCP、自己管 token 的空白終端機。Mike 說 99% 準確率的任務如果乘以一千個 loop，錯誤會被放大；所以他更在意的是「每一步是否可檢查、可回滾、可問責」。</p>
+
+<h2 class="section-title">三、Story Factory：把 PR 變成可程式化的行銷素材</h2>
+
+<p>這是整集最具體、也最令人印象深刻的技術例子。Atlassian 內部發現，AI 讓 PR 數量暴增，但大量程式碼只是「躺在廠房外的磚塊」：功能寫好了，卻沒有人知道、沒有人想要、沒有人使用。真正的瓶頸從「寫 code」移到「讓使用者知道這個功能」——也就是上市（launch）與溝通。</p>
+
+<p>Story Factory 的做法是把 PR 與程式碼轉成 programmable assets，再由創意團隊產出不同版型的 4K 影片、圖片、文字。最誇張的示範是 Loom 桌面端：Atlassian 用 Swift 從零重寫了 Loom 桌面端，Story Factory 把這個 app 自動拆解，重建出 pixel-perfect 的 React/HTML 複製品；因為所有素材都綁在 design system tokens 上，所以團隊可以直接在影片裡切換深色模式、翻譯成多種語言、換版型、改字級，而不需要重新錄影。</p>
+
+<div class="data-point">
+  <span>Story Factory</span>
+  Loom 桌面端（Swift）→ 自動重建 pixel-perfect React/HTML 複製品 → 4K 影片；素材綁 design tokens，可在影片中直接切換深色模式、多語言、版型。這意味著「產品示範」正在從人工錄影變成「由程式碼自動生成的電影」。
+</div>
+
+<p>這裡的洞見不是「AI 會做影片」，而是<strong>產品示範的來源變成了 codebase 本身</strong>。傳統上，行銷素材與產品程式碼是兩套系統，常常不同步；Story Factory 讓 demo 直接從程式碼與 design tokens 推導，於是「功能上線」與「素材更新」可以同時發生。Mike 也承認這仍需要 creative team 做判斷：哪些功能值得一個 story、要怎麼說、要給哪個 audience——自動化的是產出，不是編輯判斷。</p>
+
+<h2 class="section-title">四、Teamwork Graph：八年、2,500 億個物件與連結</h2>
+
+<p>如果說 Story Factory 是「輸出端」的創新，Teamwork Graph 就是「輸入端」的基礎設施。Mike 說這個專案一開始只是 5–10 人的小專案，現在是近千人的跨 AI group 專案，已經建了八年。起點很簡單：「Jira 的 work item 就是人對工作的引用」，而工作會不斷連到其他東西——一個 work item 連到 PR、PR 連到 commit、commit 連到 deployment、deployment 連到 feature flag、feature flag 連到文件與規格。他把 link 稱為：</p>
+
+<blockquote class="strong">
+<p>「Links are the shipping containers of the SaaS trade.」</p>
+<span class="attribution">— Mike Cannon-Brookes，談 Teamwork Graph 為什麼從 link 建起</span>
+</blockquote>
+
+<p>「貨櫃」的比喻是說：link 是標準化的單位，讓不同系統的內容可以被搬運、組合、授權。Teamwork Graph 的節點包括 work item、commit、pull request、deployment、feature flag、repository、project、document、spec；而且是 strongly typed：你問一個 work item 相關的 PR，不管是 Bitbucket、GitHub、GitLab 都能回；你問文件，則能跨 Confluence、SharePoint、Box。這讓 agent 不必逐頁 crawl，而能用更少的 token 取得更相關的碎片。</p>
+
+<div class="data-point">
+  <span>規模</span>
+  Teamwork Graph 超過 <strong>2,500 億個物件與連結</strong>；八年建置；由 5–10 人專案成長到近千人團隊；一家客戶已超過 1 億個物件與連結。Confluence 頁面平均連到超過一個外部內容。
+</div>
+
+<p>更重要的是「權限」與「記憶」的處理。Mike 說，對等任務下，接上 Teamwork Graph 可省 20–40% 以上的 token，答案品質與速度也更好。原因很物理：如果 harness 自己沿著 link 一直讀，每次讀寫都在燒 token；graph 預先做好 permissioned ingestion、語意索引與推論，就能把「最佳碎片」交给 agent。他們同時支援 MCP 與 CLI，但坦承更偏好 CLI，因為更省 token，而且 CLI 可以自動註冊 hook，把 agent session 的內容傳到 graph，抽取 link、語意化 source code、轉成 memory，餵回下一次 context query。</p>
+
+<p>這裡有一個很容易被忽略的設計：<strong>把 session 變成 memory。</strong>大部分人把 agent 的對話當成一次性的上下文，用完就丟；Atlassian 則把每一次 session 的決策、引用、修改都寫回組織圖，讓下一個 agent（或下一個人）可以查「這個 decision 為什麼這樣做」。這其實是把「機構記憶」自動化——以前靠 Confluence 文件與口耳相傳，現在靠 hook 與 graph 抽取。</p>
+
+<h2 class="section-title">五、DX 的 34 萬工程師：70% 合併碼，然後呢？</h2>
+
+<p>Atlassian 在 2025 年收購 DX，DX 做兩件事：量化（DORA、PR cycle time、token cost）與質化（問開發者「你的工作裡有哪三件事最爛」）。他們把資料匿名匯總成產業 comparative index，讓公司可以跟同行比較。節目中 Mike 說「north of 300,000 individual engineers」，官方 show notes 則寫「340,000+ engineers across 500+ organizations」——這兩個数字略有出入，這裡如實並列。</p>
+
+<p>10 月最大的一個數字是：<strong>AI 佔合併程式碼的比率達到 70%</strong>。Mike 自己馬上補了一句「一個月不構成趨勢」，要看 11、12 月。但這個數字仍然重要，因為它與 12 月中其他報告的數字互相印證：Ramp 約 75%、Uber 約 70% 的 PR 與 AI 有關；LinearB 則指出 PR review 已成為新瓶頸。</p>
+
+<div class="data-point">
+  <span>DX／AI SDLC Index</span>
+  34 萬多名工程師、500 多個組織；2026 年 10 月 <strong>AI 佔合併程式碼 70%</strong>；token 支出開始下降；參與比較需達至少 10 家公司才解鎖 industry index。
+</div>
+
+<p>但 Mike 認為「70%」還不夠好，因為它只衡量「產出」，不衡量「存活」。DX 現在能在 line level 追蹤：「這一行 code 由哪個 session 產生、為什麼、最後有沒有進到 deployment」。這比「我們生出多少 PR」更接近真實生產力：如果 AI 寫的 code 大量被 revert、被 review 擋下、或進了 repo 但從未上線，那 70% 只是一個虛榮指標。Mike 說，10 月的資料可能顯示團隊開始把 AI 寫的 code 用在更合適的地方，而且更少直接 merge 未熟的 code——但這仍然只是「可能」，需要幾個月驗證。</p>
+
+<p>另一個變化是 token 支出開始下降。原因不是模型變差，而是模型變好、用法成熟、組織開始看 ROI：大家不再 token-maxxing，而是問「這個任務值不值得花這麼多 token」。這與 Atlassian 自己的一個故事有關：Mike 說他曾在晚上送出一個 run，早上被 CTO 問「你昨晚做了什麼」，因為那個 run 花了「幾千美元」。他提醒：99% 準確的任務乘上一千個 loop，錯誤會越放越大；所以「便宜」不是單次 token 價格，而是「每個成功結果的成本」。</p>
+
+<h2 class="section-title">六、「Dark factories 是徹底的鬼話」與 living factory</h2>
+
+<p>這是標題的來源，也是整集最容易被斷章取義的一句。Mike 的完整立場是：不是所有 change 都需要 review，但也不是所有 change 都不需要；真正要解決的是「如何判斷哪些要 review」，而不是幻想一個完全不需要人的暗工廠。他認同 Dex Horthy 的《No AI Slop Manifesto》方向：一份 manifesto 的重點不是文句，而是讓人們對「我們相信什麼、如何取捨」產生共同的辯論——就像敏捷宣言當年一樣。</p>
+
+<blockquote class="strong">
+<p>「Dark factories are just magically going to build technology by themselves, which I think is a total [BS] idea that everyone will learn has gone really badly.」</p>
+<span class="attribution">— Mike Cannon-Brookes，談完全無人的軟體工廠</span>
+</blockquote>
+
+<p>他更喜歡「living factory」的概念：工廠本身要持續演化，而不是把幾個 loop 拚起來就宣稱自動化。為什麼？因為軟體的「規格」不是靜態的：客戶需求會變、模型能力會變、組織的流程會變。一個真正的 factory 需要能吸收這些變化，並且知道什麼時候該停下來問人。Mike 的判斷是，多數「dark factory」宣傳把「agent 能寫 code」誤當成「agent 能承擔責任」；但在真實企業裡，責任、合規、品牌風險都需要一個可問責的人。</p>
+
+<p>這裡可以接上他對 review 的看法：review 不是為了抓語法錯誤，而是為了判斷「這個 change 是否符合我們的產品方向、風險偏好、與客戶承諾」。AI 可以加速「檢查」，但不能替代「取捨」。所以 Atlassian 的方向不是把 review 全部自動化，而是讓 agent 對每個 PR 做風險評級、把低風險的自動合併、高風險的留給人——這與 Warp 的 Zach Lloyd 在 Cognitive Revolution 說的 software factory 幾乎是同一套思路。</p>
+
+<h2 class="section-title">七、Wizard towers：能力會擴散，但不會自動平等</h2>
+
+<p>Mike 談到 top developer 可能從 10 倍變成 100 倍，但他不認為這種能力會永遠壟斷：</p>
+
+<blockquote class="strong">
+<p>「The best wizards share their magic, and they explain it to people to take it out of the wizard tower and bring it down into the town square so everyone can do it.」</p>
+<span class="attribution">— Mike Cannon-Brookes，談 top developer 的能力擴散</span>
+</blockquote>
+
+<p>他把這稱為「best ROI practices get copied」：最強的 wizard 會把技巧分享出去，帶到 town square，讓更多人能做「wizard 的事」。這個觀點很樂觀，但也有明顯的張力：如果 top developer 的產出真的變成 100 倍，而普通開發者只變成 2 倍，組織內部的權力與薪酬差距可能會拉大；「分享魔法」不會自動發生，除非公司有制度去獎勵分享、去把 wizard 的 workflow 產品化。Atlassian 的 AMP 與 Teamwork Graph 某種程度上就是在做這件事：把 wizard 的工作方式變成平台能力，讓其他人也能用。</p>
+
+<p>另一個相關的討論是「paying by the story point」。如果 AI 能加速實作，那誰來估算 story point？如果估的人可以叫 agent 幫他估，那估算還有沒有意義？Mike 沒有給完整答案，但這是一個很好的問題：<strong>當「做」變便宜，「估」與「驗收」就變成新的瓶頸，也可能變成新的政治角力。</strong></p>
+
+<h2 class="section-title">八、Dia：瀏覽器是 knowledge worker 的 code-writing environment</h2>
+
+<p>Atlassian 剛收購 The Browser Company（Arc 與 Dia）。Mike 的解釋是：他們相信人們不會永遠待在 terminal 或 coding tool 裡，但同時需要工具替他們寫 code。Dia 可以在瀏覽器內跑完整的 Linux VM、替你寫一個 tic-tac-toe 遊戲、分析 YouTube 影片或去 Salesforce／LinkedIn 抓資料，卻不讓使用者看到一行 code。</p>
+
+<p>他每天早上打開的 tab 是 Dia 的 Morning Brief；Windows 版已推出，未來一兩個月有大發布。這個收購的戰略意義是：<strong>如果 browser 是知識工作者每天停留最久的地方，那它就是 agent 的天然入口。</strong>Atlassian 不想只做「工作管理後端」，而是想擁有「工作發生的介面」——從 Jira 的 work item，到 Confluence 的文件，到 Loom 的影音，再到 Dia 的瀏覽器。這是一條從「記錄工作」走到「執行工作」的路。</p>
+
+<h2 class="section-title">九、行業 insight：context layer 之戰的兩條路線</h2>
+
+<p>把這集與同一天 Latent Space 的 Databricks 文章放在一起看，會看到 2026 年底 enterprise AI 的主軸：<strong>當模型越來越像 commodity，企業要爭的是「誰持有組織的記憶與語義」。</strong>Databricks 選擇把 Unity Ontology 開源，從資料與分析層往下抓；Atlassian 選擇用 Teamwork Graph 綁住工作管理層，從「工作發生的地方」往下抓。兩者都在解決同一個問題：agent 每次都要重新 crawl、重新讀、重新理解組織，既燒 token 又容易錯；如果有一個受治理的 context graph，agent 就能用更少的 token 拿到更相關的碎片。</p>
+
+<p>差別在入口：Databricks 的入口是資料平台與 SQL／BI，適合資料團隊；Atlassian 的入口是 Jira／Confluence／Loom，適合產品、工程、設計、行銷。對買家的實際問題是：<strong>你要把企業的語義層交給資料平台、工作平台，還是自己用開放格式養？</strong>這個問題在 2027 年會變得更尖銳，因為 agent 的數量會增加，而 context 的重複建設會變成一個巨大的成本。</p>
+
+<h2 class="section-title">十、爭議與未解</h2>
+
+<ol>
+  <li><strong>贊助披露。</strong>本集是 Atlassian 贊助並安排，產品敘事（Story Factory、Teamwork Graph、Dia）必然帶有賣點。讀者需要自行打折，尤其是「我們的 graph 省 20–40% token」這類沒有第三方驗證的數字。</li>
+  <li><strong>70% 只有一個月。</strong>「AI 佔 10 月合併程式碼 70%」是 Atlassian 自家 DX 的樣本，且只有一個月；Mike 自己也說要看 11、12 月。不能直接推論全行業。</li>
+  <li><strong>「dark factories 是鬼話」是一個立場。</strong>會有人反駁：若 agent 可靠度繼續提升，review 比例本來就會下降；今天的「鬼話」可能是明天的「最佳實踐」。Mike 的回應是「living factory」需要演化，但這仍然是一個需要時間驗證的判斷。</li>
+  <li><strong>wizard 分享魔法的樂觀。</strong>top developer 的生產力差距可能反而拉大組織內部的薪酬與權力不平等；「分享」需要制度設計，不會自然發生。</li>
+  <li><strong>300k vs 340k。</strong>節目中與 show notes 的工程師數字有出入；這提醒我們，即使是官方數據，也要看清定義與樣本。</li>
+  <li><strong>Story Factory 的版權與品牌風險。</strong>把程式碼自動變成行銷素材，聽起來很高效，但誰來審核？如果某個功能有 bug，自動生成的示範影片會不會誤導客戶？這是「自動化產出」與「品牌責任」之間的張力。</li>
+  <li><strong>Dia 的隱私。</strong>瀏覽器內建 Linux VM 與 code execution，意味著 agent 能看見你的瀏覽器、抓取 Salesforce／LinkedIn 的資料；企業的資料治理與權限控制能不能跟上，是 adoption 的前提。</li>
+  <li><strong>Story point 的治理。</strong>如果 AI 能幫人估算，估算就失去獨立性；如果 AI 不能幫人估算，那它對「專案管理」的價值就有限。這是一個還沒有好答案的組織問題。</li>
+</ol>
+
+<h2 class="section-title">十一、值得抄下來的句子</h2>
+
+<blockquote>
+<p>「Individuals have never achieved anything. Teams achieved everything.」<br><span class="attribution">— Mike Cannon-Brookes，解釋 TEAM 的意義</span></p>
+</blockquote>
+
+<blockquote>
+<p>「If someone's riding a horse, it's very hard to get them into a spaceship.」<br><span class="attribution">— Mike Cannon-Brookes，談組織轉型</span></p>
+</blockquote>
+
+<blockquote>
+<p>「Links are the shipping containers of the SaaS trade.」<br><span class="attribution">— Mike Cannon-Brookes，談 Teamwork Graph</span></p>
+</blockquote>
+
+<blockquote>
+<p>「Dark factories are just magically going to build technology by themselves, which I think is a total [BS] idea.」<br><span class="attribution">— Mike Cannon-Brookes，談全自動軟體工廠</span></p>
+</blockquote>
+
+<blockquote>
+<p>「The best wizards share their magic... bring it down into the town square so everyone can do it.」<br><span class="attribution">— Mike Cannon-Brookes，談能力擴散</span></p>
+</blockquote>
+
+<hr>
+
+<p>如果只記一句，記這個：<strong>Atlassian 的賭注不是「AI 會取代團隊」，而是「AI 會加入團隊」。</strong>當 agent 成為團隊成員，真正的競爭優勢不是模型分數，而是三件事：一、組織記憶的品質（Teamwork Graph 是否真的能跨系統、跨權限、跨時間）；二、工作介面的位置（Jira、Confluence、Loom、Dia 是否仍是人每天停留的地方）；三、可量化的 ROI（token 成本、PR cycle、code survivorship 是否真的改善）。</p>
+
+<p>下一步值得盯的三件事：一，11、12 月的 DX 數據是否確認「70% 合併碼」不是單月異常，以及「存活率」到底是多少；二，Teamwork Graph 的 CLI／MCP 會不會成為跨廠商的標準，還是只是一個 Atlassian 生態的綁定工具；三，Dia 的 Windows 大發布與企業版能不能把「瀏覽器作為 agent 入口」變成主流，而不是又一個開發者玩具。這三個答案，會決定 Atlassian 是「AI 時代的工作平台」，還是「上一個時代的工作平台加上 AI 功能」。</p>
+
+<footer>
+  <p>來源：Latent Space，〈Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes〉，2026-12-18 15:00 UTC，主持 swyx，56 分鐘；Atlassian 贊助並安排本集。本文依節目內容、官方 show notes 與同日每日深讀報告整理；所有數字與引述均為受訪者／官方陳述，文中已標明限制。引文保留英文原文，中文為意譯。</p>
+  <p style="margin-top:0.5rem;">深度復述 #344 · 生成於 2026-12-19 · <a href="../index.html">返回播客日報</a> · Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>

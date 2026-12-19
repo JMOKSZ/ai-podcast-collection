@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「230 萬條線索，270 條 conjecture」——Anthropic 把 AI for Science 變成驗證市場</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · AINews · AI for Science</div>
+  <h1>「230 萬條線索，270 條 conjecture」——<br>Anthropic 把 AI for Science<br>變成一個驗證市場</h1>
+  <div class="meta">
+    <span>2026-12-18 03:39 UTC</span>·<span>約 90 分鐘閱讀長度</span>·<span>Latent Space 編輯部</span><br>
+    <span>主題：Claude Conjectures、2.3M leads、$100M grants</span>·<span>深度復述 #345</span>
+  </div>
+</header>
+
+<p>這條新聞最容易被寫成「Anthropic 用 AI 發現了 270 個生物學發現」。但它其實不是這個意思。Anthropic 自己說得很清楚：Claude 的責任是讀文獻、找 supporting data、把 claim 收窄到證據能支撐的範圍；真正的實驗驗證，交給外部科學家。所以 Claude Conjectures 不是一個「AI 科學家」的產品發表，而是一個<strong>把 AI 的生成能力接上人類驗證市場的機制設計</strong>。它的成敗不在於目錄裡有多少條 conjecture，而在於一年後有多少條被獨立實驗室證實或推翻。</p>
+
+<p>這個區別很重要，因為它改變了我們評估 AI for Science 的方式。過去我們問「模型能不能提出新假設」；現在要問的是「模型能不能產生足夠多、足夠好、而且可被檢驗的假設」，以及「社會能不能用合理的成本去驗證它們」。Claude Conjectures 的 $100M grant program 就是對第二個問題的回答：與其等學術界慢慢申請經費、慢慢排隊，不如直接買一個分散式實驗室網路。</p>
+
+<p>以下按順序整理：先看漏斗數字，再看具體的生物學線索，然後是資助機制、Model 7 的 scaling 與方法論、Dario 的「壓縮 21 世紀」願景，最後是批評與未解。</p>
+
+<h2 class="section-title">一、漏斗：2.3M → 331k → 60k → 2k → 690 → 270</h2>
+
+<p>Anthropic 的生物團隊與 Claude agent team 花了 11 個星期，針對公開的 genomic 與 protein 資料做了一場研究 campaign。方法分多層：先由大量 Claude agents 產生 leads，再由其他 agents 做初步調查、找 supporting data、把 claim 收窄；然後把候選放上 forum 給科學家看，由科學家挑出高分項目；最後由 17 位科學家審閱 690 條，人工整理出 270 條。</p>
+
+<div class="data-point">
+  <span>漏斗</span>
+  <strong>2,300,000</strong> 條估計 unique leads → <strong>331,000</strong> 條被標記為 promising 並由其他 agents 調查 → <strong>60,000</strong> 條放上 forum → 約 <strong>2,000</strong> 條有科學家互動 → <strong>690</strong> 條由 17 位科學家審閱 → <strong>270</strong> 條人工整理（約原始 leads 的 <strong>0.012%</strong>）。
+</div>
+
+<p>這個漏斗本身就是整篇報導最有說服力的數據。它告訴我們兩件事：第一，AI 產生的 lead 絕大多數是雜訊——99.988% 沒有進入最終目錄；第二，真正昂貴的不是「生成」，而是「判斷」與「實驗」。如果 Anthropic 只公布「我們產生了 230 萬條線索」，那是一個公關數字；公布完整漏斗，才讓人看到這個系統的實際瓶頸在哪裡。</p>
+
+<p>也要注意「estimated unique」這個詞。2.3M 是估計值，unique 的定義與去重方法沒有在報導中展開；這意味著漏斗的第一層可能因為重複計算而膨脹。這不是說數字造假，而是提醒讀者：這是一個廠商自報的流程數據，不是獨立的審計結果。</p>
+
+<h2 class="section-title">二、44 條 genetic code：第 23 個氨基酸與四鹼基密碼子</h2>
+
+<p>270 條 conjecture 裡，有 44 條關於 genetic code。這是最具象、也最容易被理解的部分：地球上的生命使用大約 22 個 genetically encoded amino acids（標準的 20 個加上 selenocysteine 與 pyrrolysine），以及一套以三鹼基為單位的密碼子。Claude 的目錄提出了幾個挑戰這個「常識」的候選：</p>
+
+<ul>
+  <li><strong>第 23 個氨基酸：</strong>土壤細菌中可能存在一個超出已知 22 個的 genetically encoded amino acid。Anthropic 在目錄中如實列出限制：多項 blind test 未達門檻，而且蛋白質形成後的修飾也可能解釋觀察結果；因此它仍然是一個 open conjecture，不是已證實的發現。</li>
+  <li><strong>四鹼基密碼子：</strong>一對海洋原生生物可能用 four-base codons 編碼其粒線體中約 85% 的 proline。如果成立，這會是 genetic code 的一個重大例外——因為四鹼基密碼子意味著密碼子長度改變，而不是單純的密碼子分配改變。</li>
+  <li><strong>其他：</strong>不尋常的 DNA 修飾、改變意義的 codon、以及三位元編碼的例外；另有報導提到病毒 genetic code 可能「一次讀八個字母」、非標準核苷酸與氨基酸、與病毒感染後自體免疫疾病相關的人類 splicing 機制、以及約 60 條 natural gene-editor leads。</li>
+</ul>
+
+<p>這裡最值得學的是 Anthropic 的目錄格式：每一條 conjecture 都包含 potential significance、supporting evidence、limitations、references。這不是「AI 說它發現了什麼」，而是「AI 提出了一個可以被檢驗、也可能被否定的 claim」。對科學來說，後者才有價值；對公關來說，前者比較好賣，但 Anthropic 選擇了前者。</p>
+
+<blockquote class="strong">
+<p>「Each catalog entry includes the potential significance, supporting evidence, limitations and references.」</p>
+<span class="attribution">— Latent Space AINews，描述 Claude Conjectures 的目錄結構</span>
+</blockquote>
+
+<h2 class="section-title">三、$100M grant：買一個分散式驗證網路</h2>
+
+<p>Claude Conjectures 的另一半是資助計畫。Anthropic 承諾最高 1 億美元，讓外部實驗室去驗證這些 conjecture。具體條件如下：</p>
+
+<div class="data-point">
+  <span>Grant</span>
+  每個 initial grant：<strong>12 萬美元現金</strong>（含最多 2 萬美元機構 overhead）＋<strong>10 萬美元 Claude credits</strong>（有效期 12 個月）；每條 conjecture 一個 grant；2027 年 1 月開始 rolling review；全球合資格大學與非牟利機構可申請，博士後與學生（需 PI 批准）也可申請。
+</div>
+
+<p>其他條款也值得注意：Claude 會協助審閱申請，但最終由 Anthropic 的科學家根據研究嚴謹度、可行性、團隊專長、對公開結果的承諾、以及生物安全來決定；受助者可保留研究成果與知識產權，Anthropic 沒有審稿權；受助者被要求在六個月內公開結果，包括 inconclusive 的結果；如果公開進展良好，可以再申請額外資金。其他實驗室也可以 independently  pursue 任何一個 idea。</p>
+
+<p>這個設計的聰明之處在於：它把「驗證」從一個由政府或大學主導的漫長流程，變成一個<strong>可平行化、可競爭、可公開追蹤的市場</strong>。Anthropic 不需要自己建 100 個實驗室；它只需要提供足夠的誘因，讓現有的實驗室去挑他們最有把握的 conjecture。這與 Dario 在《Machines of Loving Grace》裡說的「物理實驗的延遲是壓縮 21 世紀的主要限制」直接對接：如果驗證是瓶頸，那就用錢與 credits 去增加驗證的供給。</p>
+
+<p>但這也帶來一個制度問題：如果一個 conjecture 失敗了，grant 的錢是否白花？Anthropic 要求公開 inconclusive 結果，這是對的——負面結果也是知識。然而，學術界的聲譽系統通常獎勵「正面發現」，不是「證明某個 AI 的猜想是錯的」。六個月內公開結果的時間壓力，也可能讓研究者傾向選擇容易驗證、而非最重要的題目。這些都是這個機制能不能長期運作的關鍵。</p>
+
+<h2 class="section-title">四、Model 7 的 scaling：1 個 agent 抵 100 個 Opus 5.5</h2>
+
+<p>這篇報導裡最被社群瘋傳的技術細節，是論文 Figure S7b：在 24 小時內，<strong>單一未發布的 Model 7 agent</strong> 產生的 top-rated leads，多於 <strong>100 個 Opus 5.5 agents</strong> 並行；<strong>10 個 Model 7 agents</strong> 約等於 <strong>100 個 Mythos 5.2 agents</strong>。另一個說法是：單一 Model 7 幾乎等於 30 個 Mythos 5.2。</p>
+
+<div class="data-point">
+  <span>Scaling</span>
+  24 小時內：1 × Model 7 &gt; 100 × Opus 5.5（top-rated leads）；10 × Model 7 ≈ 100 × Mythos 5.2。Top-rated 定義為 rubric 4 或 5（1–5 分），由 Model 7 對每條 lead blinded 評 2–3 次，並以約 50 個科學家評過的例子校準。
+</div>
+
+<p>什麼算 top-rated？論文用一個五點 rubric：1 分是 minor observation；2 分是對一個 family 或 pathway 的 insight；3 分是新機制；4 分是改變一個 domain 或主要程序；5 分是對整個生物學有影響。4 或 5 分才算 top-rated，而分數衡量的是「如果 claim 為真，它的影響有多大」——不是「它有多可能為真」。這是一個很大的區別：top-rated 不等於 verified，甚至不等於 likely true。</p>
+
+<p>更重要的是方法論限制：這些評分是由 <strong>Model 7 自己</strong>對每條 lead 做 2–3 次 blinded 評分（blind 的是「生成該 lead 的模型」，不是「評分者不知道自己是誰」），並用約 50 個科學家評過的例子做校準。這意味著整個 scaling 結論建立在一個<strong>自我參照的評估迴圈</strong>上：Model 7 生成 leads，Model 7 評分，然後我們用這個分數來說明 Model 7 很強。即使有校準，這仍然不是獨立驗證。這是整篇報導最需要被標記的地方。</p>
+
+<h2 class="section-title">五、Rederivation test：模型能不能從證據回推 claim？</h2>
+
+<p>另一個有趣的測試是 rederivation：把證據中的物種名稱藏起來，看模型能不能從資料重建出中心 claim。結果是：Model 7 在 99.7% 的嘗試中重建成功；Model 4 是 97%；Mythos 5.2 是 91%。如果沒有資料，Model 7 只重建出 1 條 conjecture。</p>
+
+<p>這個測試證明的是「模型能從證據推理」，不是「模型能從零發現」。兩者差別很大：前者是閱讀理解與科學推理，後者是創造性假設生成。Claude Conjectures 的價值在於前者——它能把散落在數百萬篇論文與資料庫裡的證據，組合成一個可檢驗的 claim；但它仍然不能替代實驗。報導說得很直接：</p>
+
+<blockquote class="strong">
+<p>「This demonstrates how well the models can infer the claims from the available evidence. Experimental testing is still needed.」</p>
+<span class="attribution">— Latent Space AINews，談 rederivation test</span>
+</blockquote>
+
+<h2 class="section-title">六、Dario 的「壓縮 21 世紀」與驗證延遲</h2>
+
+<p>Claude Conjectures 要放回 Dario Amodei 在 2024 年寫的《Machines of Loving Grace》裡看。他當時預測，強大的 AI 可以把 50–100 年的生物醫學進展壓縮到 5–10 年；但他也點出兩個限制：物理實驗的延遲，以及需要序列性結果。即使有大量並行，生物實驗仍然要時間、設備、科學家。</p>
+
+<p>今年 9 月，Anthropic 開了自己的生物實驗室，開始測試 Claude 的想法；上週日 Dario 在 60 Minutes 說 Claude 正在挖掘基因體資料以尋找治療線索。Claude Conjectures 是把這條線制度化：用 grant 把驗證工作外包給全球實驗室，同時保留 Anthropic 的實驗室做早期驗證。報導提到，Anthropic 的 lab 在兩週內就驗證了 FRIDGE——一個新的 RNA-guided DNA-cutting enzyme family；目錄裡還有約 60 條 natural gene-editor leads。</p>
+
+<p>但報導也提醒：Anthropic 只公布了四個選定早期例子的實驗證據，整體目錄的實驗成功率仍然未知。這是讀者最需要留意的地方：我們看到的是「有幾個成功案例」，不是「隨機抽樣的成功率」。</p>
+
+<blockquote class="strong">
+<p>「The scale of the catalog makes the grant program especially interesting: the next measure of progress is how many of these conjectures independent labs can validate, and how quickly.」</p>
+<span class="attribution">— Latent Space AINews，對 Claude Conjectures 的評估</span>
+</blockquote>
+
+<h2 class="section-title">七、批評：學術科學會不會變成「挑 claudeslop」？</h2>
+
+<p>Latent Space 的編輯在文末提出了一個很尖銳的問題，值得完整引用：</p>
+
+<blockquote class="strong">
+<p>「Effectively crowdsourcing verification is a very clever solution, but one does wonder how science as an academic pursuit works if you effectively throw a million monkeys on typewriters worth of claudeslop at the wall and ask humans to pick through for the winners.」</p>
+<span class="attribution">— Latent Space AINews，文末批評</span>
+</blockquote>
+
+<p>這句話點中了核心張力：<strong>產出變便宜，判斷變昂貴。</strong>當 AI 可以在幾週內產生 230 萬條 leads，科學家的稀缺性就從「做實驗」轉移到「選題與判斷」；但學術界的訓練、升遷、經費，仍然是圍繞著「做實驗」與「發表正面結果」設計的。如果未來的研究者大部分時間都在「挑 claudeslop」，那科學作為一種職業的意義會是什麼？</p>
+
+<p>這不是一個修辭問題，而是三個具體的制度問題：</p>
+
+<ol>
+  <li><strong>Credit 如何分配？</strong>如果一個 conjecture 是 Claude 生成的、由 A 實驗室驗證的，功勞屬於誰？Anthropic 說受助者保留 IP，但學術 credit 不只是 IP。</li>
+  <li><strong>失敗的 conjecture 有沒有價值？</strong>Anthropic 要求公開 inconclusive 結果，但學術界對負面結果的出版與引用仍然不友善。</li>
+  <li><strong>誰來決定哪些 conjecture 值得驗證？</strong>目前是 Anthropic 的科學家與 grant review；如果這個目錄成為生物學的重要基礎，Anthropic 就等於在設定研究議程。這是新的權力集中。</li>
+</ol>
+
+<h2 class="section-title">八、同期背景：EmbeddingGemma 與密碼學的鄰近信號</h2>
+
+<p>AINews 同期還整理了兩條相關新聞，放在一起看更能看出「AI for Science」的基礎設施化：</p>
+
+<ul>
+  <li><strong>Google DeepMind 的 EmbeddingGemma for Biomedicine：</strong>一個開放的、基於 Gemma 4 的多模態 embedding 模型，把醫學影像、臨床文字、單細胞資料映射到同一個空間，8,192-token context；報導稱它在 27 個 benchmark 中勝過 MedSigLIP 26 個，active size 幾乎減半；on-device 版本小於 200 MB，可在醫院離線部署。Google.org 與 DeepMind 同時推出 Research Activation Fund，把 Gemini 4、AlphaGenome、AlphaFold、Co-Scientist、Antigravity 配給九個生物醫學與農業受助項目。</li>
+  <li><strong>AI 輔助的橢圓曲線密碼學結果：</strong>研究者 Kaiyi Zhang 描述了一個 classical subexponential algorithm for elliptic curve discrete logarithms，起點是 GPT-6.3 Astra 在約 10 小時內提出的 lattice Gaussian sums 方法，然後把它從 finite fields 推廣到 elliptic curves。報導強調這對 256-bit 曲線沒有即時威脅（約 2^151 理論運算 vs Pollard's rho 的 2^128），但對 512-bit 曲線的漸近複雜度有改善（約 2^228 vs 2^256）；Geoffrey Irving 也提醒，理論突破在 AI 加速研究下，轉化為實際攻擊的速度可能比過去快得多。</li>
+</ul>
+
+<p>這兩條與 Claude Conjectures 的共同點是：<strong>AI 正在把「科學發現」拆成更小的、可並行的、可外包的單位。</strong>Embedding 模型是基礎設施，grant 是驗證市場，密碼學結果是「人類研究者 + 模型」的混合案例。三條線都指向同一個問題：當生成與初步推理的成本趨近零，下一個瓶頸是什麼？答案似乎是「驗證」——但驗證不只是實驗，還包括信用、治理、與風險評估。</p>
+
+<h2 class="section-title">九、爭議與未解</h2>
+
+<ol>
+  <li><strong>整體實驗成功率未公布。</strong>只用了四個早期例子支撐，不能推論目錄的整體品質；「270 條」是一個候選目錄，不是 270 個發現。</li>
+  <li><strong>自我評估循環。</strong>top-rated 的評分由 Model 7 自己 blinded 評，雖然有 50 個科學家例子校準，仍然是由被評估的模型家族評估自己生成的作品。需要獨立的第三方評測。</li>
+  <li><strong>2.3M 的「unique」定義。</strong>去重方法、統計誤差、以及「lead」與「conjecture」的界線，在報導中沒有展開；第一層漏斗可能被高估。</li>
+  <li><strong>生物安全與資料存取。</strong>目錄是公開的，包括約 60 條 natural gene-editor leads；Anthropic 說 grant review 會考慮 biosecurity，但公開目錄的 dual-use 風險需要更清楚的治理框架。</li>
+  <li><strong>六個月公開的時間壓力。</strong>科學研究通常超過六個月；要求六個月內公開（包括 inconclusive）可能造成選擇偏差，讓研究者挑容易做的題目。</li>
+  <li><strong>Anthropic 的研究議程權力。</strong>如果 grant 資金成為生物學研究的重要來源，Anthropic 就同時是「生成者」與「資助者」；誰來監督它的選題偏好？</li>
+  <li><strong>「claudeslop」的品質控制。</strong>Latent Space 的批評不是說 AI 不能做科學，而是說「大量生成 + 人類挑選」的模式，可能讓學術科學變成一種眾包分類工作，而不是深度研究。</li>
+  <li><strong>與 Dyno 路線的對照。</strong>Dyno 是把實驗本身 multiplex 成 GPU 吞吐量；Anthropic 是把假設生成規模化、把驗證外包。兩條路線都可能在 2027 年改變生物醫學，但它們的瓶頸不同：一個是實驗吞吐量，一個是驗證資源與信用分配。</li>
+</ol>
+
+<h2 class="section-title">十、值得抄下來的句子</h2>
+
+<blockquote>
+<p>「2.3 million estimated unique research leads generated by Claude agents... 270 manually curated for the study, about 0.012% of the original leads.」<br><span class="attribution">— Latent Space AINews，描述漏斗</span></p>
+</blockquote>
+
+<blockquote>
+<p>「This demonstrates how well the models can infer the claims from the available evidence. Experimental testing is still needed.」<br><span class="attribution">— Latent Space AINews，談 rederivation test</span></p>
+</blockquote>
+
+<blockquote>
+<p>「Effectively crowdsourcing verification is a very clever solution, but one does wonder how science as an academic pursuit works if you effectively throw a million monkeys on typewriters worth of claudeslop at the wall...」<br><span class="attribution">— Latent Space AINews，文末批評</span></p>
+</blockquote>
+
+<blockquote>
+<p>「The next measure of progress is how many of these conjectures independent labs can validate, and how quickly.」<br><span class="attribution">— Latent Space AINews，對 grant program 的評估</span></p>
+</blockquote>
+
+<hr>
+
+<p>如果只記一句，記這個：<strong>Claude Conjectures 的真正產品不是 270 條生物學猜想，而是一個「生成—挑選—資助—驗證」的流程。</strong>Anthropic 用 11 週與 Claude agents 把生成成本壓到接近零，再用 $100M grants 把驗證外包給全球實驗室。這個流程如果跑得通，會成為一種新的科研資助模式：coverage 靠 AI、validation 靠市場、credit 留給實驗室。</p>
+
+<p>下一步值得盯的三件事：一，2027 年第一輪 grant 的結果——有多少 conjecture 被證實、多少被推翻、多少 inconclusive；二，有沒有獨立第三方對 270 條目錄做系統復現，而不只是 Anthropic 自己的四個例子；三，學術界会不会出現「AI-generated conjecture」的引用與 credit 規範。這三個答案，會決定 Claude Conjectures 是一個公關里程碑，還是一個真正改變科學分工的制度創新。</p>
+
+<footer>
+  <p>來源：Latent Space · AINews，〈Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads〉，2026-12-18 03:39 UTC，Latent Space 編輯部；引用 Anthropic 技術論文（Figure S7b、rubric、rederivation test）與官方公告。本文依 AINews 報導與同日每日深讀報告整理；所有數字與引述均為 Anthropic／AINews 陳述，文中已標明方法論限制。引文保留英文原文，中文為意譯。</p>
+  <p style="margin-top:0.5rem;">深度復述 #345 · 生成於 2026-12-19 · <a href="../index.html">返回播客日報</a> · Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
