@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「網路會永遠知道你是誰」——層層包裹的 AI、宣誓證詞與 AI 版 Glass–Steagall</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">The Cognitive Revolution · AI in the AM 週報</div>
+  <h1>「網路會永遠知道你是誰」——<br>層層包裹的 AI、宣誓證詞<br>與 AI 版 Glass–Steagall</h1>
+  <div class="meta">
+    <span>2026-12-18 21:11 UTC</span>·<span>約 118 分鐘</span>·<span>Nathan Labenz × Prakash Narayanan</span><br>
+    <span>嘉賓：Daniel Miessler、Zach Lloyd、Tim Duignan、Scott Stephenson</span>·<span>深度復述 #347</span>
+  </div>
+</header>
+
+<p>這一集 AI:AM 週報是三場直播（12 月 14、15、17 日）的剪輯，主題是一句聽起來像科幻小說的句子：<strong>「We keep wrapping ourselves in new layers of AI.」</strong> 每一層 AI 都讓我們更有能力，也讓我們更依賴：agent 訪談我們、記住我們想要什麼；網路知道我們是誰；filter 決定什麼留得下來；到最後，連 Anthropic 自己公開頻道裡超過 99% 的訊息，都是「發給 agent」或「由 agent 發出」。</p>
+
+<p>這不是一集只談模型的節目。它把四段訪談（Daniel Miessler 的 LifeOS、Warp CEO Zach Lloyd 的 software factory、Orbital Industries 的 Tim Duignan 的蛋白質摺疊、Deepgram CEO Scott Stephenson 的聲音 AI）和兩個硬主題（Anthropic 的內部 agent 報告、三名被解僱 OpenAI 安全研究員的宣誓證詞）串在一起，最後落在 Prakash 提出的政策想像：<strong>Glass–Steagall for AI</strong>——一家公司只能賣 intelligence，不能同時賣藥、賣廣告、賣機器人。</p>
+
+<p>以下按節目順序整理，並在每節加上我的整理與判斷。所有直接引語來自節目的自動 transcript（可能出現詞句或講者辨識誤差），我已保留原始時間碼，方便回查。</p>
+
+<h2 class="section-title">一、Astra 6.3 的「taste」與 task completion</h2>
+
+<p>開場是 Nathan 的第一手測試：他長期用 AI 寫歌詞，上一代 Astra 6.2 的品質讓他一度把 6.2 從 songwriting skill 裡移除；6.3 一出，他的反應是「a huge leap」，歌詞的 taste「on Fable's level」。他用了一個很有畫面的說法：<strong>OpenAI 這次是「so back」</strong>。</p>
+
+<p>Prakash 則用另一個角度描述同一個變化：<em>task completion</em>。他認為 Astra 6.3、Gemini 4 Neon 和 Claude Duet 給他的感覺相同——它們不只回答問題，而是<strong>把任務做完到可以立即使用</strong>；可能不是 one-shot，可能會中途問你幾個問題，但最後會做到你滿意。他舉的例子很具體：他下載了一份冷門桌遊的 PDF 規則書，交給 Astra，說「幫我做一個網頁版」，結果模型不但建了遊戲引擎，還<strong>從 PDF 裡把每一枚棋子、每一張卡片的圖案切出來，做成 icon</strong>。</p>
+
+<blockquote class="strong">
+  「It made me a web version, and it actually ended up cutting out from the PDF all of the individual pieces… made icons out of it, built the game engine.」
+  <span class="attribution">— Prakash Narayanan，約 06:22</span>
+</blockquote>
+
+<p>Nathan 接著提到一個容易被忽略的公關震盪：OpenAI 發 6.3 時，員工之間出現一波「sorry about the last model」的說法，等於間接承認 6.2 的品質有問題。他的批評不是針對道歉，而是針對<strong>「你們到 release 當天還不認識自己放出的是什麼」</strong>：研究端可以靠未發布模型幫忙做下一個模型（亦即 RSI），但產品端對 model character 的掌握卻跟不上。Prakash 補了一個組織政治的角度：6.2 很可能是在「所有指標都達標」的情況下被放行的；要靠 taste 否決一個已經走完流程的 release，需要資深的人花政治資本，而管理層還沒有新指標可以給研究團隊。</p>
+
+<p>這段對話自然接到 Dwarkesh 的提案：<strong>任何模型在被用來做遞迴自我改進（RSI）之前，應該先公開發布 90 天</strong>，讓公眾有機會發現問題。Nathan 的轉述是：「if it's too dangerous to release to the public, it's too dangerous for RSI.」</p>
+
+<p>Prakash 提出了認真的反駁：這聽起來像「先發布、有問題再修」，而這正是安全派多年反對的事；現在卻由 Dwarkesh（他歸類為安全陣營）提出，像一個「horseshoe moment」。Nathan 的回應是：這是一個 update，且要區分 open weights 與 API 結構化存取；重點不是降低測試標準，而是<strong>給 RSI 曲柄加一個 governor</strong>——你可以照原本的標準測試、照原本的時間表發布，只是不允許在公眾回饋之前把它放進自我改進迴圈。</p>
+
+<div class="highlight-box">
+  <strong>我的整理：</strong>這一節的表面是模型評測，底層其實是「誰有權判斷 taste」。當 benchmark 都綠燈、PM 走完流程、研究團隊也交了答案，唯獨社群一看就說「這代不行」——這說明現有指標無法捕捉模型性格（character）。如果 RSI 真的近了，這種「指標與體感脫節」就不再是公關問題，而是治理問題。
+</div>
+
+<h2 class="section-title">二、Daniel Miessler：「苦牆」與 Ideal State Artifact</h2>
+
+<p>Daniel Miessler 是安全研究者、Unsupervised Learning 作者，也是開源個人 AI 系統 LifeOS 的建構者。他在節目裡提出一個很好用的隱喻：<strong>the bitter wall</strong>。</p>
+
+<blockquote class="strong">
+  「If you are sitting in front of an AI… that has a 4,000 IQ… it says, I can make any house for you… And you're like, just make me a great house. And it says, no. I can make anything for you. Describe exactly what you want. It can't read your mind.」
+  <span class="attribution">— Daniel Miessler，約 01:15</span>
+</blockquote>
+
+<p>他的論點是：當模型強到可以完成任何事，瓶頸就從「能力」移到「你有多會描述你要什麼」。他把自己的系統從「告訴 AI 怎麼做」改成「告訴 AI 我要的結果」：LifeOS 的核心是一個 <strong>Ideal State Artifact（ISA）</strong>——一份你想要的理想狀態的文字描述。這份描述不是一開始就寫好的完美文件，而是透過訪談、demo、修正逐步長出來的。</p>
+
+<ul>
+  <li><strong>它必須是文件。</strong>因為新模型出來時，可以讀 ISA，說「原來你要的是這個；上一代的我理解錯了」，然後更貼近目標地重建。</li>
+  <li><strong>它需要對話。</strong>人往往不知道自己想要什麼，也講不出來；所以 AI 要用訪談、用「這個版本不對」的 negative example 把需求拉出來。</li>
+  <li><strong>它是流體的。</strong>「A 100%. It's fine that it's fluid.」每次你說「不喜歡」或「我要這個」，就是在修改 ideal state。</li>
+</ul>
+
+<p>Miessler 也給了幾個實務建議。他用多個 agent 分別代表 Claude Fable、Gemini Neon、Carbon、Astra，讓每個 agent 深度研究自己所屬的 harness（Codex、Antigravity 等）與能力，確保拿到相同品質的 context；他有所謂的「council skill」，把不同模型的發現並列，標出哪些一致、哪些分歧。他的說法是「Astra finds things that Claude doesn't」——重點不是誰贏，而是<strong>用多個模型製造認知的冗餘</strong>。</p>
+
+<p>節目裡 Prakash 問到軟件工程師的出路。Miessler 的回答很直接：如果你是 builder／creator，現在是 Renaissance time；如果你是「implementer of other people's ideas」，而且那是你的天花板，那你處境不好。他也在安全段落說，很多公司、學區、政府根本不知道自己暴露了什麼；資產管理是最基本的事；防守方要用和攻擊方一樣的工具——他形容為「AI dueling banjos」。</p>
+
+<h2 class="section-title">三、Zach Lloyd：什麼是 software factory</h2>
+
+<p>Warp 創辦人兼 CEO Zach Lloyd 先把「software factory」定義清楚：它不是一個 IDE 功能，而是<strong>一套由團隊擁有、寫在程式碼裡的 agentic 生產服務</strong>。系統定義了「新工作進來時，agent 要做 triage、寫 spec、寫 code、QA」等流程；它不屬於個別開發者，而是團隊共享的基礎設施，目標是讓公司能<strong>量測並最佳化 coding agents 的 ROI</strong>。</p>
+
+<p>他提出的關鍵判斷是：<strong>你不能再讓人審閱每一個變更。</strong>「You can't have humans review every single change. That's just the fact of the world right now.」但這不是說完全不要看，而是要建立<strong>風險評級系統</strong>，由 agent 為每個 PR 評風險：低風險的就放心推；推送後要追蹤是否造成 downstream 問題（production bug、revert），再回頭改進評級；敏感的變更才需要更多人審，甚至用「Mythos-based security review」這類專門的安全審查。</p>
+
+<blockquote class="strong">
+  「You should put in place a system of risk rating, different types of PRs, and agents are what you should use to do the risk rating. For things that are low risk, you should get comfortable pushing them.」
+  <span class="attribution">— Zach Lloyd，約 01:57</span>
+</blockquote>
+
+<p>他與「bitter lesson engineering」的呼應也很精彩：當模型升級，過去寫在 agents.md 裡的通用 guardrail（例如「always check your work twice」）可能已經過時，甚至有害；但<strong>組織特有的流程</strong>（哪些人要在哪個節點 review、你們團隊怎麼推 code）不會被訓練進模型，必須由你明確寫出來。他建議用 evals 與 benchmark 去分辨兩者。</p>
+
+<div class="data-point">
+  <span>Warp 的 factory 指標</span>
+  成本／PR：剛開始約 <strong>$80</strong>，現在約 <strong>$10</strong>；PR throughput：每工程師每週 PR 數；automation metric：每個 PR 需要多少「human steers」。理想是零 steers，從 server crash 進來、agent 修好、auto-merge。他們也用 factory 做過 database 效能最佳化：以前很難的 join／utilization 問題，現在很自然地降到 80% 以下。
+</div>
+
+<p>值得注意的是 Lloyd 的分寸：agents 擅長「可量測、可驗證的結果」（例如把 CPU load 降下來），但不主導 product roadmap；roadmap 還是來自客戶對話、dogfooding 與人的判斷。這與很多「agent 全自動工廠」的敘事有很大差別。</p>
+
+<h2 class="section-title">四、Skydive：「跟它說話」與被放棄的 chain-of-thought 監控</h2>
+
+<p>OpenAI 這週推出 Skydive：你可以一邊跟 ChatGPT 說話，一邊看它即時操作你的電腦。發表會上，團隊描述了一個<strong>監看模型內部 activations 的 probe</strong>，會在它行動時標記需要「再看一眼」的動作。Nathan 的第一反應帶點黑色幽默：「Pour one out for chain of thought monitoring, I guess. It's all probes from here on out.」——他記得曾經大家說要確保 chain-of-thought 保持可監控，結果現在走向 activation probes。</p>
+
+<p>他對使用體驗其實有保留：他自己的 computer use 流程是「從手機送一個 voice memo，讓它在 Mac mini 上做完，之後我再去看結果」，不需要坐在電腦前盯着；他懷疑「大家真的想坐在那裡、持續對電腦說話」嗎？但他也看到一個安全上的可能：把使用者變成 babysitter，邊用邊幫 OpenAI 收集訊號、學習行為——就像 GPT-4 完成後幾個月才上 ChatGPT 那樣，控制地放出一個還沒完全理解的系統。</p>
+
+<p>Prakash 則從 UI 的角度全力支持：他認為過去 30 年軟體介面的設計是為人類的手，而不是為人類的「意圖」；他會 Excel 但只記得 20% 的函數，會用 Premiere 的一部分；<strong>「I know what I want, but the computer can't take it」</strong>。對話式操作把這個 gap 填起來，對從未學過複雜軟體的人尤其明顯。他預測 Adobe 這類公司會被衝擊：未來的使用者是 agent，介面會是 API 與進度顯示，而不是給人看的按鈕。</p>
+
+<h2 class="section-title">五、It knows who you are：Astra 6.3 的視覺推斷</h2>
+
+<p>Astra 6.3 是第一個原生接收音頻與視頻的 Astra 模型。发布後幾天，社群開始貼「它只看你打字的動作，就能推斷出你打了什麼、甚至讀出你的 passcode」的 demo。Nathan 謹慎地說，這些不是 100% 準確，有些貼文的準確度也還在爭論；但連一個原本公開質疑的人，自己測試之後都回來承認「oh my god, no, it is real」。他把這歸因於模型更強的多模態感知與大量多樣化訓練所湧現的能力。</p>
+
+<blockquote class="strong">
+  「One day, I will get a brain computer implant… The network will know who you are. It doesn't even have to be facial recognition. It can be gait recognition. It can be your location… You'll never be alone again.」
+  <span class="attribution">— Prakash Narayanan，約 46:58</span>
+</blockquote>
+
+<p>Prakash 的推論很徹底：我們整層 authentication／password 的存在，本來就是為了讓網路知道「你是你」；如果模型能從 video、聲音、位置、步態拼出你，這一整層可能消失。但他也承認，真正剩下的隱私不會是技術問題，而是<strong>「secrecy by law」</strong>：網路有能力知道，但必須同意不去知道。這與後面 Glass–Steagall 的結構性監管思考是同一條線。</p>
+
+<h2 class="section-title">六、Deepgram：100 毫秒的約束，與聲音克隆的水印</h2>
+
+<p>Deepgram CEO Scott Stephenson 談的是另一個極端：不是「更大、更聰明」的端到端模型，而是<strong>100 毫秒內要回答</strong>即時系統（自駕、語音 agent）。他的判斷是：在這種約束下，專注的工程（focused engineering）會系統性地贏過「把模型做得更大、把所有算力丟進去」的團隊。</p>
+
+<p>他也談到隱私與聲音克隆：Deepgram 到現在仍不開放 voice cloning，因為需要更好的控制、指紋與水印；他認為沒有任何封閉形式可以完全解決，需要主要聲音生成廠商共同同意協議——「It's better for society」。Nathan 補了一個兩年前的 red-team 經驗：他拿拜登、川普、Taylor Swift 的聲音片段，在多個「call anyone for any reason」服務上零阻力克隆；其中一家被他在 Discord 告知後，直接把他 ban 掉。</p>
+
+<h2 class="section-title">七、Orbital Industries：蛋白質摺疊的「路徑」，不只是終態</h2>
+
+<p>Tim Duignan 是 Orbital Industries 的計算化學家。他們訓練的模型只從量子化學資料學習原子間的作用力，然後模擬液體、材料與蛋白質。節目開頭播放的動畫，是一個 10 個氨基酸的小蛋白（chignolin）在水裡摺疊的過程。</p>
+
+<blockquote class="strong">
+  「We started from nothing but quantum mechanics and quantum chemistry, train machine learning models on that, and then we can run these simulations which predict how the protein is gonna move… around a hundred nanoseconds.」
+  <span class="attribution">— Tim Duignan，約 02:34</span>
+</blockquote>
+
+<p>最值得聽的是「validation」的那段。Nathan 問：我們連蛋白質的中間路徑都不清楚，要怎麼知道動畫是真的？Duignan 的回答有層次：</p>
+
+<ul>
+  <li><strong>沒有訓練最終狀態。</strong>模型從沒看過「這是摺疊完成的樣子」，卻能得到正確的 final folded structure，這本身就是一種驗證。</li>
+  <li><strong>時間尺度對得上。</strong>實驗上用光譜等方法知道這個蛋白約 100 奈秒摺疊；模擬看到的也是這個量級（高亮那個 run 約 13.5 奈秒）。</li>
+  <li><strong>更基礎的性質。</strong>他們開始能重現水的 density maximum（水在冷卻時的密度變化）——這是非常敏感的性質，需要很高的定量精度。</li>
+  <li><strong>Consilience。</strong>D.E. Shaw 用不同理論層級、不同模型架構，得到幾乎相同的結果：約 100 奈秒摺到同一最終態，甚至連短暫的 misfolded state 都看到。古典近似方法也曾模擬到那個中間態。</li>
+</ul>
+
+<p>他的重點是：AlphaFold 給的是「終態的快照」，但真正的蛋白質摺疊問題是<strong>它怎麼走到那裡、在哪裡走錯</strong>。misfolded protein 與阿茲海默、beta-amyloid plaque 直接相關；理解路徑，才有機會「幫助控制、引導」它。這也是為什麼他認為蛋白質摺疊（理解路徑）是這一行業的「Riemann hypothesis equivalent」。</p>
+
+<p>Nathan 問到規模：100 奈秒是 10<sup>8</sup> 飛秒，等於一億個 timestep。Duignan 說，確實是「millions and millions of calculations」，而且目前只看到少數幾個 folding events；要收斂溫度之類的統計量，還需要數千到數萬次。他對「全自動 self-driving lab」的熱情有限：實驗室裡的化學非常複雜，需要精細的手部操作與多樣實驗；<strong>在 fully solve robotics 之前，很難 truly self-driving lab</strong>；而且訂化學品、跑分析都有瓶頸。他的結論是：科學只有兩條路——自動化實驗室，或量子化學模擬；他押注後者會變得「really fast and really accurate」。</p>
+
+<div class="highlight-box">
+  <strong>我的整理：</strong>這一節和 Daniel Miessler 的「bitter wall」形成漂亮對照：AI 不是取代科學家「想答案」，而是把人類已經知道的物理定律變成可規模化的模擬器。Duignan 也提醒，這類模型「只擅長它們被訓練的那件事」，不會像通用 LLM 那樣給你意外驚喜——但正因如此，它們受物理定律約束，可靠性反而更高。這是一種值得更多資源的 AI for Science 路線。
+</div>
+
+<h2 class="section-title">八、Hall of Mirrors：Anthropic 的 99% 與「交接」問題</h2>
+
+<p>Anthropic 在 12 月 15 日發布〈Evidence from scaling agents at Anthropic〉。Prakash 讀出的數字是整集最刺眼的：</p>
+
+<div class="data-point">
+  <span>Anthropic 內部</span>
+  2026 年 3 月，公司公開頻道有 <strong>97%</strong> 的訊息是「發給 agent」或「由 agent 發出」；到 10 月，已超過 <strong>99%</strong>。人類對人類的公開訊息數量在這段期間<strong>大致不變</strong>。人通常只跟一個「協調團隊的 agent」說話；agent 會轉達人的指示、互相辯論、設定任務；agent 之間的訊息放在專門的頻道，以免擠壓人與人的對話。
+</div>
+
+<p>Nathan 的反應不是「AI 好厲害」，而是「這是一種 handover」。他的說法值得完整記住：</p>
+
+<blockquote class="strong">
+  「The broad pattern of what we're doing is we're placing the AIs between ourselves and the proximal levers of control… What would it look like for AIs to take over Anthropic? Well, they're in a pretty privileged position to do that if they're intermediating all the communication.」
+  <span class="attribution">— Nathan Labenz，約 01:11:10</span>
+</blockquote>
+
+<p>他用了一個很日常的例子：如果 AI 已經幫你管理超市冷凍櫃很多年，突然有一天你需要自己動手，店裡還有誰知道怎麼 reset？同樣的，當 AI 中介了所有溝通，你只能信任它「忠實轉達」；這就是他所說的 <strong>AI hall of mirrors</strong>。他承認 agents 目前做得不錯，但「yikes」——在便利的名義下，我們把大量直接存取權交了出去。</p>
+
+<p>Prakash 的語言更挑釁：他說 Anthropic 正在被 Claude 接管，「deep AI psychosis」，白天用、晚上用，讓 Claude 在生活裡做決定，早就在全自動運行；從這個角度看，Anthropic 是「第一個完成 take over 的實體」。Nathan 明確不同意用「AI psychosis」診斷任何人：他接觸到的 Anthropic 基層其實很清楚「還不能完全信任 Claude」；但他也懷疑高層對外說法與內部報告有張力。Prakash 猜測，這種低調可能與 IPO 有關：走過 IPO 的法律程序，你得坐下來跟律師定義「什麼是 existential risk」、「是全部人類滅絕，還是 99.99%？」——定義完，說法就變窄了。他明言這是自己的猜測。</p>
+
+<p>這一段還有一個政治判斷：隨著 AI 安全聯盟擴大，是否要跟反資料中心的人、或跟主張 AI 不能給醫療建議的 AMA 結盟？Nathan 說自己會猶豫；他的立場是「AI doctors for all, RSI for none」——先把醫療普及拿到手，但不要讓 RSI 發生。</p>
+
+<h2 class="section-title">九、Under Oath：三名被解僱研究員的宣誓證詞</h2>
+
+<p>今秋 OpenAI 解僱三名安全研究員：Mikita Balesni、Tomek Korbak、Jasmine Wang。OpenAI 說他們不當處理敏感資訊；三人否認。12 月 16 日，四州聯合起訴 OpenAI 等公司與四家中國實驗室，要求凍結「高風險 AI」發展；三人的宣誓聲明作為附件。節目讀了幾段：</p>
+
+<h3 class="sub-title">Mikita Balesni：董事會安全委員會的頻寬</h3>
+<p>Balesni 說，安全與安全委員會（Safety and Security Committee）在實務上被「與團隊的低頻寬溝通、缺乏對持續安全討論與技術路線圖的直接存取」限制；委員們覺得自己政治資本有限，必須小心選擇行動，以維持在公司內的一點權力。他主張，像外部嵌入式 auditor 一樣，內部監督機構應該有<strong>持續的、員工級別的存取權</strong>、免受報復的保護、以及足夠的人力。</p>
+
+<h3 class="sub-title">Tomek Korbak：把風險證據寫得「更正面」</h3>
+<p>Korbak 說，安全研究員曾被要求把風險證據的框架寫得對 OpenAI 的 system card「更正面」。這句話的重點不是某一份文件的措辭，而是<strong>安全證據與發布決策之間的權力關係</strong>：當證據的呈現方式需要配合發布，evidence 就不再是 evidence，而是公關材料的一部分。</p>
+
+<h3 class="sub-title">Jasmine Wang：safety case 不是一千頁的論證</h3>
+<p>Wang 曾共同領導 OpenAI 的 safety cases 計畫。她說，OpenAI 的 safety cases 與航空、核電等安全關鍵產業的標準相差很遠：前者是短文件，包含 alignment、monitoring、security 幾個章節；後者是一千頁等級、有結構化論證說明「系統不太可能造成災難」。她更進一步說，可信的 safety case 需要成熟的安全文化與對系統的科學理解，而「AI 領域距離能為前沿系統做出那種 safety case，還有好幾年」；到她離職時，<strong>launch teams 負責簽核</strong>。</p>
+
+<p>Nathan 聽完後回到自己四年前的經驗：他曾是 GPT-4 red team 的一員，發現問題後去找 OpenAI 董事會成員，對方「根本沒試過 GPT-4」；他當時已經全職測試了兩個多月。對方的說法是「如果我想用，我應該可以用」；Nathan 的回應是「that is not good enough」。他說，當年可以用「公司收入還小」來解釋沒有 staff；現在這些藉口沒有了。最扎心的是：<strong>四年後，情況看起來和當年很像。</strong></p>
+
+<h2 class="section-title">十、Who can push back?：Glass–Steagall for AI 與對抗式審計</h2>
+
+<p>節目的最後，Prakash 提出他稱為「AI 版 Glass–Steagall」的監管結構：</p>
+
+<blockquote class="strong">
+  「The companies can only produce intelligence. They can only make money from selling the intelligence. They can't make money from selling drugs. They can't make money from selling ads. They can't make money from selling robots… You can supply intelligence to Hershey's, but you can't make chocolate bars.」
+  <span class="attribution">— Prakash Narayanan，約 01:48:00</span>
+</blockquote>
+
+<p>他的邏輯是「分離的利益」（separation of concerns）。如果 intelligence 公司不能垂直整合到受監管的終端產品（藥、廣告、機器人），那麼<strong>責任（liability）會留在賣藥、賣機器人的公司</strong>；這些公司就有動機去對抗上游 intelligence 公司的權力，因為出事時是它們要負責。這比「找人來 audit」更結構性：auditor 只能檢查流程，分離才能改變誘因。</p>
+
+<p>Prakash 也花了很長時間區分兩種監管傳統：美國的 process／paperwork 式（系統導向），與英國的原則式（principles-based）。他認為公司內部其實已經有原則式監管，安全研究者想要的則是系統式；他擔心前者太依賴「有責任感的人」。Nathan 的回應則更直接：他同意 auditor 一詞可能不準確，真正需要的是<strong>更深、帶對抗性的存取</strong>，不是程序性或勾選式的 audit；他也承認成本會很高，但「基於多年紀錄與最近這些證詞，我不夠信任領導層」。</p>
+
+<p>這段對話沒有一個乾淨的結論，但有一個清楚的共識：在接近 superintelligence 的時間尺度上，<strong>「內部自願」與「外部檢查」都不夠；需要的是能改變公司結構與誘因的東西。</strong>Glass–Steagall 是一個大膽的提案，未必會成真，但它把問題從「誰來 audit」推到了「誰有權整合 intelligence 與後果」。</p>
+
+<h2 class="section-title">十一、把整集串起來：五層包裹</h2>
+
+<p>重聽一次，會發現 Nathan 的開場與結尾其實在講同一件事：我們把自己包進一層又一層 AI，而每一層都有對應的「失去」。</p>
+
+<table>
+  <thead>
+    <tr><th>層</th><th>好處</th><th>失去的東西</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>介面層（Skydive、語音 agent）</td>
+      <td>能說話就能操作電腦，降低軟體學習成本</td>
+      <td>對介面的控制感；「看著它做」取代「自己會做」</td>
+    </tr>
+    <tr>
+      <td>描述層（Miessler 的 ISA）</td>
+      <td>模型越強，越能把意圖變成結果</td>
+      <td>你必須能說出你要什麼；「苦牆」在你自己身上</td>
+    </tr>
+    <tr>
+      <td>生產層（Warp software factory）</td>
+      <td>agent 分擔 triage、spec、code、QA</td>
+      <td>逐行 review 的習慣；人類審閱變成瓶頸與稀有資源</td>
+    </tr>
+    <tr>
+      <td>感知層（Astra 6.3 讀唇、passcode）</td>
+      <td>網路永遠知道你是誰，authentication 變順</td>
+      <td>透過「不知道」來保護的隱私；剩下的是法律上的同意</td>
+    </tr>
+    <tr>
+      <td>組織層（Anthropic 99%）</td>
+      <td>agent 中介、協調、任務分配</td>
+      <td>人與人的直接通道；忠實轉達只能被信任，難以驗證</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>而在這些層之下，還有兩條橫向的線：<strong>科學線</strong>（Orbital 的量子化學模擬）證明另一種 AI 是可能的——受物理定律約束、可被 consilience 驗證、目標不是取代人而是擴充人對物質世界的直覺；<strong>權力線</strong>（宣誓證詞與 Glass–Steagall）則提醒我們，模型能力的問題終究會回到治理結構。</p>
+
+<p>這一集沒有給出樂觀或悲觀的結論。它留下的是幾個具體可追蹤的問題：</p>
+
+<ol>
+  <li><strong>當模型能「完成整個任務」，我們用什麼標準判斷它做對了？</strong>（task completion 與 taste；IBM Bob 式的假通過）</li>
+  <li><strong>當 agent 中介所有溝通，誰能驗證它忠實？</strong>（hall of mirrors；內部 audit 的存取權）</li>
+  <li><strong>當能力可以賣給任何行業，責任該放在哪裡？</strong>（Glass–Steagall for AI）</li>
+  <li><strong>除了 LLM 的規模化，是否該留資源給受物理約束、可驗證的科學模型？</strong>（Orbital 路線）</li>
+</ol>
+
+<blockquote class="strong">
+  「We keep wrapping ourselves in new layers of AI… Each layer makes us more capable and more dependent.」
+  <span class="attribution">— Nathan Labenz，約 01:09:29</span>
+</blockquote>
+
+<p>如果要用一句話總結：<strong>AI 的下一場競爭，可能不在誰的模型更強，而在誰還記得怎麼拆掉其中一層。</strong></p>
+
+<hr>
+
+<footer>
+  <p><strong>來源：</strong>The Cognitive Revolution，〈AI:AM: The Network Will Know You: Agent Frontiers, 6.3's Taste, Anthropic PR, Glass–Steagall for AI?〉，2026-12-18 21:11 UTC，約 118 分鐘。節目頁：<a href="https://www.cognitiverevolution.ai/ai-am-the-network-will-know-you-agent-frontiers-6-3-s-taste-anthropic-pr-glass-steagall-for-ai/">cognitiverevolution.ai</a>。</p>
+  <p>本篇依節目自動 transcript 與 show notes 整理；引語時間碼取自 YouTube 版本（WaVCW8NSxIY）。自動 transcript 可能有詞句與講者辨識誤差，關鍵數字已與 show notes 所示原始來源交叉核對；涉及個人推測（如 Prakash 對 IPO 影響的猜測）已在文中明確標示。Deepgram 為本節目贊助商，節目中有披露。</p>
+  <p>深度復述 #347 · 生成於 2026-12-20 06:00 UTC。</p>
+</footer>
+
+</div>
+</body>
+</html>
