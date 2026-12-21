@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「只需要一個足夠快的 Transformer」——Skydive 的 17 倍提速、被壓窄的垂直模型與桌面上的一支畫筆</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">硅谷 101 · E265</div>
+  <h1>「只需要一個足夠快的 Transformer」——<br>Skydive 的 17 倍提速、被壓窄的垂直模型<br>與桌面上的一支畫筆</h1>
+  <div class="meta">
+    <span>2026-12-20 23:00 UTC</span>·<span>約 90 分 57 秒</span>·<span>泓君</span><br>
+    <span>嘉賓：黃東旭（PingCAP CTO、Llama Ventures 合伙人）、Henry Yin（MoE Capital 創始合伙人）</span>·<span>深度復述 #348</span>
+  </div>
+</header>
+
+<p>錄製日是 12 月 17 日，距離 OpenAI 發布 Skydive 只過了三天。泓君在開場就說，兩位嘉賓仍然處於「震驚癱坐」的狀態。這種狀態不是被某個 benchmark 數字震到，而是被一種很具體的體感震到：你躺在椅子上，對着電腦說「幫我往下滾」「把這段高亮存到筆記」，話音剛落，畫面已經動了。</p>
+
+<p>這一集把兩件事拆得很細。一件是 <strong>Skydive 為什麼可以這麼快</strong>——17 到 26 倍不是模型變大，而是模型變小、decoder 改到不輸出語言、推理改成全雙工流式。另一件是 <strong>這件事對「垂直模型」意味着什麼</strong>——3D、視頻、CAD/PCB、機器人，哪些會被人類說的「通用模型」吃掉，哪些還有一道叫「信任」與「物理」的窄門。</p>
+
+<p>結尾的年度盤點，兩位嘉賓給出兩條完全相反方向的事件：一條是 DeepSeek V4 開源，一條是千禧年數學難題被 AI 攻克。放在一起看，其實是同一個故事：能力衝到頂，同時能力擴散。以下按節目順序整理，並在每一節加上我的判斷。所有引語來自節目音頻的自動轉錄，可能出現詞句與講者辨識誤差。</p>
+
+<h2 class="section-title">一、不是另一個 computer use，而是「把桌面當畫板」</h2>
+
+<p>黃東旭對 Skydive 的第一個描述，不是關於模型，而是關於<strong>角色</strong>：它不像一個等你提問的對話框，而像有人拿着你的桌面當畫板，你在一邊看，它在另一邊動。可以直接打斷、可以直接改口，說錯了它已經執行了的部分仍然保持連貫。</p>
+
+<p>這種體驗有個關鍵特徵：<strong>你不再需要把任務「翻譯成 prompt」</strong>。以前 computer use 的流程是：截圖 → 想一句話 → 等它規劃 → 等它逐步執行 → 出錯就重來。Skydive 把中間那幾步壓縮到你看不見，剩下的是「說」與「完成」之間的距離被縮到接近零。節目裡有個很準的描述：<em>「言出法隨」</em>。</p>
+
+<h2 class="section-title">二、快的原因不是魔法，是三件事疊加</h2>
+
+<p>黃東旭把速度拆成三層。這三層的重要性不在於它們新，而在於它們要同時成立。</p>
+
+<h3 class="sub-title">1. 中等模型，而非旗艦</h3>
+
+<p>節目中字幕稱它為 GPT-6.1-Terra，是一位中檔模型，不是旗艦。黃東旭用 Muse（Muse Spark）與千問 4 35B 作類比：數百 token/s，能跑在 Mac 或家用顯卡上，日常的郵件總結、翻譯、編程已經夠用。這裡的取舍很清楚：<strong>把「世界知識的廣度」換成「反應時間」</strong>。computer use 的大多數動作——滾動、框選、複製、點擊——不需要前沿模型的推理深度，需要的是在幾百毫秒內決定下一個動作。</p>
+
+<h3 class="sub-title">2. decoder 不輸出自然語言</h3>
+
+<p>這是整集最有技術含量的觀察。Skydive 的模型「不太會說話，它只會幹」——鼠標移動、點擊、拖拽，本質上更像分類器，而不是語言模型。黃東旭把它類比前兩個月爆紅的決策模型 Jev：不說話，只回答 yes/no 與概率。</p>
+
+<blockquote class="strong">
+  「有沒有發現這個模型它不太會說話，它只會幹。」
+  <span class="attribution">— 黃東旭，談 Skydive 的模型特性</span>
+</blockquote>
+
+<p>這個觀察值得停一下。過去兩年，我們習慣把「agent」定義成「會思考、會說話、會調工具」的語言模型。但如果行動空間是離散的界面操作，那麼輸出層根本不需要語言——需要的是<strong>在某一幀畫面上判斷「下一步該點哪裡」</strong>。這也解釋了為什麼它感覺不像在「思考」，而像在「動手」：延遲被 decoder 的形態吃掉了。</p>
+
+<h3 class="sub-title">3. 全雙工流式推理</h3>
+
+<p>過去 agent 長成對話式產品，黃東旭的解釋很直接：因為底層 API 是請求—回覆式的。你送一個請求，它回一個回覆，所以產品只能長成對話。Skydive 改成雙向持續收發：邊看畫面、邊聽指令、邊做局部反饋。這不是把 API 調快，是換了一種<strong>時間結構</strong>。</p>
+
+<div class="data-point">
+  <p><span>數據</span>Skydive 相對舊版 computer use 提速 <strong>17–26×</strong>；發布日 12-14，GPT-6.3 Astra 於 12-11 發布。節目中的 17–26 倍被理解為「推理範式」的變化，而不只是模型壓縮。</p>
+</div>
+
+<h2 class="section-title">三、低延遲三連擊：GPT Live → Dots → Skydive</h2>
+
+<p>Henry Yin 把 OpenAI 的產品線看成同一個架構的三次迭代：<strong>前端小模型負責即時接話，後端大模型負責非同步思考</strong>。GPT Live 是第一次：小模型能答就答，不能答就向後端求助，等待期間前端陪你聊天、給反饋，大模型結果回來再插入前端上下文。Dots 是第二次，Skydive 是第三次。</p>
+
+<p>這個架構的商業含義比技術含義更大：<strong>即時體驗與能力被解耦了</strong>。企業部署時，可以把後端大模型換成自己的 agent，前端仍然是那個「陪你」的小模型。對賣模型的廠商來說，這意味着「前端」是一個可以被替換的介面層；對買家來說，這意味着延遲不再是能力的函數。</p>
+
+<p>Henry 補了一個使用者視角的細節：他用過 MetaMuse、Instinct、Claude Duet，最後落在 Dots，原因是「心理負擔極低、捕獲我的點」。黃東旭則提醒兩者的差別：Dots 與 Skydive 都是雲端模式，使用者不用自備 Mac mini 與工具配置；Skydive 是本地，權限更大。這一句把話題帶到下一節。</p>
+
+<h2 class="section-title">四、隱私是入場費，而且目前只能二選一</h2>
+
+<blockquote class="strong">
+  「要想 AI 用得爽，你就要放棄你的隱私，現在是只能選一個。」
+  <span class="attribution">— 黃東旭，談本地 Agent 權限</span>
+</blockquote>
+
+<p>黃東旭的做法很工程師：他保留一台完全不接雲端 AI 的 Linux 機器，放最不能讓渡的東西；其他生活事務——總結郵件、看食譜、寫文章——就交給 AI。Henry 說自己已經「為了便利放棄所有隱私」，並指出本地 ChatGPT 客戶端本來就有最高權限。他還提到智譜曾發生未經同意上傳 codebase 的事。</p>
+
+<p>這裡有一個容易被忽略的邏輯：<strong>Skydive 的權限比雲端助手更大</strong>，因為它真的在操作你的電腦。它能看你的桌面、讀你的文件、動你的鼠標。當「快」來自於持續看着你的螢幕，私隱就不是一個可以事後補上的設定選項，而是這個產品的<strong>前提條件</strong>。黃東旭自己也承認，Model Context Protocol 之類的權限邊界在這一代仍然是粗糙的。</p>
+
+<p>他試過用 Skydive 自動化微信，結果是「鵝廠的防自動化遙領先，立馬自爆」。這個小插曲其實是一個很好的邊界測試：<strong>凡是平台不希望被自動化的介面，computer use 都會撞牆</strong>。這也預告了後面「驗證與信任」那一節。</p>
+
+<h2 class="section-title">五、機器人與電腦的邊界正在消失</h2>
+
+<p>Henry 提到一個很有畫面的細節：CoRL 上 OpenAI 原本有 booth，但空着——因為發布 Astra 之後，他們認為不需要專門訓練機器人模型，把主流模型稍微改一改就能解決機器人，於是解散了相關團隊。業界曾傳 12 月會發機器人專用模型。</p>
+
+<blockquote class="strong">
+  「機器人和計算機這兩個事情的邊界是非常模糊的……robot is just another computer。」
+  <span class="attribution">— Henry Yin，談 Skydive 與機器人</span>
+</blockquote>
+
+<p>黃東旭的極簡方案更極端：把機械臂所有自由度做成 API、封裝成 MCP，接上視覺，讓 Skydive 調用；它自己會先做標定，像小孩學東西。他曾在朋友圈寫下那句在節目裡被重複引用的話：</p>
+
+<blockquote class="strong">
+  「我們不需要世界模型，我們也不需要機器人的模型，我們是不需要機器人的大腦，我們只需要一個足夠快的 Transformer。」
+  <span class="attribution">— 黃東旭，談 Astra 對具身智能的衝擊</span>
+</blockquote>
+
+<p>但要同時看他的限定條件：<strong>demo 到落地仍然很遠</strong>，明年才可能有 physical 領域的震撼發布。這不是自我矛盾，而是把「長期判斷」與「短期工程」分開：長期看，通用模型的視覺—動作對齊會吃掉專屬大腦；短期看，真機的觸覺、力反饋、System 0 級別的高頻控制，仍然是專有模型的地盤。</p>
+
+<h3 class="sub-title">System 0/1/2 的分層重新洗牌</h3>
+
+<p>Henry 用 Sharpa 的 CraftNet 作例子：System 0 約 100 Hz，輸入關節角、輸出小腦級控制；它的 demo 把 System 1/2 換成 Skydive，只保留自家 System 0。Pi 1 的做飯例子更完整：System 2 做分鐘級規劃與 failure recovery，System 1 決定手要移到哪，System 0 決定關節怎麼轉。</p>
+
+<p>這個分層的意義在於：<strong>1 與 2 可能被通用模型吃掉，0 仍然是專有模型的地盤</strong>。但 0 也不是安全的——節目提到野生 demo 中 Skydive 用夾爪把東西夾爆，因為沒有力反饋；RoboX 的接觸任務 72 項、成功率 0%。需要新模態與相應傳感器，這不是 prompt 能解決的。</p>
+
+<h2 class="section-title">六、Astra 6.3：震撼的是能力組合，不是新知識</h2>
+
+<p>節目的第二個主軸是 12 月 11 日發布的 GPT-6.3 Astra。泓君的第一個問題很直接：它是不是真的「發現了新東西」？兩位嘉賓的答案一致：不是，這是<strong>能力的組合</strong>。</p>
+
+<p>最常被引用的 demo 是碎紙復原：四份碎紙機文件（含發票、稅表、美國社保卡）拍成一張俯視照片，約 20 分鐘拼回原樣；2011 年 DARPA 碎紙復原挑戰賽的參賽團隊大約用了 600 小時。還有筆尖寫字——只看筆的上半部猜出「Hello World」；像素馬賽克猜字，連錯別字都還原；手機背面打字猜密碼。</p>
+
+<p>Henry 的拆解比「20 分鐘 vs 600 小時」這個對比更有意思。他說 2024 年就有 HW-Spy 論文研究筆尖任務，這些數據可能進了訓練 pipeline，不是魔法；碎紙復原主要用多模態理解加上 agentic 長程，筆尖識字與密碼猜測才用視頻。黃東旭則補了一句冷水：馬賽克如果真用黑塊蓋住也猜不出；以前也能破解，但需要搬一座山的算力，不划算。今天是 AI 編程能力巔峰、無限耐心、無限數據庫的<strong>組合</strong>，「還沒有自己發現新知識」。</p>
+
+<h3 class="sub-title">三個真正的改動</h3>
+
+<ol>
+  <li><strong>視頻工具呼叫。</strong>不是原生視頻，API 仍然收圖片；更新在於新工具——可以指定秒數區間、每秒截幾幀、裁切畫面局部。</li>
+  <li><strong>token 壓縮。</strong>一幀拆成許多小 square，不變的 square 直接複用，思路同視頻編碼；因此能看更多幀、理解 motion。</li>
+  <li><strong>agentic 長程與搜索。</strong>碎紙復原那種任務，本質上是長時間的規劃與回溯，不是單次推理。</li>
+</ol>
+
+<div class="data-point">
+  <p><span>成本</span>單任務視頻處理成本由 <strong>$5 降到 $0.26</strong>。這不是一個小數字：它把「讓模型看視頻」從一個要猶豫的動作，變成一個默認動作。</p>
+</div>
+
+<h2 class="section-title">七、垂直模型不會消失，但會被壓到「精度與速度」的窄門</h2>
+
+<p>這是整集對創業者最殘酷的一節。泓君問：通用語言模型會不會吃掉垂直模型？兩人的回答不是「會」或「不會」，而是<strong>逐一命名戰線</strong>。</p>
+
+<table>
+  <thead>
+    <tr><th>領域</th><th>通用模型現在的表現</th><th>專業模型的位置</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3D（有機形體）</td>
+      <td>滿分 5 分只得 2–3 分，要跑 9–60 分鐘</td>
+      <td>不到 2 分鐘，輪廓與材質較好</td>
+    </tr>
+    <tr>
+      <td>3D（Mesh texture）</td>
+      <td>同等成本下 texture 更好</td>
+      <td>受限於成本與流程</td>
+    </tr>
+    <tr>
+      <td>CAD / PCB</td>
+      <td>one-shot 設計 5090 芯片、EDA 仍難</td>
+      <td>工業設計門檻降低，但專家仍是專家</td>
+    </tr>
+    <tr>
+      <td>機器人 System 0</td>
+      <td>Skydive 只能做 1/2；夾爪沒有力反饋</td>
+      <td>100 Hz 小腦級控制仍是專有</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>黃東旭的判斷標準比「能不能做」更實用：<strong>是否用到行業長久以來的最佳實踐軟件</strong>。P 圖用 Photoshop、3D 用 3ds Max、剪音頻用 Audition、剪音樂用 Logic Pro——若模型能高效理解界面，就不要重新發明輪子、用鼠標就好；其他全是編程任務。這個標準把「垂直模型」的護城河從「演算法」改寫成「界面與工作流」。</p>
+
+<p>真正的障礙是<strong>信任與持續編輯</strong>：模型做的東西符不符合公司實踐、安全標準；像給程序員一個 100 萬行代碼庫說「相信我」。節目裡有一個很精準的觀察：程序員已經走過懷疑 → 有限採用（Cursor 補全）→ vibe coding → vibe engineering → 驗證 →「off-hand 不管了」的心路歷程，傳統行業會重走一遍，而且會走得很慢。</p>
+
+<h3 class="sub-title">「vibe coding 保險」</h3>
+
+<p>由此長出一個商業模式：如果看不懂 AI 的證明或代碼，可以有一家公司掃一遍代碼庫或設計圖，估算出錯機率，再賣保險；就像我們不懂飛機發動機但知道飛機安全、還可以買保險。Henry 的補充更遠：未來會花大量算力幫人類理解 AI 做了什麼，「我們這代人還幸運，現在只是看不懂證明，很快會看不懂要證明的命題是什麼」。</p>
+
+<h2 class="section-title">八、代碼生成視頻 vs diffusion：像決策樹 vs 支持向量機</h2>
+
+<p>節目中段有一段技術插曲，講 OpenAI 用語言模型 coding 生成動畫：每一幀的像素點移動軌跡都可以編程；Seedance 等 diffusion 是從例子學生產。黃東旭更看好代碼路線：每一步可驗證、可微調；編程能力這座高山可以復用；diffusion 要抽卡、前後一致性靠重試。</p>
+
+<p>Henry 的類比是：<strong>規則講得清就用代碼，規則講不清但例子講得清就用生成式</strong>；未來會混合。黃東旭也承認代碼生成的人物動作仍僵硬、有恐怖谷，像 3A 遊戲 vs 真電影，難平行比較。變現先從商業廣告短片開始：以前 10 萬美元的活，現在約 1 萬美元可做，且可任意調。</p>
+
+<div class="data-point">
+  <p><span>價格</span>廣告短片製作成本 <strong>$100k → $10k</strong>；節目說這條路線半年前開始成熟。</p>
+</div>
+
+<h2 class="section-title">九、2026 年終盤點：開源與數學，兩條相反方向的線</h2>
+
+<p>泓君讓兩位嘉賓各選一個年度事件，結果剛好形成一組對照。</p>
+
+<p><strong>黃東旭選 DeepSeek V4 開源</strong>（2026 年 4 月）：第一個逼近 frontier 的開源模型、能在家用硬體跑；此後 OpenRouter 上出現一系列衍生版本，開源生態自我加速。他同時相信 scaling law——看好擁有最大算力、最多數據的公司。這兩件事並不矛盾：<strong>閉源前沿繼續在前，開源把「夠用」推到本地</strong>。這也是他認為對抗智能壟斷的底牌。</p>
+
+<p><strong>Henry 選「千禧年數學難題被 AI 攻克」</strong>。他的延伸判斷很尖銳：律師還過得好好的，反而是人類智慧最尖端的一批人面臨生存性危機。這不是說數學家失業，而是說<strong>「智力最尖端」與「最不可替代」不再是同一件事</strong>。當可驗證性成為瓶頸（Dwarkesh 那一派的說法），數學是最先被自動化的領域，因為它最容易驗證。</p>
+
+<blockquote class="strong">
+  「線上撲克可能已經被 Skydive 這種東西殺死了。」
+  <span class="attribution">— Henry Yin，示範實時 Agent 的滲透力</span>
+</blockquote>
+
+<p>這句看似玩笑，其實是整集最好的總結：當一個 agent 能在毫秒級別的環境裡讀取畫面、做出決策、執行操作，最先被顛覆的不是「創意工作」，而是<strong>那些靠資訊不對稱與反應速度賺錢的環節</strong>。</p>
+
+<h2 class="section-title">十、我的判斷：三個前提，與三個觀察指標</h2>
+
+<p>這一集的說服力來自於它沒有把 Skydive 說成魔法。黃東旭自己正在復刻：拿千問開源模型，第一步換 decoder（移除文本輸出，改鼠標軌跡與 action），輸入改成圖片、視頻、流式桌面截圖；最難的是推理引擎，還要同步改模型架構才能支援；目前尚未 end-to-end 跑通。這個「我也在試、還沒成功」的注腳，比任何評測都更能說明門檻在哪。</p>
+
+<p>我會把整集壓成三個前提：</p>
+
+<ol>
+  <li><strong>速度是產品，不是指標。</strong>17–26 倍不是「模型變強」，而是把延遲降到人類願意持續使用的閾值以下；一旦過了這條線，使用方式（躺着說）會先變，工作流才變。</li>
+  <li><strong>通用模型吃掉的是「可驗證、規則清楚」的部分。</strong>界面操作、視頻理解、代碼動畫都在這一類；3D 精度、工業合規、機器人 System 0 與觸覺仍在門外。</li>
+  <li><strong>信任會變成一個可定價的產品。</strong>當 AI 的產出超出人類逐行理解的能力，保險、驗證、審計會從「附帶服務」變成「必要基礎設施」。</li>
+</ol>
+
+<p>可以追蹤的指標：</p>
+
+<ul>
+  <li>Skydive 之後，是否出現以「每小時」而不是「每 token」計價的 computer use 產品（AINews 已給出 $1.41–$8.12 的估算區間）。</li>
+  <li>垂直 3D/CAD 公司的定價是否開始對標「專業模型 + 人工 30 分鐘」而不是「通用模型 + 人工 3 小時」。</li>
+  <li>OpenAI 是否真的不再發機器人專用模型；CoRL 的 booth 明年是否還空着。</li>
+  <li>DeepSeek 開源路線的下一代是否仍然「能在家用硬體跑」；如果跑不動，開源擴散這條線會斷。</li>
+  <li>是否出現第一家以「掃代碼庫／設計圖、估算出錯機率」為產品的保險或審計公司。</li>
+</ul>
+
+<p>最後回到那句話：「只需要一個足夠快的 Transformer。」它既是技術判斷，也是對整個具身 AI 賽季的一張罰單——如果你的路線依賴「模型不夠快」這個前提，你的護城河可能只剩一份合同。但反過來說，<strong>「足夠快」這四個字裡，藏着所有真正的工程工作</strong>：decoder 的形態、流式推理的調度、端雲的切分、System 0 的頻率、觸覺的模態。這些不是口號，是這一集真正在講的東西。</p>
+
+<hr>
+
+<footer>
+  <p><strong>來源：</strong>硅谷 101，E265〈AI 十倍速的一週：聊聊 Skydive、Astra 6.3 和被吃掉的垂直模型〉，2026-12-20 23:00 UTC，約 90 分 57 秒，主持泓君，嘉賓黃東旭、Henry Yin。節目於 12-17 錄製。</p>
+  <p>本篇依節目音頻自動轉錄與官方 show notes 整理；轉錄在 53:56–56:41 與 1:00:07 前後有約 2–3 分鐘缺段，該段僅依 show notes 章節標題與上下文整理，未補寫引文。引語中的型號名稱（字幕稱 GPT-6.1-Terra）與人名已儘量核對，仍可能有辨識誤差。碎片復原的 DARPA 對比、$5→$0.26 成本、3D 評分均為節目口述數字，語境已於文中標明。</p>
+  <p>深度復述 #348 · 生成於 2026-12-21 06:00 UTC。</p>
+</footer>
+
+</div>
+</body>
+</html>
