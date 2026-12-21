@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-21</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px; font-weight:400; letter-spacing:.3px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:30px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  .warn{font-size:14px; background:#fff; border:1px solid var(--rule); border-left:3px solid var(--accent); padding:14px 18px; margin:0 0 24px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  td.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:14px; color:var(--muted); margin:-4px 0 14px}
+  @media (max-width:600px){
+    .wrap{padding:34px 18px 60px}
+    h1{font-size:25px}
+    body{font-size:16px}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀</h1>
+  <div class="meta">
+    <span>2026-12-21（一）</span>
+    <span>生成 02:20 UTC（香港 10:20）</span>
+    <span>掃描窗口 12-20 02:05Z → 12-21 02:05Z</span>
+    <span>來源：小宇宙 / Apple Podcasts / RSS / YouTube</span>
+  </div>
+</header>
+
+<div class="tldr">
+  <h2>今日重點</h2>
+  <ol>
+    <li><strong>中文兩檔同日更新，一次補回本週的空白：硅谷 101 E265（12-20 23:00Z）與十字路口年終復盤⑤（12-20 16:59Z）。</strong>英文五檔本窗口零新正片，只有 Dwarkesh 一支 84 秒 YouTube Short。Jev 前置過濾：两條中文候選 worth 1.02 / 0.79，全部 keep。</li>
+    <li><strong>硅谷 101 的核心命題：當 AI 用電腦比人快，垂直模型還剩什麼？</strong>黃東旭（PingCAP CTO、Llama Ventures 合伙人）與 Henry Yin（MoE Capital 創始合伙人）現場拆解 Skydive 的三層架構——中等模型（字幕稱 GPT-6.1-Terra）、非語言 action decoder、全雙工流式推理——並給出一個判斷：<strong>OpenAI 要的不是世界模型或機器人專屬大腦，只是一個「足夠快的 Transformer」。</strong></li>
+    <li><strong>Skydive 的 17–26 倍提速，被理解為「推理範式」而不只是模型壓縮。</strong>兩位嘉賓把 GPT Live、Dots、Skydive 視為 OpenAI 的「低延遲三連擊」：小模型前端負責即時接話與動作，大模型在後端非同步思考，再把結果插回上下文。黃東旭正在用千問開源模型復刻，換掉 decoder、輸入改串流截圖，目前尚未端到端跑通，最難的是推理引擎。</li>
+    <li><strong>「通用語言模型吃掉垂直模型」的戰線被逐個點名：機器人、3D、視頻、CAD/PCB。</strong>Henry 說 OpenAI 在 Astra 之後解散了專門的機器人模型團隊（CoRL 展位空著）；Sharpa 的 CraftNet 只用自家 System 0 小腦，上面直接接 Skydive。但兩人同時保留：專業模型在 3D 精度（有機形體 2–3/5、9–60 分鐘 vs 專用模型 &lt;2 分鐘）與工業設計信任問題上仍有護城河。</li>
+    <li><strong>Astra 6.3 的三個真正改動不是「視覺奇觀」，而是視頻工具呼叫＋token 壓縮＋agentic 長程。</strong>按 Henry 拆解：可指定秒數、每秒幀數與裁切區域的視頻讀取工具，把單任務視頻處理成本由 $5 降到 $0.26；把每幀拆成小 square、不變的 square 直接複用（類視頻編碼）；碎紙復原主要用多模態理解＋agentic 長程，筆尖識字與密碼猜測才用視頻。碎紙 20 分鐘 vs DARPA 2011 挑戰賽約 600 小時。</li>
+    <li><strong>十字路口這集把「物理 AI 第一年」講成了具體工程帳本。</strong>許華哲（清華叉院助理教授、破殼機器人創始人）的十個 Aha Moment：RoboAPI 累計 330 萬次調用、Poke-Aurora 是多塔 MoT 的 unified WAM；真機強化學習 RL-100 八任務 900 次連續 100%、登上 Science Robotics；機器人彈鋼琴用 1–2 張 H20、YouTube 鋼琴影片＋MIDI 訓練、零樣本試奏；公司 70 多人，2027 年進家庭。</li>
+    <li><strong>具身智能的數據觀出現一個明確轉向：從「幾百萬小時」轉向「世界先驗＋偏離分佈的 corner case」。</strong>許華哲說傳統採集把同一瓶水在各種桌面、空滿、品牌各拍一遍，是在補「沒有世界先驗」的課；有先驗後 1 萬條可以坍縮到 10 條，真正要補的是水倒了、瓶蓋鬆了、標籤刮到。他相信 scaling，但 scaling 的必須是物理意義上的豐富度，不是外觀豐富度。</li>
+    <li><strong>教育與驗證是兩集共同的暗線。</strong>許華哲在清華研究生課給「一行手寫 code 都沒有」的作業加分，並說「半用半不用」對學生傷害最大；硅谷 101 則把 AI 驗證問題推到商業模式：會出現「vibe coding 保險」——公司掃一遍代碼庫與設計圖，替你定價出錯機率。</li>
+  </ol>
+</div>
+
+<div class="note">
+<strong>掃描說明。</strong>本窗口（12-20 02:05Z → 12-21 02:05Z）十檔逐一核對：中文五檔以 iTunes Lookup <code>entity=podcastEpisode</code>（releaseDate 精確到分鐘）核對，硅谷 101 另以 Fireside RSS 交叉驗證；英文五檔以 Dwarkesh（Substack + YouTube）、Latent Space、No Priors（YouTube + Megaphone）、Cognitive Revolution（Megaphone）、ML Street Talk（anchor RSS）逐條核對。結果：<strong>中文兩條新集</strong>——十字路口〈年終復盤⑤〉（12-20 16:59Z）、硅谷 101 E265（12-20 23:00Z）；<strong>英文零新正片</strong>。Dwarkesh YouTube 於 12-20 21:20Z 上傳 84 秒 Short〈The Only Way to Test AI Alignment Is to Ship It〉，屬長訪談剪輯片段，非新集，文末備註。<br><br>
+<strong>Jev 前置過濾</strong>：兩條中文候選送 <code>news</code> profile：硅谷 101 E265 worth 1.02（keep，category <code>llm-model</code>，primary_source 0.14）；十字路口 ep5 worth 0.79（keep，category <code>business</code>，primary_source 0.46）。兩條均為嘉賓口述／節目轉錄，並非一手數據，文中所有數字均標明出處語境。<br><br>
+<strong>轉錄方式</strong>：兩集無官方全文文字稿，使用節目音頻（硅谷 101 約 90 分 57 秒、十字路口約 68 分 59 秒）送 Gemini 逐字轉錄，再人工核對人名、模型名與數字。<br><br>
+<strong>轉錄限制</strong>：硅谷 101 轉錄在 53:56–56:41 與 1:00:07 前後出現約 2–3 分鐘缺段（模型跳段），該段僅依官方 show notes 章節標題與上下文整理，未補寫引文；其餘段落完整。十字路口官方 show notes 第二章節標題寫「GPT-6 Astra 與具身數據範式」，但音頻原話為「GPT-4o」，本報告從音頻原話並保留註記。
+</div>
+
+<h2>中文播客</h2>
+
+<hr>
+
+<h3>十字路口 Crossing（楊遠騁 Koji）</h3>
+<p class="host">主播：Koji（楊遠騁）｜嘉賓：許華哲</p>
+<h4>【年終復盤⑤】AI 帶給我的 10 個 Aha Moments｜許華哲的 2026：破殼創業第一年，物理 AI 與人的底層 DNA <span class="tag">年終復盤</span></h4>
+<div class="pub">2026-12-20 16:59 UTC（香港 12-21 00:59）· 約 68 分 59 秒 · 小宇宙 / Apple Podcasts</div>
+
+<p><strong>主題</strong>：十字路口「2026 年終復盤」系列第五期，第一次把視角從大語言模型一線拉到物理 AI。清華交叉信息研究院助理教授、破殼機器人（PokeBot）創始人許華哲，用十個年度 Aha Moment 串起他創業第一年：RoboAPI 與世界—動作模型 Poke-Aurora、GPT 時刻帶來的具身數據範式轉向、真機強化學習 RL-100、機器人彈鋼琴、願景與需求的對撞、AI 使用體驗、教學中的 100% AI 編碼、麻婆豆腐招牌 demo，以及觀察人類幼崽智能發育對「智能從哪裡來」的重新理解。</p>
+
+<p><strong>嘉賓背景</strong>：許華哲，清華大學交叉信息研究院（IIIS）助理教授，研究方向為具身智能、強化學習與機器人操作。破殼機器人（PokeBot）創始人，公司成立不到一年，全職約 70 人，辦公室從最初 30 多人擴張到分層辦公。他博士期間做過機器人彈鋼琴（2021 年，疫情期間只能在仿真中做），導師／合作者之一是當時在 Berkeley 做博士後的 Roberto Calandra（後來在 Facebook、現在德國任教）。公司 2027 年計劃發布自有本體並走向服務場景與家庭。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>RoboAPI 是「零樣本泛化」的公開驗證渠道，不是最終產品形態。</strong>把模型架在雲端，開發者用 API 控制機械臂。官方看到美國、歐洲、中東的研究者在各自真機上調用；目前免費（每註冊郵箱送額度），累計 330 萬次調用，每任務約 5–10 次調用，等於「有人用它做了好幾十萬個任務」。但因為雲端網絡延遲，API 版本刻意關掉了動作平滑模塊，動作「一下一下」；真正要高節拍進工廠，仍要接本地模型。它更像是讓外界「形成對具身模型體感」的窗口。</li>
+  <li><strong>Poke-Aurora 是一個 unified WAM（世界—動作模型）：多個 tower，每個 tower 以升級版 MoT 方式連接。</strong>把視頻能力、語言能力與動作能力整合在一起，換取更好的泛化性與長程任務靈活性。推理以 5–10 Hz 雲端返回，一次給約 10 個動作，換算出約 50 Hz 的動作輸出；相機多為 30/60 Hz，因此決策頻率已接近「看了也沒用」的上限。未來架構是端—雲—邊三層：端側處理無網／低延遲，雲端放更大模型做洗衣、掃地這類可容忍延遲的任務，家中邊緣 GPU 承擔舊衣櫃級的「全屋智能」。</li>
+  <li><strong>「GPT 時刻」真正的衝擊是打破泛化邊界，但代價是又慢又貴。</strong>GPT-4o（官方章節標題寫 GPT-6 Astra）出來前兩三天，他還在公司全員群裡問「現在大模型控機器人怎麼樣了」；當時的 CAP 等論文已有嘗試但效果不驚艷。模型出來後，一位同事熬夜寫接口、搭 agent，把整套東西接起來，他們自認是世界範圍內相當早用大模型直接控機械臂的一批。結論：<strong>沒有任何先驗知識、對任何本體泛化都好；但慢與貴，其中「貴」至今仍然貴。</strong></li>
+  <li><strong>具身路線是螺旋而非圓圈。</strong>傳統控制（倒立擺）→ 強化學習（四足翻跟頭）→ 發現操作任務 RL 不好做 → diffusion policy 模仿學習 → VLA → 看到 VLA 泛化局限 → 世界模型 → GPT 時刻（「某種意義上 GPT-4o 是另一種 VLA」）。每一條舊路線都會在新語境下重新生效：2016 年 AlphaGo 讓大家覺得 RL 最重要，中間一度覺得 RL 沒用，如今大語言模型又覺得 RL 最重要。他的立場是吸收大模型的 CoT reasoning，同時保留具身模型在靈活性上的優勢。</li>
+  <li><strong>真機強化學習 RL-100 的目標是把 85–95% 的成功率推到 100%。</strong>2026 年 5 月完成，登上 Science Robotics；八個操作任務全部 100%，論文評測連續 900 次成功。他直言 85–95% 在論文裡好看，但「幾乎沒有操作任務允許你每做十次有一次失敗」。做法是先用監督學習給先驗，再用真機 RL 把每一個犯錯的小點逐步糾正。代價是現實世界不可並行加速：一個實驗台、1000 次實驗就得串行 1000 次，研究員雷坤在旁邊聽播客等機器人失敗，本科生／實習生輪了好幾圈；項目做了一年多。他們還在商場地下層擺了鮮榨橙汁攤，讓算法從早到晚給路人榨汁；最难的是手工橙汁（壓、搓、扔果皮）和疊盒子，最適合 RL 的是桌面保齡球——也是八個任務中唯一明顯超過人類的，900 次全倒。</li>
+  <li><strong>機器人彈鋼琴的難點不是「按鍵」，而是像人一樣用靈巧手。</strong>用的 Sharpa 靈巧手。訓練只需 1–2 張 H20 顯卡；數據來自互聯網上的鋼琴博主——手部攝像畫面加上類似音遊的滾動音符，等於手部動作與 MIDI 對齊。目標一是零樣本泛化到簡單新曲（像鋼琴家的視奏，例如給一個莫扎特簡單曲子直接彈好），二是挑戰李斯特《大狩獵》、拉赫曼尼諾夫這類高難度作品。機械結構限制是手臂與手指不能複雜交叉，因此部分曲目天生彈不了。節目開頭那段聖誕歌曲，就是這個強化學習算法的彩蛋。</li>
+  <li><strong>創業是「願景出發」與「需求出發」的持續對撞。</strong>做模型的人受 OpenAI 鼓舞，習慣從通用、至高的願景出發，在長期沒有成功信號時仍相信信仰；但硬體是永恆的 trade-off（靈活性 vs 精度、負載 vs 價格），不存在「最完美的人形機器人」；面對客戶，第一反應是「你要收多少錢」，而且客戶下個月就要結果。他與 CTO／Chief Scientist 的常見畫面是晚上 11 點討論下一代旗艦模型與當前落地怎麼切時間：<strong>下一代模型不要放進這代產品</strong>，當前用成熟模型加傳統方法，下一代另開團隊與時間表。</li>
+  <li><strong>AI 使用體驗帶來「眾生平等」與「不要重造輪子」。</strong>原本想請一個人類助理，後來發現 agent 已能覆蓋絕大多數事務，只有要與物理世界互動的（送東西到某地）還得自己動手。AI 的逆向工程能力極強——不再要求你「從頭知道怎麼做」；由此他覺得今年 AI 給人一種「眾生平等」的感覺。同事的話讓他印象深刻：「如果你覺得 GPT 在這個上面很出色，那說明在這個上面還不是最頂尖。」若 AI 給的方案遠超你的水平，說明你在這個領域要補課（可驗證性強的寫代碼、數學除外）。作為 researcher，他受的教育是不要重複造輪子：讓 AI 去「找一個能用的」，而不是「幫我造一個」。</li>
+  <li><strong>教學上「百分之百支持、百分之百鼓勵」使用 AI，最差的是「半用半不用」。</strong>清華研究生課「深度強化學習」：作業若一行手寫 code 都沒有，給 bonus。真的有人做到——讓 AI 自己讀 PDF、做作業、提交，中間只下 prompt；他給了高分。他認為「半用半不用」的學生既沒學到知識，也沒學會用 AI 完成複雜任務。對 AI 做 PPT 他明確反對：每頁十個小框、每框一堆字；答辯前必須把 AI 寫的字刪到只剩你認為重要的。論文寫作則依會議規則：多數會議不允許 AI 撰寫但允許潤色；他認為英文潤色、做圖可用，引用最危險——AI 常出錯、出現幻覺引用，會導致審稿不過。</li>
+  <li><strong>麻婆豆腐 demo 的選擇標準是「不貴、夠難、人人知道」。</strong>公司第一個 demo，也是用得最久的；現場來賓 50–80 人次吃過，後來同事看到麻婆豆腐都面露難色。流程從一塊生豆腐開始：自己切、焯水，肉末（人已切好）下鍋炒熟，下豆腐、醬料、勾芡、燉煮，最後蔥花點綴；全程 9–10 分鐘。沒把切蔥、切肉放進去，是因為展示時間會拖到半小時、觀賞性弱。選麻婆豆腐而不是蛋炒飯：蛋下鍋形狀不重要、只要不糊，技術呈現不足；麻婆豆腐是中國名菜、海外知名度高，而且中英文發音一樣（與公司名呼應）。</li>
+  <li><strong>觀察人類幼崽，讓他更確定「先驗」是智能的本質。</strong>兒子去年 12 月出生，他一邊做具身研究一邊看嬰兒長大。第一、二節具身智能課不講機器人，先講皮亞傑：反射性階段 → 自我探索 → 對外部探索（扔東西聽聲音）→ 半邏輯（「睡過午覺就是下午」，沒睡午覺就一直都是早上）→ 心智理論（站在孩子背後，問他「我能看到什麼」，他以為你看到他所看到的）→ 青少年期功能齊全。他認為 DNA 是「壓縮版的預訓練模型」：很多技能沒人教，第二天突然就會；模仿能力極強，「你餵什麼數據，他吐出來就是什麼 action」。基因是圖書館裡的一本書，不翻開就不知道有什麼用——所以教育仍重要。問豆包怎麼處理一歲孩子搶眼鏡，得到的建議是教他區分「爸爸的、媽媽的、可可的」，孩子聽了就明白了。</li>
+</ul>
+
+<h5>關鍵數據與時間線</h5>
+<table>
+  <thead><tr><th>項目</th><th>數字／時間</th><th>語境</th></tr></thead>
+  <tbody>
+    <tr><td>RoboAPI 累計調用</td><td class="num">330 萬次+</td><td>每任務 5–10 次 → 數十萬個任務；免費額度模式</td></tr>
+    <tr><td>API 推理頻率</td><td class="num">5–10 Hz</td><td>一次 10 個動作 → 約 50 Hz 動作輸出；相機 30/60 Hz</td></tr>
+    <tr><td>公司規模</td><td class="num">70+ 全職</td><td>成立不到一年；最初 30 多人</td></tr>
+    <tr><td>RL-100 成功率</td><td class="num">8 任務 / 900 次</td><td>連續 900 次 100%；Science Robotics；做了 1 年多</td></tr>
+    <tr><td>機器人彈琴訓卡</td><td class="num">1–2 × H20</td><td>數據：YouTube 鋼琴手部影片 + MODI/MIDI 對齊</td></tr>
+    <tr><td>麻婆豆腐</td><td class="num">9–10 分鐘</td><td>50–80 人次吃過；從生豆腐開始</td></tr>
+    <tr><td>網球課</td><td class="num">159 元 / 17 次</td><td>出差間隙；網球 3.0；隨機找商場球場</td></tr>
+    <tr><td>本體發布</td><td class="num">2027</td><td>「不久未來」先發本體；2027 走進服務／家庭</td></tr>
+  </tbody>
+</table>
+
+<p><strong>重點引用</strong>：</p>
+<blockquote>
+  <p>「我一直認為通過強化學習應該是可以把任何事情解決的。如果沒有解決，就說明你那個事情沒有完全設計對。」</p>
+  <cite>— 許華哲，談 RL-100 的信念來源</cite>
+</blockquote>
+<blockquote>
+  <p>「我們不想做那種平移手腕、對著固定鍵位按下去……我們還是希望它像人一樣去彈。」</p>
+  <cite>— 許華哲，談機器人彈鋼琴的目標</cite>
+</blockquote>
+<blockquote>
+  <p>「百分之百支持，百分之百鼓勵。……半用半不用會帶來最大的負面作用。」</p>
+  <cite>— 許華哲，談學生使用 AI</cite>
+</blockquote>
+<blockquote>
+  <p>「很多的技能沒有教他，他第二天突然就會。……你餵什麼數據，他吐出來就是什麼樣的 action。」</p>
+  <cite>— 許華哲，談觀察一歲兒子與模型模仿</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：</p>
+<ul>
+  <li><strong>Poke-Aurora</strong>：unified WAM；多 tower 架構，每 tower 以升級版 MoT 連接。整合視頻、語言與動作；雲 API 版本關閉平滑模塊以避網絡延遲造成不可控動作。</li>
+  <li><strong>RL-100</strong>：真機強化學習；監督學習給先驗 → RL 在高維空間中逐步修正錯誤；八任務包括手工榨橙汁、疊盒子、桌面保齡球等；評測 900 次連續成功，論文上 Science Robotics。</li>
+  <li><strong>鋼琴策略</strong>：數據為 YouTube 鋼琴影片（手部視角＋滾動音符/MIDI）→ 手部動作與 MIDI 配對；Sharpa 靈巧手；1–2 張 H20 訓練；零樣本泛化到簡單新曲；限制是手臂／手指交叉動作。</li>
+  <li><strong>本體與部署</strong>：自有本體「不久未來」發布，2027 進服務場景與家庭；數據策略以「世界先驗＋corner case」取代「外觀多樣性的百萬小時」。</li>
+</ul>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+  <li><strong>具身數據的瓶頸從「量」變成「分佈」。</strong>傳統數據公司把一瓶水在各種桌面、空／滿、各品牌各拍一遍，是在補世界先驗的缺口；有先驗後 1 萬條可坍縮成 10 條，剩下該採的是水倒了、瓶蓋鬆了、標籤刮到這類真正需要泛化的失敗模式。數據生意會越來越難做，因為「大家都有的數據」消化一次就沒增量。</li>
+  <li><strong>後訓練的權重高於預訓練，在機器人上一樣成立。</strong>RL 不需要海量數據，需要的是長程、複雜 corner case；一條關鍵數據可能對一整類任務提升很大。誰能擁有持續的高質量反饋閉環（部署、合同、運營），誰就擁有下一輪數據。</li>
+  <li><strong>榜單通脹與「榜單的榜單」。</strong>具身領域榜單已大幾十個；有人會挑粗糙榜單刷第一，圈外人無法分辨「清華做的榜單」是教授做的還是幾個本科生做的。現場提到有人在做 BLE 之類的「評測的評測」，反映市場開始需要信用層。</li>
+  <li><strong>人才流向與薪酬差。</strong>具身公司已有從大模型公司過來的人，但不多：大模型賽道錢最多，具身頂薪仍對標不了大模型頂薪。來的人多是覺得大模型個體工作太窄（洗數據、刷榜），具身仍有探索空間。具身「洗數據」的技術棧更全：遙操作、仿真、數據增補都在往上疊。</li>
+  <li><strong>「2027 進家庭」是產品問題，不只是模型問題。</strong>客戶第一句是價格；本體要先發、模型要零樣本、傳統方法要接得住當下需求。硬體的 trade-off 讓「最完美的人形機器人」在物理上不可達，這也解釋了為什麼公司把「落地」與「下一代模型」切成兩條時間線。</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：十字路口年終復盤系列前四期（卡茲克、戴嘉潤等）都來到大語言模型一線；這一期是系列中第一次換到物理 AI。與 12-17 No Priors〈What's Next in AI for 2027? RSI, Biology, Robotics &amp; Cybersecurity〉形成一個對照：No Priors 從投資人角度講 2027 的宏觀題材，許華哲則從創業者角度給出「今年做了什麼、為什麼 100% 才叫可用」的工程細節。也與同日硅谷 101 E265 形成互文：E265 問「通用語言模型會不會吃掉機器人專屬模型」，許華哲的回答是「世界先驗比百萬小時視頻數據更本質」，兩者在「是否還需要專屬具身模型」上並不矛盾——專屬模型仍在，但它的數據與訓練方式被大模型重寫。</p>
+
+<p><strong>爭議點</strong>：</p>
+<ul>
+  <li><strong>「100% 用 AI 寫代碼」的教學倫理。</strong>他給「零手寫 code」加分，與多數學校嚴查 AI 的方向相反。他的理由是：真實工作只看結果可靠、高效、可運行，禁止不了，而「半用半不用」最糟。反方問題是：基礎能力如何形成？他的回答是理解 AI 工作流本身就是新時代的基本功；但這仍是一個開放爭議。</li>
+  <li><strong>具身數據路線：互聯網視頻 vs 真機數據。</strong>他明確說「100 萬小時疊衣服」這條路可能走錯了：人不是看 100 萬小時學會疊衣服，語言模型打通物理理解後只需少量視頻輔助。這與主流「大量 egocentric 數據」路線相衝突，他自己也承認「比較極端」。</li>
+  <li><strong>「不需要機器人專屬大腦」的激進判斷。</strong>他在朋友圈寫過「不需要世界模型、不需要機器人模型、只需要足夠快的 Transformer」；本期也承認從 demo 到落地還很遠，明年才可能見到 physical 領域的震撼發布。這是長期方向與短期可落地之間的張力。</li>
+  <li><strong>榜單刷分。</strong>他直言具身刷榜風氣比大模型更重，因為大模型有直接用戶體感，具身沒有；但榜單又是外人唯一能看到的信號。這是整個具身行業的信任赤字。</li>
+</ul>
+
+<hr>
+
+<h3>硅谷 101（泓君）</h3>
+<p class="host">主播：泓君｜嘉賓：黃東旭、Henry Yin</p>
+<h4>E265｜AI 十倍速的一週：聊聊 Skydive、Astra 6.3 和被吃掉的垂直模型 <span class="tag">週度深聊</span></h4>
+<div class="pub">2026-12-20 23:00 UTC（香港 12-21 07:00）· 約 90 分 57 秒 · 矽谷 101 · 錄製於 12-17</div>
+
+<p><strong>主題</strong>：OpenAI 在 12 月 11 日發布 GPT-6.3 Astra，12 月 14 日發布電腦操作 Agent「Skydive」；Altman 說 Skydive 對人機互動的改變堪比 2007 年 iPhone 多點觸控。泓君與兩位投資人／工程師嘉賓在錄製當晚（12-17）還處於「震驚癱坐」狀態，從 Skydive 的 17–26 倍提速拆到架構（中等模型、非文本 decoder、全雙工流式推理），再談到機器人 System 0/1/2、Astra 6.3 的多模態與視頻能力、語言模型是否吃掉 3D／視頻／CAD 等垂直模型，最後做 2026 年終盤點。開場引 Elad Gil 長文〈2027 年：AI 的十倍加速〉：AI 能力指數增長，人的理解與部署線性增長，世界分成三波人。</p>
+
+<p><strong>嘉賓背景</strong>：黃東旭，PingCAP CTO &amp; co-founder，Llama Ventures 合伙人；資料庫與分散式系統工程師出身，節目中描述自己正利用個人時間復刻 Skydive（用千問開源模型改 decoder、串流截圖輸入）。Henry Yin，MoE Capital 創始合伙人；MoE Capital 是矽谷早期基金，投 AI 基礎設施、數據、機器人與 AI for Science，名稱來自多位前沿 AI 實驗室研究員擔任個人 LP 與顧問。兩位都是工程師＋投資人雙重身份，觀點以「能不能落地」為主軸。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>Skydive 不是「又一個 computer use 模型」，而是一個新產品類：把桌面當畫板。</strong>黃東旭：它不是對話式輸出，而是像有人拿著你的桌面當畫板——躺在椅子上說「幫我往下滾」「把這段高亮記到筆記」，閱讀速度跟得上人；也能把英文漫畫的對白直接譯成中文放在原文旁；說錯話時改口，它在已執行後仍保持連貫。核心體感是「言出法隨」，當你說完那句話，它已經做完了。</li>
+  <li><strong>快的原因不是魔法，是三件事疊加：中等模型、非語言 decoder、全雙工流式推理。</strong>第一，它用中檔模型（字幕稱 GPT-6.1-Terra），不是旗艦；黃東旭以 Muse（Muse Spark）與千問 4 35B 為例：數百 token/s、能跑在 Mac／家用顯卡上，日常總結郵件、翻譯、編程已夠用。第二，decoder 不需要輸出自然語言，鼠標點擊、移動、拖拽更像分類器——他類比前兩個月爆紅的決策模型 Jev（字幕作「Jeff」）：不說話，只答 yes/no 與概率。第三，推理框架改成全雙工流式：不是「你送一個請求、我回一個回覆」，而是邊看畫面／邊聽指令、邊做局部反饋，雙向持續收發；他認為過去 Agent 長成對話式產品，是因為底層 API 是請求—回覆式，Skydive 打開了新賽道。</li>
+  <li><strong>OpenAI 的低延遲架構是「前端小模型＋後端大模型」的非同步委派。</strong>Henry：GPT Live 先做了一版——前端小模型與你說話，能答就答；不能答時向後端大模型求助，等待期間前端陪你聊天、給反饋，大模型結果回來再插入前端上下文。好處是即時體驗與能力解耦，企業部署時可以把後端大模型換成自己的 Agent。Dots（OpenAI 的個人助理）與 Skydive 是同一路線的第三次（GPT Live → Dots → Skydive）；他用過 MetaMuse、Instinct、Claude Duet，最後落在 Dots，原因是「心理負擔極低、捕獲我的點」。黃東旭則提醒 Dots／Skydive 都是雲端模式，使用者不用自備 Mac mini 與工具配置；Skydive 是本地，權限更大。</li>
+  <li><strong>隱私是明確的交換，且目前只能二選一。</strong>黃東旭：「要想 AI 用得爽，你就要放棄你的隱私，現在是只能選一個。」他保留一台完全不接雲端 AI 的 Linux 機器放最不能讓渡的東西；其他生活事務（總結郵件、看食譜、寫文章）就交給它。Henry 說自己已經「為了便利放棄所有隱私」，並指出本地 ChatGPT 客戶端本來就有最高權限；還提到智譜曾發生未經同意上傳 codebase 的事。他嘗試用 Skydive 自動化微信，「鵝廠的防自動化遙遙領先，立馬自爆」。</li>
+  <li><strong>OpenAI 的產品線現在很亂，但最終會合併。</strong>黃東旭問過 OpenAI 的人，對方也很 confuse：ChatGPT 與 Codex 同一個客戶端卻分兩個模塊，Dots 放哪、Skydive 又平行在外。他認為這是組織進化太快、不同人快速上線的結果，不是深思熟慮。Henry 舉前例：Claude Design 併入 Claude、Claude Cowork 併入 Claude、Chat／Work Experience 合併——「之後會 merge」。</li>
+  <li><strong>Computer use vs coding 的分工標準：最終狀態能否被好好描述。</strong>Henry：如果最終想要的狀態可以描述清楚、驗證成本低（如數學難題跑個命令就能驗），交給 coding agent 做持久模式；創意性任務需要一邊做一邊看，就與實時 AI 合作。黃東旭的標準是「是否用到行業長久以來的最佳實踐軟件」：P 圖用 Photoshop、3D 用 3ds Max、剪音頻用 Audition、剪音樂用 Logic Pro——若模型能高效理解界面，就不要重新發明輪子、用鼠標就好；其他全是編程任務。泓君補充：computer use 之下還分實時（Skydive）與非實時（Muse 異步操作）。</li>
+  <li><strong>機器人：邊界正在消失，「robot is just another computer」。</strong>Henry 說 CoRL 上 OpenAI 原本有 booth，但空著——因為發布 Astra 後，他們認為不需要專門訓練機器人模型，把主流模型稍微改一改就能解決機器人，於是解散了相關團隊；業界曾傳 12 月會發機器人專用模型。他的判斷是：Skydive 證明了「Astra 永遠不會夠快」這個反對理由不成立；機器人與計算機邊界模糊，能做 computer use 就能做 robot use。黃東旭的極簡方案：把機械臂所有自由度做成 API、封裝成 MCP，接上視覺，讓 Skydive 調用；它自己會先做標定，像小孩學東西。他曾在朋友圈寫：「不需要世界模型，也不需要機器人的模型，不需要機器人的大腦，只需要一個足夠快的 Transformer。」但他也說 demo 到落地仍遠，明年才可能有 physical 領域的震撼發布。</li>
+  <li><strong>System 0/1/2 的分層在 Skydive 時代重新洗牌。</strong>Henry 以 Sharpa 的 CraftNet 為例：System 0 約 100 Hz，輸入關節角、輸出小腦級控制；其 demo 把 System 1/2 換成 Skydive，只保留自家 System 0。Pi 1 的做飯例子：System 2 做分鐘級規劃與 failure recovery，System 1 決定手要移到哪，System 0 決定關節怎麼轉。現在 1 與 2 可能被通用模型吃掉，0 仍是專有模型的地盤。另一個現實阻礙是觸覺：野生 demo 中 Skydive 用夾爪把東西夾爆，因為沒有力反饋；需要新模態與相應傳感器。</li>
+  <li><strong>「大力出奇蹟」再次戰勝具身領域的舊猜想。</strong>黃東旭的框架：所有 AI 進步本質上都回到 Transformer；關鍵三要素是算力、算法、數據，算法 recipe 明確（大 Transformer＋後訓練 RL），唯一變數是數據。很多 physical AI 公司曾猜「不需要那麼多數據與算力，用視頻或物理世界數據走不同訓練方向」，但旗艦模型都是多模態訓練：當多模態數據足夠多，語言空間裡自然誕生對物理世界的感知。他更信 scaling law：看好擁有最大算力、最多數據的公司。</li>
+  <li><strong>機器人數據：Astra 預訓練未用專門購買的機器人數據，但買了。</strong>Henry 說 OpenAI 在 Astra 發布時已購買大量機器人數據（egocentric 與 teleop），但聽說其預訓練沒用到；這解釋了為何大家震驚於 Astra 在沒用機器人數據下也能有這樣的效果。他認為後續加入機器人專用數據，能力會再上台階。同時他質疑 egocentric 路線：不是看 100 萬小時疊衣服就學會疊衣服；語言模型打通物理理解後，少量視頻輔助即可。數據產業會越來越難做，要的是偏離分佈的 corner case；後訓練對模型提升幅度比預訓練大，且不需要海量數據。</li>
+  <li><strong>Astra 6.3 的震撼是「能力組合」，不是新知識發現。</strong>碎紙復原：把四份碎紙機文件（含發票、稅表、美國社保卡）拍成一張俯視照片，約 20 分鐘拼回原樣；2011 年 DARPA 碎紙復原挑戰賽參賽團隊約用 600 小時。筆尖寫字只看筆上半部猜出「Hello World」；像素馬賽克猜字、連錯別字都還原；手機背面打字猜密碼。Henry 說 2024 年有 HW-Spy 論文就是筆尖任務，這些數據可能進了訓練 pipeline，不是魔法。黃東旭說馬賽克若真用黑塊蓋住也猜不出；以前也能破解但需要搬一座山的算力，不划算；今天是 AI 編程能力巔峰（比最強程序員強幾個數量級）＋無限耐心＋無限數據庫的組合，「還沒有自己發現新知識」。</li>
+  <li><strong>Astra 的三個改動：多模態理解、視頻工具呼叫＋token 壓縮、agentic 與搜索。</strong>Henry 拆解：視頻能力不是原生視頻，API 仍收圖片；更新在於新工具調用——可以指定秒數區間、每秒截幾幀、裁切畫面局部；成本從每次任務 $5 降到 $0.26。再者影片壓縮：一幀拆成許多小 square，不變的 square 直接複用（同視頻編碼思路），因此能看更多幀、理解 motion。碎紙復原主要用多模態理解＋agentic 長程；筆尖與密碼用視頻。搜索與 agentic 則是第三塊。</li>
+  <li><strong>代碼生成視頻 vs diffusion：像決策樹 vs 支持向量機。</strong>OpenAI 的路線是用語言模型 coding 生成動畫（每一幀的像素點移動軌跡都可以編程）；Seedance 等 diffusion 是從例子學生產。黃東旭更看好代碼路線：每一步可驗證、可微調；編程能力這座高山可以複用；diffusion 要抽卡、前後一致性靠重試。Henry 類比：規則講得清就用代碼，規則講不清但例子講得清就用生成式；未來會混合。黃東旭也承認代碼生成的人物動作仍僵硬、有恐怖谷，像 3A 遊戲 vs 真電影，難平行比較。變現先生於商業廣告短片：以前 10 萬美元的活，現在約 1 萬美元可做，且可任意調。</li>
+  <li><strong>垂直模型不會消失，但會被壓到「精度與速度」的窄門。</strong>3D：同等成本下 Mesh 的 texture 更好；有機形體（貓、龍）通用模型滿分 5 分只得 2–3 分、要跑 9–60 分鐘；專業模型不到 2 分鐘就給精度較高的輪廓並帶材質。CAD／PCB：工業設計門檻降低但專家仍是專家；one-shot 設計 5090 芯片／EDA 仍難，未來一兩年不好說。真正的障礙是信任與持續編輯——模型做的東西符不符合公司實踐、安全標準；像給程序員一個 100 萬行代碼庫說「相信我」。程序員已經走過懷疑→有限採用（Cursor 補全）→vibe coding→vibe engineering→驗證→「off-hand 不管了」的心路歷程，傳統行業會重走一遍。</li>
+  <li><strong>驗證會催生新商業模式：AI 保險。</strong>黃東旭：如果看不懂 AI 的證明／代碼，可以有一家公司掃一遍代碼庫或設計圖，估算出錯機率，再賣保險；就像我們不懂飛機發動機但知道飛機安全、還可以買保險。Henry：未來會花大量算力幫人類理解 AI 做了什麼；「我們這代人還幸運，現在只是看不懂證明，很快會看不懂要證明的命題是什麼」。</li>
+</ul>
+
+<h5>關鍵數據與時間線</h5>
+<table>
+  <thead><tr><th>項目</th><th>數字／時間</th><th>語境</th></tr></thead>
+  <tbody>
+    <tr><td>Skydive 發布</td><td class="num">12-14</td><td>操作電腦 Agent；GPT-6.3 Astra 於 12-11 發布</td></tr>
+    <tr><td>Skydive 提速</td><td class="num">17–26×</td><td>相對舊版 computer use；字幕稱中檔模型 GPT-6.1-Terra</td></tr>
+    <tr><td>OpenAI 產品線</td><td class="num">3 次</td><td>GPT Live → Dots → Skydive；皆為小前端＋大後端</td></tr>
+    <tr><td>Astra 碎紙復原</td><td class="num">20 分鐘</td><td>4 份文件；DARPA 2011 挑戰賽約 600 小時（對比）</td></tr>
+    <tr><td>視頻處理成本</td><td class="num">$5 → $0.26</td><td>逐次任務；新視頻工具＋token 壓縮</td></tr>
+    <tr><td>3D 有機形體</td><td class="num">2–3 / 5</td><td>通用模型；9–60 分鐘；專業模型 &lt;2 分鐘</td></tr>
+    <tr><td>廣告短片成本</td><td class="num">$100k → $10k</td><td>coding agent 生成代碼動畫；半年前開始成熟</td></tr>
+    <tr><td>RoboX 接觸任務</td><td class="num">72 項 / 0%</td><td>Henry 舉例；仍需新模態與傳感器</td></tr>
+    <tr><td>DeepSeek V4 開源</td><td class="num">2026-04</td><td>黃東旭選為年度事件；可在家用硬體跑</td></tr>
+  </tbody>
+</table>
+
+<p><strong>重點引用</strong>：</p>
+<blockquote>
+  <p>「有沒有發現這個模型它不太會說話，它只會幹。」</p>
+  <cite>— 黃東旭，談 Skydive 的模型特性</cite>
+</blockquote>
+<blockquote>
+  <p>「要想 AI 用得爽，你就要放棄你的隱私，現在是只能選一個。」</p>
+  <cite>— 黃東旭，談本地 Agent 權限</cite>
+</blockquote>
+<blockquote>
+  <p>「我們不需要世界模型，我們也不需要機器人的模型，我們是不需要機器人的大腦，我們只需要一個足夠快的 Transformer。」</p>
+  <cite>— 黃東旭，談 Astra 對具身智能的衝擊</cite>
+</blockquote>
+<blockquote>
+  <p>「機器人和計算機這兩個事情的邊界是非常模糊的……robot is just another computer。」</p>
+  <cite>— Henry Yin，談 Skydive 與機器人</cite>
+</blockquote>
+<blockquote>
+  <p>「線上撲克可能已經被 Skydive 這種東西殺死了。」</p>
+  <cite>— Henry Yin（示範實時 Agent 的滲透力）</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：</p>
+<ul>
+  <li><strong>Skydive 架構猜想（黃東旭）</strong>：①中等規模模型（非旗艦）；②decoder 不輸出自然語言，改成鼠標移動、點擊、拖拽的 action 輸出，接近分類器（參考 Jev 的 yes/no 概率決策模型）；③前端快模型＋後端大模型，後端思考時前端顯示「working」；④全雙工流式推理，取代請求—回覆 API。實際產品是「把整個桌面當畫板」，支援語音指令、實時翻譯、筆記、漫畫註釋；可把英文文章丟進 ChatGPT 翻譯後朗讀（Skydive 自己不直接說話）。</li>
+  <li><strong>復刻嘗試</strong>：拿千問開源模型，第一步換 decoder（移除文本輸出，改鼠標軌跡／action），輸入改成圖片／視頻／流式桌面截圖；最難的是推理引擎，還要同步改模型架構才能支援；目前尚未 end-to-end 跑通。</li>
+  <li><strong>Astra 6.3 視頻管線</strong>：新 tool call 指定秒數範圍、每秒幀數與裁剪區域；單任務成本 $5 → $0.26；視頻帧按 square 分割，未變動 square 複用，等效於視頻壓縮，讓模型看更多幀以理解動作。</li>
+  <li><strong>機器人分層</strong>：System 0 約 100 Hz（joint angle → 小腦控制）；System 1 手部位置／具體動作；System 2 分鐘級規劃與 failure recovery。Sharpa CraftNet demo：Skydive＋自家 System 0。</li>
+  <li><strong>AI 保險</strong>：以代碼庫或設計圖為輸入，掃描後給出錯機率報價；不是替代驗證，而是把不確定性變成可定價的風險。</li>
+</ul>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+  <li><strong>瓶頸從「模型能力」轉向「延遲工程與產品整合」。</strong>Skydive 的能力沒有超越前代 computer use 太多（Henry 說準確度大致同一水平），但速度與整合把體驗門檻跨過去；這意味著下一輪競爭會圍繞推理引擎、串流輸入、decoder 設計與端雲協同，而不是單純堆參數。</li>
+  <li><strong>成本單位正在從 token 轉向「小時」與「任務」。</strong>節目用 $5→$0.26 的視頻處理成本、$100k→$10k 的廣告片成本、以及 Skydive 的本地部署成本說明：當能力過線，客戶看的是每次任務多少錢、多久、需不需要人看着。</li>
+  <li><strong>通用模型與垂直模型的邊界：先吃掉「可驗證、規則清楚」的部分，後吃掉「需要信任與長期編輯」的部分。</strong>3D 的材質與精度、工業設計的標準合規、機器人的 System 0 與觸覺，仍是專用模型的護城河；但這些護城河高度依賴新模態數據與部署閉環，不是演算法口號。</li>
+  <li><strong>開源是對抗智能壟斷的底牌。</strong>黃東旭把 2026 年最大事件投給 DeepSeek V4 開源：第一個逼近 frontier 的開源模型、能在家用硬體跑；此後 OpenRouter 上出現一系列衍生版本，開源生態自我加速。這與「只有少數公司擁有最大算力」的 scaling 判斷同時成立：閉源前沿繼續在前，開源把「夠用」推到本地。</li>
+  <li><strong>2026 年終盤點：數學家與理論計算機學家是受衝擊最大的群體。</strong>Henry 選「千禧年數學難題被 AI 攻克」為年度事件；他認為律師還過得好好的，反而是人類智慧最尖端的一批人面臨生存性危機。與黃東旭的「DeepSeek V4 開源」並列，形成 2026 的兩條主線：能力衝頂與能力擴散。</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：上一集 E264（12-07）談密碼學突破、模型沙袋行為與 AI 安全；今天 E265 從安全跳到產品與架構，把同一條「AI 能力擴張快於治理」的主線推到桌面。與 12-19 報告的 AINews「全雙工三家連發」直接接上：AINews 給出價格與評測（每小時 $1.41–$8.12），E265 給出工程師第一人稱的體感與拆解。也與同日十字路口 ep5 形成「LLM 吞噬垂直」vs「具身智能是下一賽道」的互補：一邊說通用模型吃掉機器人專屬大腦，一邊說專屬模型仍在 System 0 與物理交互上。黃東旭開場引用 Elad Gil〈AI 10X acceleration in 2027〉，把「認知差／部署差」作為一整集的框架，與 12-17 No Priors 的 2027 預測互為註腳。</p>
+
+<p><strong>爭議點</strong>：</p>
+<ul>
+  <li><strong>隱私與便利的交換是否真的只能二選一？</strong>兩位嘉賓都接受「放棄隱私」；黃東旭用獨立 Linux 機器保留最敏感的東西，Henry 則認為本地客戶端早就有最高權限。反方會問：如果 Agent 需要讀微信、郵件、全盤文件，企業與個人是否還有可行的資料分區方案？節目沒有給出制度性答案。</li>
+  <li><strong>「通用語言模型吃掉垂直模型」的邊界。</strong>兩位都看好語言模型中心化，但也承認 3D 精度、CAD 信任、機器人 System 0 仍需專用模型；這是一個「先後順序」而非「是否」的爭論。</li>
+  <li><strong>代碼生成視頻 vs diffusion。</strong>黃東旭更看好代碼路線（可驗證、可調），但也承認動作僵硬與恐怖谷；Henry 用決策樹／SVM 類比並預測混合。這是方法論之爭，尚未有商業化定論。</li>
+  <li><strong>Astra 6.3 的「震撼」是否被誇大？</strong>Henry 明確說不是魔法——HW-Spy 2024 已有論文，數據可能已在訓練 pipeline；黃東旭說「還沒有自己發現新知識」。兩人都把震撼歸因於能力組合與算力，而非新科學。</li>
+  <li><strong>AI 驗證的保險化。</strong>把「我看不懂」外包給保險公司，聽起來像金融創新，但也可能是責任轉移：保費如何定價、誰承擔尾部風險、監管是否接受，節目只提出概念，沒有展開。</li>
+</ul>
+
+<hr>
+
+<h2>英文播客</h2>
+
+<p>本窗口（12-20 02:05Z → 12-21 02:05Z）英文五檔均無新正片。以下為各檔最新一集與狀態，供脈絡對照；內容已於前幾日報告覆蓋，此處不重複萃取。</p>
+
+<table>
+  <thead><tr><th>播客</th><th>最新一集</th><th>發布（UTC）</th><th>狀態</th></tr></thead>
+  <tbody>
+    <tr><td>Dwarkesh Podcast</td><td>Anthropic &amp; OpenAI should release their secret internal models</td><td class="num">12-02 19:23</td><td>已覆蓋；12-20 21:20 新增一支 84 秒 Short，非新集</td></tr>
+    <tr><td>Latent Space</td><td>[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines…</td><td class="num">12-19 06:17</td><td>已於 12-20 深讀</td></tr>
+    <tr><td>No Priors</td><td>What's Next in AI for 2027? RSI, Biology, Robotics &amp; Cybersecurity</td><td class="num">12-17 11:00</td><td>已於 12-18 深讀</td></tr>
+    <tr><td>Cognitive Revolution</td><td>AI:AM: The Network Will Know You…</td><td class="num">12-18 21:11</td><td>已於 12-19 深讀</td></tr>
+    <tr><td>ML Street Talk</td><td>AI Can Prove It. Does It Understand It? — Jeremy Avigad</td><td class="num">12-07 08:51</td><td>已覆蓋</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Dwarkesh 花絮</strong>：YouTube 於 12-20 21:20 UTC 上傳 84 秒 Short〈The Only Way to Test AI Alignment Is to Ship It〉，屬長訪談剪輯；Dwarkesh Substack 正片仍停在 12-02。該 Short 無新論點，Jev 對同類剪輯的歷史分數為 0.05（drop），本報告不單獨萃取。</p>
+
+<hr>
+
+<div class="warn">
+<strong>本日榜單外的兩個提醒：</strong>①硅谷 101 轉錄在 53:56–56:41 與 1:00:07 前後有缺段（模型跳段），涉及「多模態生成是否重要」與「Astra 6.2 為何不說人話」的部分章節，本報告未補寫該段引文，相關段落僅依 show notes 標題列示；②十字路口官方 show notes 把第二個 Aha Moment 標為「GPT-6 Astra」，音頻原話為「GPT-4o」；兩者在本報告中並存標註，讀者引用時請以原音頻為準。
+</div>
+
+<footer>
+  <p>深度萃取 · 2026-12-21 · 掃描 10 個頻道，中文 2 集新片、英文 0 集 · 生成 02:20 UTC（香港 10:20）</p>
+  <p>由 Vee Mok 整理 · 本文為分析與復述，不代表節目或嘉賓立場 · 授權：Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
