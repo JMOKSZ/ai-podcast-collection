@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「九個月寫四百萬行」——Jared Friedman：YC 把自己重拍成一家 AI 原生軟件公司</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Forward Deployed · Latent Space feed</div>
+  <h1>「九個月寫四百萬行」——Jared Friedman：<br>YC 把自己重拍成一家<br>AI 原生軟件公司</h1>
+  <div class="meta">
+    <span>2026-12-21 16:00 UTC</span>·<span>約 68 分 40 秒</span>·<span>主持 Basil Chatha</span><br>
+    <span>嘉賓：Jared Friedman（Y Combinator 合夥人、Scribd 共同創辦人）</span>·<span>深度復述 #350</span>
+  </div>
+</header>
+
+<p>這集最容易被一句話帶過：YC 今年寫了 400 萬行程式碼。然後大家笑一笑「vibe code」，關掉。Jared Friedman 花了 68 分鐘講的，其實是另一件事——<strong>一個 20 年來只被當成「加速器」的機構，怎樣把內部所有工作流重新寫成一個軟件產品，再用這個產品反過來決定自己投什麼、教什麼、找什麼人。</strong></p>
+
+<p>400 萬行只是這個轉身的副產品。真正值得記錄的是它的分佈：不是 demo、不是 side project，而是法務、財務、銷售 CRM、招聘、募資、辦公時間模擬器，以及一個叫 Bookface 的「company brain」。這是一份罕見的標本：AI native 不只是初創公司的口號，而是一家有 5,000 間 portfolio 公司、每年處理 250 間新公司設立與投資文件的機構，怎樣逐年把它拆掉重裝。</p>
+
+<p>以下按主題整理，不是逐句摘要。引語取自節目官方 VTT 字幕；官方頁面提供完整字幕（約 83KB、433 段），沒有另送外部模型轉錄。</p>
+
+<h2 class="section-title">一、YC 一直都是一家軟件公司，只是外界不知道</h2>
+
+<p>YC 的第一個軟件是 Hacker News，2007 年由 Paul Graham 親手寫。更早的 2005 年夏天第一屆 batch，連申請網站都沒有：創辦人把申請表放進 email 寄過來，YC 把申請表列印出來、在桌上傳閱。第一個內部工具是 PG 用 Lisp 寫的申請審閱系統；隨著每批申請由幾百份變成幾萬份，YC 才陸續加上公司追蹤、Work at a Startup（2016）、Startup School（2018）、Co-Founder Matching（2021）。</p>
+
+<p>但真正的轉折不是產品線，而是 2022 年的 <strong>monorepo</strong>。在此之前，Apply、Work at a Startup、Startup School、Bookface 各自是一個 repo、各自像一個獨立 app；2022 年把它們合併成一個 codebase。Jared 說，圖表上 2022 年那個小尖峰的「資料異常」就是這件事——但概念上它很重要，因為這讓 YC 第一次能把「YC」當成<strong>一個軟件產品</strong>來設計：由一個人對 startup 產生興趣開始，到申請、上課、找 co-founder、找工、融資、上市，都在同一個產品裡。</p>
+
+<div class="data-point">
+  <p><span>數據</span>2007–2025 年合計不到 <strong>100 萬行</strong>；2026 年頭九個月突破 <strong>400 萬行</strong>；軟件團隊由 2016 年接手時的 1 人（Garry Tan 之後）增長到 AI coding 起飛前的約 <strong>12 人</strong>，大約一年加一人。</p>
+</div>
+
+<p>2025 年聖誕假期是引爆點。Jared 說，那年聖誕 Claude Code「突然在軟件工程上強到不合理」，全體同事回家放假都在寫 Claude code，回來 1 月像「進了一個新世界」——終於可以在不招聘 500 個工程師的前提下，實現十年來「大量寫軟件、免費送給創辦人」的野心。</p>
+
+<blockquote class="strong">
+  「從今年初到現在，我們已經衝過 400 萬行代碼。也就是說，我們過去九個月寫的代碼，比前二十年加起來還多。」
+  <span class="attribution">— Jared Friedman，談 YC 代碼庫（00:04）</span>
+</blockquote>
+
+<p>他沒有迴避網上的嘲笑。他在 Twitter 貼出那張圖，被笑了整整一週：「這是 vibe code」「這是 slop」「不是真人寫的代碼」。他的回應不是辯護，而是時間尺度：</p>
+
+<blockquote class="strong">
+  「那種情緒總體上會很快過時，因為未來幾乎所有軟件都會由 AI 來寫。堅持『只有人類用胖手指敲出來的才算真軟件』的人，幾年後會顯得莫名其妙。」
+  <span class="attribution">— Jared Friedman（02:07）</span>
+</blockquote>
+
+<p>這裡有一個值得留意的細節：他承認外界最大的問句是「一個加速器要 400 萬行代碼幹什麼」。這不是公關問題，而是<strong>分佈問題</strong>。他的回答不是「我們在做下一個大模型」，而是一份很具體的後台清單——這也成為整集最有說服力的部分。</p>
+
+<h2 class="section-title">二、400 萬行的真正去處：法務、財務、銷售、招聘，以及一個 company brain</h2>
+
+<p>YC 累計投資超過 5,000 家公司、投出數十億美元。每批 250 間新公司都要：註冊公司、發股票給創辦人、開銀行戶口、做公司治理文件、簽投資協議。Jared 說，即使在 2026 年，這件事對創辦人仍然是一場噩夢，對 YC 則是一年要做上千次的邊角案例處理。他的同事 Pete Koomen（Optimizely 創辦人）主導這塊，而他認為 YC 現在大概擁有「所有創投、甚至所有投資機構裡最自動化的法務與財務後台」。</p>
+
+<p>這部分很少人會在新聞裡看到，但它才是 400 萬行的主力。原因很簡單：它不是為了展示，而是<strong>每年重複發生的真實成本</strong>。AI 在這裡的價值不是「生成創意」，而是把一個 20 年沒有自動化的流程，第一次做成 software。</p>
+
+<p>另一塊是 Bookface。Garry Tan 在 2010 年代初手寫了第一版，原本是 YC 創辦人專用的 Facebook／LinkedIn／Twitter 混合體，大多數創辦人每天都會用。Jared 說，過去一年他們把 Bookface 從社交網絡擴張成「<strong>company brain</strong>」：一個創辦人每天用來經營公司的工具套件，包含銷售、營銷、客戶研究、募資、招聘、法務與財務後台。</p>
+
+<blockquote class="strong">
+  「我們試著把 Bookface 變成所有 YC 創辦人用來經營 startup 的 company brain——他們做所有事需要的工具都在裡面。」
+  <span class="attribution">— Jared Friedman，談 Bookface（00:12）</span>
+</blockquote>
+
+<p>衡量成敗的指標也很直接：<strong>最新一批公司中，有多大比例把它當成該項工作的主要工具？</strong>他舉例說，最近推出了只開放給 YC 創辦人的銷售 CRM，衡量方式就是「本批有多少人用它做所有銷售工作」。</p>
+
+<p>這帶出一個很有意思的張力：YC portfolio 裡本來就有做 CRM 的公司，YC 自己做 CRM 豈不是跟 portfolio 競爭？他的回答是<strong>市場分層</strong>：太早期的公司（兩個創辦人、未融資、還在找方向）對 SaaS 來說是糟糕客戶，市場沒有動機服務他們；YC 願意替他們做「第一版」。等他們長到 Dropbox 那樣的規模，自然會換去 Salesforce 或 portfolio 裡更複雜的 CRM。「我們不想跟他們競爭，我們只想讓創辦人起步。」</p>
+
+<p>這個邏輯反過來也成立：YC 現在是一間「中型軟件公司」，對很多 startup 來說是<strong>理想客戶</strong>——夠大，有真實問題、願意付錢；夠小，決策快。Jared 說，以前 portfolio 公司要賣軟件，只能賣給同批的 batch mate，但那些公司才一個月大，根本不需要；現在 YC 自己可以用、可以給 product feedback，甚至可以成為第一批客戶。他舉了幾個正在用 YC 公司產品的例子：Conductor、Capi、CMUX。</p>
+
+<h2 class="section-title">三、合夥人重新拿起鍵盤：三個意想不到的好處</h2>
+
+<p>YC 的合夥人幾乎都是成功的 YC 創辦人、大多 CS 出身，早年都自己寫代碼；公司長大後把鍵盤交出去。Jared 說對很多工程師來說，那是人生中「很悲傷的一章」。2025 年、尤其 2026 年初 Claude Code 之後，他們把鍵盤拿回來了。Garry Tan 今年一個人就寫了數百萬行。</p>
+
+<p>他沒有停留在「生產力提升」這種說法，而是列了三個好處：</p>
+
+<ol>
+  <li><strong>能寫更多東西。</strong>很多軟件是合夥人自己寫的，不只是工程團隊。</li>
+  <li><strong>重新獲得對創辦人的同理心。</strong>他引 Paul Graham 的話：PG 當年在晚上寫 Hacker News，正是為了體會創辦人面對 DNS 故障、硬碟滿了、備份日誌太長這些「狗屁倒灶」。如果你只是 VC，你只看到表面；如果你也在跑軟件業務，你才知道下面那層爛泥。</li>
+  <li><strong>更能挑對公司。</strong>很多他近年在投的公司，做的問題是他自己動手寫軟件時才真正理解的。</li>
+</ol>
+
+<blockquote class="strong">
+  「他們白天 Claude code 他們的产品，我們晚上回家 Claude code 自己的產品。我覺得這讓我們對創辦人建立了巨大的同理心。」
+  <span class="attribution">— Jared Friedman（00:20）</span>
+</blockquote>
+
+<p>這一段是整集最不像「AI 新聞」的部分。它講的不是模型能力，而是<strong>組織的認知更新</strong>：當投資人自己也在用同一套工具做產品，他對「什麼叫可行」、「什麼叫難」、「什麼叫 AI native 組織」的判斷，會跟只讀 deck 的人完全不同。這也解釋了為什麼 YC 願意自己做 CRM、自己做 Office Hour Simulator——它不是多元化，而是<strong>把投資判斷建立在第一手使用上</strong>。</p>
+
+<h2 class="section-title">四、後訓練回潮：三個「沉默解鎖」</h2>
+
+<p>2023 年後訓練曾經是大熱：Harvey 拿大錢做法律後訓練模型。Jared 直言，那波「浪費了很多錢」——因為當時開源底模太弱，想把它後訓練到好用，要投入不成比例的金錢與專家，沒有公司負擔得起；而閉源基礎模型又進步得太快，今天調好的模型明天就被通用模型追過。</p>
+
+<p>現在不同了。他給了三個原因，我把它們稱為三個「沉默解鎖」：</p>
+
+<ol>
+  <li><strong>開源模型本身已接近 frontier。</strong>GLM、DeepSeek 已經好到「拿一個接近 frontier 的模型，做少量後訓練，就能在你的用例上超過 frontier」，而且不用花大錢。Office Hour Simulator 的「腦」就跑在 GLM 上。</li>
+  <li><strong>出現一批讓後訓練變簡單的工具公司。</strong>以前要僱有非常專門經驗的人；現在工具鏈把門檻降下來。</li>
+  <li><strong>Claude Code／Codex 本身就能做後訓練。</strong>「你只要叫 Claude Code 去做，它就會幫你做」——不再需要稀缺專家。</li>
+</ol>
+
+<blockquote class="strong">
+  「過去開源模型很差，所以要把後訓練版本做好非常難，除非你投荒唐地多的錢，而沒有公司負擔得起。現在你可以拿一個接近 frontier 的模型，做一點後訓練，它就會在你的用例上比 frontier 更好。」
+  <span class="attribution">— Jared Friedman（00:27）</span>
+</blockquote>
+
+<p>他舉的例子很能說明「垂直分佈」的意思：一間做消費者同人小說 app 的公司，正在後訓練模型寫更好的故事。所有大廠——無論閉源還是開源——都聚焦在 coding、science、math、長程工作任務，因為那是 RSI 的關鍵；<strong>沒有人在意「最好的同人小說模型」</strong>。所以如果你想要，你只能自己做，而現在你真的做得到。</p>
+
+<h2 class="section-title">五、模型寫作「退步」不是錯覺，而是實驗室的獎勵函數</h2>
+
+<p>Jared 說他認為當前模型在寫作上比一兩年前更差——「Opus 5 很糟」，可能 Opus 5.5 好一點。原因不是資料不夠，而是實驗室極度聚焦 coding 與 AI research。為什麼？因為那是遞迴自我改進（RSI）的關鍵，是通往超級智能的路。</p>
+
+<blockquote class="strong">
+  「如果你真的在意 RSI，你就會真的想把模型弄得極度擅長 coding、極度擅長 AI 研究，其他東西你根本不在意。」
+  <span class="attribution">— Jared Friedman（00:30）</span>
+</blockquote>
+
+<p>他的推論有兩層。第一層是<strong>產品機會</strong>：大廠把「寫作、幽默、對話、同人小說」這些維度讓出來，因為它們對 RSI 沒有直接貢獻；這正是 vertical post-training 的空間。第二層是<strong>資料生意的悖論</strong>：他一方面說合成環境會吃掉部分資料需求（coding 的 RL 環境已經是這樣），另一方面說「什麼是好笑、好看、感動」最終仍要人類提供，因為「LLM 在 coding、物理、數學上已經超人類，但講笑話爛透了」。所以實驗室的資料支出不會全面崩潰，而是會從「標註量」轉向「獨特分佈＋可驗證環境」。</p>
+
+<div class="highlight-box">
+  <strong>我的判斷：</strong>這段其實是整集最重要的結構性觀察。它把「模型能力」拆成兩條不同的優化曲線：<em>可驗證的認知任務</em>（coding、math、science）會被實驗室以 RSI 為目標推到極致；<em>不可驗證的人類偏好任務</em>（寫作、幽默、審美、關係）則會停留在模型層的「副產品」，成為應用層後訓練與資料供應商的市場。這也解釋了為什麼他認為「賣資料／RL 環境」的生意「每次我以為要見頂，每次都錯」——近兩年 YC 有約十幾家公司從零做到年收數千萬美元，靠的就是賣獨特資料或環境。
+</div>
+
+<h2 class="section-title">六、YC 批次的經濟指標被整體改寫</h2>
+
+<p>Jared 說，AI 之前，從 $0 到 $100 萬營收花兩年、能拿 Series A 就算「happy path」，大約 15–20% 的 YC 公司做得到。現在 2026 夏季批有很多公司「三個月內從零到 $200 萬 ARR」；他認為 AI 之前歷史上沒有一家公司做到過。</p>
+
+<div class="data-point">
+  <p><span>數據</span>2026 夏季批：多間公司 <strong>3 個月 $0 → $200 萬 ARR</strong>（常態，不是一次性）；舊常態 <strong>$100 萬 / 2 年</strong>（15–20% 公司）；有公司做到 <strong>$1,000 萬 ARR、大型 Series A，團隊只有 4 人</strong>；早期招聘出現 <strong>銷售：工程 = 2:1</strong> 的倒掛（過去是工程：GTM = 2:1）。</p>
+</div>
+
+<p>兩個原因：第一，建產品快了——以前一半時間用來做出 V1，現在幾乎所有公司帶著 V1 進營；第二，AI 產品本身更值錢——agent 公司簽下的合約是過去的十倍級。他兩年前說過「垂直 AI 會比 B2B SaaS 大十倍」，現在他說看到它正在發生。</p>
+
+<p>這也改變了 YC 給的建議。以前是「聰明地下少量注」，因為做任何產品都很難、很慢，你只能下幾個 bet；現在是「<strong>你可以煮沸海洋</strong>」：同一批內可以樞轉很多次、ship 很多產品、試很多 idea space。但他補了一句很關鍵的保留：「make something people want」仍然是最難的部分——「make something」變容易了，「figure out what people want」沒有。</p>
+
+<h2 class="section-title">七、創辦人畫像在分岔，「technical」的定義正在失效</h2>
+
+<p>Jared 說他已經不知道怎麼定義「technical」。三年前很清楚：會寫程式。現在：</p>
+
+<blockquote class="strong">
+  「如果一個人一行代碼都不能手寫，但用 Claude Code 或 Codex 做產品強到離譜，他算不算技術人？也許算。」
+  <span class="attribution">— Jared Friedman（00:50）</span>
+</blockquote>
+
+<p>他觀察到兩類最強的人：</p>
+
+<ol>
+  <li><strong>二十歲左右、高中玩競賽程式的年輕創辦人。</strong>他們在舊式編程裡長大，AI coding 一出來就全力擁抱，對工具的使用非常直覺。</li>
+  <li><strong>「Garry Tan 型」。</strong>做了多年工程師／工程經理，因為擅長管理大型人類工程團隊，也擅長管理「agent 團隊」；他們知道要建什麼、怎麼溝通，於是可以成為千倍工程師。他點名 OpenClaw 作者 Peter Steinberger、Claude Code 作者 Boris Cherny 屬於這類。</li>
+</ol>
+
+<p>團隊構成也在變。他提到有公司做到 $1,000 萬 ARR、拿了大型 Series A，團隊只有四個人（兩位創辦人加兩名員工）。但招聘出現<strong>分叉</strong>：工程師越招越少，銷售反而在早期就達到 2:1——因為「懂 AI 的工程師像 100 倍工程師」，但「客戶還沒準備好從 AI 銷售員手上買東西」。這是整集少數直接談就業結構的地方，而他給的答案不是「AI 取代人」，而是<strong>角色比例的重新排序</strong>：可被 agent 替代的初級工程產能先收縮，需要人類信任的銷售、客戶介面與責任承擔仍在擴張。</p>
+
+<p>他自己也承認，如果買方也變成 agent，為什麼還需要人類銷售？他把這稱為「agent economy 很快會變得很怪」的一部分，最後只用一句帶過：「會有的，我們樂觀。」</p>
+
+<h2 class="section-title">八、Agent-first 基礎設施：從「make something people want」到「make something agents want」</h2>
+
+<p>他把 YC 格言倒過來：「<strong>make something agents want</strong>」。他的核心洞察是：過去二十年互聯網刻意設計成防 bot——註冊要驗證、API 要人審、電話號碼要實名——這些防禦現在變成 agent 經濟的關卡，而每一道關卡都是一個新公司的機會。</p>
+
+<ul>
+  <li><strong>AgentMail：</strong>為 AI agent 建 email inbox。Gmail、Yahoo、Hotmail 都刻意讓 bot 很難註冊，因為「直到現在，bot 基本上就是 spammer」。</li>
+  <li><strong>AgentPhone：</strong>AgentMail 的電話號碼版，在最近一批 YC 裡，「做得超級好」。</li>
+  <li><strong>Supabase：</strong>2020 年成立，原本是給人類（尤其非大公司工程師）用的最容易的資料庫；2025–2026 年因為 coding agent 需要資料庫時默認選擇它而爆發。為什麼？「它的文件好、沒有做防 bot 的防護。」</li>
+</ul>
+
+<p>他的推論更遠：任何與現實身份綁定的東西——開銀行戶口、cookie、政府與金融服務、廣告——都會出現 agent-first 版本。廣告市場可能變成「給 agent 看的廣告」。他引了最近的例子：Amazon 開始封鎖 agent，PG 看到就說「這是挑戰 Amazon 的好機會」。</p>
+
+<blockquote class="strong">
+  「一旦你真去想 agent 經濟——agent 成為經濟行為者、有自己的身份、偏好、自己的經濟——事情很快就會變得很怪。」
+  <span class="attribution">— Jared Friedman（00:58）</span>
+</blockquote>
+
+<h2 class="section-title">九、軟件公司第一次有了 COGS：推論成本與 $10 億募資</h2>
+
+<p>他提出一個很少被講清楚的財務變化：幾十年來，軟件公司的邊際成本只有幾個 % 營收；Dropbox 甚至以十倍加價轉售儲存。但消費者 AI 服務要補貼免費層，推論費用可觀，於是第一次，軟件公司有了真正的 cost of goods sold。</p>
+
+<p>這也解釋了為什麼他認為 Instinct 這類個人 agent 公司要融十億美元：「如果非要猜，是為了付推論費用。」（他補充：YC 不是 Instinct 的投資者，這是他的猜測。）B2B 的 AI 公司（他舉 Legora）通常很早就有單位經濟，看起來更像過去的 SaaS；消費者服務則需要巨額募資來補貼使用者。這改變了軟件創業的資本結構：免費層不再是「邊際成本為零」的成長槓桿，而是需要計算的現金消耗。</p>
+
+<h2 class="section-title">十、算力瓶頸不是錢的問題，是「有錢也買不到」</h2>
+
+<p>YC 與 Together AI 等合作建 GPU 集群，本想開放給更廣泛的新創，但市場太緊，容量瞬間被 portfolio 公司訂滿；負責此事的合夥人 Ankit 還在找更多容量。他給 Nat Friedman 與 Daniel Gross 的 Andromeda 集群記了一筆早期洞察的功勞——他們在大家還不覺得算力是瓶頸時就開始做。</p>
+
+<blockquote class="strong">
+  「這是一個很奇怪的市場失能：有時候不是你有多少錢的問題，你就是買不到。」
+  <span class="attribution">— Jared Friedman（00:38）</span>
+</blockquote>
+
+<p>他列的瓶頸無處不在：台積電、ASML、數據中心空間、各地政治反對、電網、以及變壓器／電容／電池等高壓設備。他形容這是「人類歷史上按金額計最大的基建」——即使調整通脹。這個判斷的重要性在於：如果土地、電力、審批都比晶片更難取得，數據中心的地理邏輯就會改變，從「靠近電網與城市」變成「去有主權豁免的地方」。</p>
+
+<h2 class="section-title">十一、兩個「看起來瘋」的硬科技，他現在認為是真的</h2>
+
+<p><strong>Boom Supersonic。</strong>大家知道它在造超音速客機；很少人知道它開了新業務 Superpower——天然氣發電渦輪。邏輯是：一個天然氣發電站本質上就是一個噴射引擎，只是把前端的大風扇拆掉、接上發電機。Boom 為了超音速飛機自己研發引擎多年，當數據中心需要大量燃氣渦輪時，他們把同一套引擎改一改就賣。更妙的是：<strong>賣渦輪的利潤用來養 2028 年的客機</strong>；而且地面測試的失敗後果遠低於載人飛行，等於「收錢測試引擎」。這是一個罕見的雙贏：短期現金流 + 長期技術累積。</p>
+
+<p><strong>StarCloud。</strong>Jared 一開始不信：發射太貴、地球還有土地。後來他意識到自己漏算了一件事——所有土地都受政府管制，而政府會越來越難批准數據中心。於是他的結論變成：</p>
+
+<blockquote class="strong">
+  「我其實覺得，很快太空可能會是你唯一還能建 AI 數據中心的地方之一。」
+  <span class="attribution">— Jared Friedman（00:44）</span>
+</blockquote>
+
+<p>技術上，StarCloud 已把測試 GPU 送上軌道，並解決了兩個核心問題：宇宙射線（不要讓晶片被輻射打壞）與散熱。他特別澄清一個常見誤解：太空很冷，但真空沒有空氣帶走熱，「熱的東西會在太空熱很久」，所以散熱才是難點。下一步是幾年內的商用規模數據中心。</p>
+
+<p>他還提到最新一批有兩家公司在做「培養皿裡的大腦」來做計算——生物神經元每 FLOP 耗瓦遠低於晶片。他沒有給性能細節，這更多是一個信號：連這種題目都有人申請、也拿到錢，說明硬科技的野心邊界正在擴張。</p>
+
+<h2 class="section-title">十二、護城河被過度焦慮了；硬科技佔比自然上升</h2>
+
+<p>他說現在創業者最常問的就是「我這 idea 沒護城河，還要不要做」。他的回答是：我們對護城河想太多了。大多數真正長期有效的護城河，在早期根本看不見——Stripe、Coinbase、Dropbox 當年都被人說「產品公開、誰都能抄」「不就是用 S3」。他認為 SaaSpocalypse 之後 SaaS 股價也回彈了，市場對「軟件被 AI 滅亡」是過度矯正。</p>
+
+<blockquote class="strong">
+  「最終會怎樣很難預測，而大多數長期真正有效的護城河，在早期創辦人根本看不見。」
+  <span class="attribution">— Jared Friedman（01:00）</span>
+</blockquote>
+
+<p>硬科技在批次中的比例從歷史 5–10% 升到最新一批超過 20%。他強調原因不全是「軟件被 AI 貶值」，而是：SpaceX／Anduril 證明了回報、資金供給變多、機器人模型終於可用，以及 AI 本身讓科學研究更快。他預期生技、國防、機器人會持續增多，但不認為 OpenAI／Anthropic 會包辦所有新藥——中間仍需要公司去選題、募資、對接人體臨床試驗。</p>
+
+<p>這一節結尾他談到「AI for Science」的組織含義：如果模型真能加速科學，受益的不只是大實驗室，而是整條需要「真人世界接口」的鏈條——病人招募、臨床試驗、監管溝通。這與他前面說的「後訓練＋垂直分佈」其實是同一個邏輯：<strong>模型提供可能性，公司提供方向與責任。</strong></p>
+
+<h2 class="section-title">十三、我的判斷：四個張力，與四個觀察指標</h2>
+
+<p>這集很容易被讀成「YC 很厲害」的宣傳，但它真正有價值的部分是幾個互相拉扯的張力：</p>
+
+<ol>
+  <li><strong>代碼量 vs 代碼質。</strong>400 萬行是一個虛榮指標嗎？批評者說 LOC 是 vanity metric，AI 代碼更容易膨脹、重複、難維護；Jared 的回應是「未來所有軟件都由 AI 寫」，但節目沒有給出測試覆蓋率、缺陷率、維護成本等品質指標。這是本集最大的未答問題。</li>
+  <li><strong>後訓練 vs 通用模型。</strong>他認為後訓練回潮，但 2023 年那波失敗的教訓是：通用模型進步太快會吃掉垂直投入。這次的差別是開源底模接近 frontier、工具鏈成熟、coding agent 代勞；但這也意味著<strong>後訓練的優勢可能同樣短命</strong>——如果大廠明天把寫作也納入 RSI 目標，垂直模型的分佈優勢就會縮小。</li>
+  <li><strong>Agent-first vs 人類身份。</strong>AgentMail／AgentPhone 的邏輯很清楚，但它們正在挑戰的是一整套以「真人身份」為基礎的社會基礎設施（銀行、政府、電話、廣告）。Jared 說「事情很快就會變得很怪」，但沒有回答監管、欺詐、責任歸屬誰負責。</li>
+  <li><strong>硬科技 vs 軟件貶值。</strong>硬科技佔比上升，是因為回報、資金、模型三条线同时到位，還是因為軟件變太容易、YC 需要尋找新的篩選維度？他自己給了前者，但後者無法排除。</li>
+</ol>
+
+<p>可以追蹤的指標：</p>
+
+<ul>
+  <li><strong>Bookface 的採用率。</strong>YC 說他們用「最新一批有多少比例把它當主要工具」來衡量；如果這個比例持續上升，代表「company brain」不只是 demo；如果停滯，400 萬行的實際價值就要打折。</li>
+  <li><strong>後訓練公司是否開始被通用模型追平。</strong>看那些做同人小說、法律、銷售後訓練的公司，一年後是否還需要自己訓，還是又回到 prompt engineering。</li>
+  <li><strong>Agent-first 基礎設施的採用曲線。</strong>AgentMail、AgentPhone、Supabase 的增長是否與 agent 部署量同步；如果同步，這就是一個新平台層，而不是幾個工具。</li>
+  <li><strong>YC 批次的 $0 → $2M ARR 是否有審計口徑。</strong>這是 YC 對自身批次的觀察，可能存在選擇效應與 ARR 定義差異（合約總額、試用、補貼）；節目沒有提供審計口徑。</li>
+</ul>
+
+<p>最後，把這集放回本週的報告序列，它和 12-20 硅谷 101 E265 形成正面對話：E265 問「通用模型會不會吃掉垂直模型」，Jared 的答案是「針對特定分佈做後訓練」加上「agent-first 基礎設施」；它也和 12-20 十字路口許華哲談「物理 AI 第一年」形成兩端——一邊是機器人實驗室，一邊是 YC 內部。兩者共同指向同一個問題：<strong>當模型本身變成公用事業，差異化會轉移到「你對哪個分佈有獨特理解」與「你能否把智能接進真實世界的流程」。</strong>Jared 用 400 萬行給出了他的答案：先把自己變成那個流程。</p>
+
+<hr>
+
+<footer>
+  <p><strong>來源：</strong>Forward Deployed（Basil Chatha 主持），〈How Y Combinator Reinvented Itself for AI — Jared Friedman〉，2026-12-21 16:00 UTC，約 68 分 40 秒；由 Latent Space feed 轉載，官方頁面 latent.space/p/yc-ai/ 提供完整 VTT 字幕。</p>
+  <p>本篇依節目官方 VTT 字幕逐段整理；引語按字幕原文翻譯，時間戳對應字幕。所有代碼量、ARR、團隊規模、硬科技比例等數字均為嘉賓第一人稱口述或 YC 內部觀察，沒有公開審計，引用時應保留「Jared 說」的歸屬。文中公司名、型號（GLM、Opus 5 等）按字幕原樣記錄；字幕未提及的細節未自行補寫。</p>
+  <p>深度復述 #350 · 生成於 2026-12-22 06:00 UTC。</p>
+</footer>
+
+</div>
+</body>
+</html>
