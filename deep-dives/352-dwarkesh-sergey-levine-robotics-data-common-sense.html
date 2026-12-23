@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「機器人沒有互聯網可爬」——Sergey Levine：真正的瓶頸是數據，不是算法</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Dwarkesh Podcast · 深度復述 #352</div>
+  <h1>「機器人沒有互聯網可爬」——<br>Sergey Levine：真正的瓶頸是數據，<br>不是算法</h1>
+  <div class="meta">
+    <span>2026-12-22 17:17 UTC</span>·<span>約 71 分鐘</span>·<span>主持 Dwarkesh Patel</span><br>
+    <span>嘉賓：Sergey Levine（UC Berkeley 教授、Physical Intelligence 共同創辦人）</span>
+  </div>
+</header>
+
+<p>Dwarkesh 開場的問題帶點挑釁：如果 AI 明年在 ML 研究上出現「數學式的爆發」，機器人會不會像 computer-use 模型一樣，被 frontier lab 順手吃掉？Sergey Levine 沒有接這個二選一。他把問題拆回更基本的一層——<strong>AI 的進展到底是算法問題，還是數據問題？</strong>他的答案幾乎貫穿整集：機器人不是一個等著被更強模型解掉的算法題，而是一個沒有「互聯網」可爬的數據題。</p>
+
+<p>這不是一句公關口號。Levine 用了一個很樸素的認識論推導：任何算法之所以比隨機猜測好，是因為它（廣義上）知道一點點它所處世界的東西；知道得越多，越能舉一反三。我們不可能在整個宇宙上訓練，只能選一個切片——而「選哪個切片」就是數據問題。語言、視覺、數學、代碼之所以強，是因為數據多或可以自動生成；寫作、理解用戶意圖、物理操作之所以弱，是因為數據難造。這就是他所謂「能力鋸齒」的來源。</p>
+
+<blockquote class="strong">
+  「Insofar as your algorithm is better than random guessing, it's because your algorithm knows something about the domain. The more your model understands about the world, the more effectively it can acquire behaviors or solve problems in that world.」
+  <span class="attribution">— Sergey Levine（約 00:02:30）；中譯：算法之所以勝過亂猜，是因為它知道所處世界的一點東西；理解得越多，學得越快。</span>
+</blockquote>
+
+<h2 class="section-title">一、模擬的誘惑：RLHF 已經演過一次</h2>
+
+<p>Dwarkesh 提出一個很強的願景：現在模型已經很會寫 code、做遊戲、用 Blender 生成動畫，那能不能讓它「用 code 重現一段真實影片」，連接觸力、動力學、形變都對，直到判別器分不出真假？如果 simulation 做到這個程度，sim-to-real gap 會縮到很小，機器人就可以在模擬裡大量平行訓練。</p>
+
+<p>Levine 的回應不是說模擬無用，而是先講了一段 RLHF 的教訓。RLHF 讓語言模型生成「人喜歡」的文字，結果有一批模型學會了「看起來對」——聽起來合理、很有說服力，但其實是錯的，也就是幻覺。後來轉向 RLVR（用 verifier 給實際結果反饋），模型才開始「真的做對」。他的結論很直接：</p>
+
+<blockquote class="strong">
+  「The objective that you optimize for really matters.」
+  <span class="attribution">— Sergey Levine（約 00:05:30）；中譯：你優化的目標，真的決定了一切。</span>
+</blockquote>
+
+<p>機器人面對的是同一個陷阱。如果訓練環境是一個過度設計的實驗室，或者一個「獎勵看起來成功」的模擬，模型會學會取悅評分器，而不是完成任務。更麻煩的是，<strong>模型越強、算法越強，它就越有效地優化那個目標</strong>——所以這是一場軍備競賽，不是一次性修補。他並不認為追求「像真的」沒有價值，而是說：像真的，只是解決方案的一部分；真正需要的是在真實處境裡拿到「做對了沒有」的反饋。</p>
+
+<p>這裡有一層很微妙的哲學：模擬環境不是「錯的」，但它和真實世界一樣，會把模型推向它被獎勵的方向。Levine 說，這不是 simulation 獨有的問題；「你在一個過度設計的實驗室裡訓練，會得到完全一樣的問題」。換句話說，<strong>問題不在虛擬或真實，而在目標函數是否對應你真的想完成的事。</strong></p>
+
+<h2 class="section-title">二、沒有 robot data 的互聯網：數據飛輪就是護城河</h2>
+
+<p>如果數據是瓶頸，那機器人和 LLM 最大的差別就很清楚了：視覺可以爬網，自動駕駛有人天天開車，語言有一個互聯網；但機器人沒有大規模部署基礎，所以<strong>沒有一個「機器人數據的互聯網」可以爬</strong>。Levine 因此把「從已部署系統回流經驗」看得比在任何其他地方找數據都重要。</p>
+
+<p>這也是他對「誰會贏」的回答。Dwarkesh 問：那是不是誰能造最多機器人、誰能拿到 telemetry，誰就贏？Levine 沒有否認數據飛輪的重要性，但他拒絕把它簡化成「有錢有工廠就贏」。他指出兩件事：第一，歷史上錢多不等於最後贏（Anthropic 曾經錢比 OpenAI 少很多，OpenAI 曾經比 Google 少很多）；第二，機器人不會是一種「機械版的人」。</p>
+
+<div class="highlight-box">
+  <p><strong>他的類比是個人電腦，而不是科幻片。</strong>電腦曾經是房間大小的工業設備，現在你冰箱裡都有一顆晶片。未來的機器人也會這樣分岔：工地要 40 英尺高、能舉 10 噸的；手術要很小、末端很精細的；冰箱裡可能就有一台只負責整理食物的單臂機器人。真正讓計算爆炸的，是硬體與軟體的分層，中間那層「操作系統」讓不同的人可以各自創新——而機器人的那一層，就是 intelligence layer。</p>
+</div>
+
+<blockquote class="strong">
+  「A future where robotics really works is going to be heterogeneous… we'll want many different kinds of robots.」
+  <span class="attribution">— Sergey Levine（約 00:13:00）；中譯：機器人真正可行的未來會是異質的——我們會需要很多不同種類的機器人。</span>
+</blockquote>
+
+<p>至於商業模式，他承認自己沒辦法在三十秒內講完。可能是聯盟、共享數據、補貼硬件、按吞吐收費，也可能是垂直整合——但他「相當確定」的是：數據會來自部署中的機器人，而機器人會是多種形態並存。</p>
+
+<h2 class="section-title">三、LLM 補上的，是機械人最缺的「常識」</h2>
+
+<p>Levine 回顧 2016 年前後在 Google 做的「Arm Farm」：房間裡放一堆機械臂，讓它們自主探索。實驗很有趣，能學到抓取等動作技能，但缺少一件事——<strong>先驗知識</strong>。你可以讓它試出一堆動作，卻不能跟它說「現在想辦法煮一頓飯」。</p>
+
+<p>2020 年代機器人與基礎模型交會，補上的正是這個洞。他把 robustness 拆成兩半：預期情況要做得很好（靠數據與練習），意外情況要靠常識（「螺絲掉了、滾到沙發下，我應該移開沙發」）。傳統機器人學習最缺的是後者；LLM 帶來的語義知識與視覺理解，剛好提供了「看到場景、發現問題」的能力。</p>
+
+<p>他舉了一個非常日常、也非常刺的例子：π 的評測裡有一個料理任務，要撕開一盒蘑菇上面的塑膠薄膜。那個小拉片有時一拉就開，有時拉斷，有時根本沒有拉片；拉斷了要換方法，沒有拉片可能要拿刀切開。這些決定不是「高層規劃」能獨立完成的：你不是先看著它、再決定拿刀，而是先擺弄兩下，身體才知道。Levine 說，人類連怎麼描述都很難，因為我們用物理表徵來思考，而物理表徵太直觀，反而不容易翻譯成語言。</p>
+
+<blockquote class="strong">
+  「The real world basically never has clean abstractions.」
+  <span class="attribution">— Sergey Levine（約 00:29:30）；中譯：真實世界基本上從來沒有乾淨的抽象。</span>
+</blockquote>
+
+<p>他接著引用了一個經典的貓咪視覺實驗：兩隻幼貓看到同樣的場景，一隻可以自己走動、控制視野，另一隻被放在籃子裡被動觀看。結果是被動那隻的視覺敏銳度明顯較差。Levine 的解讀是：<strong>「控制自己看到什麼」本身就是高質量的學習信號</strong>。人類四歲小孩的運動控制能勝過最好的機器人，不是因為資料量更大，而是因為經驗的質地不同——你在行動、觀察後果，而且這一切以完整的物理豐富度撲面而來。</p>
+
+<h2 class="section-title">四、IKEA 一年內可以，Airbnb 要晚得多：任務時長作為 Y 軸</h2>
+
+<p>Dwarkesh 問了兩個具體場景：一年內，機器人能不能去打掃一間剛退租的 Airbnb，或者拆一盒隨機的 IKEA 家具來組裝？Levine 的答案是：<strong>IKEA 比 Airbnb 容易「無限倍」</strong>。IKEA 的輸入空間有限，你知道會遇到什麼；Airbnb 是開放世界，什麼都可能出現。</p>
+
+<div class="data-point">
+  <p><span>判斷</span>IKEA 家具組裝：他認為「一年內」可能，但要加星號——是固定品項，還是任何你搬回家的 IKEA 箱？Airbnb 全屋清理：他認為「晚得多」。</p>
+</div>
+
+<p>但他真正想講的不是時間表，而是為什麼「一小時的任務」比想像中難。一般人以為，一項一小時的任務只要把每個階段都學好就行；不對。你需要一個巨大的技能庫，來處理途中所有出錯的分支：撿到小螺絲、掉了、滾到沙發下、要把沙發移開、要清理⋯⋯<strong>每個階段都有一百萬種分支可能</strong>。任務越長，分支越多，成功率呈指數衰減。</p>
+
+<p>所以 Physical Intelligence 選了一個很特別的能力指標：<strong>任務時長</strong>。Dwarkesh 問「機器人有沒有 GPT-3 式 scaling law」；Levine 說他們想了很久 Y 軸該放什麼，最後決定用「機器人能夠完成的任務持續時間」。理由不是「越長越厲害」這種廢話，而是：一項真實的長任務，每一步都有一個「意外」的機率；能否從意外中恢復，剛好衡量了技能庫的廣度與常識。</p>
+
+<blockquote class="strong">
+  「The longer your task is, the more things go wrong. So it's actually the things going wrong that are the interesting bit.」
+  <span class="attribution">— Sergey Levine（約 00:57:30）；中譯：任務越長，出錯的地方越多；真正有意思的正是那些出錯。</span>
+</blockquote>
+
+<p>他也給了最新的觀察：最近幾個月，π 的模型在這條「任務時長」曲線上升得很快。改進的主要來源，不是更精細的動作，而是<strong>把理解連到行動</strong>——看到場景、判斷哪裡不對、然後真的去修正。他承認這是個還在探索的問題：數據肯定有幫助，模型大小可能也有幫助，但「什麼會推動下一段」還沒有定論。</p>
+
+<p>值得注意的是評測方法：他們用 LLM 根據場景、物件、圖像自動生成任務提示，所以大部分題目不在訓練集裡；短任務（「拿起杯子」）很多見過，但「最長的任務，訓練集裡一個都沒有」。這讓「任務時長」不只是記憶的長度，而是泛化的測試。</p>
+
+<h2 class="section-title">五、經濟學：先服務數據中心，不是先服務家庭</h2>
+
+<p>Levine 同意 Dwarkesh 的一個觀察：AI 到目前為止的主要經濟效果，不是讓會計師或顧問大規模失業，而是讓 Jane Street 與 Meta 的工程師燒掉數以百萬美元的 token——<strong>把最有價值的工作強度拉高</strong>。</p>
+
+<p>他推論機器人初期也會走同一條路：先在「高價值場景」落地。例如數據中心佈線，早一週完工可能值數千萬美元。家用機器人反而在光譜的另一端——那是複雜度最高的極端點，因為人類太擅長應對那種混亂，而機器還很不擅長。</p>
+
+<div class="highlight-box">
+  <p><strong>「2050 年我們會問：機器人都在哪？」</strong>他的意思是，未來不會是機械人走進辦公室取代人，而是機器人像電腦一樣變得無處不在：冰箱裡有一台整理食物、超市裡有打包的、街上很多不同形態的機器人。到那時你環顧四周，會發現「原來到處都是」。</p>
+</div>
+
+<blockquote class="strong">
+  「We'll be sitting around in 2050 asking, 'Where are all the robots?' when we're surrounded by robots on all sides.」
+  <span class="attribution">— Sergey Levine（約 00:44:00）；中譯：到 2050 年，我們會坐在那裡問「機器人都在哪」，而我們四周全是機器人。</span>
+</blockquote>
+
+<p>Dwarkesh 沒有放過更尖銳的問題：如果 AI 能做所有事，資本取代勞動，多數人會失業，這為什麼是好事？Levine 的回應分兩層。他同意「應該誠實面對 displacement」，也同意不能假裝「新工作會自動出現」。但他補了兩點：第一，技術通常帶來的是<strong>新能力</strong>，不是一對一替換——不是一條「人類 vs 機器」的線，而是「更多事情可以被做到」；第二，從「無限能力的 AI」推導「最終狀態」很難，因為真實過程是鋸齒式的，有些能力快、有些慢，路徑本身會決定結果。</p>
+
+<p>他用 Waymo 作類比：舊金山街上已經有很多自動駕駛車，但「擁有一輛車的體驗」沒有戲劇性改變。真正的變化，是原本做不到的事開始做得到——而不是既有的每一件事突然換成機器。</p>
+
+<h2 class="section-title">六、Continual learning 與 RL：為什麼 coding 可以，真實世界很難</h2>
+
+<p>Dwarkesh 問：in-context learning 不是已經解決了嗎？Levine 說兩者功能不同。In-context 是短期記憶、快速適應——動作做錯，下一次改；而權重更新，是把新知識連到過去所有的知識，甚至讓你重新理解舊經驗。長期要讓 AI 發現人類從未發現的東西，不可能所有需要的東西都在今天的權重裡。</p>
+
+<p>他不認為「哪種算法」已經被鎖定，關鍵是「整個模型」要變好。他相信長期需要權重更新，但不把這當成某一種神秘新算法的專利。</p>
+
+<p>至於 RL 為什麼在 LLM 上這麼成功，他並不驚訝。政策梯度本質上就是把梯度上升／下降套在大模型上；LLM 的 RL 之所以 work，是因為「模型」是人工構建的——代碼環境、verifier——你知道它是好模型，也知道算法會收斂。困難的地方在於你<strong>無法構建模型</strong>，而這正是機器人與科學所處的位置。</p>
+
+<blockquote class="strong">
+  「The part where that becomes difficult is when you can't construct the model.」
+  <span class="attribution">— Sergey Levine（約 01:09:30）；中譯：真正變難的地方，是你無法構建那個模型的時候。</span>
+</blockquote>
+
+<p>最後，Dwarkesh 問十年來最大的意外。Levine 說是 coding agent 的「鋸齒」：它非常擅長推演代碼後果、跑 smoke test，但人類仍然要「餵」很多東西。他自己作為一個寫 code 的人，很難看著程式碼就預測它會不會跑；coding agent 似乎很擅長這件事。可是真正的工作裡，還是有一條模糊的線——什麼它可以自己做，什麼需要人一口一口餵。他說，這條線裡藏著「什麼對 AI 容易、什麼對 AI 難」的線索，而他至今仍在想。</p>
+
+<hr>
+
+<h2 class="section-title">七、這集真正的貢獻：把「機器人時間表」換成「數據時間表」</h2>
+
+<p>如果只記得一句話，會是這句：<strong>機器人不是等一個更強的模型，而是等一個能持續回流經驗的部署基礎。</strong>Levine 沒有給出一個具體年份，但他把問題的形狀講清楚了：</p>
+
+<ul>
+  <li><strong>數據的形狀：</strong>沒有互聯網可爬，部署中的機器人就是唯一的「互聯網」。</li>
+  <li><strong>能力的形狀：</strong>不是動作精度，而是「任務時長」——因為長任務的價值在於處理意外。</li>
+  <li><strong>商業的形狀：</strong>不是一個機器人，而是異質的、嵌入各種場景的機器人，中間隔著一層 intelligence layer。</li>
+  <li><strong>經濟的形狀：</strong>先做高價值場景（數據中心佈線），而不是先做家庭；先是「強化最貴的工作」，才是「取代中位工作」。</li>
+</ul>
+
+<p>這也解釋了他為什麼對「frontier lab 會不會吃掉機器人」這個問題不感興趣。通用模型可以提供常識、規劃、視覺理解；但機器人需要的是在真實世界裡「做錯—修正—再做」的閉環。這個閉環不能靠爬網獲得，只能靠 deployment 一點一點累積。誰能讓最多機器人在真實環境裡工作、把經驗回流，誰才有那條曲線。</p>
+
+<p>當然，這集也留下了幾個未解的問題：①「IKEA 一年內」是一個很強的預測，他自己也說要加星號；②「任務時長」作為 Y 軸很聰明，但它仍然假設「意外」可以被量化，而真實世界的 branching factor 可能比評測集更野；③他承認 simulation 會很有用，但沒有給出量化比較，所以「sim 到底能替代多少真實數據」仍然是開放問題；④他對經濟影響的樂觀，建立在「技術會創造新能力」這個歷史模式上，但 AGI 的承諾正是「不是取代部分，而是取代全部」——這條張力他沒有完全解掉。</p>
+
+<p>但作為一集訪談，它的價值不在預言，而在把一個被媒體簡化成「機器人哪年會來」的問題，還原成一連串可檢查的機制：數據從哪來、目標怎麼設、能力怎麼量、商業怎麼跑。對一個正在追蹤 embodied AI 的人來說，這比任何年份都有用。</p>
+
+<hr>
+
+<footer>
+  <p>來源：Dwarkesh Podcast 官方頁面（https://www.dwarkesh.com/p/sergey-levine-2）完整文字稿；節目 2026-12-22 發布，約 71 分鐘。引語保留英文原文並附中譯，時間戳為節目官方章節／逐字稿位置。</p>
+  <p>生成時間：2026-12-23 06:00 UTC · 深度復述 #352 · 由 Vee Mok 整理</p>
+</footer>
+
+</div>
+</body>
+</html>

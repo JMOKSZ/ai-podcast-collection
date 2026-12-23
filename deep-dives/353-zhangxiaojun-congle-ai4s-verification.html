@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「先不足的不是 token，是驗證的人」——叢樂 6 小時談 AI for Science、反直覺與博士的消失</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.8rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.45; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">張小珺商業訪談錄 · Ep.161 · 深度復述 #353</div>
+  <h1>「先不足的不是 token，<br>是驗證的人」——叢樂 6 小時談<br>AI for Science、反直覺與博士的消失</h1>
+  <div class="meta">
+    <span>2026-12-21 09:03 UTC</span>·<span>約 6 小時 07 分（22,056 秒）</span>·<span>小宇宙 / Apple / YouTube</span><br>
+    <span>主持：張小珺</span>·<span>嘉賓：叢樂（Stanford 醫學院病理系與遺傳系終身教授、Acelegen 創辦人）</span>
+  </div>
+</header>
+
+<p>六個零七分鐘，二十二萬秒。對一個 podcast 來說這是荒謬的長度；但對叢樂這個人，它反而像一個合適的容器。他從清華電子系轉生物、2009 年去哈佛、成為張鋒在 George Church 實驗室的第一位博士生，親眼看著 CRISPR 從一個細菌免疫機制變成編輯基因的工具，然後在 Stanford 當終身教授，2026 年又跑出來創辦 Acelegen。這集訪談的野心不是談一家公司，而是想拼出一張「AI 如何做科學」的地圖——從科學史、基因的祕密，一路講到大學是否還需要四年、博士學位會不會消失。</p>
+
+<p>整集最核心的主張，可以壓成一句：<strong>AI for Science 不是「用 AI 寫論文」，而是「AI 原生地做科學的工具、數據、驗證環境」。</strong>而這個「原生」的難處，不在 token，而在兩件更慢的事：物理世界閉環，以及能讀懂 AI 結論的人。</p>
+
+<h2 class="section-title">一、科學是反直覺的，對齊卻是反「意外」的</h2>
+
+<p>叢樂先講了一個看似離題的類比：專利的三個要件。新穎性（novelty）、有用性（usefulness）、非顯而易見（non-obvious）。他指出第三條最有意思——它要求一個東西「看上去完全違背正常人預測和常識」，用通俗話說就是「意想不到」。而科學突破，本質上就是 surprise。</p>
+
+<p>這就和今天 LLM 的訓練方式正面衝突了。模型從海量互聯網資料裡找共通規律，而真正改變文明的科學是 0→1、反共識、前所未有。他半開玩笑說：互聯網上最多的健康文章不是論文，而是養生微信小作文，所以直接餵資料的 AI，最可能變成「很會寫養生文的 AI」，而不是能設計癌症疫苗的 AI。</p>
+
+<blockquote class="strong">
+  「科學中，一個很重要的定義就是什麼是真正的專利⋯⋯新穎性、有用性、non-obvious。第三個很有意思，就是看上去完全違背我們正常人的預測和常識。通俗來說叫意想不到。」
+  <span class="attribution">— 叢樂，談科學與 AI 對齊的張力（約 00:31:14）</span>
+</blockquote>
+
+<p>這也是他對「alignment」最尖銳的觀察：對齊的本質，是把模型對到「不 surprise」；但科學恰恰需要 surprise。他沒有因此否定對齊，而是指出一個結構性的張力——當你訓練一個系統變得更可預測、更符合人類偏好，你也同時在壓低它「講出一個人類沒想過的東西」的機率。這也是他後來談「孤獨」與「安全墊」的伏筆。</p>
+
+<h2 class="section-title">二、AI for Science 有兩層：數位層會先跑，物理層會拖慢</h2>
+
+<p>他把 AI for Science 分成兩層。數學、物理、部分化學可以在數位世界自我迭代，因為有第一性原理與近乎零成本的驗證器；但藥、材料、晶片必須在物理世界閉環——藥要有人吃、材料要真的做出來、晶片要插進數據中心。所以「物理 AI／具身智能」是 AI for Science 的重要前置，兩者會平行推進，但生命科學與材料會慢得多。</p>
+
+<p>他用 CRISPR 的歷史作例子，來說明「技術閉環」到底是什麼意思。當年在實驗室用 TALE 編輯一個基因，成本至少 2,000 美元、要等約一個月；CRISPR 出來之後，大約 10 美元、3 天就能收到合成系統，是「幾百倍」的差別。可是，CRISPR 已有一個藥物獲批，每年全球適用者可能不到 10 萬人，很多人症狀不重、也不一定需要用藥。所以「CRISPR 有大規模使用嗎」的答案仍然是「沒有」。</p>
+
+<div class="data-point">
+  <p><span>成本落差</span>用 TALE 編輯一個基因：≥ $2,000、約 1 個月；CRISPR：約 $10、3 天收到合成系統。工具成本降了幾百倍，但臨床驗證的循環沒有同步縮短。</p>
+</div>
+
+<p>這就是他所謂「生命科學還沒有技術閉環」：AI 可以把「設計一個藥」的時間壓到很短，但藥要等一期、二期、三期臨床；就算你設計出「十年不得流感」的藥，也要等十年才知道對不對。驗證的成本比代碼高幾千到幾萬個量級。他引述 Nature 的可重複性調查：70% 科學家不能重複他人的實驗，50% 生物學家不能重複自己的實驗——這些都是「驗證」本身的昂貴與不確定。</p>
+
+<h2 class="section-title">三、真正的瓶頸：能驗證 AI 科學結論的人</h2>
+
+<p>這一集最被引用的判斷，是這句：</p>
+
+<blockquote class="strong">
+  「我們也許第一個先不足的，不會是跑 AI 科學家的 token。我們先不足的是驗證 AI 科學家做出結論的那些人。」
+  <span class="attribution">— 叢樂，談驗證瓶頸（約 05:07:14）</span>
+</blockquote>
+
+<p>他的例子是 OpenAI 在 9 月公布的 Navier–Stokes 相關論文：166 頁。數學家——包括 OpenAI 自己的數學家——讀了將近一個月，才明白「一開始理解不對」，因為 Lean 的證明過程和論文敘述不完全對應。這不是說證明錯了，而是說：<strong>當 AI 的產出超過人類閱讀與理解的速度，驗證本身就成為稀缺資源。</strong>你可以生成一百個猜想，但能判斷哪個猜想真正重要的是人。</p>
+
+<p>他因此把 AI for Science 的生產函數改寫了：不是「更多算力 → 更多發現」，而是「更多算力 → 更多待驗證的結論 → 更長的驗證佇列」。在這個瓶頸下，未來的稀缺人才不是「會用 AI 寫論文的人」，而是「能指導 AI、能驗證 AI 的 T 型人才」。</p>
+
+<h2 class="section-title">四、Acelegen 的三件套：數據 → 基礎模型 → 驗證環境</h2>
+
+<p>他強調自己不是要做又一個「科學版 Claude」。Acelegen 想做的是三件套：數據、基礎模型、驗證環境。第一個垂直是免疫。</p>
+
+<p>技術上，他描述了幾個相互扣連的項目：</p>
+
+<ul>
+  <li><strong>in-cell computing／REVO：</strong>在 T 細胞裡放一個「納米工廠」，持續生成藥物分子，並在細胞內測試好壞，再用這些結果訓練模型；第一篇論文投 Nature，正在修改。</li>
+  <li><strong>CRISPR-GPT：</strong>收集了 11 年實驗室內部的郵件、論壇與實驗記錄，訓練一個「基因編輯智能體」。他特別指出，這些資料從不上論文、也不在互聯網——這是典型「買不到的科學數據」。</li>
+  <li><strong>免疫造血幹細胞基因編輯模型：</strong>目標是輸入任意要編輯的基因，輸出最佳編輯方案，預計「今年稍晚」發布。</li>
+  <li><strong>LabOS：</strong>與普林斯頓王夢迪合作的「科學操作系統」。</li>
+</ul>
+
+<p>他補充，底層架構不需要全新：現有 LLM 已被證明可以泛化到物理、DNA 序列（他引 Anthropic Mythos 對 DNA 的理解能力），關鍵是「餵正確的科學數據」。這句話讓 Acelegen 的定位很清楚：它不是模型公司，而是<strong>數據與驗證環境公司</strong>。</p>
+
+<p>他也提到一個具體的應用願景：用基因編輯讓造血幹細胞「回到 14 歲」。人的胸腺在 14–15 歲達到最大，之後隨年齡縮小；如果能把免疫系統的「年輕狀態」回復，理論上可以處理許多與免疫老化有關的問題。這聽起來像科幻，但它是他那套「低成本編輯 3 萬個基因」的長期推論。</p>
+
+<h2 class="section-title">五、GPT-6 之後：通用模型第一次打進具身實驗</h2>
+
+<p>他觀察到一個轉折點：GPT-6 是「通用模型第一次打進具身實驗」的時刻。以前實驗室控制機械臂，要用 π（Physical Intelligence）這類專用 VLA／World Action Model，再接一個語言模型；GPT-6 之後，他們直接把機械臂攝像頭的畫面給 GPT-6，用自然語言說「把 A 試管的試劑倒進 B」，同一個模型就完成視覺判斷、動作規劃與控制。</p>
+
+<p>他的評價很精確：「很慢、很貴」，學生做幾個實驗就喊停；但能力上，「不計成本時，和專用模型＋後訓練已經沒有差別」。他的解讀是：<strong>剩下的是成本工程問題，不是 AI 研究問題。</strong>等成本降下來，初創公司只需專注科學。</p>
+
+<div class="highlight-box">
+  <p><strong>這對初創意味著什麼？</strong>如果通用模型的能力會溢出到具身實驗，那初創的護城河就不在「模型」，而在「只有這個實驗室有的數據」與「只有這個領域能做的驗證」。這正是他反覆講「科學的數據不在互聯網」的原因。</p>
+</div>
+
+<h2 class="section-title">六、孤獨與安全墊：0→1 的隱形條件</h2>
+
+<p>這集少見地，叢樂把「科學方法論」講成了個人處境。他用蘋果樹與湖的比喻：如果 reward 一直是「拿杆子打樹、掉蘋果」，沒有人會把杆子彎成網去湖裡撈魚。突破需要一個允許負 reward 的寬鬆環境。</p>
+
+<p>而「孤獨」是因為群體會對齊到多數意見，真正 0→1 的想法往往只有一個人。他補充：這個人需要「安全墊」——早期文章、職位、資源——否則無法承受多年負回報。他做 CRISPR 的時候，「一年內七個學生都拒絕加入」；他能撐下來，是因為已經有一篇小文章，不怕拿不到博士。</p>
+
+<blockquote class="strong">
+  「如果我相信我能 train AI 去具有或者去輔助到人類 Science 的 taste，我才會努力去做這件事情。相信一件事情能做到，往往比做到這件事情本身可能更重要。」
+  <span class="attribution">— 叢樂，談為什麼要賭 AI for Science</span>
+</blockquote>
+
+<p>這句話放在六小時的結尾，像是他對自己的解釋。Acelegen 團隊不到 10 人、融資「數千萬美元」、未定估值，技術從 Stanford 授權，他申請了學術休假。這不是一個已經被驗證的商業模式，而是一個「相信」的選擇。</p>
+
+<h2 class="section-title">七、分層取代：數學已破，物理快破，生物最慢</h2>
+
+<p>他對「AI 取代科學家」的判斷是分層的。數學家已經被 AI 突破（他提到 AI 解決 NS、黎曼猜想級別的結果）；物理學家「快出來了」；生物、材料、環境這些需要濕實驗室的領域會最慢。</p>
+
+<p>但他不認為 AI 能單獨完成三件事：提出新概念、判斷關鍵節點、堅持十年。因為這三件事在今天的 AI 訓練目標裡幾乎沒有 reward。這是一個很關鍵的補充：不是「AI 能力不夠」，而是「我們沒有把這三件事放進目標函數」。而這也意味著，AI for Science 的下一步，可能不是更大的模型，而是更好的驗證環境與更長的任務時距。</p>
+
+<p>他也引述部分科學家的擔憂：學生不再親自累積失敗與試錯，科學 taste 會變弱；當 AI 提出一個 166 頁的證明，人類只能點頭，無法判斷好壞。這種「理解的斷裂」可能比「失業」更深的影響科學的長期能力。</p>
+
+<h2 class="section-title">八、教育：本科四年不需要，博士在很多學科可能消失</h2>
+
+<p>最激進的部分是教育。他認為，AI 已吸收大量知識性學科（數理化、生）的內容，學習週期會被壓縮；未來本科生可以在中學就開始做前沿研究，本科生可能達到今天教授的水平。因此「本科四年」不需要、「再讀一個博士」在很多學科也沒有必要。</p>
+
+<p>學校會從「研究機構」變成「同齡人交流、驗證、使用昂貴儀器的空間」——更像 club 而不是 school。醫學院、需要特殊設備的生物仍保留，但純知識性的學位會被壓縮。</p>
+
+<blockquote class="strong">
+  「未來的學校可能會像 club，而不會像 school。」
+  <span class="attribution">— 叢樂，談大學的未來（約 05:36:40）</span>
+</blockquote>
+
+<p>這個判斷很強，但他沒有給出評測證據；它更像是一個從「知識傳遞成本趨零」推出來的極限推論。值得留意的是，他并不是說「學校消失」，而是說學校的功能會從「教學」轉向「驗證與社群」——這與他整集的「驗證瓶頸」主題是一致的。</p>
+
+<h2 class="section-title">九、產業地圖：Anthropic 最積極，中國的熱度可能更高</h2>
+
+<p>他把 frontier lab 的路線分成三種：Anthropic 是 AI for Science 最積極的一家，已公開宣布要自己做藥，目標到臨床一期，之後找藥廠合作；OpenAI 偏「把科學知識吸進模型」而不直接做藥（有 Rosalind 生物模型，並在買生物訓練數據）；Google 把 Isomorphic Labs 分拆出去。他引述 OpenAI for Science 負責人 Kevin 的預言：「2026 年對科學，像 2025 年對軟件工程。」</p>
+
+<p>他把這一波人事流動的邏輯總結為「模型層資源最聚集」：Jeff Dean 出來做 Discovery Loop，John Jumper 從 DeepMind 去 Anthropic。中國方面，他點名字节孵化的 Anew、晶泰 XtalPi、Insilico Medicine、華深醫藥；並說中國的 AI for Science 融資熱度可能比美國更高，因為中國模型生態已趨平穩、資本需要新方向，且中國有最大規模的博士生群體。</p>
+
+<h2 class="section-title">十、批判與未解的問題</h2>
+
+<p>把這集放回 2026 年底的脈絡，它的價值不是提供一個「AI 會取代科學家」的結論，而是把 AI for Science 的瓶頸從「算力」移到「驗證」。但幾個地方仍然值得懷疑：</p>
+
+<ul>
+  <li><strong>「本科生達到教授水平」</strong>是一個很強的預測，卻沒有評測證據；它更像對「知識傳遞成本」的外推，而不是對「科學品味」的實證。</li>
+  <li><strong>「AI 取代數學家」</strong>被他當成既定事實，但不少數學家會說 AI 只是重組人類思想；他自己也承認反對者會這樣說。</li>
+  <li><strong>「基因編輯使人長尾巴／天生能喝酒」</strong>是思想實驗，離安全與倫理討論很遠，容易被當成「技術樂觀主義」的談資。</li>
+  <li><strong>中國熱度</strong>的判斷來自「不在國內」的觀察，屬於印象而非數據。</li>
+</ul>
+
+<p>不過，這些爭議不影響他最實在的貢獻：他把「AI for Science」從一個公關詞，拆成三個可以檢查的環節——<strong>數據從哪來、模型如何對齊 surprise、驗證環境由誰建立。</strong>而他的答案也很清楚：在生物這條線上，數據不在互聯網、驗證要等病人、最後稀缺的是能讀懂 AI 結論的人。</p>
+
+<p>如果這集只留一句話，大概就是：<strong>AI 不會先耗盡 token，它會先耗盡願意、也有能力去驗證它的人。</strong>這也是為什麼，一個六小時的訪談，最後會落在「教育」與「孤獨」這種看似不相干的題目上——因為那才是驗證者的生產線。</p>
+
+<hr>
+
+<footer>
+  <p>來源：張小珺商業訪談錄 Ep.161（2026-12-21 09:03 UTC，約 6 小時 07 分）；內容依節目官方 YouTube 自動字幕與小宇宙 show notes。引語與時間戳取自節目，數據均為嘉賓在節目中的說法，未作獨立背書。</p>
+  <p>生成時間：2026-12-23 06:00 UTC · 深度復述 #353 · 由 Vee Mok 整理</p>
+</footer>
+
+</div>
+</body>
+</html>
