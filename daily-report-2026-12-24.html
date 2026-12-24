@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-24</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px; font-weight:400; letter-spacing:.3px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:30px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  .warn{font-size:14px; background:#fff; border:1px solid var(--rule); border-left:3px solid var(--accent); padding:14px 18px; margin:0 0 24px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  td.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:14px; color:var(--muted); margin:-4px 0 14px}
+  @media (max-width:600px){
+    .wrap{padding:34px 18px 60px}
+    h1{font-size:25px}
+    body{font-size:16px}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀</h1>
+  <div class="meta">
+    <span>2026-12-24（四）</span>
+    <span>生成 02:35 UTC（香港 10:35）</span>
+    <span>掃描窗口 12-23 02:10Z → 12-24 02:30Z</span>
+    <span>來源：小宇宙 / Apple Podcasts / RSS / YouTube</span>
+  </div>
+</header>
+
+<div class="tldr">
+  <h2>今日重點</h2>
+  <ol>
+    <li><strong>今天只有一集新正片：十字路口訪 Sand AI，72 分鐘。</strong>嘉賓是 Sand AI 創始成員、MAGI 系列研發負責人李凌志，與訓練數據及商業化負責人王佳，復盤 MAGI-2 的關鍵決策。MAGI-2 於 2026 年 11 月底發布，官方描述是「全球首個在 480B MoE 規模上跑通原生音視頻同構＋30 秒長鏡頭＋20 路多模態參考」的前沿模型，在 Artificial Analysis 榜單登頂，推理成本打到對手的十分之一。</li>
+    <li><strong>技術路線的第一個選擇是 MoE 與規模。</strong>先用 100 多 B 的 MAGI-2 Preview 驗證 MoE 路線，正式版訓練約三四個月。凌志回憶，當時視頻模型「做到 30B 都可能面臨訓練穩定性問題」，他相信語言模型的 Scaling 經驗值得在視頻上再驗一次。團隊同時自研訓練 Infra，除了 PyTorch 不用 Megatron，理由是把 Infra、算法、數據當一個整體，並在設計架構時就讓推理團隊參與。</li>
+    <li><strong>最反直覺的一條：「數據洗得太乾淨了，沒有東西可以學。」</strong>MAGI-2 把預訓練的「智能上限」和後訓練的「審美偏好」分開：預訓練階段保留切鏡、高速運動、帶字幕這些曾經被過濾的視頻；光影、色調、運鏡這些人類偏好，留到後訓練再對齊。</li>
+    <li><strong>組織方式像做 RL 而不是做 SFT。</strong>整間公司一百多人，模型相關團隊小幾十人；沒有顯式匯報線，同事圍繞項目而非部門協作；凌志說「在我們公司，總監是個暱稱」，並用 Organized Research 而不是流水線來描述團隊。管理上，他更認可讓同事自由探索、再判斷哪些軌跡值得繼續，而不是逐 Token 監督。</li>
+    <li><strong>成本與市場反應：發布後推理機器擴到原計劃規模的 10 倍以上；團隊沒有為 AA 榜單專門準備，發布稿的排名一度留空。</strong>他們更在意創作者真實使用的「參考生」場景。定價上的原話是「賺我們該賺到的錢」：在自己能承受的範圍內給合適價格，降低普通人體驗視頻 AI 的門檻；節目未披露毛利率，並承認下一步要優先補聲音等短板。</li>
+    <li><strong>正面回應版權與蒸餾。</strong>兩位嘉賓認為版權是整個生成模型行業必須共同解決的問題，需要兼顧創作者利益；否認團隊主動進行傳統意義上的蒸餾，同時指出大規模互聯網預訓練數據可能自然混入 AI 生成的視頻。</li>
+    <li><strong>一個失敗的教訓：MAGI-1 技術價值與市場錯配。</strong>自回歸架構適合長時長和實時交互，團隊卻把它套進 5 秒短視頻的產品外殼；同時做範式創新和 Scaling Up 付出了代價。MAGI-2 因此轉向 Diffusion，圍繞影視創作選擇路線。過去半夜兩三點追查模型訓飛的經驗留下來了，新的訓練難點甚至包括機房濕度影響網絡、要把除濕機搬進去。</li>
+    <li><strong>對 Code-to-Video 的判斷是「組合」而非替代。</strong>讓文字飛出來很容易，但複雜寫實場景仍要消耗大量 Token 與渲染算力；在有限資源下，他更看好語言模型與視頻模型的組合，各自發揮效率優勢。對「視頻模型是否見頂」，他用 Midjourney 的美學迭代反駁，認為還遠沒有天花板。</li>
+    <li><strong>另一篇值得讀的是 Latent Space 的 OpenAI 開發者體驗負責人書面訪談（非播客音頻）。</strong>講 GPT-6.3 Astra 的 persistent mode：把整個任務拉成「一個巨大的回合」，可以連續工作數小時甚至超過一天，取代「每回合早期停止」和 lossy 的 goal mode；關鍵實務是上路前先定義什麼是好輸出。另有 Skydive（基於 GPT-6.1 Terra、比 Computer Use 快 10 倍，用視頻與音頻流代替截圖）與 dots 的日常用法。</li>
+  </ol>
+</div>
+
+<div class="note">
+<strong>掃描說明。</strong>本窗口（12-23 02:10Z → 12-24 02:30Z）十檔逐一核對。英文：Dwarkesh RSS/YouTube、Latent Space RSS、No Priors Megaphone/YouTube、Cognitive Revolution Megaphone、ML Street Talk RSS。中文五檔以 iTunes Lookup（<code>entity=podcastEpisode</code>）核對。<strong>新正片 1 集：</strong>十字路口 12-23 16:34Z（Sand AI／MAGI-2，約 72 分 30 秒）。<strong>新文章 1 篇：</strong>Latent Space 12-23 15:00Z〈OpenAI Best Practices for Persistent Mode, Skydive and Dots〉，是書面訪談、不是播客音頻，本報告照樣深讀並在標題標明。<strong>新短片：</strong>Dwarkesh YouTube 12-23 18:30Z〈How AI Solved 50 “Impossible” Math Problems - Terence Tao〉，長度僅 72 秒，是切片不是正片，未單獨成節；同日另有兩條 Levine 訪談切片。張小珺最新仍為 12-21 09:03Z（161，已於 12-23 補讀）；硅谷 101 12-20 23:00Z；42 章經 12-12 13:00Z；屠龍之術 12-06 18:48Z；No Priors 12-22 11:00Z；Cognitive Revolution 12-22 14:04Z；ML Street Talk 12-07 08:51Z。<br><br>
+<strong>Jev 前置過濾。</strong>兩條候選以 <code>news</code> profile 送檢：十字路口 Sand AI 得分 1.32（category llm-model，conf 0.99，primary_source 0.35）；Latent Space OpenAI 訪談得分 1.17（category agent-infra，conf 0.79，primary_source 0.39）。兩條均在保留閾值之上，按 fail-open 原則深讀。Jev 對兩條的 primary_source 估分都低於 0.4，原因是它只看我輸入的一行摘要；實際第一條是節目中兩位研發／數據負責人的第一手復盤，第二條是 Latent Space 記者對 OpenAI 員工的直接訪談，文中均保留歸屬。<br><br>
+<strong>內容來源與限制。</strong>十字路口一集：iTunes Lookup 元數據＋節目官方 Show Notes（含 16 個帶時間碼的章節摘要）。該集 YouTube 版本（pIXMNT_dDNY）目前沒有字幕，本機只有 1 核 CPU、1GB 記憶體，無法跑本地語音轉錄；因此本節的引號均取自節目官方章節標題與簡介，已在文中標明，其餘為對章節摘要的整理復述，不是逐字稿。Latent Space 一篇：latent.space 網頁全文。<br><br>
+<strong>用語。</strong>本報告為分析與復述，不是節目嘉賓的立場。所有數字均保留「嘉賓說／節目中說」語境；凡屬預測（下一個版本、天花板、奇點），均為嘉賓觀點，不是本報告的結論。
+</div>
+
+<h2>中文播客</h2>
+
+<hr>
+
+<h3>十字路口 Crossing（楊遠騁 Koji）</h3>
+<p class="host">節目：十字路口 Crossing｜主持：楊遠騁 Koji｜嘉賓：李凌志（Sand AI 創始成員、MAGI 系列模型研發負責人）、王佳（Sand AI 訓練數據與商業化負責人）</p>
+<h4>巨頭環伺之下，如何做出世界第一的視頻模型？｜對談 Sand AI，復盤 MAGI-2 的幾個關鍵決策 <span class="tag">Video Models</span> <span class="tag">MoE</span> <span class="tag">China AI</span></h4>
+<div class="pub">2026-12-23 16:34 UTC（香港 12-24 00:34）· 約 72 分 30 秒（4,350 秒）· 小宇宙 / Apple Podcasts / YouTube（無字幕）</div>
+
+<p><strong>主題</strong>：在字節、谷歌、OpenAI、阿里等巨頭重兵壓境之下，一家百人出頭的中國創業公司 Sand AI 於 2026 年 11 月底發布 MAGI-2，官方定位是「全球首個在 480B MoE 規模上跑通原生音視頻同構＋30 秒長鏡頭＋20 路多模態參考」的前沿模型，在 Artificial Analysis 榜單登頂，同時把推理成本打到對手的十分之一。這集不是產品發布會，而是訓練一線的復盤：為什麼是 MoE、為什麼要保留「髒數據」、為什麼不用 Megatron、為什麼從自回歸轉 Diffusion、以及一家沒有顯式匯報線的公司在怎麼協作。節目後半段轉向爭議與判斷：版權與蒸餾、定價、聲音短板、Code-to-Video 會不會取代視頻模型、視頻模型是否已經見頂。發布兩週後，HappyWan、Kling 4.5、PixVerse V7、Seedance 2.6 接連發布，這集開錄時已經進入貼身肉搏。</p>
+
+<p><strong>嘉賓背景</strong>：李凌志（凌志），Sand AI 創始成員，MAGI 系列模型研發負責人；節目中描述他的微信簽名是「Go big or go home」。王佳，Sand AI 訓練數據與商業化負責人，節目中自述做過抖音第一個運營，後來參與模型訓練；她不把這看成一次轉型，而是以通用運營能力為基礎，面向結果學新工具、拆解難題。整家公司一百多人，模型相關團隊小幾十人。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>「當時 30B 的視頻模型都可能訓不穩」，所以先驗證路線、再放大。</strong>團隊先用 100 多 B 的 MAGI-2 Preview 驗證 MoE 路線，正式版訓練用了約三四個月。凌志的判斷是：語言模型的 Scaling 經驗值得在視頻上再驗一次。這背後是一個路線賭注——不是嗎？不是「視頻模型只能小」，而是「視頻模型也吃 Scaling，但要用對架構和 Infra」。</li>
+  <li><strong>預訓練與後訓練要解耦：預訓練負責「智能上限」，後訓練負責「審美偏好」。</strong>過去的做法是把切鏡、高速運動、帶字幕等視頻過濾掉，追求「乾淨」數據；MAGI-2 反過來保留它們，盡量讓模型見識豐富的數據，把光影、色調、運鏡這些人類偏好的對齊留到後訓練。章節標題的原話是「數據洗得太乾淨了，沒有東西可以學」。</li>
+  <li><strong>Infra、算法、數據是一個整體，不是三個部門。</strong>除 PyTorch 外，團隊自研訓練技術棧，不用 Megatron，理由是避免通用框架裡難掌握的複雜性；在設計架構時就讓推理團隊參與，提前考慮推理卡與數值精度。這也解釋了後來的成本底氣：把「能訓練」和「能便宜地推理」放在同一張設計圖上。</li>
+  <li><strong>以「參考生」場景與創作者反饋為首要信號，而不是榜單。</strong>發布前團隊已有不錯的內部評測反饋，但實際市場反應超出預期。團隊沒有為 AA 專門準備，發布稿裡的榜單排名一度留空；他們更重視創作者真實使用的參考生場景。發布後短時間內，推理機器擴到了原來準備規模的 10 倍以上。</li>
+  <li><strong>MAGI-1 的教訓：技術價值要與產品外殼匹配。</strong>自回歸架構適合長時長和實時交互，團隊卻給它套上了 5 秒短視頻的產品外殼，導致技術圈關注、市場錯配。同時進行範式創新和 Scaling Up 讓團隊付出了代價。MAGI-2 因此轉向 Diffusion，圍繞影視創作選擇路線。</li>
+  <li><strong>組織的設計目標是「創新來自自發探索」，而不是把科研變成流水線。</strong>沒有顯式匯報線，同事圍繞項目而非部門協作；他用 Organized Research 描述團隊。章節標題是「在我們公司總監是個暱稱」。VidMuse 的誕生被舉為這種自發探索的例子。</li>
+  <li><strong>管理像做 RL，不像做 SFT。</strong>相比逐 Token 監督的 SFT，團隊更認可讓同事自由探索、再判斷哪些軌跡值得繼續。新模型發布後，研發同事會立即製作小遊戲供團隊體驗——這既是評測，也是內部傳播。</li>
+  <li><strong>「模型訓練沒有辦法一招制勝」。</strong>章節標題是「模型訓練沒有一招制勝的秘密」：沒有所謂 Silver Bullet，重要的是每一環都能扣上；更多算力可以加快實驗，但必須與人才和使用效率匹配，單憑堆卡不保證好結果。</li>
+  <li><strong>數據運營是「人少、模型大」時最容易被低估的環節。</strong>按現有人效來算，數據交付常常看似不可能。王佳的做法是拆解任務、協調內部同事、尋找專業供應商，同時用 Agent 輔助甚至替代部分人工標註。這一節標題叫「數據運營：眼前一黑怎麼辦」。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>發布時間：2026 年 11 月底；發布兩週後，HappyWan、Kling 4.5、PixVerse V7、Seedance 2.6 等強模型接連發布。</li>
+  <li>模型規格：480B MoE；原生音視頻同構；30 秒長鏡頭；20 路多模態參考。</li>
+  <li>成本：推理成本為對手的 1/10；團隊稱「成本底氣」來自自研 Infra 與架構設計時的前置考慮。</li>
+  <li>發布效應：推理機器擴到原準備規模的 10 倍以上；發布稿榜單排名一度留空。</li>
+  <li>訓練規模與時間：MAGI-2 Preview 約 100 多 B 驗證 MoE；正式版訓練約三四個月。</li>
+  <li>規模背景：視頻模型做到 30B 都可能面臨訓練穩定性問題（凌志回憶當時的行業狀況）。</li>
+  <li>團隊：公司一百多人；模型相關團隊小幾十人。</li>
+  <li>路線：MAGI-1 為自回歸（無聲）；GAGA 做到音畫同出；MAGI-2 轉 Diffusion。</li>
+  <li>版本規劃：下一版計劃先做 MAGI-2.5，再做 MAGI-3。</li>
+  <li>能力觀察（節目自述）：不做提示詞增強時，模型能依中文指令生成外語台詞；訓練中做出部分較簡單的 9×9 數獨題，複雜題仍不可靠；在客戶提供的魯肅對話場景裡，模型會在說話、強調、沉默時自動切換人物鏡頭、特寫與全景，無需逐鏡頭明確指令。</li>
+</ul>
+
+<p><strong>重點引用</strong>：</p>
+<blockquote>
+  <p>「Go big or go home」</p>
+  <cite>—— 李凌志的微信簽名，節目開場介紹</cite>
+</blockquote>
+<blockquote>
+  <p>「數據洗得太乾淨了，沒有東西可以學。」</p>
+  <cite>—— 節目章節標題，談 MAGI-2 為何在預訓練保留切鏡、高速運動、字幕視頻</cite>
+</blockquote>
+<blockquote>
+  <p>「在我們公司，總監是個暱稱。」</p>
+  <cite>—— 節目章節標題，談無顯式匯報線的組織方式</cite>
+</blockquote>
+<blockquote>
+  <p>「賺我們該賺到的錢。」</p>
+  <cite>—— 節目章節標題，談定價：在自己能承受的範圍內給合適價格，降低普通人體驗視頻 AI 的門檻</cite>
+</blockquote>
+<blockquote>
+  <p>「模型訓練沒有一招制勝的秘密。」</p>
+  <cite>—— 節目章節標題，談沒有 Silver Bullet、每一環要扣上</cite>
+</blockquote>
+<blockquote>
+  <p>「我們已經在奇點之中。」</p>
+  <cite>—— 節目結尾的 2026 年度 Aha Moment，引 Noam Brown 談 Agent Swarm Scaling 後的震撼</cite>
+</blockquote>
+<p class="kicker">以上引號取自節目官方章節標題與簡介；本集 YouTube 版本無字幕，未能核對逐字語氣。</p>
+
+<p><strong>技術詳情</strong>：</p>
+<ul>
+  <li><strong>架構演進：</strong>MAGI-1 自回歸 → GAGA 加入聲音（音畫同出）→ MAGI-2 Preview（100 多 B）驗證 MoE → MAGI-2 正式版（480B MoE，Diffusion）。節目明確說 MAGI-2 是「轉向 Diffusion，圍繞影視創作選擇路線」，意味著自回歸的產品形態判斷被重新檢討。</li>
+  <li><strong>MoE 與穩定性：</strong>團隊用 100 多 B 的 Preview 先驗證 MoE 路線，再放大到 480B；背景是「視頻模型做到 30B 都可能面臨訓練穩定性問題」。這是把語言模型的 Scaling 經驗遷移到視頻的關鍵實驗。</li>
+  <li><strong>訓練 Infra：</strong>除 PyTorch 外自研訓練技術棧；不用 Megatron；把 Infra、算法、數據作為一個整體；設計架構時推理團隊參與，提前考慮推理卡與數值精度。</li>
+  <li><strong>數據配方：</strong>預訓練階段保留切鏡、高速運動、帶字幕等曾被過濾的視頻；後訓練再做光影、色調、運鏡的人類偏好對齊。這是「智能上限」與「審美偏好」的兩段式分工。</li>
+  <li><strong>原生音視頻同構：</strong>官方定位的一部分，也是從 MAGI-1 無聲、GAGA 音畫同出延續下來的方向；節目後段承認聲音仍是下一步要優先補的短板。</li>
+  <li><strong>長鏡頭與多模態參考：</strong>官方規格為 30 秒長鏡頭、20 路多模態參考；節目中以客戶的魯肅對話場景說明鏡頭自動切換（說話、強調、沉默分別對應人物鏡頭、特寫、全景）。</li>
+  <li><strong>工程怪事：</strong>新的訓練難點包括機房濕度影響網絡，需要把除濕機搬進機房；過去半夜兩三點追查模型訓飛的經驗成為積累。</li>
+  <li><strong>推理成本：</strong>對外稱打到對手 1/10；發布後推理機器擴到原計劃 10 倍以上。節目未披露具體單價與毛利率。</li>
+</ul>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+  <li><strong>小公司對巨頭的差異化不是「更大」，而是「全局解決問題」。</strong>節目反覆回到一個方法論：不能只為消除訓練 Spike 而犧牲最終模型性能；要從 Infra、架構、數據、後訓練一起看。這是把「訓練穩定性」從工程問題提升為模型設計問題。</li>
+  <li><strong>榜單與創作者場景的錯位。</strong>MAGI-2 在 AA 登頂，但團隊更重視參考生場景與創作者真實反饋，發布稿排名一度留空。這是一個有用的信號：前沿視頻模型的競爭正在從「單一指標」轉向「創作者工作流」，例如微表情、電影光感、聲音質量分別對應不同創作者需求。</li>
+  <li><strong>成本是視頻模型的第二條戰線。</strong>推理成本 1/10 與「降低普通人體驗門檻」的定價主張，說明中國團隊把成本工程當成核心競爭力，而不是附屬品；這也與自研 Infra、設計時考慮推理卡與數值精度直接相關。</li>
+  <li><strong>組織能力是隱形護城河。</strong>一百多人、小幾十人的模型團隊、無顯式匯報線、Organized Research、RL 式管理——在巨頭用資源壓過來的市場裡，這種組織被節目當作敢於同時做「範式創新＋Scaling Up」的前提。</li>
+  <li><strong>競爭格局：</strong>MAGI-2 發布後兩週內，HappyWan、Kling 4.5、PixVerse V7、Seedance 2.6 接連出現，節目形容為「貼身肉搏」。廣告、影視、MV 等垂直場景（VidMuse 從 MV 切入）成為小公司尋找差異化的入口。</li>
+  <li><strong>Code-to-Video 的漸進判斷：</strong>區分 AGI 終局與漸進迭代——讓文字飛出來很容易，複雜寫實場景仍需大量 Token 與渲染算力；有限資源下更看好語言模型與視頻模型組合，各自發揮效率優勢。這是一個「組合論」而非「替代論」的判斷。</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：</p>
+<ul>
+  <li><strong>與 MAGI-1 的對比：</strong>MAGI-1 在技術圈受到關注，但自回歸架構適合長時長和實時交互，團隊卻給它套了 5 秒短視頻的產品外殼，形成市場錯配；同時做範式創新和 Scaling Up 付出代價。MAGI-2 轉 Diffusion，並以影視創作為場景選擇路線。這是從「技術示範」到「產品匹配」的修正。</li>
+  <li><strong>與前幾集的呼應：</strong>12-23 報告裡 Sergey Levine 談機器人「數據沒有互聯網可爬、已部署機器人是最大數據源」，與本集「數據洗得太乾淨沒東西可學」形成有趣的對照：一個強調真實世界閉環數據的稀缺，一個強調互聯網視頻數據裡被過濾掉的「髒」恰恰是學習信號。兩者共同指向「數據配方比模型規模更難複製」。</li>
+  <li><strong>與同日模型新聞的對照：</strong>12-22 的 Claude Opus 5.6 / Sonnet 5.6 以「10 倍成本下降」為主題；本集 MAGI-2 也把推理成本 1/10 當核心賣點。模型層的競爭正在同時往「能力」與「單位智力成本」兩條軸線推進。</li>
+  <li><strong>對未來的鋪墊：</strong>下一版 MAGI-2.5 之後是 MAGI-3；目標不是榜單第一，而是「讓創作者真心認為它是自己最想用的模型」。他也希望有人進一步評測視頻模型的智能水平，以及智能提升怎樣反饋到創作效果——這是把「視頻模型評測」從畫面質量推向任務完成度。</li>
+  <li><strong>年度 Aha Moment：</strong>引 Noam Brown 談 Agent Swarm Scaling 後的震撼，認為最前沿模型解決問題的能力可能已遠超大多數從業者的實際體驗；從預訓練 Scaling 到 Test-Time Scaling，再到 Agent Swarm，多個維度同時加速。</li>
+</ul>
+
+<p><strong>爭議點</strong>：</p>
+<ul>
+  <li><strong>版權：</strong>兩位嘉賓認為版權是整個生成模型行業必須共同解決的問題，討論如何兼顧創作者利益；但節目沒有給出具體授權機制或補償方案。</li>
+  <li><strong>蒸餾：</strong>他們否認團隊主動進行傳統意義上的蒸餾，同時指出大規模互聯網預訓練數據可能自然混入 AI 生成的視頻。這是指向「數據污染」的技術解釋，但「自然混入」究竟佔多少、如何辨識，節目未提供數據。</li>
+  <li><strong>「30B 都訓不穩」與 480B MoE：</strong>這是嘉賓回憶的行業當時狀況，不是對外審計的結論；但它與「Preview 100 多 B 驗證 MoE」的先導實驗放在一起，構成一個關於風險控制的敘事。</li>
+  <li><strong>「AA 登頂」與「排名一度留空」：</strong>團隊說沒有為 AA 準備；這既可以被讀成「不追逐榜單」，也可以被讀成「發布時榜單結果不確定」。節目沒有展開時間線。</li>
+  <li><strong>成本 1/10：</strong>節目未披露比較基準、單價與毛利率；「賺我們該賺到的錢」是一個定價哲學，不是財務披露。</li>
+  <li><strong>「奇點之中」：</strong>這是節目結尾的個人感受（引 Noam Brown），不是可驗證判斷；本報告保留為嘉賓觀點。</li>
+</ul>
+
+<hr>
+
+<h2>英文播客</h2>
+
+<hr>
+
+<h3>Latent Space（swyx + Alessio Fanelli）</h3>
+<p class="host">節目：Latent Space｜作者：Richard MacManus｜受訪：Vaibhav “VB” Srivastav（OpenAI 開發者體驗與社群負責人，EMEA）</p>
+<h4>OpenAI Best Practices for Persistent Mode, Skydive and Dots <span class="tag">Agentic Coding</span> <span class="tag">OpenAI</span> <span class="tag">非播客文章</span></h4>
+<div class="pub">2026-12-23 15:00 UTC（香港 23:00）· 7 分鐘閱讀 · latent.space · 說明：這是書面訪談文章，不是播客音頻</div>
+
+<p><strong>主題</strong>：OpenAI 在 12 月集中推出了三個新交互方式——GPT-6.3 Astra 的 persistent mode（長時程 agent）、語音優化的 Computer Use 產品 Skydive、以及個人 agent「dots」。Latent Space 訪問了 OpenAI EMEA 開發者體驗與社群負責人 Vaibhav Srivastav（VB），談這三者在真實開發工作日裡怎麼用、邊界在哪。文章的核心命題是：persistent mode 正在成為 2027 年 Agent 工程的主趨勢，而用好它的前提不是更長的 context，而是更清楚定義「什麼是好輸出」。</p>
+
+<p><strong>嘉賓背景</strong>：Vaibhav “VB” Srivastav，OpenAI 開發者體驗與社群負責人（EMEA）。他在節目中展示自己的 dot（取名 Max，源自他 12 歲的拉布拉多）如何參與每日工作：晨間 5 分鐘的「呼叫」、PR 與 Slack 盤點、日曆時間塊安排、以及 CI babysit。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>Persistent mode 是對「回合制 agent」的根本修正。</strong>VB 說，一年前的模型「不管你給什麼任務，最多花半小時、45 分鐘就會放棄，或者提早停止」；當時的補丁是 goal mode——agent 朝一個預定義結果分回合推進。但 goal mode「相當 lossy」，因為回合之間會丟 context。Persistent mode 的做法是把整個任務拉成「一個巨大的回合」，讓模型在其中持續推理自己的進度。</li>
+  <li><strong>它的價值不只是「跑得久」，而是把重活從 demo 拉回無聊工作。</strong>除了 3D 視頻生成這類展示型用例，VB 說「我們也看到很多較無趣任務的拐點」：code migration、升級代碼庫、對 legacy 或新代碼庫做完整的安全審計。他自己用 persistent mode 從 OpenAI 的開發者文檔裡刪掉了 20,000 到 30,000 行代碼——6.3 Astra 能匹配所有組件並盡量重用。</li>
+  <li><strong>用好長時程 agent 的關鍵：先定義什麼是好輸出。</strong>對視覺任務容易（「看起來要像 X 或 Y」），但 code refactor 需要更多前置工作。他舉例：要為某個 web service、API engine 或模型推理引擎省掉冷啟動的幾秒，就必須「深入到細節——你到底在量什麼？什麼是好輸出？什麼是壞輸出？」把這件事想清楚，再讓 agent 自己跑。</li>
+  <li><strong>其他最佳實務：AGENTS.md 的指引與護欄、以及讓 agent 能讀相關討論。</strong>文章提到把 guidance 和 guardrails 放進項目的 AGENTS.md，並給 agent 存取 Slack、GitHub、Linear 等相關討論的權限。</li>
+  <li><strong>Skydive 是「同步工作流」的工具，不是另一個 persistent agent。</strong>它是比 Computer Use 快 10 倍的版本，設計給語音命令（也可用文字），用 GPT-6.1 Terra（2026 年 10 月發布、專為快速 computer use 而建）；技術上以視頻與音頻流取代截圖。VB 形容它像「一個可以聊整個 codebase 的隊友」，而且能在「非常快的同步方式」下執行多個指令——這是人類隊友做不到的；是「always-on agent 就在你面前」的下一步。</li>
+  <li><strong>Skydive 的兩個大坑：隱私與成本。</strong>使用它需要串流桌面實時畫面；而且非常 token 密集。文章判斷：若成本在 2027 年下降、隱私顧慮稍有緩解，語音模式與快速 computer use 會讓同步工作流更常見。</li>
+  <li><strong>dots 的用法：像助理，也做無聊的 coding 雜活。</strong>VB 每天早上「打電話」給 Max 五分鐘，讓它講過去 12／24 小時發生什麼：哪些 PR 合了、還缺什麼、Slack 有什麼優先事項、有沒有郵件要立刻回。他只讓 dot 起草回覆，等進辦公室才真正發送；Max 白天持續監控 Slack channel。他還有一個由 dot 協助整理的個人 ChatGPT 站點，包含待 review 的 PR、要回的人、要跟進的想法；更實用的是讓 dot 看日曆、找出 15 分鐘空檔並直接占位：「這是你看這個東西的時間，這是你跟某人談話的時間。」另外，他讓 Max「照看所有 PR 的 CI」，standing instruction 是：CI 有任何錯，就在他的 PR 內修掉。</li>
+</ul>
+
+<p><strong>關鍵數據</strong>：</p>
+<ul>
+  <li>Persistent mode：可獨立工作數小時，「有時超過一天」（官方描述）；對比一年前的模型約 30–45 分鐘就放棄。</li>
+  <li>VB 的實測：從 OpenAI 開發者文檔刪除 20,000–30,000 行代碼。</li>
+  <li>Skydive：比 Computer Use 快 10 倍；使用 GPT-6.1 Terra（2026 年 10 月發布）；目前限部分付費方案、ChatGPT 桌面版 Mac 與 Windows，英國與歐洲可用性更受限。</li>
+  <li>VB 的 dot 名為 Max，名稱來自他 12 歲的拉布拉多；晨間對話約 5 分鐘。</li>
+  <li>文章判斷：persistent mode 是 2027 年主要的 AI 工程趨勢之一；Skydive 是三種新交互方式中最不成熟的一個。</li>
+</ul>
+
+<p><strong>重點引用</strong>：</p>
+<blockquote>
+  <p>「一年前，模型有這個問題：不管你給它什麼任務，它最多花半小時、45 分鐘，然後就放棄……或者提早停止。」</p>
+  <p>「Persistent mode 本質上做的是，把整個任務拉成一個單一巨大的回合。」</p>
+  <cite>—— Vaibhav Srivastav，談 persistent mode 取代 goal mode</cite>
+</blockquote>
+<blockquote>
+  <p>「你必須深入到細節：你到底在量什麼？什麼是好輸出？什麼是壞輸出？等我想得夠久，我就讓 agent 自己去做。」</p>
+  <cite>—— Vaibhav Srivastav，談如何為長時程任務定義驗證標準</cite>
+</blockquote>
+<blockquote>
+  <p>「它就是照看我所有 PR 的 CI。它有 standing instruction：CI 有任何錯，就在我的 PR 裡修掉。」</p>
+  <cite>—— Vaibhav Srivastav，談用 dot 處理 coding drudgery</cite>
+</blockquote>
+<blockquote>
+  <p>「這感覺像是『有一個 always-on 的 agent 就在你面前』的下一步。」</p>
+  <cite>—— Vaibhav Srivastav，談 Skydive 的同步工作流</cite>
+</blockquote>
+
+<p><strong>技術詳情</strong>：</p>
+<ul>
+  <li><strong>三種交互模式的分工：</strong>persistent mode（Codex 與 Responses API 皆可用）解決「長時程、非同步」；Skydive 解決「同步、語音、快速計算機使用」；dots 解決「個人助理、常駐監控」。文章統稱為 3 new modes of interaction。</li>
+  <li><strong>Persistent mode 的機制描述：</strong>不再需要定期小回合；agent 在單一超大回合內持續推理任務進度。文章沒有給出內部 context 管理細節，但強調了 goal mode 的 lossy 問題。</li>
+  <li><strong>Skydive 的形態：</strong>以視頻與音頻流代替截圖；可用語音或文字；用於同時發生的同步流程，例如做一個新設計後讓 Skydive 從不同用戶視角看它，或用於跨 app 版本的 QA。</li>
+  <li><strong>GPT-6.1 Terra：</strong>2026 年 10 月發布，專為快速 computer use 而建，是 Skydive 的底座。</li>
+  <li><strong>Dots 的整合面：</strong>Slack 監控、郵件、日曆找空檔並占位、個人 ChatGPT 站點、PR 與 CI。VB 明確只讓 dot 起草回覆，不讓它直接發送郵件。</li>
+</ul>
+
+<p><strong>行業 insight</strong>：</p>
+<ul>
+  <li><strong>Agent 工程的競爭點從「單回合能力」轉向「跨回合的狀態與驗證」。</strong>Persistent mode 的出現，說明「模型能在一個回合裡撐多久」已經變成產品規格；但真正的工作量轉移到人這邊：定義可驗證的好輸出。</li>
+  <li><strong>「無聊任務的拐點」比 demo 更值得關注。</strong>code migration、升級、安全審計——這些是企業願意付錢的場景，也解釋了為什麼 OpenAI 把 persistent mode 放進 Codex 與 Responses API 而不是只做消費級功能。</li>
+  <li><strong>同步 vs 非同步是一個新產品維度。</strong>Persistent mode 與 Skydive 不是替代關係：一個是「你先離開，它做完」，一個是「你在場，它即時配合」。文章把後者稱為 synchronous workflows，並預期語音與快速 computer use 會讓它更常見。</li>
+  <li><strong>個人 agent 正在模仿 EBP／助理的職能分工。</strong>VB 把 dot 的任務類比為 executive business partner 或助理；這提示 dot 類產品的市場不是「更聰明的聊天框」，而是「時間與注意力的分配」。</li>
+  <li><strong>成本與隱私是 Skydive 的兩個閘門。</strong>需要串流桌面、token 密集——這兩個限制不解決，同步工作流只能停留在開發者與早期用戶。</li>
+</ul>
+
+<p><strong>前後脈絡</strong>：</p>
+<ul>
+  <li><strong>與前一日報告的連續性：</strong>12-23 報告提到 MAGI-2 同期的 Claude Opus 5.6 / Sonnet 5.6「10 倍成本下降」；本篇的 persistent mode 與 Skydive 同樣把「成本」與「可驗證輸出」放在中心。兩者合起來看，模型層的能力提升正在被「單位任務成本」與「長時程可靠性」重新定價。</li>
+  <li><strong>與 12-22 的 Dwarkesh／Kradle 對照：</strong>Kradle 用 Minecraft 做多智能體實時評測，強調串流決策與實時反饋；本篇的 Skydive 則把「實時計算機使用」做成產品。兩者都在說：下一步不是更大的模型，而是更快的環境交互。</li>
+  <li><strong>與 12-23 的 Latent Space 文章的差別：</strong>前一日是 AINews 的新聞匯編；本篇是 7 分鐘的實務訪談，重點在 best practices，而非模型規格。</li>
+</ul>
+
+<p><strong>爭議點 / 限制</strong>：</p>
+<ul>
+  <li>這是 OpenAI 員工談自家產品，沒有第三方基準；「10 倍快」「2027 年主趨勢」屬供應方判斷。</li>
+  <li>Persistent mode 的「單一巨大回合」如何在內部管理 context 與失敗恢復，文章沒有說明；「有時超過一天」也是官方描述。</li>
+  <li>Skydive 的隱私問題（實時串流桌面）與 token 成本，文章明確點出但未量化。</li>
+  <li>dots 的「起草但不發送」是 VB 的個人習慣，不能推論為產品預設安全邊界。</li>
+</ul>
+
+<hr>
+
+<h2>其他節目狀態</h2>
+
+<table>
+  <thead><tr><th>播客</th><th>最新一集</th><th>發布（UTC）</th><th>狀態</th></tr></thead>
+  <tbody>
+    <tr><td>十字路口 Crossing</td><td>巨頭環伺之下，如何做出世界第一的視頻模型？｜對談 Sand AI</td><td class="num">12-23 16:34</td><td>本報告深讀</td></tr>
+    <tr><td>張小珺商業訪談錄</td><td>161. 對斯坦福叢樂的 6 小時訪談</td><td class="num">12-21 09:03</td><td>已於 12-23 補讀</td></tr>
+    <tr><td>硅谷 101</td><td>E265 AI 十倍速的一周</td><td class="num">12-20 23:00</td><td>已覆蓋</td></tr>
+    <tr><td>42 章經</td><td>那些年的 SaaS 創業者</td><td class="num">12-12 13:00</td><td>已覆蓋</td></tr>
+    <tr><td>屠龍之術</td><td>AI 模型「進化論」</td><td class="num">12-06 18:48</td><td>已覆蓋</td></tr>
+    <tr><td>Dwarkesh Podcast</td><td>Sergey Levine – Will we unlock general-purpose robotics in 2027?</td><td class="num">12-22 17:17</td><td>已覆蓋；12-23 僅 YouTube 切片（Tao 72 秒）</td></tr>
+    <tr><td>Latent Space</td><td>OpenAI Best Practices for Persistent Mode, Skydive and Dots</td><td class="num">12-23 15:00</td><td>本報告深讀（文章，非播客音頻）</td></tr>
+    <tr><td>No Priors</td><td>A Conversation with Jensen Huang</td><td class="num">12-22 11:00</td><td>已覆蓋</td></tr>
+    <tr><td>Cognitive Revolution</td><td>From Cage to Kradle</td><td class="num">12-22 14:04</td><td>已覆蓋</td></tr>
+    <tr><td>ML Street Talk</td><td>AI Can Prove It. Does It Understand It? — Jeremy Avigad</td><td class="num">12-07 08:51</td><td>已覆蓋</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>同日背景（非播客）</h2>
+
+<p><strong>Latent Space · AINews（12-23 07:44Z）：The $100M market for your company's data。</strong>這篇不是播客，但與「數據從哪裡來」的討論直接相關，簡記。micro1 CEO Ali Ansari 宣布收購 OpenHands，交易金額超過 1 億美元（含 retention packages）；作者粗算約每 GitHub star 超過 1,000 美元、每位工程師約 400 萬美元（28 人，含創辦人）。micro1 說自己本來就是 OpenHands 的大客戶之一，用 OpenHands 的真實 agent 運行來為實驗室建訓練環境與評測。文章的論點是：整間初創公司的數據（跨 Slack、郵件、HubSpot 的相關軌跡）是一種「沒有被刻意觀察的人類數據」，現實、混亂但真實，適合做 RL 環境；Gabe Greenberg 的建議是：十人以上、幾 TB 數據、且同一項目跨多種工具的初創公司，「大概應該賣」。</p>
+
+<p><strong>Dwarkesh YouTube 切片（12-23 18:30Z）：How AI Solved 50 “Impossible” Math Problems - Terence Tao。</strong>影片長度 72 秒，不是完整訪談，未單獨成節。同日另兩條 Levine 切片：〈Tech Isn't Being Honest About AI and Jobs〉、〈Will Most People Lose Their Jobs to AI?〉。</p>
+
+<div class="warn">
+<strong>四個閱讀提醒：</strong>
+①十字路口一集沒有可用字幕，本報告的技術與數字來自節目官方 Show Notes 的 16 段章節摘要；引號取自章節標題與簡介，屬節目自撰文字，不是逐字稿，語氣可能有編輯痕跡。<br>
+②MAGI-2 的規格（480B MoE、30 秒長鏡頭、20 路多模態參考、AA 登頂、成本 1/10）為團隊與節目自述，本報告沒有獨立驗證 Artificial Analysis 的分數與榜單日期。<br>
+③Latent Space 一篇是 OpenAI 自家員工的實務分享，「10 倍快」「2027 年主趨勢」是供應方判斷；文章本身也明確說 Skydive 是三者中最不成熟的。<br>
+④版權與蒸餾一節，節目只給立場與「可能自然混入 AI 生成視頻」的解釋，沒有數據或機制細節；本報告不補外部結論。
+</div>
+
+<footer>
+  <p>深度萃取 · 2026-12-24 · 掃描 10 個頻道，1 集新正片＋1 篇書面訪談 · 生成 02:35 UTC（香港 10:35）</p>
+  <p>由 Vee Mok 整理 · 本文為分析與復述，不代表節目或嘉賓立場 · 授權：Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
