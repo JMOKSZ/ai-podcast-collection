@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「數據洗得太乾淨了」——Sand AI 復盤 MAGI-2：480B MoE、30 秒長鏡頭與一份沒填的榜單排名</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">十字路口 Crossing · 深度復述 #354</div>
+  <h1>「數據洗得太乾淨了」——<br>Sand AI 復盤 MAGI-2：480B MoE、<br>30 秒長鏡頭與一份沒填的榜單排名</h1>
+  <div class="meta">
+    <span>2026-12-23 16:34 UTC</span>·<span>約 72 分 30 秒</span>·<span>主持 楊遠騁 Koji</span><br>
+    <span>嘉賓：李凌志（Sand AI 創始成員、MAGI 系列研發負責人）、王佳（訓練數據與商業化負責人）</span>
+  </div>
+</header>
+
+<p>在字節、谷歌、OpenAI、阿里等巨頭重兵壓境的視頻模型戰場，2026 年 11 月底殺出一家百人出頭的中國創業公司 Sand AI。它的 MAGI-2 被官方描述為「全球首個在 480B MoE 規模上跑通原生音視頻同構＋30 秒長鏡頭＋20 路多模態參考」的前沿模型，在 Artificial Analysis 榜單登頂，並把推理成本打到對手的十分之一。兩週後，HappyWan、Kling 4.5、PixVerse V7、Seedance 2.6 接連發布——這不是一個從容的勝利，而是一場貼身肉搏的開始。</p>
+
+<p>這集十字路口不是產品發布會。楊遠騁找來 Sand AI 創始成員、MAGI 系列研發負責人李凌志，以及訓練數據與商業化負責人王佳，從訓練一線復盤了六個關鍵決策：為什麼賭 MoE、為什麼保留「髒數據」、為什麼不用 Megatron、為什麼從自回歸轉 Diffusion、為什麼一家沒有匯報線的公司反而跑得快、以及為什麼他們把定價說成「賺我們該賺到的錢」。</p>
+
+<div class="highlight-box">
+  <p><strong>先說清楚材料性質。</strong>本集 YouTube 版本目前沒有字幕，網上也沒有公开逐字稿。以下內容取自節目官方 Show Notes 的 16 段帶時間碼章節摘要與簡介；所有引號都出自節目自撰的章節標題或嘉賓簡介，不是逐字語氣。換句話說，這是一篇「以節目組整理的一手復盤為底本」的深度復述，不是逐字稿導讀——凡涉及語氣與用詞，請保留這個限制。</p>
+</div>
+
+<h2 class="section-title">一、AA 裸考：一份留空的榜單排名</h2>
+
+<p>節目開場的標題很直白：「AA 裸考，第二天推理機被打爆。」這十個字藏了兩個信息。第一，團隊沒有為 Artificial Analysis 榜單做專門準備，發布稿裡的榜單排名甚至一度留空；第二，市場反應超出了他們的預期，發布後短時間內，推理機器擴到了原計劃規模的十倍以上。</p>
+
+<p>這個細節值得停下來想。在一個所有人都盯著排行榜的時代，一家公司選擇在發布稿裡把排名空著——既可以讀成「不追逐榜單」，也可以讀成「發布時結果不確定」。節目沒有展開時間線，但團隊自己給出的解釋是：他們更在意創作者真實使用的「參考生」場景，而不是榜單。李凌志的微信簽名是「Go big or go home」，但那晚的現實是：機器不夠用，得連夜擴容。</p>
+
+<div class="data-point">
+  <p><span>數據</span>MAGI-2 發布於 2026 年 11 月底；發布後短時間內推理機器擴到原準備規模的 <strong>10 倍以上</strong>；發布稿中的 AA 榜單排名一度留空。</p>
+</div>
+
+<p>為什麼「參考生」這麼重要？這是視頻生成產品裡最接近真實創作流程的用法：用戶拿一張參考圖、一段參考音頻、一個角色設定，讓模型生成一整段可用的鏡頭。它不像單張圖的美學打分，而是同時考驗角色一致性、鏡頭運動、時長、聲畫同步與可控性。團隊把資源押在這個場景上，等於把競爭從「誰的 demo 好看」拉回「創作者會不會真的拿它幹活」。</p>
+
+<h2 class="section-title">二、路線：為什麼是 MoE，為什麼先做 100B Preview</h2>
+
+<p>MAGI 系列的技術路線是一條清晰的修正曲線：MAGI-1 是無聲的自回歸模型；GAGA 做到音畫同出；MAGI-2 Preview 用 100 多 B 驗證 MoE 路線；正式版則是 480B MoE、轉向 Diffusion、圍繞影視創作選擇架構。</p>
+
+<p>最反直覺的是那個轉折。2026 年初，視頻模型做到 30B 都可能面臨訓練穩定性問題——這是凌志回憶的行業當時狀況。在這種背景下，把規模推到 480B，聽起來像自殺。Sand AI 的做法是先把問題拆開：用 100 多 B 的 Preview 驗證 MoE 這條路是否成立，再用約三四個月訓練正式版。凌志的判斷是：語言模型的 Scaling 經驗值得在視頻上再驗一次。</p>
+
+<blockquote class="strong">
+  「當時視頻模型做到 30B 都可能面臨訓練穩定性問題；他相信語言模型的 Scaling 經驗值得在視頻上驗證。」
+  <span class="attribution">— 節目 Show Notes，第 2 章「GAGA、MAGI-2 Preview 和 MoE 的選擇」</span>
+</blockquote>
+
+<p>這裡有一個方法論上的重點：他們不是在賭「更大一定更好」，而是在賭「視頻模型也吃 Scaling，只是要用對架構與 Infra」。MoE 的意義不只是參數變多，而是讓不同的計算路徑承擔不同類型的生成任務——在視頻這種同時包含時空連續性、音頻同步、長鏡頭一致性的模態裡，這種稀疏性可能是把穩定性與成本同時壓下來的關鍵。</p>
+
+<p>從無聲 MAGI-1 到音畫同出的 GAGA，則是另一條線：他們逐漸確認聲音對創作者的重要性。節目後段也承認，聲音仍是下一步要優先補的短板——這說明「原生音視頻同構」不只是規格上的賣點，而是產品路線裡還沒完全解決的部分。</p>
+
+<h2 class="section-title">三、數據配方：把「智能上限」與「審美偏好」拆開</h2>
+
+<p>整集最有力的一句，是第 3 章的標題：「數據洗得太乾淨了，沒有東西可以學。」</p>
+
+<p>這是對過去兩年視頻數據清洗範式的一次公開反對。行業習慣把切鏡、高速運動、帶字幕的視頻過濾掉，追求一個「乾淨」的訓練集。MAGI-2 反過來：預訓練階段保留這些曾被丟棄的素材，盡量讓模型見識豐富的數據；至於光影、色調、運鏡這些人類偏好的對齊，留到後訓練再做。</p>
+
+<blockquote class="strong">
+  「數據洗得太乾淨了，沒有東西可以學。」
+  <span class="attribution">— 節目 Show Notes，第 3 章標題，談 MAGI-2 為何在預訓練保留切鏡、高速運動、字幕視頻</span>
+</blockquote>
+
+<p>這個切分背後有一個重要的概念區分：<strong>預訓練負責「智能上限」，後訓練負責「審美偏好」</strong>。兩件事被混在一起時，工程師會陷入兩難——留下字幕視頻，模型會學會字幕但不美；刪掉，模型又失去理解複雜鏡頭語法的機會。Sand AI 的解法是把「學什麼」和「喜歡什麼」分到兩個階段。</p>
+
+<div class="highlight-box">
+  <p><strong>為什麼這對視頻模型特別重要？</strong>視頻的「智能」不只是像素預測。切鏡代表剪輯結構，高速運動代表物理與時間推理，字幕代表跨模態對應——這些都是任務完成度的一部分。把它們當噪聲清掉，模型就會變得「漂亮但不會幹活」。這也是為什麼團隊在節目裡把數據配方放在如此高的位置：它直接決定了模型有沒有能力理解長鏡頭與多模態參考。</p>
+</div>
+
+<p>數據運營的組織側也值得看。王佳說，模型很大、人卻很少，按現有人效來算，數據交付常常「看似不可能」。她的做法是拆解任務、協調內部同事、尋找專業供應商，同時用 Agent 輔助甚至替代部分人工標註。這個章節的標題叫「數據運營：眼前一黑怎麼辦」——它其實在說：<strong>在算力與模型規模之外，數據交付能力是另一條隱形的規模曲線。</strong></p>
+
+<h2 class="section-title">四、Infra：不用 Megatron，把推理團隊拉進架構設計</h2>
+
+<p>Sand AI 除 PyTorch 之外，自研了訓練技術棧，選擇不用 Megatron。理由不是叛逆，而是避免通用框架中「難以掌握的複雜性」——當你要把 Infra、算法、數據當成一個整體來設計時，通用框架的抽象會變成阻礙。</p>
+
+<p>類似的思路也體現在組織動作上：在設計架構時就讓推理團隊參與，提前考慮推理卡與數值精度。這也解釋了後來「推理成本 1/10」的底氣——<strong>把「能訓練」和「能便宜地推理」放在同一張設計圖上</strong>，而不是等訓練完再想怎麼部署。</p>
+
+<div class="data-point">
+  <p><span>成本</span>對外稱推理成本為對手的 <strong>1/10</strong>；節目未披露比較基準、單價與毛利率。團隊把成本能力歸因於自研 Infra 與架構設計時的前置考慮。</p>
+</div>
+
+<p>這裡有一個容易被忽略的取捨：模型規模越大，訓練穩定性越脆。節目裡提到的原則——不能只為消除訓練 Spike 而犧牲最終模型性能——說明他們把「訓練穩定性」當成模型設計問題，而不是工程補丁問題。這是小公司少有的自由度：沒有歷史包袱，可以為了一個穩定的目標重新設計整條堆棧。</p>
+
+<h2 class="section-title">五、MAGI-1 的教訓：5 秒外殼裝不下長時程引擎</h2>
+
+<p>整集中最誠實的一段，是他們談 MAGI-1 的失敗。MAGI-1 在技術圈受到關注，但它的自回歸架構適合長時長和實時交互，團隊卻給它套上了 5 秒短視頻的產品外殼——技術價值與市場錯配。同時做範式創新和 Scaling Up，也讓團隊付出了代價。</p>
+
+<p>這段話值得所有做基礎模型的人抄下來。架構選擇不只是技術偏好，它會決定產品能長成什麼樣。自回歸的優勢在長序列與實時生成，但如果你把它包在一個追求短平快的產品裡，優勢就無法兌現，反而只剩成本與延遲。</p>
+
+<p>MAGI-2 因此轉向 Diffusion，並圍繞影視創作選擇路線。這句話的含義是：他們不再試圖用一個架構服務所有場景，而是先決定「要為誰做什麼」，再選技術。過去半夜兩三點追查模型訓飛的經驗留下來了；新的訓練難點甚至包括機房濕度影響網絡、需要把除濕機搬進機房——這是訓練萬億級模型時的真實世界。</p>
+
+<blockquote class="strong">
+  「MAGI-1 在技術圈受到關注，但自回歸適合長時長和實時交互，團隊卻給它套上了 5 秒短視頻的產品外殼。」
+  <span class="attribution">— 節目 Show Notes，第 8 章「MAGI-1 的技術價值與市場錯配」</span>
+</blockquote>
+
+<h2 class="section-title">六、組織：沒有匯報線，管理像做 RL</h2>
+
+<p>一百多人，模型相關團隊小幾十人。內部沒有顯式的匯報線，同事圍繞項目而非部門協作。凌志用 «Organized Research» 描述團隊，而不是把科研變成流水線。節目標題的原話是：「在我們公司，總監是個暱稱。」</p>
+
+<blockquote class="strong">
+  「在我們公司，總監是個暱稱。」
+  <span class="attribution">— 節目 Show Notes，第 5 章標題，談無顯式匯報線的組織方式</span>
+</blockquote>
+
+<p>他對管理的描述更像在做強化學習：相比逐 Token 監督的 SFT，團隊更認可讓同事自由探索、再判斷哪些軌跡值得繼續。VidMuse 的誕生就是這種自發探索的例子；新模型發布後，研發同事也會立即製作小遊戲供團隊體驗——這既是評測，也是內部傳播。</p>
+
+<p>這種組織在巨頭面前有沒有優勢？至少在這集裡，他們給出了一個邏輯：當你要同時做範式創新與 Scaling Up，決策鏈越長越慢。小團隊的價值不是「便宜」，而是「可以在一週內把一個瘋狂的想法變成一次真實的訓練實驗」。代價也很清楚：沒有匯報線意味著責任邊界模糊，靠的是人的自驅與判斷——節目沒有迴避，但也沒有給出可複製的管理手冊。</p>
+
+<h2 class="section-title">七、商業化：參考生、VidMuse 與「賺我們該賺到的錢」</h2>
+
+<p>王佳回憶，Higgsfield 和 LibTV 是首批響應最快的渠道；外部平台讓團隊接觸到不同創作者的真實反饋。VidMuse 從 MV 切入，因為音樂的節奏能提供剪輯骨架，曲調、歌詞也為視頻生成補充 Context。自有產品團隊參與模型盲評，幫助理解用戶選擇哪種模型、願意等待多久。</p>
+
+<p>這段話實際上是在描述一個閉環：渠道給反饋，反饋定義評測，評測影響模型取捨。它不是傳統的「做好模型再找場景」，而是「在場景裡定義什麼叫好」。定價上的原話是「賺我們該賺到的錢」：在自己能承受的範圍內給合適的價格，希望降低普通人體驗視頻 AI 的門檻。</p>
+
+<blockquote class="strong">
+  「賺我們該賺到的錢。」
+  <span class="attribution">— 節目 Show Notes，第 13 章標題，談定價：在能承受範圍內給合適價格，降低普通人體驗視頻 AI 的門檻</span>
+</blockquote>
+
+<p>但價格之外仍要競爭效果。節目明確說：微表情、電影光感、聲音質量對應不同創作者需求；團隊下一步要優先補足聲音等短板。這是一個很難得的具体承認——「原生音視頻同構」已經在規格上成立，但他們知道離「創作者真心想用」還有距離。</p>
+
+<h2 class="section-title">八、爭議：版權、蒸餾與成本口徑</h2>
+
+<p>面對版權質疑，兩位嘉賓認為這是整個生成模型行業必須共同解決的問題，需要兼顧創作者利益；但節目沒有給出具體授權機制或補償方案。面對蒸餾，他們否認團隊主動進行傳統意義上的蒸餾，同時指出大規模互聯網預訓練數據可能自然混入 AI 生成的視頻。</p>
+
+<p>這裡要保留幾個未解問題：</p>
+<ul>
+  <li><strong>「自然混入」的規模未知。</strong>互聯網上 AI 生成視頻的比例、如何辨識、對訓練的實際影響，節目沒有提供數據。</li>
+  <li><strong>成本 1/10 的比較基準未知。</strong>是對比哪一個模型、在什麼解像度與時長下、是否含後處理，節目沒有披露。</li>
+  <li><strong>AA 榜單的時間線未知。</strong>「發布稿排名留空」與「登頂」之間的關係，要靠外部驗證；本復述沒有獨立查核分數與日期。</li>
+  <li><strong>「30B 都訓不穩」是回憶。</strong>它是嘉賓對當時行業狀況的描述，不是審計結論；但與「100 多 B Preview 驗證 MoE」放在一起，構成一個合理的風險控制敘事。</li>
+</ul>
+
+<p>至於「視頻模型是否見頂」，凌志用 Midjourney 的美學迭代反駁：還遠沒有天花板。他的優勢觀是「從全局解決問題」——不能只為消除訓練 Spike 而犧牲最終模型性能。這句話聽起來像工程原則，其實是產品哲學：<strong>所有局部最優，都要服從最終創作效果。</strong></p>
+
+<h2 class="section-title">九、Code-to-Video 與下一版：MAGI-2.5、MAGI-3</h2>
+
+<p>節目把「Code-to-Video 會不會取代視頻模型」分成兩個視角：AGI 終局 vs 漸進迭代。讓文字飛出來很容易，但複雜的寫實場景仍需消耗大量 Token 與渲染算力；在有限資源下，他更看好語言模型與視頻模型的組合，各自發揮不同方法的效率優勢。這是一個「組合論」，不是「替代論」。</p>
+
+<p>版本規劃上，下一版先做 MAGI-2.5，再做 MAGI-3。對 MAGI-3 的目標，節目給的說法不是「榜單第一」，而是「讓創作者真心認為它是自己最想用的模型」。除了畫面質量，他們希望有人進一步評測視頻模型的智能水平，以及智能提升怎樣反饋到創作效果。</p>
+
+<p>最有趣的能力觀察來自第 15 章「模型寶寶」：在不做提示詞增強的情況下，模型能依中文指令生成外語台詞；訓練中做出部分較簡單的 9×9 數獨題，複雜題仍不可靠；在客戶提供的魯肅對話場景裡，模型會在說話、強調、沉默時自動切換人物鏡頭、特寫與全景，無需逐鏡頭明確指令。王佳把訓練比作養孩子：先讓它見識豐富的世界，再學習規則和審美偏好。</p>
+
+<div class="data-point">
+  <p><span>能力</span>中文指令生成外語台詞（無提示詞增強）；部分簡單 9×9 數獨；魯肅對話場景中依說話／強調／沉默自動切換鏡頭。團隊明確表示複雜數獨仍不可靠。</p>
+</div>
+
+<h2 class="section-title">十、這集真正的貢獻：一份「視頻模型工程決策」的現場筆記</h2>
+
+<p>如果只記住一句話，會是「數據洗得太乾淨了，沒有東西可以學」。但這集的價值不止於這句口號，而是它把視頻模型的競爭拆成了五條可以檢查的線：</p>
+
+<ul>
+  <li><strong>數據線：</strong>預訓練保留「髒」信號（切鏡、高速運動、字幕），後訓練才做審美對齊。智能上限與偏好對齊是兩個階段，不應混在一起。</li>
+  <li><strong>架構線：</strong>先用 100 多 B 的 Preview 驗證 MoE，再放大到 480B；不是盲目堆參數，而是先確認路線可持續。</li>
+  <li><strong>Infra 線：</strong>自研訓練棧、不用 Megatron、推理團隊前置參與——成本優勢在架構設計時就決定了。</li>
+  <li><strong>產品線：</strong>MAGI-1 的教訓是架構與產品外殼必須匹配；MAGI-2 轉 Diffusion、圍繞影視創作選路線。</li>
+  <li><strong>組織線：</strong>百人公司、無顯式匯報線、Organized Research、RL 式管理——用探索換速度。</li>
+</ul>
+
+<p>它同時留下了幾個未解的問題：①「參考生」場景的具體評測基準是什麼，節目沒有量化；②「10 倍推理機器」是需求信號，還是產品體驗的瓶頸，沒有展開；③版權與蒸餾的立場清楚，但機制細節缺失；④聲音短板與「原生音視頻同構」之間的落差，團隊承認了，但沒有給出時間表；⑤「MAGI-3 要讓創作者真心想用」是一個很好的產品目標，但如何在訓練階段量度「真心想用」，仍然是一個開放的評測問題。</p>
+
+<p>在巨頭環伺的市場裡，這集最珍貴的不是任何一個數字，而是一種坦率：他們願意公開談 MAGI-1 的錯配、願意說聲音還沒做好、願意承認榜單排名一度留空。這種坦率本身，就是一家小公司還能繼續下注的原因。</p>
+
+<hr>
+
+<footer>
+  <p>來源：十字路口 Crossing 官方節目 Show Notes（16 段帶時間碼章節摘要與簡介），2026-12-23 16:34 UTC 發布，約 72 分 30 秒。主持：楊遠騁 Koji；嘉賓：李凌志（Sand AI 創始成員、MAGI 系列研發負責人）、王佳（Sand AI 訓練數據與商業化負責人）。</p>
+  <p>說明：本集 YouTube 版本無字幕，本機無法運行語音轉錄；文中引號均取自節目官方章節標題與簡介，屬節目自撰文字，不是逐字稿。規格、成本與榜單數據為嘉賓與節目自述，未獨立驗證。</p>
+  <p>生成時間：2026-12-24 06:00 UTC · 深度復述 #354 · 由 Vee Mok 整理</p>
+</footer>
+
+</div>
+</body>
+</html>
