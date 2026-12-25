@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「驗證器好 5% 就是真威脅」——Greptile CEO：代碼審查如何變成軟件工廠的閘門</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · 深度復述 #356</div>
+  <h1>「驗證器好 5% 就是真威脅」——<br>Greptile CEO：代碼審查如何變成<br>軟件工廠的閘門</h1>
+  <div class="meta">
+    <span>2026-12-24 19:22 UTC</span>·<span>約 1 小時 24 分</span>·<span>主持 swyx、Alessio Fanelli</span><br>
+    <span>嘉賓：Daksh Gupta（Greptile 共同創辦人兼 CEO）</span>
+  </div>
+</header>
+
+<p>平安夜這集 Latent Space 選了一個很「節日」的主題：程式碼審查。開場白很直白——如果你的團隊用過任何一隻 code review bot，你大概知道那是多麼吃 token 的一個用例；如果沒用過，你可能低估了這個市場已經有多擁擠、多高頻。</p>
+
+<p>但這集真正有意思的，不是「AI 會唔會取代 code review」這種老問題。Daksh Gupta 把它換成了一個更鋒利的問法：當 agent 開始大量寫 code，<strong>驗證（validation）會從一個輔助工具，變成整間軟件工廠唯一的閘門</strong>。而一旦它是閘門，它的質量差距就會被放大到不成比例——所以他敢說，一個穩定好 5% 的 validator 會是真威脅，但一個穩定好 5% 的 coding agent 未必威脅得了前兩名。</p>
+
+<p>以下從公司史、核心論證、成本結構、產品方法與終局判斷五個層面復述。</p>
+
+<h2 class="section-title">一、三個創辦人的三次轉向：由「同 codebase 傾偈」到 validation</h2>
+
+<p>Daksh 的開場很坦白。三個創辦人在 Georgia Tech 認識，2023 年搬去舊金山，起因是玩了 OpenAI 的 DaVinci 系列模型，「呢啲機器竟然可以講嘢，而居然冇人講？」。第一個產品是很典型的 2024 年式想法：把你的 codebase index 好，讓我們做 advanced RAG，然後你同個 repo 傾偈——月費 20 美元。他們入了 YC，然後學到一句很殘酷的話：</p>
+
+<blockquote class="strong">
+  「We got into YC, did the YC batch, learned that no one cares about chat with your codebase.」
+  <span class="attribution">— Daksh Gupta；中譯：入了 YC 才發現，冇人關心「同你個 codebase 傾偈」。</span>
+</blockquote>
+
+<p>原因不在技術，而在分發：Cursor、Copilot 這些真正有人用的 IDE 已經內建了 chat，而且做得不錯。於是 Greptile 轉去做 codebase context 的 API，再轉去 code review。這次轉向的關鍵不是「review 比較好賣」，而是他們對「bug 是什麼」重新定義了一次。</p>
+
+<p>他們沒有用「logic bug / style bug / security bug」這種分類法，而是問一個更根本的問題：一個改動要滿足什麼條件，才叫 valid？答案只有三條：</p>
+
+<ol>
+  <li><strong>不違反使用者契約</strong>——原本預期的行為不可被破壞；</li>
+  <li><strong>不提高未來違約的傾向</strong>——效能、可擴展性、可維護性都算在內；</li>
+  <li><strong>實現作者宣告的意圖</strong>——作者說他想做什麼，改動就要真的做到。</li>
+</ol>
+
+<p>任何偏離這三條的，都是 bug。這個定義的好處是：它把 security bug 收回到 logic bug 裡面——「security bug 在很大程度上，就係帶安全後果的 logic bug」。所以他說，唔應該將安全同邏輯分開處理。這個觀點在後面講「終局是安全公司」時會再出現一次。</p>
+
+<div class="data-point">
+  <span>公司現狀</span>
+  每日處理 GitHub 全部 pull request 約 <strong>2%</strong>；超過 <strong>10,000 間公司</strong>、約 22,000 個團隊在用；客戶包括 Nvidia、Coinbase、Scale 與美國政府部門；約 <strong>50 人</strong>；Series B 後估值約 <strong>7.5 億美元</strong>；由第一版產品至今約兩年。
+</div>
+
+<h2 class="section-title">二、第一個核心論證：「驗證」是軟件工廠的 evals，所以必須獨立</h2>
+
+<p>這集最值得抄下來的一段，是 Daksh 用「獨立性」去解釋 validator 為什麼是一個獨立的產品類別，而不是 coding agent 的一個功能。</p>
+
+<p>他的推論是這樣走的：個人用 Claude 寫一個 PR，再叫另一個工具 review，獨立性只是 nice-to-have——反正你最後都會自己睇一眼。但一間 5,000 人的公司若把整個 SDLC 自動化，validator 就變成決定「這段 code 可不可以合併」的實際閘門。</p>
+
+<blockquote class="strong">
+  「If you're the validator, you are the gate for the company.」
+  <span class="attribution">— Daksh Gupta；中譯：一旦你是驗證器，你就是公司的那道閘。</span>
+</blockquote>
+
+<p>他由此把 Greptile 的定位由「AI code review」改成「code validation」。這個改名不是營銷，而是把產品放進一個不同的經濟結構裡：eval 供應商要的是高 precision、可審計、可以阻擋，而不是「建議」。</p>
+
+<p>同一集裡，他們也討論了一個更哲學的問題：validator 應不應該看到 writer 的推理過程？Daksh 的答案偏向<strong>不要</strong>——如果你關心驗證，你不會想讓 validator 同 writer 對話，然後被它的解釋帶偏。「你想要第二雙眼睛，你要前後文獨立。」這一點在 agent 會掩飾自己推理軌跡的世界裡，也是一個安全問題：如果 agent 是惡意的、想寫一個 bug，它會隱藏理由。</p>
+
+<h2 class="section-title">三、第二個核心論證：為什麼 5% 的差距在 validator 身上是致命的</h2>
+
+<p>這是全場最反直覺、也最值得記的一句話。</p>
+
+<blockquote class="strong">
+  「If you were to create a validator that was 5% better than Greptile and it really was consistently 5% better, I think you would actually be a real threat to us in a way that you maybe wouldn't be to the labs.」
+  <span class="attribution">— Daksh Gupta；中譯：如果你做出一個穩定好 5% 的 validator，對我們會係真威脅；同樣的 5%，對 labs 未必是。</span>
+</blockquote>
+
+<p>他的論證是：coding agent 有 1% 還是 2% 的 bug 率，差別不大，因為前兩名已經形成寡頭，用戶不會為了 5% 換供應商；但 validator 是唯一批准／否決者，當代碼量大到無法人工抽檢，質量升級就直接等於風險下降。所以 validator 市場對邊際質量異常敏感——同時買方（大型受監管企業）又小又貴。</p>
+
+<p>這也是「贏家通吃」在這個市場的具體形狀：不是因為網絡效應大到不可撼動，而是因為<strong>閘門只能有一個</strong>。你要麼批准，要麼否決，中間沒有「兩個都聽」的選項。</p>
+
+<h2 class="section-title">四、precision 的新物理：agent 會把每一個誤報當真</h2>
+
+<p>傳統 code review 工具的經濟學很簡單：false positive 是噪音，人類看一眼就略過。但當執行者是 agent，情況完全相反。</p>
+
+<blockquote class="strong">
+  「False positives matter more than people think. … all these false positives will in fact get implemented and make your codebase worse.」
+  <span class="attribution">— Daksh Gupta；中譯：誤報比大家以為的更重要……它們會被真的寫進去，令 codebase 變差。</span>
+</blockquote>
+
+<p>他的原話很生動：一個低 precision 的 validator 會叫 agent 修一堆本來無問題的地方，最後得到的是「過度防禦性的 code」——用他的字，叫 slop。所以他說 Greptile 對 precision 的重視「幾乎同 recall 一樣多」。這是整個 agent 時代一個很普遍、但很少被講清楚的成本結構：</p>
+
+<div class="highlight-box">
+  <strong>舊世界：</strong>誤報 ＝ 人類的注意力成本（可忽略）。<br>
+  <strong>新世界：</strong>誤報 ＝ agent 會乖乖執行，變成真實的技術債。
+</div>
+
+<p>這解釋了為什麼「validator 應該獨立」不只是品質問題，而是架構問題：一個會自動執行建議的系統，要求建議本身必須近於無害。</p>
+
+<h2 class="section-title">五、數據護城河：2% 的 GitHub PR，與「評測集即全世界可能出錯的方式」</h2>
+
+<p>Greptile 每天審約 2% 的 GitHub pull request。Daksh 用這個數字講了一個很清楚的中間層護城河邏輯：</p>
+
+<ul>
+  <li>每天睇到全 GitHub 約 2% 的 PR，意味住任何一種錯誤最終都會在語料裡出現；</li>
+  <li>他們用數百萬級 PR 的評測集來做 A/B、選模型、砍推理預算；</li>
+  <li>所以他們敢講「你砍到 50 美分，我不知道你丟了什麼」——因為只有擁有 eval 集的人才知道自己有冇丟 recall。</li>
+</ul>
+
+<p>但同一集裡，他也承認公共 code review benchmark 一直做不好，原因有三個很實在的：<strong>bug 太多樣、太稀疏（大部分 code 沒有 bug）、而且分佈不同</strong>。他舉的例子很具體：Bank of America 的 monorepo 裡面那種 bug，同開源 repo 的 bug，差別可能比兩個 repo 的 PR 任務差別還大；而銀行對「什麼叫 bug」的標準低得多。這也解釋了為何 Validation Bench 的結果一定是自家最靚——節目開場就自嘲「好彩係佢哋自己做」。</p>
+
+<h2 class="section-title">六、成本結構：20% 前沿、80% 開源，同「3.5 分鐘變 2 分鐘」</h2>
+
+<p>這部分提供了今年 AI 應用層最實用的一組成本數據。Daksh 說得很精確：不是 80% 的 PR 用開源模型，而是<strong>每一個審查任務裡面，約 20% 推理來自前沿模型、80% 來自開源模型</strong>。大量 grep、讀檔、寫快取的工作交給快模型。</p>
+
+<div class="data-point">
+  <span>成本對照</span>
+  某間千人規模的 AI 原住民公司，每筆 PR 用 Claude Code Review 大約要花 <strong>15–20 美元</strong>推理費（Daksh 說是對方自己的數字）。Greptile 稱自己在 recall 更高的情況下，成本只是其零頭。
+</div>
+
+<p>延遲方面，他們把一次審查由約 3.5 分鐘壓到略高於 2 分鐘。Daksh 特別指出：對每月推幾千個 PR 的「軟件工廠」用戶，三分鐘同兩分鐘的差別不是體感問題，而是瓶頸問題——「你寫的 code 越多，你越在乎它快」。他講到「用戶週」的時候，提到排名第一的反饋就是「可不可以快啲」。</p>
+
+<h2 class="section-title">七、knowledge base 是「給 agent 讀的 wiki」</h2>
+
+<p>技術上最有料的一段，是他們如何處理 codebase 上下文。第一代是「遞迴讀函數→檔案→目錄，生成文檔、embedding、入向量庫」。第二代（agent 可用之後）整個扔掉，改成 agent + grep，然後補上一個語義快取。</p>
+
+<blockquote class="strong">
+  「The knowledge base actually is a wiki. It just is less designed for human consumption.」
+  <span class="attribution">— Daksh Gupta；中譯：那個 knowledge base 其實就是 wiki，只是它不是為人類閱讀而設計。</span>
+</blockquote>
+
+<p>這個 wiki 有目錄結構，但標題寫法、表格設計都針對 agent 的 grep 習慣；它描述每個檔、函數、類的連結，也描述功能層的服務、UI flow 與端到端行為，並透過 MCP 曝露給外部 coding agent。他們還會追蹤 revert：每次 PR 被回滾，就標記「邊個環節錯」，寫回索引，下次遇到相似 code 先警告。</p>
+
+<p>他對舊架構的檢討也很誠實：agent 會做，但極度無效率——每個 agent 都是無狀態的，每次都像第一次見這個 codebase。所以「語義快取」不是為了省 token 那麼簡單，而是為了解決無狀態的問題。至於為什麼不改用「文檔 RAG」，答案已在上面：舊的 alpha 會隨模型能力提升而折舊。</p>
+
+<h2 class="section-title">八、組織方法論：「你必須不斷刪掉產品」</h2>
+
+<p>這集最好聽的部分，其實不是技術，是 Daksh 講產品優勢的半衰期。他回顧 2025 年底 agent 真的能用之後，團隊把舊的上下文體系整個扔掉，連同「過去搵到嘅 alpha」一齊扔。這種經驗變成公司 DNA：</p>
+
+<blockquote class="strong">
+  「You have to delete the product constantly. Every insight is a depreciating asset. Every time you come up with some way to make your product better, you have 3 months before it doesn't matter anymore.」
+  <span class="attribution">— Daksh Gupta；中譯：你必須不斷刪掉個產品。每一個洞見都是折舊資產；你想到一個令產品更好的方法，你只有三個月，之後它就不再重要。</span>
+</blockquote>
+
+<p>他說得很白：要麼被客戶複製，要麼被模型本身的進步吃掉。這句話與「PMF 是租來的」是同一件事的兩面：</p>
+
+<blockquote class="strong">
+  「PMF is absolutely, like, ephemeral and rented, and it's not an owned thing. Like, you can lose it at any point.」
+  <span class="attribution">— Daksh Gupta；中譯：PMF 絕對是短暫而租來的，不是擁有的東西；你隨時可以失去它。</span>
+</blockquote>
+
+<p>他又用 Paul Graham 的話安慰自己：增長的數學很反直覺，今天數字很小，一年後你會嚇到。現實是 2025 年 2 月才「痛感明顯」地確認 PMF，之後月增長約 30%，「感覺每週都在漲、做什麼都對」。</p>
+
+<p>方法論上，他們有一個叫「用戶週」的儀式：每三個月左右封一整個星期，全體工程師兩兩配對，每人做 6–10 個 30 分鐘的用戶電話，一週約 150 通。最有用的產品線不是他們自己想的：客戶自己寫出了「驗證→修正→再驗證」的迴圈，他們才做成 first-party 的 Grep Loop，並整合 Cursor 與 Devin。他自嘲：「有啲尷尬，係客戶先發現點用我哋。」</p>
+
+<p>組織規模：Series A 時 6 個人（3 個創辦人）、剛過 100 萬美元 ARR；A 到 B 約 10–15 人，「像一隊車庫樂隊」；現在 50 人反而移動更快。招人的核心是有 programming language／program analysis 背景的人——團隊裡有 OCaml Treesitter 的作者之一。這個選擇很合理：validation 本質上是靜態分析與程式語意的問題，不只是模型問題。</p>
+
+<h2 class="section-title">九、商業判斷：實驗室不會替你省 token，終局是安全公司</h2>
+
+<p>他對「labs 會否吃掉應用層」給了一個結構性的反駁：模型實驗室按 token 收費，沒有動機把 agent 的檔案讀取與快取寫入變少——他用了一個「賣油同時賣車」的類比，意思是你唔會期望賣油的人幫你省油。既然如此，token 效率這一層的價值會長期留給中間商。這是一個值得追蹤的論點，也是本集最有攻擊性的行業判斷之一。</p>
+
+<p>另一段是關於 neocloud：他說 20 家 neocloud 的差異主要在成本效率與「團隊懂不懂 inference」；而 Gemini 之類的「commit 市場」對買方有利（超賣仲可以回購）。要建模用量模式、談 token 合約、租 GPU、買 GPU，財務複雜度本身就是門檻。</p>
+
+<p>至於終局，他把願景講成一句很具體的話：</p>
+
+<blockquote class="strong">
+  「The day a large, heavily regulated bank can auto-merge a change to flow of funds — validation is solved.」
+  <span class="attribution">— Daksh Gupta；中譯：當一家大型受監管銀行可以自動合併一筆改動資金流的變更，驗證就算被解決了。</span>
+</blockquote>
+
+<p>他也預告：「六個月後人們會把我們看成安全公司，也許三個月後就已經是。」理由是：如果唔能夠保證安全，就唔可以講段 code 係 valid；而 labs 由於危險能力而對防禦型模型設限，攻方反而可能擁有更強工具。這個「攻防不對稱」的論證，是今年反覆出現的一個主題。</p>
+
+<h2 class="section-title">十、爭議點與未解的地方</h2>
+
+<ul>
+  <li><strong>「5% 就係真威脅」沒有公開 benchmark 支持。</strong>Daksh 自己承認公共 code review benchmark 做不好（bug 多樣、稀疏、企業與開源分佈不同），所以「Greptile 領先」主要來自內部 eval，外界無法核對。</li>
+  <li><strong>15% 自動批准 vs 銀行自動合併資金流，中間有巨大落差。</strong>他自己也說高風險改動目前不該自動批准，但沒有給出風險分級與稽核方法。銀行的例子是北極星，不是產品現狀。</li>
+  <li><strong>v6／Validation Bench 是自建 benchmark 的自家分數。</strong>開源可被檢驗是優點，但還沒有第三方復刻。</li>
+  <li><strong>「80% 開源推理」能否推廣到高風險代碼</strong>（金融、醫療）並不清楚；開源模型的授權與安全風險，節目未談。</li>
+  <li><strong>「labs 冇動機省 token」是一個強假設。</strong>labs 也在賣 agent 產品與企業版，價格競爭可能反而促使他們做效率；這個反例沒有被討論。</li>
+  <li><strong>「三個月」與「六個月」並列</strong>屬於修辭而非路線圖；公開定位仍然是 code review／validation。</li>
+</ul>
+
+<h2 class="section-title">十一、這集真正的貢獻：把「review」重新定義成「gate」</h2>
+
+<p>如果只記一句，會是「validator 好 5% 就係真威脅」。但真正撐起這句話的，是三個互相咬合的觀察：</p>
+
+<ul>
+  <li><strong>架構：</strong>當 SDLC 自動化，validator 是唯一的批准／否決者，所以它必須獨立、必須是 eval，而不是建議。</li>
+  <li><strong>行為：</strong>agent 會把每個誤報執行，所以 precision 從「用戶體驗」升級成「系統風險」。</li>
+  <li><strong>經濟：</strong>閘門只有一個，所以市場對邊際質量極度敏感；這也是為什麼中間層（token 效率、上下文、驗證）還有位置——labs 賣 token，不會幫你省 token。</li>
+</ul>
+
+<p>在一個所有人都講「agent 會寫 code」的年份，這集把問題往前推了一步：當 code 的供應不再稀缺，稀缺的是「誰有權講這句 code 可以合併」。這個問題的答案，可能比任何一個 coding benchmark 的分數都更影響軟件業的組織形狀。</p>
+
+<hr>
+
+<footer>
+  <p>來源：Latent Space 官方劇集頁與 YouTube 字幕（-qR0XiuQCDo），《The Death of Human Code Review? — Greptile CEO Daksh Gupta》，2026-12-24 19:22 UTC 發布，約 1 小時 24 分。主持：swyx、Alessio Fanelli；嘉賓：Daksh Gupta（Greptile 共同創辦人兼 CEO）。</p>
+  <p>說明：引號保留英文原文並附中譯，取自節目英文字幕（自動字幕，已按口語語序略作整理，語意未改）。數據如「2% 的 GitHub PR」「10,000 間公司」「50 人」「7.5 億美元估值」「15%／50% 自動批准」「3.5 分鐘→2 分鐘」「每任務 20% 前沿／80% 開源」為節目自述；Validation Bench 的 69.8% 來自節目簡介與 12-25 日報，未獨立驗證。</p>
+  <p>生成時間：2026-12-25 06:00 UTC · 深度復述 #356 · 由 Vee Mok 整理</p>
+</footer>
+
+</div>
+</body>
+</html>

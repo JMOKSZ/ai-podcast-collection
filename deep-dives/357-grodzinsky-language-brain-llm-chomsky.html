@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「人腦崩潰的地方，模型不該更強」——Yosef Grodzinsky：語言、Broca 區與 LLM 考錯的題</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Machine Learning Street Talk · 深度復述 #357</div>
+  <h1>「人腦崩潰的地方，模型不該更強」——<br>Yosef Grodzinsky：語言、Broca 區<br>與 LLM 考錯的題</h1>
+  <div class="meta">
+    <span>2026-12-24 17:20 UTC</span>·<span>約 1 小時 20 分</span>·<span>主持 Tim Scarfe</span><br>
+    <span>嘉賓：Yosef Grodzinsky（Forschungszentrum Jülich，神經語言學創始人之一）</span>
+  </div>
+</header>
+
+<p>這集 MLST 的開場是這樣的：一邊有人說神經網絡在語言處理上「遠遠勝過」Chomsky 學派做到的一切；另一邊有人說統計模型永遠解決不了語言習得。三十年了，兩邊沒有真正對話過，因為他們根本在用不同的尺。</p>
+
+<p>Yosef Grodzinsky 站在一個很特別的位置——他是 Chomsky 多年的學生，神經語言學的創始人之一，但他同時不同意 Chomsky 那個「統計模型不可能」的斷言，也不同意 Hinton 那種「我們贏了」的宣告。他的立場可以用一句話概括：<strong>LLM 的問題不是能力不夠，而是我們一直考錯了題；如果要模擬人，就應該在人崩潰的地方崩潰。</strong></p>
+
+<p>為了講清楚這件事，他帶 MLST 去了德國 Jülich 腦研究所：看 50 微米厚的人腦切片、用偏振光追蹤神經纖維、再上 JUPITER 超級電腦。整集在「實驗室現場」與「語言學論證」之間來回，以下分八個層次復述。</p>
+
+<h2 class="section-title">一、先罵 Hinton，再罵 Chomsky：兩邊都沒有考對</h2>
+
+<p>序幕第一句就很辣：</p>
+
+<blockquote class="strong">
+  「How does he know? What benchmarks did he use to make this sweeping statement? He did not use the right benchmarks. That I can guarantee you.」
+  <span class="attribution">— Yosef Grodzinsky，回應 Hinton 在諾貝爾獎訪談中說「神經網絡在語言處理上遠勝 Chomsky 學派」。</span>
+</blockquote>
+
+<p>他的意思不是「神經網絡不強」，而是：「你點知？」Hinton 沒有做過語言學意義上的評測。Turing test 測的是「平均語言使用者」的判斷，不是語言科學的判斷；用純文本訓練、用文本測試，更像造一台只能在直線上行駛的自駕車——它在直線上當然好，但你不能因此宣稱它解決了駕駛。</p>
+
+<p>然後他也毫不客氣地處理另一邊。Chomsky 說「統計模型單靠統計解決不了語言習得」，Grodzinsky 的判斷是：這一點已經被證明錯了。他也提到 Chomsky 那些「這是瘋狂的」式修辭——容易講，難的是講清楚為什麼瘋狂。</p>
+
+<p>整集最有張力的地方就在這裡：他既不是「LLM 信徒」，也不是「Chomsky 派守門人」。他是第三種人：<strong>要求兩邊都用同一套可檢驗的語言學標準</strong>。</p>
+
+<h2 class="section-title">二、正確的題目：省略（ellipsis）與移位（MOVE）</h2>
+
+<p>那什麼才是對的 benchmark？他给了兩個例子，都不是「常識問答」，而是句法結構特有的現象。</p>
+
+<h3 class="sub-title">省略：John walked his dog and so did Bill and Mary</h3>
+
+<p>這句話的合法解讀只有兩種：所有人都遛 John 的狗，或者各自遛自己的狗。語法<strong>禁止</strong>的是交叉解讀——Bill 遛 Mary 的狗、Mary 遛 Bill 的狗。他強調：這一點沒有人教，但所有人都知道；而三歲小孩已經會正確補全省略句——那時他們大約只聽過 1,500 萬句。</p>
+
+<div class="data-point">
+  <span>輸入量對比</span>
+  兒童到六歲大約只接觸 <strong>3,000 萬句</strong>（三歲時約 1,500 萬句，算是很寬鬆的估計）；任何一個「合理大小」的 LLM，訓練語料都是<strong>數十億句</strong>。
+</div>
+
+<p>他的重點不是「人類比較聰明」，而是：這是一個<strong>受語法約束、與詞頻無關</strong>的題目，而且沒有人拿它去考 LLM。他考了。結果見下一節。</p>
+
+<h3 class="sub-title">移位：Which boy is the girl pushing?</h3>
+
+<p>你聽到 which boy 在前面，但它語義上屬於 pushing 之後的位置；語言學稱這個操作為 MOVE。寫成邏輯式大約是「對哪個男孩 x，girl is pushing x 為真」。更有趣的是<strong>局部性</strong>：「John heard the rumor that Mary loves Sue」不能問成「Which girl did John hear the rumor that Mary loves?」——因為名詞短語不能跨過名詞短語島。但「John heard that Mary knows that Bill loves Sue」可以問。</p>
+
+<p>這些限制不看語義常識、也不看頻率，只看結構。這就是他口中的「真正的試題」：<strong>沒有下一個詞可以猜</strong>。</p>
+
+<h2 class="section-title">三、模型的實測：Claude 仍太寬容，GPT-5.5 排除了——但理由是「吃了一本語義學教科書」</h2>
+
+<p>他的做法很簡單：給模型一個明確上下文（每人有自己的狗，但也可以有重疊），然後問它，這句話有哪些可能解讀。結果分三層：</p>
+
+<ul>
+  <li>早期模型：接受<strong>所有</strong>可能性；</li>
+  <li>Claude（他幾天前才測）：<strong>仍然</strong>接受所有可能性，語氣相當寬容；</li>
+  <li>GPT-5.5：已經能排除語法禁止的解讀，只留下兩種。</li>
+</ul>
+
+<p>但接下來才是重點。GPT-5.5 給出的理由，援引了語義學課本裡的 lambda 抽象等符號。</p>
+
+<blockquote class="strong">
+  「Before answering you, it actually had a semantics book for dinner.」
+  <span class="attribution">— Yosef Grodzinsky；中譯：它回答你之前，其實先吃掉了一本語義學教科書當晚餐。</span>
+</blockquote>
+
+<p>他的推論很謹慎：這不是「模型從零學到約束」的證據，反而說明它<strong>非常聰明地套用了人類已知的語義學分析</strong>。這對「LLM 是否重新發明了語法」是一個很重要的反證：如果解釋文本直接引用教科書符號，你很難說這是從數據中自發湧現的結構。</p>
+
+<h2 class="section-title">四、「像剝洋蔥一樣」：人類崩潰的深度，模型不該更強</h2>
+
+<p>1950 年代已知的現象：中心嵌套（center embedding）深度到 2–3 層，人類就難以解析。他拿 6 層的句子去測 GPT，「它像剝洋蔥一樣」一層層解開。</p>
+
+<p>一般工程師會說：這不是很好嗎？我們就是要它超越人類。Grodzinsky 反而說：如果你要<strong>模擬人類</strong>的理解，它應該在人類崩潰的地方崩潰；它比人類強，恰恰證明它走的不是人那條路。</p>
+
+<p>他沒有說「所以 AI 不可能理解」。他說的是：<strong>單純加算力只會令它更不像人</strong>；要模擬人，模型必須被約束。</p>
+
+<h2 class="section-title">五、Broca 區是「MOVE 的器官」</h2>
+
+<p>這集最硬的神經科學部分：Broca 區（44／45 區）不只是「說話的區域」，而是句法移位的器官。證據有三層：</p>
+
+<ol>
+  <li><strong>失語症病人：</strong>簡單主動句「show me the girl who is pushing the boy」正常；但需要 MOVE 的賓語關係句「show me the boy that the girl is pushing」掉到隨機水平（20 句測試，大約一半對一半錯）。</li>
+  <li><strong>健康人 fMRI：</strong>處理移位結構時 Broca 區被激活。</li>
+  <li><strong>清醒開顱手術：</strong>對膠質瘤患者做皮層電刺激，句法複雜（移位）與語義複雜（多一層否定）的句子表現都明顯下降。</li>
+</ol>
+
+<p>他也回應了學界多年的攻擊（有人說語言遍佈中顳葉、雙側之類）。他與 Peter Pieperhoff 在 2021／2022 做了一個 meta-analysis，用明確標準篩選實驗：</p>
+
+<blockquote class="strong">
+  「The only brain region which consistently showed up in every single experiment is Broca's region.」
+  <span class="attribution">— Yosef Grodzinsky；中譯：在所有實驗裡唯一穩定出現的腦區，就是 Broca 區。</span>
+</blockquote>
+
+<p>他承認實驗有噪音，但「有噪音」不等於「沒有結論」。這裡他順便講了現場細節：約三分之二的皮層組織埋在腦溝裡，所以擴散張量／偏振光看到的東西要小心解讀；而要在顯微鏡下分清 44 區與 45 區的邊界並不容易。</p>
+
+<h2 class="section-title">六、否定也有位置：語言區與推理區之間</h2>
+
+<p>句法之外，他談了語義的「可定位性」。切入點是負極性詞（negative polarity items）：ever、any 這類詞需要否定語境。「I have never been to Jülich」可以，「I have ever been to Jülich」不行。更有趣的是：<strong>less than half</strong> 可以帶 ever，<strong>more than half</strong> 不行——這暗示 less 本身內含否定。</p>
+
+<p>他與同事在腦中定位否定的處理，位置介於語言區與背外側前額葉（推理區）之間。他的解讀是：句子的意義要被翻譯成邏輯語言，才可以拿來推理——這也解釋了為什麼「否定」會出現在語言與推理之間的介面。</p>
+
+<h2 class="section-title">七、GPT-N 問題：我們連它為何變好都不明白</h2>
+
+<p>他引用 Danny Fox 命名的「GPTN problem」：你拿 GPT-3 的結果給人看，人說「那 GPT-5 呢？」；你拿 GPT-5，人說「那 GPT-5 加一呢？」。他承認性能會提升，但反問：</p>
+
+<blockquote class="strong">
+  「Do you understand why the performance of the machine improved from GPTN to GPTN plus one? Do you really understand it?」
+  <span class="attribution">— Yosef Grodzinsky；中譯：你明白為什麼它由 GPTN 進步到 GPTN+1 嗎？你真的明白嗎？</span>
+</blockquote>
+
+<p>他提到 BERT 有 144 個 attention head，下一代的數量大概翻倍——「Nvidia 應該很高興」，但我們對內部機制仍然無知。他認為這不是語言學的錯，而是可解釋性問題。這也是他兩邊都罵的原因：Chomsky 派不肯看實證，Hinton 派不肯看機制。</p>
+
+<h2 class="section-title">八、他沒有說「永遠不知道」</h2>
+
+<p>主持人問他：你是否同意「我們永遠不會知道 GPT 是否理解我們」？他的回答值得整段抄下來：</p>
+
+<blockquote class="strong">
+  「You will never catch me, I hope, saying what we will never know. … My only job in life is to try and evaluate what's in front of me, and evaluate it both methodologically and empirically.」
+  <span class="attribution">— Yosef Grodzinsky；中譯：你永遠不會（希望如此）捉到我講「我們永遠不會知道」；我唯一的工作，是評估眼前的證據，方法上與經驗上都要評估。</span>
+</blockquote>
+
+<p>這句把整集的語氣定住了：不是宣判，而是方法論。他寧願被批評「沒有立場」，也不願意把「不確定」講成「不可能」。</p>
+
+<h2 class="section-title">九、評測方法的批評：文本不是整個世界</h2>
+
+<p>他花了相當篇幅批評兩類實驗：一是 MIT 式的「正常句子 vs 打亂詞序」；二是普林斯頓式的「自然語言」刺激（用 This American Life 的猩猩自拍故事）。他的批評是：你把非結構化的輸入塞進機器，只會得到非結構化的結果——他用了一個很刻薄的類比，說這等於把椅子射進粒子對撞機。</p>
+
+<p>他也講了「純文本」的根本問題：文本裡能出現的語言結構種類其實很有限。如果語言科學只研究文本，就像物理學只研究椅子與桌子，不研究電子與粒子。所以他呼籲兩件事：<strong>先造對的 benchmark，再造對的訓練集</strong>。</p>
+
+<h2 class="section-title">十、這集真正的貢獻：把「考試」變成一個可辯論的對象</h2>
+
+<p>如果只記一句，會是「它先吃了一本語義學教科書當晚餐」。但撐起這句話的，是一組很具體的主張：</p>
+
+<ul>
+  <li><strong>評測要選對現象：</strong>省略與移位是語法結構的試金石，不是詞頻問題；</li>
+  <li><strong>輸入量不是解釋：</strong>兒童 3,000 萬句就能做到，LLM 數十億句；所以「數據多」不是理解；</li>
+  <li><strong>神經證據可定位：</strong>Broca 區與 MOVE、否定的介面位置都有臨床與影像證據；</li>
+  <li><strong>行為對齊：</strong>如果要模擬人，就要在人崩潰的深度崩潰，而不是「像剝洋蔥」；</li>
+  <li><strong>機制未知：</strong>GPT-N 問題與 attention head 的翻倍，是我們對「為什麼變好」缺乏因果解釋的證據。</li>
+</ul>
+
+<p>在一個用 benchmark 排名、用 benchmark 宣布「AGI 近了」的時代，這集的價值不在於給出一個分數，而在於問：<strong>你考的是不是同一件事？</strong>如果你用「下一個詞」考語言，你測到的是統計；如果你用語言學的標準考，你會測到一堆你想像不到的東西——包括模型在哪些地方，比人類還不像人類。</p>
+
+<hr>
+
+<footer>
+  <p>來源：Machine Learning Street Talk 官方劇集頁與 YouTube 字幕（gNyceR67wOg），《How Deeply Human Is Language? — Yosef Grodzinsky》，2026-12-24 17:20 UTC 發布，約 1 小時 20 分。主持：Tim Scarfe；嘉賓：Yosef Grodzinsky（Forschungszentrum Jülich／INM-1）。書名：<em>How Deeply Human Is Language?: Chomsky, the Brain, and the AI Fantasy</em>（MIT Press）。</p>
+  <p>說明：引號保留英文原文並附中譯，取自節目英文字幕（自動字幕，已按口語語序略作整理，語意未改）。實驗數據（30M／15M 句、嵌套深度 2–3、Broca 失語症 20 句測試、meta-analysis 2021/22）為節目自述；Claude 與 GPT-5.5 的實測為受訪者自述，非同儕審查實驗。</p>
+  <p>生成時間：2026-12-25 06:00 UTC · 深度復述 #357 · 由 Vee Mok 整理</p>
+</footer>
+
+</div>
+</body>
+</html>
