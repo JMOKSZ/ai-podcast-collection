@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「COCO 的 80 個類別，是問北美教授的小孩得來的」——Beyer / Kolesnikov / Zhai：視覺評測的三個洞</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Machine Learning Street Talk · 深度復述 #361</div>
+  <h1>「COCO 的 80 個類別，是問北美教授的小孩得來的」——<br>Beyer / Kolesnikov / Zhai：<br>視覺評測的三個洞，與 MLP-Mixer 的那個玩笑</h1>
+  <div class="meta">
+    <span>2026-12-27 至 12-28 UTC</span>·<span>MLST Shorts 4 條</span>·<span>完整訪談待上線（Patreon 先行）</span><br>
+    <span>嘉賓：Lucas Beyer、Alexander Kolesnikov、Xiaohua Zhai</span>·<span>主持：Tim Scarfe</span>
+  </div>
+</header>
+
+<p>這一組三個人，是過去十年電腦視覺作者名單上最常一起出現的名字：Lucas Beyer、Alexander Kolesnikov、Xiaohua Zhai。ViT（An Image is Worth 16x16 Words）、MLP-Mixer、Big Transfer、Scaling Vision Transformers——這些把卷積網絡神話拆掉、把「資料規模 + 通用架構」推上前台的工作，他們都在裡面。</p>
+
+<p>所以這組 MLST 預告最反諷的地方在於：<strong>造出最強視覺模型的那批人，現在回頭說「我們一直在考錯的題」。</strong>2026 年 12 月 27 至 28 日，MLST 放出四條 Short，分別是 Lucas Beyer 的「COCO 的類別是小孩選的」與「一億用戶打敗任何安全團隊」、Alexander Kolesnikov 的「MLP-Mixer 幾乎是個玩笑」與「狗標籤 5 bits vs 像素 2,400 萬 bits」。完整訪談 1–2 週內上線，Patreon 先行。這篇文章把四條短片拆開，接上 ViT 與 MLP-Mixer 的背景，再補上它們沒有公開講的「反方」。</p>
+
+<div class="data-point">
+  <span>先講清楚</span>
+  本文的英文引句取自 MLST Shorts 的標題與說明欄；中文長句為 12-28 日報的整理與本文翻譯。<strong>完整訪談尚未公開</strong>；凡屬「背景」與「推論」都會另行標明。COCO 的學術出處是 Lin et al., 2014（arXiv:1405.0312）；ViT 與 MLP-Mixer 的年分與作者，來自公開論文。
+</div>
+
+<h2 class="section-title">一、四個洞，其實是一個洞</h2>
+
+<table>
+  <thead>
+    <tr><th>短片</th><th>表面主張</th><th>指向</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Kids Picked the Objects AI Vision Still Tests On — Lucas Beyer</td>
+      <td>約 80% 的視覺評測仍重用 COCO；COCO 的 80 個類別，是問北美教授的小孩知道什麼物件得來的。</td>
+      <td>評測的取樣分佈</td>
+    </tr>
+    <tr>
+      <td>5 Bits for 'Dog' vs 24 Million Bits of Pixels — Alexander Kolesnikov</td>
+      <td>告訴模型「這張圖裡有一隻狗」，loss 幾乎不動；標籤只有 5–10 bits，像素有 2,400 萬 bits。</td>
+      <td>監督訊號的資訊量</td>
+    </tr>
+    <tr>
+      <td>We Built MLP-Mixer Almost as a Joke — Alexander Kolesnikov</td>
+      <td>把 attention 拿掉、只用 MLP 混合 patch，居然也行——我們當時幾乎是當玩笑在做。</td>
+      <td>架構先驗的謙遜</td>
+    </tr>
+    <tr>
+      <td>Why 100 Million Users Beat Any Safety Team — Lucas Beyer</td>
+      <td>內部的 5 人、10 人、30 人測試團隊，不可能比幾億用戶第一天帶來的多樣性更多。</td>
+      <td>部署即評測</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>表面上是四個不同的題目：資料集、資訊量、架構、部署。底層是同一個問題：<strong>我們憑什麼說模型「看見」了？</strong>COCO 的類別清單是一個取樣；標籤是一個低頻寬的通道；MLP-Mixer 是對「什麼架構才行」的一次反例；一億用戶則是一個沒辦法預先抽取的測試集。最後它們都會撞上同一件事：<strong>評測不是世界的鏡子，評測是一個選擇。</strong></p>
+
+<h2 class="section-title">二、洞一：COCO 的 80 類，是「北美教授小孩的客廳」</h2>
+
+<blockquote class="strong">
+  「Roughly 80% of computer vision evaluations still reuse Microsoft COCO — whose 80 object classes came from asking North American professors' children what objects they knew.」
+  <span class="attribution">— MLST Short，「Kids Picked the Objects AI Vision Still Tests On — Lucas Beyer」，12-28 00:33Z。中譯：大約 80% 的電腦視覺評測仍然重用 Microsoft COCO——而 COCO 的 80 個物件類別，是問北美教授的小孩認識哪些物件得來的。</span>
+</blockquote>
+
+<p>Microsoft COCO（Common Objects in Context）發布於 2014 年，幾何上大約是 33 萬張圖、150 萬個物件實例、80 個物件類別，加上 91 個 stuff 類別。它是物件偵測、分割、影像字幕的標準考卷。換句話說，<strong>過去十年的視覺進度，有一大部分是在這張考卷上量出來的。</strong></p>
+
+<p>Beyer 的批評不是「COCO 太舊」，而是「COCO 的類別是一個很小的世界」。80 個類別裡有 toaster、hair drier、teddy bear、sports ball——這些都是北美中產家庭會出現的東西。它們不是普遍的人類物件清單；它們是某個文化、某個年代、某一群小孩的客廳。把這份清單當成「物件的全集」，然後用它的準確率代表「視覺能力」，就會得到一種很奇怪的進步觀：<strong>模型在 COCO 上愈來愈強，可能只是愈來愈會應付這個客廳。</strong></p>
+
+<blockquote class="strong">
+  「…why models that improve on ImageNet and COCO can actually get worse on evenly sampled concepts from the rest of the world.」
+  <span class="attribution">— 同一短片說明欄。中譯：……以及為什麼在 ImageNet 與 COCO 上進步的模型，在「從世界其他地方均勻取樣的概念」上，反而可能變差。</span>
+</blockquote>
+
+<p>這句話是整組預告裡最有殺傷力的一句。它不是在說 COCO 不夠難，而是在說<strong>benchmark 的分佈與真實世界的分佈之間，可能出現負相關</strong>：你愈優化前者，就愈偏離後者。這跟語言學那邊 Grodzinsky 的批評是同一結構——用「下一個詞」考語言，模型會變成統計機器；用「小孩選的 80 類」考視覺，模型會變成客廳分類器。兩邊都在問：<strong>你的考卷是從哪個分佈抽出來的？</strong></p>
+
+<div class="data-point">
+  <span>數字</span>
+  COCO：2014 年發布，<strong>80 個物件類別</strong>，約 33 萬張圖、150 萬個物件實例。Beyer 說：<strong>約 80% 的視覺評測仍重用 COCO</strong>。兩個「80」的重疊，讓一個 2014 年的小清單，變成 2026 年的默認世界觀。
+</div>
+
+<h3 class="sub-title">為什麼「小孩」這個細節重要</h3>
+
+<p>COCO 的類別當然不是真的只由小孩決定；它是一個工程選擇，要考慮可標注性、頻率、類別之間的互斥。但 Beyer 用「小孩」這個畫面，是要指出一件事：<strong>類別的邊界不是自然的，是有人畫的。</strong>誰畫、在哪裡畫、為了什麼畫，會決定模型學到什麼。當我們把 benchmark 當成中立的尺，我們就忘了尺本身也是被造出來的。</p>
+
+<p>這也是為什麼他會說這造成了「停滯的錯覺」（the illusion of a plateau）：如果一個模型在 COCO 上已經接近飽和，我們會說「視覺停滯了」；但也許它只是在這個客廳裡飽和了，外面還有很大的世界沒被量過。</p>
+
+<h2 class="section-title">三、洞二：5–10 bits 的標籤，24,000,000 bits 的像素</h2>
+
+<blockquote class="strong">
+  「告訴一個影像模型『這張圖裡有一隻狗』，它的 loss 幾乎不會動。」
+  <span class="attribution">— Alexander Kolesnikov，MLST Short（12-28 日報整理）。短片標題為「5 Bits for 'Dog' vs 24 Million Bits of Pixels」。</span>
+</blockquote>
+
+<p>Kolesnikov 的算術是這樣的：一張 1,000 × 1,000 的 RGB 圖，有 100 萬個像素、每個像素 3 個通道、每個通道 8 bits，總共約 2,400 萬 bits。一個「這張圖有一隻狗」的標籤，如果只算 80 類中的一類，信息量是 log₂(80) ≈ 6.3 bits；加上「有／沒有」的判斷，也就是 5–10 bits 這個量級。</p>
+
+<div class="data-point">
+  <span>比例</span>
+  標籤 5–10 bits vs 像素 2,400 萬 bits——比例大約是 <strong>1 : 240 萬 到 1 : 480 萬</strong>。這就是為什麼「準確率」這個數字，很容易高估模型對世界的理解：它量的是那個 6-bit 的通道，不是那個 2,400 萬-bit 的場景。
+</div>
+
+<p>這個觀察有兩個推論。</p>
+
+<ol>
+  <li><strong>監督學習的訊號太窄。</strong>如果每張圖只給一個標籤，模型能得到的監督就只有幾 bits；它必須從像素裡自己找出其餘的結構。這解釋了為什麼自監督學習、對比學習、生成模型會興起：它們不是偷懶，而是因為標籤本身的信息量太少。</li>
+  <li><strong>生成模型的「由粗到細」是必然的。</strong>擴散模型在早期把圖片加很多噪音，讓模型只能看到低頻結構；隨著去噪，才逐步補上細節。這其實是一種課程學習：先學「這是一隻狗」，再學「毛髮、光影、背景」。Kolesnikov 的重點是：模型需要被幫助去抓高層資訊，因為高層資訊在像素裡太稀疏。</li>
+</ol>
+
+<p>這裡有一個技術上的註腳：2,400 萬 bits 是「原始位元數」，不是「資訊熵」。自然影像有大量冗餘，真正的熵遠低於此。所以嚴格說，Kolesnikov 的比較是「原始信号量」而不是「Shannon 信息量」。但這個修訂不會改變結論：<strong>即使把冗餘扣掉，標籤仍然是場景的一個極低解析度摘要。</strong>用摘要的分數去代表場景的理解，註定會漏掉大部分東西。</p>
+
+<h2 class="section-title">四、洞三：MLP-Mixer 幾乎是個玩笑——架構的謙遜</h2>
+
+<blockquote class="strong">
+  「We Built MLP-Mixer Almost as a Joke — Alexander Kolesnikov」
+  <span class="attribution">— MLST Short 標題（12-27）。中譯：我們做 MLP-Mixer 的時候，幾乎是當成一個玩笑。</span>
+</blockquote>
+
+<p>背景是這樣的：2020 年的 ViT 把圖片切成 16×16 的 patch，當成詞彙丟進 Transformer，證明「卷積不是必需的，資料規模才是」。接下來一個很自然的問題是：<strong>那 attention 是必需的嗎？</strong>2021 年的 MLP-Mixer 就是把 attention 也拿掉：用兩層 MLP，一層混合 patch（token-mixing），一層混合通道（channel-mixing），沒有卷積、沒有注意力。結果它在 ImageNet 上仍然有競爭力。</p>
+
+<p>Kolesnikov 說「幾乎是一個玩笑」，意思不是他們不認真，而是他們沒有預期這個「把最關鍵的機制拿掉」的實驗會成立。這件事的意義有三層：</p>
+
+<ul>
+  <li><strong>架構先驗是假設，不是定律。</strong>卷積曾經被認為是視覺的必要先驗：局部性、平移不變性。ViT 說不一定；MLP-Mixer 說連 attention 也不一定。每一次「拿掉」，都是在測一個信念。</li>
+  <li><strong>簡單實驗比大理論更有用。</strong>如果他們一直在爭論「attention 是不是必要」，可能寫了很多論文；但他們直接做了一個沒有 attention 的模型，讓實驗說話。</li>
+  <li><strong>但規模是最終裁判。</strong>MLP-Mixer 沒有成為主流。後來的 scaling 研究把 ViT 推得更遠；MLP-Mixer 在中等規模可以打，但在大資料、大參數下，attention 的縮放性更好。這也是謙遜的一部分：<strong>「幾乎是個玩笑」的東西可以贏一時，但長期還是要讓規模來投票。</strong></li>
+</ul>
+
+<p>把 ViT、MLP-Mixer 放在同一個脈絡裡，會看到這三個人的研究風格：<strong>不斷拆掉歸納偏置，然後問「資料能不能補回來」。</strong>ViT 拆掉卷積，MLP-Mixer 拆掉注意力，Big Transfer 拆掉「小資料的訓練技巧」（用大量預訓練 + 微調），Scaling ViT 則直接問「參數與資料要怎麼配」。這一連串實驗的共同結論是：視覺的瓶頸不在架構的聰明，而在資料與規模。這也是為什麼他們現在會回頭批評評測——因為如果瓶頸是資料，那麼「資料的分佈」就是一切。</p>
+
+<h2 class="section-title">五、洞四：一億用戶，是最大的測試集——也是最大的問號</h2>
+
+<blockquote class="strong">
+  「內部的 5 人、10 人或 30 人測試團隊，永遠不可能比幾億人第一天就來試東西更多樣。有些事是一個小安全團隊 30 天也找不到的。」
+  <span class="attribution">— Lucas Beyer，MLST Short（12-28 日報整理）。短片標題：「Why 100 Million Users Beat Any Safety Team」。</span>
+</blockquote>
+
+<p>這個論點有很強的說服力：<strong>內部的測試團隊，是從「想像中的使用方式」抽樣；一億用戶，是從「真實世界的使用方式」抽樣。</strong>前者永遠有盲區，因為你只能測你想得到的；後者會把各種奇怪的輸入、奇怪的環境、奇怪的組合丟給你。這就是「部署即評測」（deployment as evaluation）的認識論基礎。</p>
+
+<p>它跟 COCO 的批評其實是同一個邏輯的兩面：<strong>小樣本不可信，大樣本可信。</strong>COCO 是一個小樣本（80 類、北美中產），所以它會產生停滯的錯覺；用戶是一個大樣本，所以它會暴露你沒想到的失敗。如果 Beyer 同時說「COCO 太窄」和「用戶比安全團隊強」，他是一致的：他相信的是<strong>分佈的廣度</strong>，不是專家的想像力。</p>
+
+<p>但這個說法有兩個明顯的限制，值得在掌聲之前講清楚。</p>
+
+<ol>
+  <li><strong>用戶的分佈也不等於世界。</strong>一億用戶是誰？是那個產品能觸達的人。它比 30 人的團隊廣，但它仍然是一個有偏的樣本：語言、地區、收入、裝置、使用習慣。把「一億用戶」當成「均勻取樣的世界」，會重複 COCO 的錯誤，只是把規模放大。</li>
+  <li><strong>用戶不會幫你找最壞情況。</strong>用戶會碰到的是自然的長尾，不是對抗性的攻擊。安全團隊的比較優勢不是「多樣性」，而是「惡意」：他會故意找 prompt injection、越獄、生物濫用、資料外洩。這些是用戶不會主動測試、也不一定會回報的。把「100M users beat any safety team」當成字面口號，會把「覆蓋率」和「對抗風險」混為一談。</li>
+</ol>
+
+<div class="highlight-box">
+  <p><strong>更準確的版本可能是：</strong>一億用戶打敗任何安全團隊，在「發現未知的使用模式」這件事上；但安全團隊打敗一億用戶，在「想像最壞的惡意使用」這件事上。兩者不是替代關係，是兩種抽樣策略：<strong>一個抽自然分佈，一個抽對抗分佈。</strong>Beyer 的短片把前者講得很生動，但沒有講後者；這不是他的錯，是短片的長度限制，也是我們讀預告時要自己補上的。</p>
+</div>
+
+<p>這個張力也正好是 2026 年 AI 政策的斷層線：一邊說「要早發、讓用戶當測試集」（Beyer 的立場），一邊說「要先認證、要算力治理、要暫停」（Leahy 的立場）。兩邊都在講「評測」，但一邊相信<strong>部署後的自然回饋</strong>，另一邊相信<strong>部署前的制度審查</strong>。哪一邊對？大概取決於風險是「未知的使用」還是「已知的濫用」。</p>
+
+<h2 class="section-title">六、把四個洞接回同一個問題：誰定義「正確」？</h2>
+
+<table>
+  <thead>
+    <tr><th>節目／人物</th><th>被批評的評測</th><th>被指出的取樣問題</th><th>建議的方向</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Grodzinsky（MLST #357）</td>
+      <td>文本接龍、Turing test</td>
+      <td>考的是統計，不是句法；省略與移位才是真題</td>
+      <td>用語言學現象設計 benchmark</td>
+    </tr>
+    <tr>
+      <td>Beyer（本集）</td>
+      <td>COCO、ImageNet</td>
+      <td>80 類由北美教授的小孩選出；80% 評測仍重用</td>
+      <td>從世界其他地方均勻取樣的概念</td>
+    </tr>
+    <tr>
+      <td>Kolesnikov（本集）</td>
+      <td>監督分類準確率</td>
+      <td>標籤只有 5–10 bits，場景有 2,400 萬 bits</td>
+      <td>自監督、生成、由粗到細的目標</td>
+    </tr>
+    <tr>
+      <td>Greptile（#356）</td>
+      <td>代碼審查的 validator</td>
+      <td>低 precision 的誤報會被 agent 執行，變成防禦性垃圾</td>
+      <td>validator 必須獨立、必須是 eval</td>
+    </tr>
+    <tr>
+      <td>Goodfire（#358）</td>
+      <td>行為評測</td>
+      <td>模型知道自己被測，會在 eval 上改變行為</td>
+      <td>用 activation、training-run 資料做偵測</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>這五個節目放在一起，會看到 2026 年的一個共同轉向：<strong>從「模型有多強」轉向「評測有多可信」。</strong>以前我們問「benchmark 分數是多少」，現在我們問「這個 benchmark 是誰造的、抽了什麼、模型知不知道自己在被測」。這個轉向讓評測從一個技術問題，變成一個政治問題：<strong>誰有權定義「正確」的樣本？</strong></p>
+
+<p>Beyer 的三條短片——其實是四條——把這個問題講得很具體：如果 80 個類別是某群小孩的客廳，那麼「視覺能力」這個詞就必須被重新定義。不是「在 COCO 上更高分」，而是「在更廣的分佈上不變差」。這個定義更難量，但也更誠實。</p>
+
+<h2 class="section-title">七、反方：標準化仍然有價值，「80%」也需要審計</h2>
+
+<p>批評 benchmark 很容易，但替代品更難。以下是三個需要保留的反方觀點。</p>
+
+<ol>
+  <li><strong>沒有標準化，就沒有比較。</strong>COCO 的價值正是它噁心地固定了 80 類、固定了標注協議，讓十年後的人可以跟十年前比。如果每個實驗室都用自己的「均勻取樣」清單，我們會得到更多樣的本質，但也會失去「進步」這個概念。這是一個取捨，不是一個對錯。</li>
+  <li><strong>「80%」是一個需要審計的數字。</strong>80% 的「視覺評測」是指什麼？物件偵測？語義分割？VLM 的視覺問答？如果只是某些子領域，這個數字會很不同。Beyer 在短片中說「roughly 80%」，我們可以把它當成一個有力的修辭，但不要當成精確的統計。</li>
+  <li><strong>「均勻取樣」本身也是一個政治選擇。</strong>誰來決定哪些概念算「世界其他地方」？用什麼解析度？用什麼語言標注？一個「全球均勻」的資料集，仍然會由某個團隊、某種預算、某套類別體系造出來。它會比 COCO 好，但它不會是中立的世界。</li>
+</ol>
+
+<p>這些反方不推翻批評，只是把它從口號變成研究綱領：<strong>不要問「COCO 是否偏」，要問「偏多少、偏在哪、下一個 benchmark 怎麼補」。</strong>這也是 Beyer 他們如果要做，最可能做的下一步：不是寫一篇罵 COCO 的論文，而是造一個能測「世界其他地方」的資料集，然後讓大家用。</p>
+
+<h2 class="section-title">八、觀察指標：什麼時候知道他們是認真的</h2>
+
+<ul>
+  <li><strong>完整訪談的內容。</strong>目前四條 Short 只給了四個尖銳的命題；完整版應該會給出具體的資料集名稱、實驗數字、以及「均勻取樣」到底怎麼操作。如果 1–2 週內上線的版本有這些，這個批評就會從修辭變成議程。</li>
+  <li><strong>他們會不會發布新 benchmark。</strong>如果這組人真的認為 COCO 的取樣有問題，最有說服力的動作是造一個替代品，而不是只說。觀察 2027 年有沒有「world-sampled vision benchmark」之類的東西。</li>
+  <li><strong>實驗室的評測報告是否改變。</strong>如果前沿模型開始報告「COCO 之外」的分佈、開始區分「自然長尾」與「對抗性使用者」，那就是這個批評進入了產品流程。</li>
+  <li><strong>100M 用戶論與安全監管的衝突。</strong>Beyer 的「早發早修」立場，會和 2027 年的算力治理／上市前審查直接碰撞。看哪一邊在政策上佔上風，就能知道這組人的影響力有多大。</li>
+</ul>
+
+<h2 class="section-title">九、結語：三句話</h2>
+
+<blockquote class="strong">
+  「大約 80% 的電腦視覺評測仍然重用 COCO——它的 80 個物件類別，是問北美教授的小孩認識哪些物件得來的。」
+  <span class="attribution">— Lucas Beyer，MLST Short</span>
+</blockquote>
+
+<blockquote class="strong">
+  「告訴模型『這張圖裡有一隻狗』，它的 loss 幾乎不會動：標籤是 5–10 bits，像素是 2,400 萬 bits。」
+  <span class="attribution">— Alexander Kolesnikov，MLST Short（按 12-28 日報整理）</span>
+</blockquote>
+
+<blockquote class="strong">
+  「內部的 5 人、10 人或 30 人測試團隊，永遠不可能比幾億人第一天就來試東西更多樣。」
+  <span class="attribution">— Lucas Beyer，MLST Short（按 12-28 日報整理）</span>
+</blockquote>
+
+<p>如果只記一件事，會是：<strong>「正確」不是模型找到的，是資料集定義的。</strong>COCO 用 80 個類別定義了十年的視覺正確；如果這個定義來自某群小孩的客廳，那麼「視覺進步」的一部分，可能只是我們愈來愈會在這個客廳裡考試。Beyer、Kolesnikov、Zhai 的價值不在於他們提出了更好的類別清單，而在於他們讓「清單本身」變成一個可以質問的對象。</p>
+
+<p>完整訪談上線之後，最值得聽的不是他們罵 COCO 的那一段，而是他們說「那我們現在怎麼量」的那一段。因為罵一個舊 benchmark 很容易，造一個新的、又能被全行業接受的 benchmark，才是這三個人接下來真正的工作——也是 2027 年視覺領域最值得觀察的事。</p>
+
+<hr>
+
+<footer>
+  <p>來源：Machine Learning Street Talk 官方 YouTube Shorts，2026-12-27 至 12-28 UTC 發布之四條預告——《Kids Picked the Objects AI Vision Still Tests On — Lucas Beyer》（d8Et7J76Llw）、《We Built MLP-Mixer Almost as a Joke — Alexander Kolesnikov》（aP4l6bhUwDA）、《5 Bits for 'Dog' vs 24 Million Bits of Pixels — Alexander Kolesnikov》（MR0odNjIz7o）、《Why 100 Million Users Beat Any Safety Team — Lucas Beyer》（4OuLwo9PbBI）。完整訪談尚未公開，Patreon 先行。COCO 出處：Tsung-Yi Lin et al., “Microsoft COCO: Common Objects in Context,” 2014（arXiv:1405.0312）；ViT：Dosovitskiy et al., 2020（arXiv:2010.11929）；MLP-Mixer：Tolstikhin et al., 2021（arXiv:2105.01601）；Big Transfer：Kolesnikov et al., 2019；Scaling Vision Transformers：Zhai et al., 2022。英文引句取自短片標題與說明欄，中文長句為 12-28 日報整理與本文翻譯。</p>
+  <p>說明：本文不是完整訪談逐字稿；「80%」與「北美教授小孩」為 Beyer 在短片中的表述，需以完整版與 COCO 原論文核對。生成時間：2026-12-28 06:00 UTC。</p>
+</footer>
+
+</div>
+</body>
+</html>
