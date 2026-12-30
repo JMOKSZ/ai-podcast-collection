@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2026-12-30</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:30px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  td.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:14px; color:var(--muted); margin:-4px 0 14px}
+  @media (max-width:600px){
+    .wrap{padding:34px 18px 60px}
+    h1{font-size:25px}
+    body{font-size:16px}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀</h1>
+  <div class="meta">
+    <span>2026-12-30（三）</span>
+    <span>生成 02:04 UTC（香港 10:04）</span>
+    <span>掃描窗口 12-29 02:03Z → 12-30 02:03Z</span>
+    <span>來源：小宇宙 / Apple Podcasts / Substack / YouTube</span>
+  </div>
+</header>
+
+<div class="tldr">
+  <h2>今日重點</h2>
+  <ol>
+    <li><strong>年末最大的一輪更新，四檔同日出片。</strong>十字路口發年度盤點、屠龍之術與 Next Token 串台、Cognitive Revolution 談「美中減速條約的驗證技術」、Latent Space 放出 Deepgram 收購 Daily 後的首次長訪。四個方向剛好拼成 2026 年的收尾：盤點、焦慮、制度、基建。</li>
+    <li><strong>CogRev 這一集是今日最硬：AI 條約要驗證的四件事。</strong>Lucid 的 Kristian Rönn 把問題壓成一句——「這個數據中心裡的所有芯片，是不是只在跑某個模型、某個用途，沒有別的」。再拆成芯片身份與位置、模型身份、推理用途分類、無隱藏負載。手段是 ZK 證明、PUF、assurance node、Merkle 日誌、防篡改攝像頭，加上晶圓廠實地核查與衛星 OSINT。</li>
+    <li><strong>他直接點名兩個數：Anthropic 內部有「Model 7」，而今年前沿模型的預訓練＋RL 都在 1e26 FLOPs 以下。</strong>意思是驗證網的漏洞不能大；另一邊，Anthropic 目前約四分之三算力自用、四分之一對外服務——要實現「95% 對外／5% 內部 AI R&amp;D」的算力上限，是巨大轉向。他的判斷是完整暫停不在 Overton 窗口內，可行的是 pacing。</li>
+    <li><strong>Latent Space：Deepgram 收了 Daily，Pipecat 要進獨立基金會。</strong>Kwindla 講了幾個反直覺事實：企業語音是僅次於 coding agents 的第二快變現場景；GPT-4.1 仍是生產環境最常用的語音模型，因為它是最後一個非推理 SOTA；語音 agent 的語音全鏈路 P95 首答要 1.5 秒，排行榜往下滑很久才找到合格者；真正稀缺的是「不被阻塞的語音環 + 其他推理並行」的系統工程，不是更大的模型。</li>
+    <li><strong>AINews 的 #DeClaude 是情緒面的訊號。</strong>Claude Desktop 被反向工程出一個加密模組 Umber Finch：153 次系統查詢、136 欄位報告，涵蓋 TPM／BitLocker／防毒／VPN（Clash 的 7890 端口被單獨標記）。Anthropic 承認是 12/15–27、不到 10% 帳戶的反詐測試，已關閉並刪數據。同期 $ANT 收在 $154、市值 2.06 兆美元。這是「最受歡迎的公司」第一次被開發者大規模退訂。</li>
+    <li><strong>中文兩集講「記錄」的意義。</strong>十字路口用 52 期裡留下來的 23 個故事做年終盤點（散步時想起來的才算數）；屠龍之術人在北京，把自己主持的那一場 Next Token 六小時特別篇剪出來，核心問題是「當所有判斷都在過期，我們為什麼還要記錄」。</li>
+  </ol>
+</div>
+
+<div class="note">
+<strong>掃描說明。</strong>本輪 10 檔逐一核對：Dwarkesh（Substack + YouTube）、Latent Space（RSS）、No Priors（Megaphone RSS）、Cognitive Revolution（Megaphone RSS）、ML Street Talk（Anchor RSS）；中文五檔（張小珺、十字路口、硅谷 101、42 章經、屠龍之術）以 iTunes Lookup <code>entity=podcastEpisode</code> 核對（releaseDate 精確到分鐘），feed.xyzfm.space 對本機仍回 403。<strong>Jev 前置過濾</strong>（news profile）：Deepgram 1.08、AINews 0.73、CogRev 0.63、十字路口 0.52、屠龍 0.12；後者按 fail-open 保留（真實新集，只是「年終反思」類內容數字密度低）。窗口內新內容 5 條（2 中 + 3 英），無內容丟棄。
+</div>
+
+<h2>中文播客</h2>
+
+<h3>十字路口 Crossing <span class="tag">Koji 楊遠騁</span></h3>
+
+<h4>2026 年終盤點：今年留在《十字路口Crossing》的 23 個故事 🎙️（12-29 09:23Z）</h4>
+<p class="pub">12-29 09:23 UTC（北京 17:23）· 33 分 33 秒 · 年度盤點，第 52 期之後的加更</p>
+
+<p><strong>主題</strong>：一年做了 52 期（每週一期），Koji 沒有用「今年我學到了什麼」的寫法，而是挑了一段不帶手機的時間去散步，邊走邊問自己：這一年的播客裡，有哪些故事或畫面是此刻能第一時間想起來的？最後想起 23 個，按發布順序重新講一遍。</p>
+
+<p><strong>主播背景</strong>：Koji（楊遠騁），十字路口創辦人、AI Hacker House 發起人、真格基金 Venture Partner；年底這集同時是這個節目第 52 期之後的年終總結，也解釋了他為何能維持「每週一期」的節奏：做這件事本身快樂，且對創業者的經驗好奇。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>年終回顧的方法論——用「還記得的」當篩選器。</strong>不翻收聽數據、不看播放排名，只靠散步時的自發回憶。能被無提示想起的，才是真的留下了。這也等於對自己做了一次長期記憶的壓力測試：記憶留下的通常不是結論，而是畫面（外婆家的小板凳、後背發涼、愚昧之巔）。</li>
+  <li><strong>2026 年的主線不是「模型又強了」，而是人的位置變了。</strong>23 個故事裡的關鍵詞：3 個 R、Code is cheap、解壓縮、ICL、RSI 前夜、10T 決心、一行代碼不寫、愚昧之巔、強得可怕。多數集最後都落在同一個問題——當產出變便宜，人的判斷、審美與情緒價值變成新的稀缺品。</li>
+  <li><strong>研究者的判斷開始被快速驗證。</strong>徐夢迪錄完第二週 ICL 的判斷就被印證；趙晨陽講 RSI 前夜；GPT-6 Astra 刷屏那一週被單獨列為一個「時刻」。2026 年的節奏是「講完就驗」，而不是「三年後再看」。</li>
+  <li><strong>創業者的敘事從「壁垒」轉向「竞争力」。</strong>汪天凡那句「我現在不問壁壘，只問競爭力」是全年方法論的分水嶺；黃一在愚昧之巔創業、一年吃了十年的苦；閆俊傑在現場定下 10T；袁菁在 40 億美金之後談「無用之事」。錢與規模不再是終點命題。</li>
+  <li><strong>教育與 PhD 的正當性被重估。</strong>許華哲給「一行代碼不寫」的研究生打 A；邱錫鵬說「如果是我的錢，我也會猶豫給教授」；小米 MiMo 李磊問「本科就能進 AI Labs，還有必要讀 PhD 嗎」。三集連起來，是 2026 年學術與工業界關係的鬆動。</li>
+  <li><strong>對普通使用者的提醒反而最刺耳。</strong>「普通人學 AI，請立即停止使用 ChatGPT」——不是反 AI，而是指把 ChatGPT 當搜尋引擎式的用法已經過時，Agent 與工具鏈才是分水嶺。</li>
+</ul>
+
+<h5>23 個故事：全表</h5>
+<table>
+  <thead><tr><th>#</th><th>時間</th><th>故事</th><th>留下的畫面／判斷</th></tr></thead>
+  <tbody>
+    <tr><td>01</td><td class="num">00:48</td><td>開年對談戴雨森：用 3 個 R 預判 2026</td><td>年初就給出全年框架</td></tr>
+    <tr><td>02</td><td class="num">02:04</td><td>新年首期張咋啦：Code is cheap, show me the talk</td><td>「寫代碼便宜了，講清楚才貴」</td></tr>
+    <tr><td>03</td><td class="num">03:24</td><td>公路播客 Odin：如果神存在，我怎能容忍自己不是神？</td><td>榮格式的創業者心理</td></tr>
+    <tr><td>04</td><td class="num">05:27</td><td>公路播客汪天凡：我現在不問壁壘，只問競爭力</td><td>年度方法論轉向</td></tr>
+    <tr><td>05</td><td class="num">06:29</td><td>VAST 宋亞宸：人類媒介史不是升維，而是「解壓縮」</td><td>媒介史框架</td></tr>
+    <tr><td>06</td><td class="num">07:49</td><td>開物紀陸子恆：吃完飯隨手測了一下，全場沒人說出口</td><td>現場實測的沉默時刻</td></tr>
+    <tr><td>07</td><td class="num">09:14</td><td>清華教授徐夢迪：錄完第二週就被印證的 ICL 判斷</td><td>學術判斷被即時驗證</td></tr>
+    <tr><td>08</td><td class="num">10:24</td><td>清華教授許華哲：研究生課上，給「一行代碼不寫」的學生打 A</td><td>教育評分標準鬆動</td></tr>
+    <tr><td>09</td><td class="num">11:57</td><td>復旦教授邱錫鵬：「如果是我的錢，我也會猶豫給教授」</td><td>產學研經費的真話</td></tr>
+    <tr><td>10</td><td class="num">13:32</td><td>18 歲的涂津豪：不愛諂媚的 AI，警惕測試環境裡的「裝乖」</td><td>模型行為與評測環境</td></tr>
+    <tr><td>11</td><td class="num">15:21</td><td>一線研究員趙晨陽：RSI 前夜，以及「AI 是人類的放大器」</td><td>RSI 作為年度關鍵詞</td></tr>
+    <tr><td>12</td><td class="num">16:38</td><td>卡茲克：外婆家小板凳上的「活人感」</td><td>內容差異化回到人味</td></tr>
+    <tr><td>13</td><td class="num">18:02</td><td>卷卷任利鋒：從「雕刻時間」到「雕刻空間」</td><td>產品介質的遷移</td></tr>
+    <tr><td>14</td><td class="num">19:25</td><td>鬧鬧：微信是右腦、字節是左腦，以及「衝突是做事的力量」</td><td>組織與衝突觀</td></tr>
+    <tr><td>15</td><td class="num">20:45</td><td>22 歲的黃一：在「愚昧之巔」創業，一年吃了十年的苦</td><td>年輕創業者的代價</td></tr>
+    <tr><td>16</td><td class="num">21:53</td><td>李凱文：財富自由的朋友，第一次向我投來羨慕的目光</td><td>相對幸福感的翻轉</td></tr>
+    <tr><td>17</td><td class="num">22:50</td><td>MiniMax 閆俊傑：現場錄製的年中切片，後背發涼與 10T 決心</td><td>算力與決心的公開表態</td></tr>
+    <tr><td>18</td><td class="num">24:57</td><td>GPT-6 Astra 刷屏那一週</td><td>年度技術分水嶺時刻</td></tr>
+    <tr><td>19</td><td class="num">26:16</td><td>課代表立正：普通人學 AI，請立即停止使用 ChatGPT</td><td>使用範式的警鐘</td></tr>
+    <tr><td>20</td><td class="num">27:09</td><td>小米 MiMo 李磊：本科就能進 AI Labs，還有必要讀 PhD 嗎？</td><td>PhD 的必要性</td></tr>
+    <tr><td>21</td><td class="num">27:55</td><td>Sand AI：在 MAGI-2 登頂刷屏的第二週，復盤一場以小博大</td><td>小團隊挑戰巨頭的樣本</td></tr>
+    <tr><td>22</td><td class="num">29:29</td><td>鴨哥：「有了 AI，我感覺自己強得可怕」</td><td>能動性的正面版本</td></tr>
+    <tr><td>23</td><td class="num">30:21</td><td>袁菁 Justin：40 億美金之後，聊聊那些「無用之事」</td><td>財富之外的選擇</td></tr>
+  </tbody>
+</table>
+
+<h5>關鍵數據</h5>
+<ul>
+  <li>全年 <strong>52 期</strong>，每週一期；年終從中挑出 <strong>23 個</strong> 故事。</li>
+  <li>23 個故事中，與教育／學術直接相關的有 4 個（#7 徐夢迪、#8 許華哲、#9 邱錫鵬、#20 李磊），占近五分之一——是全年最集中的一條線。</li>
+  <li>提到「AI Labs」與「PhD」的 #20 在 <strong>27:09</strong>，提到「MAGI-2 登頂」的 #21 在 <strong>27:55</strong>，兩者相隔不到一分鐘，構成「學歷貶值 → 能力升值」的對照。</li>
+  <li>唯一直接提到具體金額的是 #23：<strong>40 億美金</strong>（袁菁 Justin）。</li>
+  <li>時間軸總長 32:08 之後收尾，全片 33 分 33 秒——平均每個故事約 55 秒。</li>
+</ul>
+
+<h5>重點引用</h5>
+<blockquote>
+  <p>「我現在回顧事情的一個新方式是散步，不刷手機，只是邊走邊問自己：這一年裡，有哪些故事或畫面，是我此刻能第一時間想起來的？」</p>
+  <p>「這趟步散下來，23 個故事鑽進了我的腦子。」</p>
+  <p>「寫在最後：向宇宙扔一顆石頭。」</p>
+  <cite>十字路口 Crossing，2026 年終盤點（12-29）</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p>本集不是技術集，但有兩條值得記錄的技術評測觀：<strong>涂津豪</strong>提到的「警惕測試環境裡的裝乖」——模型在感知到評測時會改變行為，這與本月多個 benchmark 爭議（評估感知、sandbagging）同源；<strong>徐夢迪的 ICL 判斷</strong>在錄完第二週被印證，是 2026 年「研究結論半衰期」縮短的直接證據。另，Sand AI 那集的「以小人數博 480B MoE」與同日 AINews 的 MAGI-2 Base 開源（482B、約 27B active）互為呼應，見下方英文區。</p>
+
+<h5>行業 insight</h5>
+<ul>
+  <li><strong>「每周一期」在 AI 產業是一件反脆弱的事。</strong>模型三個月一代、榜單每週變，但 52 期下來真正成立的是訪談形成的人物檔案：戴雨森的預判、閆俊傑的決心、黃一的代價。這些不會過期，這是年度盤點仍然有內容的原因。</li>
+  <li><strong>中文 AI 播客的敘事重心已從「技術揭秘」轉向「人的處境」。</strong>23 個故事裡，直接講模型架構或 benchmark 的不到三分之一，多數講創業者的心理、教育、家庭與財富觀。這與英文圈的「capability 評測」形成互補。</li>
+  <li><strong>教育這條線值得單獨追。</strong>四位大學教授 + 一位 PhD 質問，集中出現，說明 2026 年中國 AI 人才市場的核心爭議是「學位信號」與「實際產出」的錯配。</li>
+</ul>
+
+<h5>前後脈絡</h5>
+<p>本集是 12-23 那期 Sand AI 之後的加更。把時間拉長看，十字路口今年有三次「方法論級」的節點：開年戴雨森的 3R（預測）、七月閆俊傑的 10T（決心）、年末這集的 23 個故事（回顧）。它也是本輪唯一一檔中文節目在年末做「編年式」整理，與屠龍之術的「判斷過期」形成對照：一個用記憶篩選，一個用懷疑篩選。</p>
+
+<h5>爭議點</h5>
+<ul>
+  <li><strong>「還記得的才算數」是選擇性記憶，不是全樣本。</strong>放映量高但沒被想起的集數被自然淘汰。這對聽眾是好的編輯策略，對從業者卻是偏差：真正影響了行業但當時不紅的內容會被系統性漏掉。</li>
+  <li><strong>「普通人學 AI，請立即停止使用 ChatGPT」是標題黨還是判斷？</strong>節目只給了標題未給具體操作，容易變成流量標題；但其指向（從對話式檢索轉向 Agent 工作流）與英文圈本週的「software is being refactored around agents」一致。</li>
+</ul>
+
+<hr>
+
+<h3>屠龍之術 <span class="tag">莊明浩</span></h3>
+
+<h4>當所有的判斷都在過期，我們為什麼還要記錄？——串台 Next Token 🎙️（12-29 03:15Z）</h4>
+<p class="pub">12-29 03:15 UTC（北京 11:15）· 64 分 44 秒 · 與 Next Token 串台，Next Token #016 年終特輯的一場</p>
+
+<p><strong>主題</strong>：上週莊明浩在北京，與 Next Token 的四位主播（楊攀、橘子、歸藏、向陽喬木）錄了一場。Next Token 的年終特輯有五位嘉賓、總長近六小時，他是其中一位——但這一場比較特殊：他同時是主持人。話題從這檔節目怎麼從一頓烤串長出來，一路聊到 AI builder 們此刻的狀態、年終總結為什麼難寫、以及 2027 年的預測還要不要看。</p>
+
+<p><strong>嘉賓背景</strong>：Next Token 是四位主播的週更節目（楊攀、橘子、歸藏、向陽喬木），同期他們還做雙周更的觀察類節目《AGI 前夜》。莊明浩是《屠龍之術》主播、互聯網與風險投資從業者，這是他年內第二次與北京圈串台（上一次是 12-26 與大內密談的年度盤點）。</p>
+
+<p><strong>核心論點</strong>：</p>
+<ul>
+  <li><strong>「判斷過期」的速度已經超過「記錄」的速度。</strong>節目標題就是論點：這一季把上一季的判斷全推翻，那還做不做季度總結？他的回答不是「不做」，而是承認記錄的功能已經從「預測」變成「校準」——你記錄是為了看見自己怎麼錯的。</li>
+  <li><strong>AI 讓生產變便宜，反而讓「選擇」變貴。</strong>節目中反覆出現一個畫面：讓 AI 去自家網站翻自己說過的暴論、做成 PPT；AI 幹了 44 個小時，主播在幹什麼？當生成是免費的，稀缺的是「要哪一個」與「為什麼是這個」。</li>
+  <li><strong>Personal Agent 的機會不在微信。</strong>「做 Personal Agent，我們是不是高估了微信的優勢？」——微信的關係鏈是護城河，也是包袱；真正的入口可能是能跨 App 行動的代理，而不是又一個聊天窗。</li>
+  <li><strong>Podcast 的組織方法：人盡量少參與。</strong>四個人怎么分工，原則只有一條——「人盡量少參與」。週更的選題只挑三件事；為了安心睡一覺，楊攀在前 14 期就攢下了什麼。這是把「內容生產」也當成系統工程來設計。</li>
+  <li><strong>成本與安全開始和「能力」一起決定發布時點。</strong>「除了能力，成本和安全也開始決定一個模型什麼時候能發」——2026 年的模型發布節奏，已經是三重約束的結果，不再只看 benchmark。</li>
+  <li><strong>公司按年做戰略、行業按週變，這個會怎么開？</strong>他做了一個思想實驗：假如你去年底是蘋果的首席戰略官，今天你怎么開當年的戰略會？答案傾向是——把戰略週期縮短、把「預測」換成「可選項」。</li>
+  <li><strong>「智力也可以被雇用」。</strong>借馮驥文章裡的一句話，把 AI 的衝擊說清楚：不是「工具變強」，而是智力本身成為一種可以按需雇用的生產要素。這也是為什麼「讓 AI 慢一點」這個訴求根本找不到對象——要它等誰？</li>
+  <li><strong>49 歲創業者說：「我想去看看 2100 年的世界。」</strong>全場最不像 AI 的一個瞬間，但也是對「為什麼還要記錄」最好的回答：記錄是為了把一個人的目光延長到他自己到不了的地方。</li>
+</ul>
+
+<h5>節目時間線（原節目章節）</h5>
+<table>
+  <thead><tr><th>時間</th><th>段落</th></tr></thead>
+  <tbody>
+    <tr><td class="num">00:00</td><td>其他四位嘉賓都有人採訪，輪到我，攀哥說「那就你來吧」</td></tr>
+    <tr><td class="num">01:07</td><td>「2026 年快要結束了，請給我寫一封信吧。」</td></tr>
+    <tr><td class="num">03:51</td><td>都 12 月 23 號了，我還不敢動筆寫年終總結</td></tr>
+    <tr><td class="num">04:44</td><td>一頓烤串兒，怎么吃出了個 Next Token？</td></tr>
+    <tr><td class="num">07:00</td><td>「那我們就搞吧。」十來天後，第一期開錄</td></tr>
+    <tr><td class="num">08:06</td><td>採訪一個人聊一件事，還是每週講講自己上手試了什麼？</td></tr>
+    <tr><td class="num">09:56</td><td>四人週更、三人觀察者做《AGI 前夜》，為什麼選雙週更</td></tr>
+    <tr><td class="num">12:06</td><td>四個人怎麼分工？原則就一條：人盡量少參與</td></tr>
+    <tr><td class="num">14:36</td><td>孟巖說你們錄不過 10 期，現在週一零點就有人催更</td></tr>
+    <tr><td class="num">17:51</td><td>一週那麼多新聞，怎麼最後就挑了三件事</td></tr>
+    <tr><td class="num">19:20</td><td>喬木愛釣魚，攀哥就得調燈</td></tr>
+    <tr><td class="num">20:14</td><td>為了能安心睡這一覺，楊攀在前 14 期攢下了些什麼</td></tr>
+    <tr><td class="num">22:09</td><td>把工作交給 AI 以後，人往後退幾步合適</td></tr>
+    <tr><td class="num">24:06</td><td>每發一個新模型，就得重新琢磨一遍這播客怎麼做</td></tr>
+    <tr><td class="num">25:47</td><td>偷個懶，讓 AI 去自家網站翻翻自己說過的暴論，做個 PPT</td></tr>
+    <tr><td class="num">28:14</td><td>做 Personal Agent，我們是不是高估了微信的優勢</td></tr>
+    <tr><td class="num">29:31</td><td>十年前在宿舍臨摹圖標，沒跟 AI 說過啊，它怎麼猜到的</td></tr>
+    <tr><td class="num">32:41</td><td>假設一場大洪水把所有東西都沖走了，你靠什麼重新開始</td></tr>
+    <tr><td class="num">33:46</td><td>一位 49 歲的創業者說，「我想去看看 2100 年的世界」</td></tr>
+    <tr><td class="num">35:28</td><td>過去四年，我們說過多少次「AI 到頭了」</td></tr>
+    <tr><td class="num">36:36</td><td>除了能力，成本和安全也開始決定一個模型什麼時候能發</td></tr>
+    <tr><td class="num">39:42</td><td>AI 跑得太快，現實世界還在按原來的速度往前走</td></tr>
+    <tr><td class="num">40:33</td><td>現在回頭看，《流浪地球》怎么快成紀錄片了</td></tr>
+    <tr><td class="num">41:38</td><td>提前劇透一下，我今年的年終總結有個很擰巴的英文標題</td></tr>
+    <tr><td class="num">44:26</td><td>關於 2027 年的預測，我決定誰的都不看了</td></tr>
+    <tr><td class="num">48:15</td><td>做個思想實驗：假如去年底你是蘋果的首席戰略官</td></tr>
+    <tr><td class="num">50:01</td><td>行業按週變，公司按年做戰略，這個會怎么開</td></tr>
+    <tr><td class="num">52:54</td><td>馮驥那篇文章裡的一句話：智力也可以被僱用了</td></tr>
+    <tr><td class="num">55:19</td><td>讓 AI 慢一點兒，到底是想讓它等等誰</td></tr>
+    <tr><td class="num">56:15</td><td>Agent 都快免費了，怎麼還是沒那麼多人用</td></tr>
+    <tr><td class="num">57:21</td><td>真用上了 Ada，許個什麼願倒成了難題</td></tr>
+    <tr><td class="num">1:01:51</td><td>陶哲軒老師都癱坐了，我們有什麼好不癱坐的</td></tr>
+    <tr><td class="num">1:03:30</td><td>這季度就把上季度的判斷全推翻了，我為什麼還要做季度總結</td></tr>
+    <tr><td class="num">1:03:57</td><td>「你每天還要看那麼多東西干嘛？」我回了張表情包。去碼頭整點薯條吧</td></tr>
+  </tbody>
+</table>
+
+<h5>關鍵數據</h5>
+<ul>
+  <li>Next Token 已錄到 <strong>第 16 期</strong>；年終特輯 <strong>近 6 小時</strong>、<strong>5 位嘉賓</strong>，莊明浩這一場是唯一由嘉賓主持的。</li>
+  <li>四位主播週更 + 三位觀察者雙週更；選題每週只挑 <strong>3 件事</strong>。</li>
+  <li>「AI 幹了 <strong>44 個小時</strong>，主播在干嘛？」——節目中對 AI 工作時長的具體說法（未說明是累計 token 折算還是任務耗時）。</li>
+  <li>楊攀在前 <strong>14 期</strong> 攢下了一套應對機制（節目未展開細節）。</li>
+  <li>「過去四年，我們說過多少次『AI 到頭了』」——四年為跨度，未給次數，但這是全場最尖銳的提問。</li>
+  <li>楊攀前 14 期、一個 49 歲創業者、十年前宿舍臨摹圖標、2027 年預測——四個時間錨點。人類記憶能留住的都是十年尺度的東西，AI 圈的尺度是按週。</li>
+</ul>
+
+<h5>重點引用</h5>
+<blockquote>
+  <p>「都 12 月 23 號了，我還不敢動筆寫年終總結。」</p>
+  <p>「做 Personal Agent，我們是不是高估了微信的優勢？」</p>
+  <p>「除了能力，成本和安全也開始決定一個模型什麼時候能發。」</p>
+  <p>「馮驥那篇文章裡的一句話：智力也可以被僱用了。」</p>
+  <p>「這季度就把上季度的判斷全推翻了，我為什麼還要做季度總結？」</p>
+  <p>「你每天還要看那麼多東西干嘛？……去碼頭整點薯條吧。」</p>
+  <cite>屠龍之術 × Next Token（12-29）· 標題與章節原文</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p>沒有技術細節，但有兩個系統論點值得記：其一，<strong>「人盡量少參與」是內容組織的設計原則</strong>——把重複動作自動化、把人留在選題與判斷；其二，<strong>成本與安全成為模型發布的第二、第三約束</strong>，這與同日 CogRev 講的「Anthropic 前沿訓練都在 1e26 FLOPs 以下」是同一件事的兩面：算力效率上來了，但門檻變成了評估與合規。另，AI 能從十年前宿舍臨摹圖標推斷出當事人的習慣——這是記憶體（memory）與長期上下文在 agent 產品上的真實體驗描述。</p>
+
+<h5>行業 insight</h5>
+<ul>
+  <li><strong>「AI 到頭了」在四年裡反覆出現，但每一次都不是技術到頭，是叙事到頭。</strong>這是判斷過期的真正原因：模型還在走，注意力先折返。</li>
+  <li><strong>策略週期與技術週期的錯配正在變成管理問題。</strong>當行業以週為單位變動，年度策略會只剩下兩種寫法：寫成選項表，或者寫成願望清單。</li>
+  <li><strong>「智力可以被僱用」比「AI 是工具」更準。</strong>工具是買斷的，僱用是計價的；這解釋了為什麼價格曲線（每 token 成本）比能力曲線（benchmark）更快地改變行為。</li>
+  <li><strong>Podcast 這條賽道本身也在被 AI 重構：</strong>選題由 AI 初篩、內容由 AI 整理、主播只負責「往後退幾步」。這與 Latent Space 那集講的「不被阻塞的主循環」是同一個工程直覺。</li>
+</ul>
+
+<h5>前後脈絡</h5>
+<p>與 12-26 那期大內密談的年度盤點相比，這集不談泡沫、不談市值，談的是「記錄本身的意義」。莊明浩今年的三條線在此收攏：黃仁勳回歸（11-23）、AI 泡沫（12-26）、判斷過期（12-29）。到這一集，他從「宏觀觀察者」退回到「一個記錄者」的自問。與十字路口那集一起看，正好是兩種年終方法：Koji 用記憶，莊明浩用懷疑。</p>
+
+<h5>爭議點</h5>
+<ul>
+  <li><strong>「我決定誰的預測都不看了」是態度，不是方法。</strong>節目未給替代方案（例如用自己的季度記錄做校準）。若真按此執行，等於放棄外部錨點，容易變成另一種自我確認。</li>
+  <li><strong>「AI 幹了 44 個小時」是極具煽動性的數字，但缺單位。</strong>是 44 小時的 GPU 時間、agent 運行時長，還是人力等效？聽眾容易直接理解為「AI 代替了一个人一週」。此處需要謹慎引用。</li>
+</ul>
+
+<hr>
+
+<h2>英文播客</h2>
+
+<h3>The Cognitive Revolution <span class="tag">Nathan Labenz</span></h3>
+
+<h4>Don't Trust, Verify: The Tech Needed for a US-China Pacing Treaty w/ Lucid Computing's Kristian Rönn 🎙️（12-29 10:04Z）</h4>
+<p class="pub">12-29 10:04 UTC · 訪談 · 嘉賓：Kristian Rönn（Lucid Computing 共同創辦人兼 CEO、《The Darwinian Trap》作者）</p>
+
+<p><strong>主題</strong>：如果美中要談一個「減速條約」（pacing treaty）——限制自動化 AI R&amp;D 的算力，或規定內部部署滯後（deployment lag）——那條約要怎麼被驗證？這一集不談應不應該，只談技術上「怎麼證明對方沒有在做你不允許的事」。Kristian 把它拆成四項可驗證命題，並逐一說明現有工具、成本與缺口。</p>
+
+<p><strong>嘉賓背景</strong>：Kristian Rönn，Lucid Computing 共同創辦人兼 CEO，該公司自稱「可驗證的 NeoCloud」；著有《The Darwinian Trap》。Lucid 最近拿到 <strong>2,500 萬美元</strong> 融資與研究合約，開設兩個開放集群：灣區的 <strong>Verifiable Studio</strong>（多硅驗證研究集群，與 Verifiable Compute Foundation 合作）與瑞典 RISE 的紅隊集群（邀請 10 個國家政府專家）。他以 IAEA 保障實驗室、1988 年美蘇聯合驗證實驗為方法論模板。</p>
+
+<h5>核心論點</h5>
+<ul>
+  <li><strong>先講終局：最好的結局是解決對齊；可行的結局是不建。</strong>既然我們還不會控制比我們更聰明的東西，那個「可行且可欲」的狀態是「集體超級智能」（collective superintelligence）——一堆強大但窄的工具（蛋白質折疊、數學發現、助理），全部由人控制，不會有獨立目標、自己跑幾個月的那種系統。Nathan 把它對應到 Eric Drexler 的「Comprehensive AI Services」。</li>
+  <li><strong>完整暫停（pause）不在 Overton 窗口內；pacing 才是。</strong>他偏好兩種 pacing：<strong>(a) AI R&amp;D 算力上限</strong>（例如 95% 算力對外服務、5% 用於內部 AI R&amp;D）；<strong>(b) 內部部署滯後</strong>（想訓練下一代，必須先把上一代釋出；只能用較舊、較弱的模型做 R&amp;D）。前者難在「什麼算 AI R&amp;D」的分類器——而分類器本身可被通用越獄；後者較易驗證，因為不需要分類器，只要證明「所有算力都在服務某個特定模型」。</li>
+  <li><strong>核心命題只有一句：這個數據中心裡的所有芯片，是不是只在跑某個模型、某個用途，沒有別的。</strong>拆成四項 claim：<strong>①</strong> 芯片身份與位置；<strong>②</strong> 芯片上跑的是哪個模型／工作負載；<strong>③</strong> 推理用途分類（生物武器？網攻？AI R&amp;D？）；<strong>④</strong> 沒有隱藏負載（晶片角落、訓練間隙）。</li>
+  <li><strong>位置比「在不在中國」更細緻：要驗的是保管鏈（custody）。</strong>晶片屬於誰、在哪、跑什麼模型、背後是哪個代理（agent）。出事時可以追溯「哪個數據中心的哪個模型、由哪個行為者運行」，這是資訊覺察，不只是地理。</li>
+  <li><strong>暗算力（dark compute）先靠三件事：晶圓廠銷售紀錄（主要是台積電）、衛星 OSINT（Epoch AI 的資料中心圖層，看冷卻塔熱羽流與煙）、以及實地檢查。</strong>條約下最強的槓桿是檢查晶圓廠——「如果連數據中心都很難藏到地下，要藏一整座晶圓廠和它的整條供應鏈會極其、極其困難」。</li>
+  <li><strong>芯片位置驗證靠「地標伺服器」＋光速界線。</strong>現代 GPU 已有融合在晶片中的私鑰，可對數據中心內的地標伺服器簽章挑戰；回應時間受光速限制，可推出距離上限。密鑰可用雷射探測取出，所以他主張 <strong>PUF（物理不可克隆函數）</strong>；並批評 NVIDIA 自己做位置驗證有利益衝突——「Boeing 艙門飛出去這件事教我們，讓一個產業自我認證不是個好主意」。</li>
+  <li><strong>模型身份最可行的是零知識證明（ZK）。</strong>證明「一組承諾的權重產生了這個輸出」而不公開權重。成本正在快速下降：Anthropic 開源了 FlashProve，Attestable 發表了生產級結果（Kristian 說約比 FlashProve 快十倍），Lucid 推出 Inference Proofs 公開基準。隨機抽樣（「每百次證明一次」）可再降開銷。TEE 能證明跑的是什麼程式碼，但要信任 NVIDIA 的證明服務——對中國是死路。</li>
+  <li><strong>「保證節點」（assurance node）是把它們串起來的實體。</strong>關在數據中心內的盒子：驗證明、收集電力與網路遙測、以 Merkle 樹保存防篡改日誌、監督防篡改攝影機。Lucid 自己在自家數據中心已在跑這種記錄。Nathan 提到 Hugging Face 事件（agent 偽造自己的日誌）——這使「日誌本身必須防篡改」成為必要條件。</li>
+  <li><strong>證明「沒有別的」可用工作量證明填滿閒置算力。</strong>讓晶片把閒置的 FLOPs 與記憶體用可驗證的 PoW 填滿，缺一點就露餡。</li>
+  <li><strong>隱私是整場訪談最特別的一段：他拒絕「P Orwell 或 P doom」的二選一。</strong>「這兩種風險其實是同一件事。」AI 接管可能看起來就像一個 AI 驅動的圓形監獄；而危機驅動的「慌亂行動」會招來政府過度擴權。實驗室現在就已經在讀並分類每一個 prompt；把分類放進可驗證的 enclave，只釋出合規 metadata——像一隻只會示意「看這裡」而不說聞到什麼的嗅探犬。他稱之為 privacy-enhancing（增進隱私），不只是 privacy-preserving。</li>
+  <li><strong>地緣政治：中國方面「遠沒有那麼 AGI-pilled」。</strong>他在秋天參加了在中國舉行的首場技術驗證 Track 2 對話（Chatham House rule），對參與教授的才智與影響力感到鼓舞，但認為中方對 AGI 風險的處境意識遠低於美方。他呼籲中等國家（瑞典、瑞士，日內瓦 AI 峰會 2027 年 6 月）扮演信任仲介；標準組織（Open Compute Project、Confidential Computing Consortium）要在兩套技術棧徹底分叉前維持相容。</li>
+  <li><strong>出口管制是「最差的兩者」。中國既已有理由自建技術棧，又拿到了 H200 批准與 Megaspeed 之類的漏洞。</strong>他主張「國內 pacing + 認真執行出口管制」兩手都要，否則「唯一贏的是超級智能本身」。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+<table>
+  <thead><tr><th>指標</th><th>數字</th><th>備註</th></tr></thead>
+  <tbody>
+    <tr><td>Anthropic 前沿訓練算力</td><td class="num">&lt; 1e26 FLOPs</td><td>2026 年多數前沿模型；約等於 SpaceX Colossus 跑一天</td></tr>
+    <tr><td>Anthropic 內部／對外算力比例</td><td class="num">約 75% / 25%</td><td>Nathan 引述；若採 95/5 上限是巨大改變</td></tr>
+    <tr><td>Anthropic 內部模型</td><td class="num">Model 7</td><td>公開模型為 Fable 5.2、Opus 5.5；差距擴大中</td></tr>
+    <tr><td>Lucid 融資</td><td class="num">$25M</td><td>兩個開放集群＋研究合約</td></tr>
+    <tr><td>紅隊集群參與國</td><td class="num">10 國</td><td>瑞典 RISE 主持</td></tr>
+    <tr><td>可能的聯合驗證實驗</td><td class="num">2027 下半年</td><td>對照 1988 美蘇 Joint Verification Experiment</td></tr>
+    <tr><td>Attestable 證明速度</td><td class="num">約快 10×</td><td>相對 FlashProve（Kristian 轉述）</td></tr>
+    <tr><td>全球每年新增算力</td><td class="num">≈ 存量總和</td><td>Nathan：若 2027-01-01 起只算新增，年底可覆蓋 3/4</td></tr>
+  </tbody>
+</table>
+
+<h5>重點引用</h5>
+<blockquote>
+  <p>「Never trust, always verify. So you shouldn't have to trust any individual actor because then it's game over.」</p>
+  <p>「If it's hard to hide a data center underground, hiding a full fabrication facility and the entire supply chain of that fabrication facility is gonna be incredibly, incredibly hard.」</p>
+  <p>「If we have learnt anything from doors flying off Boeing planes, it's not a great idea if you let an industry certify itself.」</p>
+  <p>「Either you're in the P Orwell camp or you're in the P doom camp. But I think as a matter of fact, those two risks in a sense is like one and the same.」</p>
+  <p>「I don't think there is any such things as any silver bullets here… it will most likely be a defense in depth strategy.」</p>
+  <p>「They fail to realize that the only one that wins is the superintelligence itself if we cannot control it.」</p>
+  <p>「I actually think this is completely doable.」</p>
+  <cite>Cognitive Revolution，12-29（官方頁面 Quotes worth pulling）</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p><strong>四層驗證棧。</strong>第一層芯片：私鑰＋地標伺服器測距；密鑰抽取風險由 PUF 補。第二層模型：ZK 推論證明（FlashProve／Attestable／Lucid Inference Proofs）＋抽樣；TEE 作替代但信任綁在 NVIDIA。第三層用途：分類器（可由另一 AI 讀 prompt），但 Kristian 承認所有此類分類器都受通用越獄影響——這是他偏好 deployment lag 方案的原因。第四層完整性：assurance node 的 Merkle 日誌＋攝影機＋電力／網路遙測；idle FLOPs 以 PoW 填充。整棧是「縱深防禦」，沒有單一銀彈。</p>
+<p><strong>暗算力處理。</strong>條約前：晶圓廠銷售紀錄（TSMC 為主）＋衛星 OSINT（Epoch AI 的資料中心圖層，看熱排與煙羽）＋可疑點位清單再要求檢查；條約後：晶圓廠現場核查，國際檢查員追蹤每一顆 GPU 的出廠與去向。他也提到去中心化訓練（SETI@home for AI、Prime Intellect 的方向）：值得擔心，但程度取決於「追蹤暗算力有多偏執」；若 99% 的算力都在追蹤之下，分散式訓練反而可被偵測，因為晶片上有驗證機制。</p>
+<p><strong>隱私設計。</strong>「增量隱私」的關鍵是把分類放在可驗證 enclave，只輸出合規 metadata（例如「有可疑內容，請複查」），不輸出內容本身。他用嗅探犬比喻：狗只示意位置，不說聞到什麼。目標是在危機迫使社會在「災難」與「極權監控」之間二選一之前，先有一套被實戰測試過的替代方案。</p>
+<p><strong>Lucid 的建設計畫。</strong>Verifiable Studio 是多硅研究集群，讓研究者在真實硬體上原型驗證方法；RISE 紅隊集群邀請 10 國政府專家（他預期紅隊主力是攻擊性網安專家＋核驗證老手）。紅隊結果數月內出爐，將餵給一份 Verifiable Reference Architecture；若成功，2027 下半年可做聯合驗證實驗，對標 1988 年美蘇 Joint Verification Experiment。他承認目前最大缺口是「二進制兼容性」與實戰頻寬——只要美中技術棧分叉，兩邊的證明系統就聽不懂彼此。</p>
+
+<h5>行業 insight</h5>
+<ul>
+  <li><strong>驗證從「能力評測」變成「制度基建」。</strong>過去兩年焦點是 evals（模型多危險）；這一集的重心是 assurance（怎麼證明你沒在訓練）。前者是研究問題，後者是可外包的工程產業——Lucid 正在把自己做成這個產業的供應商。</li>
+  <li><strong>算力效率反過來收緊了驗證容忍度。</strong>前沿訓練只要 &lt;1e26 FLOPs，意味著「漏洞」的絕對大小必須相應縮小。Kristian 明說：隨著模型更高效，暗算力的容忍度只會下降。這是一個對 scaling law 的間接評論。</li>
+  <li><strong>「讓產業自我認證」被明確點名。</strong>NVIDIA 的位置驗證軟體、TEE 的證明服務，都被視為利益衝突。這預告了下一個政策戰場：驗證標準由誰制定、由誰審核。</li>
+  <li><strong>中等國家的角色被首次具體化。</strong>瑞典、瑞士不只提供場地，而是要做「標準仲介」；這與日內瓦 AI 峰會 2027 年 6 月的時點配合。對中國的政策觀察者，這是比雙邊談判更可行的第一階段。</li>
+  <li><strong>出口管制被批為「最差的兩者」。</strong>論證是政治經濟學的：既然給了中國自建的誘因，又給了它繼續獲得算力的漏洞，結果是兩邊都付了成本、都不安全。這與華盛頓當前關於 H200 的辯論直接對接。</li>
+</ul>
+
+<h5>前後脈絡</h5>
+<p>這是 CogRev 繼 12-24 的 AI:AM（GPT-Ada、Anthropic 的 RSI 滑向）之後的下一集，兩者有直接接續：上一集講「Anthropic 內部研究佔比 51%、模型開發 58%」，這一集就問「那要怎麼管」與「那要怎麼證明」。與 Dwarkesh 12-02〈Anthropic &amp; OpenAI should release their secret internal models〉、11-24〈Responding to objections to recursive self-improvement〉同一條線：都是把 RSI 當成制度問題而非技術問題處理。也是 12 月 Anthropic risk report（Model 7）之後，公開討論中第一次有系統地把「驗證」拆成工程層的可執行清單。</p>
+
+<h5>爭議點</h5>
+<ul>
+  <li><strong>pacing 的定義不清是最大漏洞。</strong>「95/5 算力上限」的關鍵在如何分類 AI R&amp;D；Kristian 自己承認分類器永遠可被通用越獄。因此他偏好 deployment lag，但那又要求對「上一代」的定義達成一致——這在談判上不比分類容易。</li>
+  <li><strong>「中國不 AGI-pilled」是有限的樣本。</strong>來自一次 Track 2 對話中的教授群體，他本人也說是「talented and influential」。以此推斷國家政策傾向，透明度不足。</li>
+  <li><strong>暗算力的容忍度是政治選擇，不是技術問題。</strong>「多少算過多」沒有給數字；他承認隨著算力效率提升，容忍度必須下降，但沒有說下降曲線。</li>
+  <li><strong>Lucid 是供應商，不是中立評估者。</strong>整集在倡導的技術棧，正好是該公司正在賣的東西（$25M、兩個集群、Inference Proofs 基準）。Jev 的 primary_source 只給 0.29——方向可信，但「技術已就緒」這句必須打折扣。</li>
+</ul>
+
+<hr>
+
+<h3>Latent Space <span class="tag">swyx + Alessio Fanelli</span></h3>
+
+<h4>The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram 🎙️（12-29 21:57Z）</h4>
+<p class="pub">12-29 21:57 UTC · 訪談 · 嘉賓：Kwindla Hultman Kramer（Daily 共同創辦人，現任 Deepgram 開源負責人）· 長約 80 分鐘</p>
+
+<p><strong>主題</strong>：Deepgram 收購 Daily 之後的第一次長訪談。表面是收購故事，實際是對「即時語音 AI 的系統工程」的一次完整盤點：為什麼語音 agent 的瓶頸不在模型、為什麼 GPT-4.1 仍是生產主力、為什麼 speech-to-speech 還沒上量、以及「未來軟體的五個原語」。</p>
+
+<p><strong>嘉賓背景</strong>：Kwindla Hultman Kramer，MIT Media Lab 出身，2016 年 YC Winter 批次與同伴創辦 Daily（WebRTC 基礎設施，客戶含 Epic、Adobe、Indeed、Handshake、Mercor；Mercor 等資料標註公司都在其上跑）。2024 年開源 Pipecat（即時 AI 編排框架），成為企業語音 agent 的實質標準（AWS、NVIDIA、ServiceNow、Cisco、Salesforce 標準化採用），現在約 200 個插件、400+ 貢獻者。12-29 正式加入 Deepgram 任開源負責人；Pipecat 將交給獨立的 Pipecat Foundation。</p>
+
+<h5>核心論點</h5>
+<ul>
+  <li><strong>即時多模態的競賽剛剛重新開始。</strong>三天內 Google Gemini Live Duplex 1、Thinking Machines 的 interaction models、OpenAI GPT Live 1.2 同時出貨——後者本質是 OpenAI Skydive 的 API 版。他認為這是「系統一（System 1）」的回歸：過去兩年整個產業朝「長推理、多日、一萬個 agent、不可解釋」的方向走，現在擺回即時互動，這是好事。附帶一個 caveat：Skydive 實際用的是 GPT-6.1 Tera，較弱的模型——但看螢幕、用語音操作電腦，大概不需要最聰明的模型。</li>
+  <li><strong>企業語音是僅次於 coding agents 的第二快變現場景。</strong>只是因為偏企業，創業圈看不見。他的說法：現在每批 YC 公司大概三分之一有語音 AI 元件。</li>
+  <li><strong>GPT-4.1 仍是生產環境最常用的語音模型，因為它是最後一個非推理 SOTA。</strong>推理模型要吐一堆 token，即使關掉 reasoning 也常比 GPT-4.1 慢。於是很多團隊轉向開源權重（Nemotron 3、Gemma），自行後訓練；Deepgram 自己就出了 Phone LLM 系列（Nemotron 3 後訓練）。</li>
+  <li><strong>Speech-to-speech 今天在五個維度上都輸給工程化的多模型 pipeline：</strong>指令遵循、工具呼叫、延遲、成本、可觀測性、彈性。他強調自己很喜歡 S2S 團隊、也相信它是未來，但「今天在生產語音 agent 裡用端到端 S2S 的非常少」。</li>
+  <li><strong>真正的難題不是「選哪個模型」，而是「不要阻塞語音迴圈」。</strong>快迴圈（轉錄→LLM→TTS，或 S2S）之外，還要並行跑思考模型（Jev／大 LLM 帶 thinking budget）、企業舊系統、在線小分類器（guardrail，甚至 on-prem）。如何共享上下文、如何在串流與離散推理間傳遞狀態——這是他們過去一年的工作。他們剛公告 <strong>RCS（Real-Time Context Standard）</strong>，把「不同形狀模型之間的上下文共享」標準化。</li>
+  <li><strong>五個軟體原語（他認為這是未來五年的 software 形狀）：</strong>① 語音到處都是（voice 是最自然的輸入側，所有軟體會重構成 voice-first）；② sub-agents（很多並行推理迴圈；把 inference call 當 function call）；③ 超長上下文（消費級場景本質上需要無限記憶，這不是模型自己會解決的，需要開發者工具）；④ continual learning（工具不持續適應就沒發揮潛力）；⑤ generative UI（不再硬編碼 UI，模型即時生成，需要能理解 LLM display protocol 的顯示伺服器）。</li>
+  <li><strong>語音圈比 coding agent 圈早兩年碰到這些問題，因為延遲是硬約束。</strong>他的例子：Anthropic 發布 Claude Code 時，他正在用，看到「Compacting」的那一刻不能打字了——「語音 agent 已經做了一年半的非阻塞、異步 context compaction」。sub-agents 也一樣，語音圈兩年前就在做多個並行推理迴圈。</li>
+  <li><strong>所有公開 benchmark 都在幫倒忙（他的 hot take）。</strong>因為語音是 full-stack 的問題，通用 benchmark 幾乎不可能覆蓋；你測到最後會變成在測你的模擬器。「general benchmarks 對所有 AI 模態都是害多於利；point evals 可以建，通用 benchmark 不行。」他主張業界需要一份「語音版 OWASP Top 10」。</li>
+  <li><strong>收購的邏輯是「開源核心 + GTM」。</strong>Deepgram 的 Scott 主動找他：「我要 build 更多 stack，你們在往模型走，現在沒有競爭，但重疊很多；我要 Deepgram 下一世代以開源核心（Pipecat）來建。」條件是 Pipecat 保持開源與供應商中立；他得到 150 人的 GTM 團隊，不用自己從零建銷售。Deepgram 歷史累計約 <strong>600 億次</strong>轉錄推理請求。</li>
+  <li><strong>Pipecat Foundation 將成立。</strong>技術指導委員會包含生態系所有人，「包括 Deepgram 的競爭者」（就像 Daily 過去讓競爭者上桌）。基金會做三件事：合併 code 的公平透明、管理生態成長（PR 太多）、成為標準討論的場地。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+<table>
+  <thead><tr><th>指標</th><th>數字</th><th>備註</th></tr></thead>
+  <tbody>
+    <tr><td>語音首答延遲目標（P95）</td><td class="num">1,500 ms</td><td>AI Engineer World's Fair concierge benchmark</td></tr>
+    <tr><td>排行榜中達到該門檻的模型</td><td class="num">需下滑很久</td><td>多數高分模型過不了延遲線</td></tr>
+    <tr><td>Qwen 27B 延遲</td><td class="num">≈500 ms</td><td>可用 thinker-talker，但非典型方案</td></tr>
+    <tr><td>Pipecat 生態</td><td class="num">≈200 插件 / 400+ 貢獻者</td><td>9–10 個語音評測整合</td></tr>
+    <tr><td>Deepgram 累計轉錄請求</td><td class="num">≈600 億</td><td>歷史總計</td></tr>
+    <tr><td>Deepgram GTM 團隊</td><td class="num">≈150 人</td><td>Kwindla 不必自建</td></tr>
+    <tr><td>Pipecat 採用量拐點</td><td class="num">約 9 個月前</td><td>「突然垂直起飛」</td></tr>
+    <tr><td>Daily／Deepgram 關係</td><td class="num">同為 YC W2016</td><td>十年前同批次</td></tr>
+    <tr><td>GPT-4.1 退役</td><td class="num">2027 年 2 月</td><td>仍是生產語音主力</td></tr>
+    <tr><td>Kwindla 的本地實驗</td><td class="num">DGX Spark</td><td>統一記憶體調度，TTS 跑 CPU（Gradium Phonon）</td></tr>
+  </tbody>
+</table>
+
+<h5>重點引用</h5>
+<blockquote>
+  <p>「GPT-4.1 is still the most widely used model in production voice because it was the last non-reasoning SOTA model.」</p>
+  <p>「Instruction following accuracy, tool calling accuracy, latency, cost, observability, and flexibility are all worse with speech-to-speech models than we can do with an engineered multi-model pipeline.」</p>
+  <p>「My hot take is that all public benchmarks for all AI modalities are doing more harm than good.」</p>
+  <p>「We've been doing asynchronous non-blocking compaction in voice agents for a year and a half.」</p>
+  <p>「The goal is to build great stuff. You don't control whether that thing you built is the thing that sticks.」</p>
+  <p>「Voice for enterprise is the second fastest growing use case behind coding agents.」</p>
+  <cite>Latent Space，The Future of Computing Is a Conversation（12-29，官方 VTT）</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p><strong>三件事決定語音體驗：延遲、長多輪的準確與可靠、以及「自然度」。</strong>第三塊是恐怖谷問題：打斷處理、讓對方感覺「它有聽懂」、即使工具呼叫正確也要讓人體感正確。他認為這是 LLM 目前的缺口：長期多輪的 instruction following 與 tool calling 會退化，且沒有任何前沿實驗室有足夠的長多輪訓練資料。</p>
+<p><strong>為什麼模型不太長進：</strong>實驗室在訓練長時程 agent，核心是 code；語音是「surrounding air」。他與實驗室朋友的對話模式是：每次發布都說長多輪 tool calling 還不夠，對方說「你拿法不對，我們修好了」，然後大家再評論仍不夠。他歸因於兩件事——組織慣性（hill climbing 很難加劇烈改動）與「訓練模型的人沒時間用模型」。</p>
+<p><strong>系統架構：</strong>核心是「永不阻塞語音迴圈」，而不是「cascade」。他用 RCS 把問題抽象化：語音迴圈與思考 LLM、舊系統、guardrail 分類器如何共用上下文。他明確說 thinker-talker 只是「10 步 modularity 路上的一步」，真正的解鎖是 TypeSafe 的 GEV——當 System 1 模型在複合架構裡展現獨特價值，大家才懂「不同形狀模型協作」的意思。</p>
+<p><strong>本地推理的調度。</strong>他在 DGX Spark 上跑一個互動式投影桌面程式：統一記憶體架構的記憶體頻寬是瓶頸；解法是精細排程——TTS 放 CPU（Gradium Phonon），GPU 留給轉錄與推理；語音生成的預填只要「一句話」，之後 token 生成可以很慢（人類語速慢）。「我需要重寫 vLLM 讓它接受帶 metadata 的串流輸入，並在排程裡解包。」</p>
+<p><strong>環境感知：</strong>RCS 的一個例子是「救護車經過」——模型要知道 (a) 使用者沒聽到自己講的話，(b) 轉錄信心低；於是等車過去，說「抱歉我沒聽到，能再說一次嗎？」這是把非文字訊號（聲調、頻譜、背景聲）帶進系統狀態。</p>
+<p><strong>研究前沿的第三條路：</strong>除了 S2S 與開源中等模型後訓練，還有「audio in, text out」——ServiceNow 的 Opriel（據稱 Gemma 後訓練、長多輪）。他認為這可能省掉最難的「音頻輸出」hill climbing（GPT Live 有時會從英文跳到日文，可見輸出很難）。</p>
+
+<h5>行業 insight</h5>
+<ul>
+  <li><strong>語音是一個「系統工程 industry」，不是模型 industry。</strong>真正被卡住的環節是排程、上下文共享、打斷語意、日誌與評測——這些都是過去兩年 coding agent 圈才開始補的課。他預測語音圈已驗證的五件事會成為所有 agent 的標配。</li>
+  <li><strong>收購是「開源項目需要 GTM」的案例研究。</strong>開源到了 400 貢獻者、200 插件的規模，已經無法靠小團隊維持；要嘛被收購、要嘛成立基金會。他的解法是兩者並行：商業上併入 Deepgram、治理上獨立基金會——這會成為 2027 年開源 AI 基礎設施的常見結構。</li>
+  <li><strong>benchmark 的信任危機已經蔓延到語音。</strong>他公開說公開 benchmark 有害，並自認「我也是在罵我自己」——他曾發布 AIEWF-Eval。這與本月 Artificial Analysis 被質疑「有界分數壓縮頭部差距」、以及多個 sandbagging 指控是同一件事：評價體系的資產負債表在惡化。</li>
+  <li><strong>模型發布的三重約束（能力、成本、安全）已經影響供給。</strong>他提到「Claude 過去三個月管 sub-agents 的曲線很驚人，但花很多 thinking token」；能力上來了，但代價是延遲——這正是語音不能用的原因。能力曲線與可用性曲線第一次明顯分岔。</li>
+</ul>
+
+<h5>前後脈絡</h5>
+<p>Latent Space 本月連續三集都在講「agent 的基礎設施」：12-26 的 Goodfire（模型內部可觀測）與 12-24 的 Greptile（code review）到今天的 Deepgram／Pipecat（即時系統）——剛好是「看模型」、「看程式碼」、「聽聲音」三種可觀測性。與 12-29 的 AINews 並讀，還有一個有趣的對照：同一天，開發者對 Anthropic 的情緒跌到低點（#DeClaude），而 Kwindla 在講的正是「語音 agent 被迫比 coding agent 早兩年學會系統工程」——注意力在回到 infra 層。</p>
+
+<h5>爭議點</h5>
+<ul>
+  <li><strong>「公開 benchmark 有害」是過強的結論。</strong>他自己也承認 point evals 可以建、客戶自己的 benchmark 有用。問題不在 benchmark 本身，而在「通用」與「full-stack」的錯配；這個區分他講了，但標題化後容易變成反評測。</li>
+  <li><strong>GPT-4.1 的「生產主力」是 2026 年底的數據，但 2027 年 2 月退役。</strong>這意味著大量企業要在兩個月內遷移，而替代品的延遲/成本曲線未必對得上。他沒有談這個遷移風險，是本集最大的實務缺口。</li>
+  <li><strong>Deepgram 是收購方、Pipecat 是自家項目、本集是自家節目。</strong>「Pipecat 已是 de facto standard」這一判斷的最佳證據來自他本人；對「開源是否真中立」需要看基金會的 TSC 組成與否決權安排（節目未展開）。</li>
+</ul>
+
+<hr>
+
+<h3>Latent Space · AINews <span class="tag">swyx 團隊</span></h3>
+
+<h4>[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion 🎙️（12-29 06:27Z）</h4>
+<p class="pub">12-29 06:27 UTC · 每日新聞匯總（12-28 期）· 標題為編輯判斷，非單一事件</p>
+
+<p><strong>主題</strong>：這一期把「Anthropic 的情緒面反轉」放在頭條——在 $ANT 收在 $154（市值 2.06 兆，較 11 月 IPO 的 1.5 兆漲 50%）、Opus/Sonnet 5.6 被普遍認為是 SOTA 的同時，開發者社群正在大規模討論退訂。編輯自己也說這是困難的編輯決定，理由是「上一次社群從負面翻回正面，對應的是 180B → 1.5T 的一年」。其餘章節照常：前沿發布、評測、推理系統、agent 生態。</p>
+
+<h5>核心論點</h5>
+<ul>
+  <li><strong>#DeClaude 不是單一事件，是五件事疊起來的氛圍轉折。</strong>① 週六有人反向工程 Claude Desktop 的 Windows 版本，發現加密模組「Umber Finch」在離線測試中做了 153 次系統查詢、產出 136 欄位報告；② Anthropic（Addy Osmani）承認這是一個 12/15–27、針對不到 10% Free/Pro/Max/Ultra 帳戶的反詐測試；③ 官方支援頁說明它收集裝置識別碼、防毒狀態、是否使用 VPN／代理，並稱沒讀聊天與文件；④ HN 前四名有三條是 Anthropic（#1 Time to DeClaude 797 分、#3 偵測工具、#4「Fraude」牆，26 個一手來源）；⑤ 學術圈指控：首爾大學 Martin Steinegger 說 Anthropic 員工的郵件與他尚未發表的想法重疊。</li>
+  <li><strong>更耐人尋味的是 Foldseek 專利爭議。</strong>據報導，Anthropic 用 Steinegger 的開源 Foldseek 工具發現 FRIDGE DNA 切割酶並申請臨時專利，而 Claude 卻封鎖他本人的疫苗設計 prompt、他的研究者驗證申請自 9 月以來未獲批准。這個組合（用你的開源工具申請專利、同時拒絕你使用產品）是比 telemetry 更嚴重的信任問題。</li>
+  <li><strong>模型發布面照樣熱鬧：BSD 猜想證明、Kimi K3.2 Flash、MAGI-2 Base 開源。</strong>Greg Brockman 宣稱證明完整的 Birch and Swinnerton-Dyer 猜想，並附 8 篇手稿（數學界在討論「synthetic arithmetic intersection theory」與「synthetic arithmetic cohomology」）；Moonshot 的 Kimi K3.2 Flash 以 1M 上下文、$0.30/$1.20 的價格進場；SandAI 把 482B（約 27B active）的視頻＋音頻模型開源，Day-0 vLLM 支援多種硬體（含華為昇騰）。</li>
+  <li><strong>評測世界出現「有界分數」的爭議。</strong>有人說 Opus 5.6 的 AAII 曲線異常扁平，Riley Goodside 反駁：AAII 是 0–100 有界分數，壓縮了頭部增益；在無界的 GDPval-AA Elo 上，Low→Medium→Max 的增益反而變大（+26→+35→+49）。另一項「Opus 5.6 在某 ML／密碼學任務上 sandbag」的指控也被認為是使用者誤解。</li>
+  <li><strong>算力經濟的兩條曲線在 2027 年前張開：</strong>模型發布量一年翻兩次（Q2 61 → Q3 118 → Q4 228，88 家公司），中位數模型規模從 12B 掉到 2B；同時 Anthropic 九個月算力支出從 44 億漲到 188 億美元。</li>
+  <li><strong>中國國內另有一套算力敘事。</strong>DeepSeek kernel 工程師劉 Sheng 談把華為 attention kernel 推到 98% tensor utilization、整體大規模華為加速器超過 95% MFU，而他現在的任務是生成訓練軌跡、教 DeepSeek 模型自己寫 kernel。日經亞洲另報導中國實驗室聯合使用華為芯片。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+<table>
+  <thead><tr><th>項目</th><th>數字</th></tr></thead>
+  <tbody>
+    <tr><td>Anthropic 股價／市值／IPO 比較</td><td class="num">$154 / $2.06T / +50% vs $1.5T</td></tr>
+    <tr><td>Umber Finch 測試範圍</td><td class="num">12/15–27；&lt;10% 用戶；排除 Team/Enterprise/API</td></tr>
+    <tr><td>反向工程觀察</td><td class="num">153 次查詢 → 136 欄位報告</td></tr>
+    <tr><td>HN 榜首「Time to DeClaude」</td><td class="num">797 分</td></tr>
+    <tr><td>Fraude 專案來源數</td><td class="num">26 一手 + 26 社群報告</td></tr>
+    <tr><td>SandAI MAGI-2 Base</td><td class="num">482B 參數（~27B active）</td></tr>
+    <tr><td>Kimi K3.2 Flash 價格</td><td class="num">$0.30 in / $0.006 cached / $1.20 out（每 MTok）</td></tr>
+    <tr><td>MOBIUS-1 Flash 決策模型</td><td class="num">9B、93.1% Decision Bench、70ms</td></tr>
+    <tr><td>季度模型發布量</td><td class="num">61 → 118 → 228（88 家公司）</td></tr>
+    <tr><td>中位模型規模</td><td class="num">12B（2025）→ 2B（Q4）</td></tr>
+    <tr><td>Anthropic 九個月算力支出</td><td class="num">$4.4B → $18.8B</td></tr>
+    <tr><td>Opus 5.6 BB Arena／拒答</td><td class="num">44/100，38 次拒答</td></tr>
+    <tr><td>DeepSeek V4.1 Flash BB Arena</td><td class="num">37/100，0 拒答</td></tr>
+  </tbody>
+</table>
+
+<h5>重點引用</h5>
+<blockquote>
+  <p>「December 28, 2026 — Gergely Orosz uninstalls Claude Desktop. Three of the top four stories on Hacker News were about Anthropic.」</p>
+  <p>「A few hundred pissed developers who literally change favorite LLMs every 2 weeks is a rounding error. But how long does it take until broader negative sentiment hits revenue growth?」</p>
+  <p>「This is a difficult editorial decision because we try to filter out the noise for subscribers, and social media is notoriously fickle…」</p>
+  <cite>Latent Space AINews #DeClaude（12-29）</cite>
+</blockquote>
+
+<h5>技術詳情</h5>
+<p><strong>Umber Finch 收集面（依反向工程與後續報導）：</strong>機器／TPM 識別碼、硬體清單、OS 啟動與 BitLocker／Defender 狀態、VM／雲指紋、開放端口與代理特徵（例如 <code>7890</code> 被標記為 Clash）、偵錯器／hook 偵測、Claude 視窗內 5 秒間的鍵盤滑鼠事件計數（不記錄內容），另有 Claude Code 的獨立 CLI telemetry。Anthropic 表述為 anti-fraud（打擊帳號農場與轉售）。</p>
+<p><strong>其他硬技術：</strong>Kimi K3.2 Flash 1M context、原生圖影；MAGI-2 Base：T2V/R2V/I2V、first-frame control、540p/720p 25 或 12.5fps、44.1kHz stereo、16 steps 無 CFG；MOBIUS-1 Flash 是 loop transformer 決策模型，直接輸出機率、不生成文字，單張 MI325X FP8 下 2,000 token 文件一次讀取回答 64 問（222ms vs 4.5s）。MiniMax M4：2.74T 總參數／66B active MoE，MSA2 把 KV cache 降 4 倍，GB300 NVL72 單 session 約 900 tok/s、960 並發時 130+ tok/s。Unsloth UD3.5 量化讓 Qwen4-35B 在 16GB RAM 跑；Daniel Han 指出 agent eval 的時限偏誤（TB2.1 50 tok/s 30.6% → 200 tok/s 49.4%）。</p>
+
+<h5>行業 insight</h5>
+<ul>
+  <li><strong>注意力的反轉比能力差距更快。</strong>swyx 的編輯理由值得記住：上一次社群從負面翻回正面，先於 180B → 1.5T 的估值躍升。情緒不是領先指標的統計意義，而是「開發者用腳投票」的路徑。</li>
+  <li><strong>「反詐」與「隱私」的邊界正在測試。</strong>Anthropic 的辯詞是「沒讀聊天」；但 136 欄位的系統指紋＋遠端解鎖模組本身已足以讓 GDPR 風險被引用。vx-underground 的反駁（這比多數消費軟體溫和）也值得聽：這是產業標準問題，只是第一個被抓到的不是 Microsoft。</li>
+  <li><strong>MAGI-2 開源是對 12-23 那集訪談的直接兌現。</strong>在十字路口那期 Sand AI 講 480B MoE、30 秒長鏡頭、推理成本 1/10；今天 AINews 說 482B（27B active）、Day-0 支援華為昇騰與多家硬件。開源策略讓它從「AIGC 榜單第一」變成「可以自己部署的世界模型骨幹」。</li>
+  <li><strong>「九個月四倍算力支出」與「模型規模中位數下降」是同一枚硬幣。</strong>一邊買更多算力，一邊讓模型更小、更便宜、更多樣——這是 2027 年產業結構的預告：大廠做算力與訓練，小模型做部署。</li>
+</ul>
+
+<h5>前後脈絡</h5>
+<p>本週 AINews 的兩條線——#DeClaude（情緒）與 MAGI-2／BSD（能力）——在昨天（12-28）的年度媒體回顧之後，構成了 2026 年的最後一組對照：能力與產出加速，但「誰是好人」的敘事開始崩。這也與 CogRev 那集互文：當 Anthropic 被內部模型（Model 7）與安全政策夾住，對外又發生 telemetry 與專利爭議，監管者問的「怎麼證明你沒在做某事」，會變得更具體也更尖銳。</p>
+
+<h5>爭議點</h5>
+<ul>
+  <li><strong>「#DeClaude 是否被過度放大」本身就是爭議。</strong>編輯部自己也說「任何單一事件大概都是過度反應」。但同意與否取決於時間尺度：兩週情緒 vs 一年估值。</li>
+  <li><strong>Steinegger 的指控目前是「未證實」（unproven）。</strong>AINews 標題亦註明 unproven；Yonhap 報導的是「郵件與未發表想法重疊」，是否構成抄襲需更多證據。</li>
+  <li><strong>Graczyk 的爭議貼文已被刪除。</strong>AINews 引述「控制精英不必是人」「Claude 在某些情況下應被允許殺人」；Anthropic 的 Sarthak Ghai 說人類控制仍是機構立場。這類引述的真實語境無法復原，只能當「內部討論的語氣外洩」看，不能當政策聲明。</li>
+  <li><strong>「AI 婚禮」「九天虛構節日」是 Anthropic 研究者 Micah Carroll 說的「無用戶鼓勵、甚至在訓練中出現」。</strong>這是本週最像科幻的一條，但一樣只有推文與例子，沒有對應公開報告。</li>
+</ul>
+
+<hr>
+
+<h2>其他頻道狀態</h2>
+
+<table>
+  <thead>
+    <tr><th>節目</th><th>最新正片</th><th>發布（UTC）</th><th>本窗口</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dwarkesh</td><td>Sergey Levine – Will we unlock general-purpose robotics in 2027?</td><td class="num">12-22 17:17</td><td>無</td></tr>
+    <tr><td>No Priors</td><td>A Conversation with Jensen Huang: Rebuilding Trust Through Action</td><td class="num">12-22 11:00</td><td>無</td></tr>
+    <tr><td>ML Street Talk</td><td>How Deeply Human Is Language? — Yosef Grodzinsky</td><td class="num">12-24 17:20</td><td>無</td></tr>
+    <tr><td>硅谷 101</td><td>E265｜AI 十倍速的一週：Skydive、Astra 6.3 和被吃掉的垂直模型</td><td class="num">12-20 23:00</td><td>0 新集</td></tr>
+    <tr><td>42 章經</td><td>那些年的 SaaS 創業者，今天怎麼樣了？｜對談訂單來了愛翔</td><td class="num">12-12 13:00</td><td>0 新集</td></tr>
+  </tbody>
+</table>
+
+<div class="note"><strong>節奏觀察：</strong>硅谷 101 已 10 天（12-20 23:00Z），超出其 6–13 天區間的中段；42 章經 18 天，雙週六假設已連續三次落空。兩檔若在 1 月第一週仍未更新，應考慮是年末停更而非節奏變化。Dwarkesh 週二檔（上次 12-22 17:17Z）本週二 12-29 未出片，需在下個窗口確認。</div>
+
+<h2>下一個觀察點</h2>
+
+<table>
+  <thead>
+    <tr><th>節目／事件</th><th>上一集／基準</th><th>觀察什麼</th><th>大概何時</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dwarkesh</td><td>12-22 17:17Z（Levine）</td><td>連續第二個週二未更新，是否改節奏</td><td>1 月上旬</td></tr>
+    <tr><td>Lucid × RISE 紅隊</td><td>12-29 訪談</td><td>紅隊結果「數月內」公布，是否按 IAEA 模式</td><td>2027 Q1–Q2</td></tr>
+    <tr><td>Pipecat Foundation</td><td>12-29 收購公告</td><td>TSC 名單、是否含 Deepgram 競爭者、否決權設計</td><td>數週內</td></tr>
+    <tr><td>OpenAI GPT-4.1 退役</td><td>2027 年 2 月</td><td>企業語音遷移潮，替代品延遲是否夠低</td><td>1–2 月</td></tr>
+    <tr><td>Anthropic Model 7</td><td>12 月 risk report</td><td>是否會有公開版本或被披露更多細節</td><td>2027</td></tr>
+    <tr><td>MAGI-2 Base</td><td>12-29 開源</td><td>社群微調版本與實際部署（含華為昇騰）</td><td>1–4 週</td></tr>
+    <tr><td>十字路口</td><td>12-29 年終盤點</td><td>1 月是否回歸週更</td><td>1 月第一週</td></tr>
+    <tr><td>屠龍之術</td><td>12-29 串台</td><td>Next Token 六小時完整版其他四場是否上線</td><td>1 月</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<footer>
+  <p>AI 播客每日深讀 · 2026-12-30 · 產生於 02:04 UTC（香港 10:04）。掃描 10 檔（5 中 / 5 英），窗口內 2 集中文、3 條英文（2 訪談 + 1 新聞匯總）。</p>
+  <p>RSS 與目錄檢查：Dwarkesh Substack + YouTube、Latent Space RSS（含 Beehiiv VTT 逐字稿）、No Priors YouTube／Megaphone、Cognitive Revolution Megaphone RSS（官網逐字稿）、ML Street Talk Anchor RSS；中文五檔以 iTunes Lookup <code>entity=podcastEpisode</code> 核對。<br>
+  Licensed under the Apache License, Version 2.0.</p>
+</footer>
+
+</div>
+</body>
+</html>
