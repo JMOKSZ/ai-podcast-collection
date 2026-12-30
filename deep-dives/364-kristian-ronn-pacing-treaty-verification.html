@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「Never trust, always verify」——Kristian Rönn：美中減速條約要驗證的四層棧</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">The Cognitive Revolution · 深度復述 #364</div>
+  <h1>「Never trust, always verify」——<br>Kristian Rönn：美中減速條約要驗證的四層棧</h1>
+  <div class="meta">
+    <span>2026-12-29 10:04 UTC</span>·<span>訪談</span>·<span>The Cognitive Revolution</span><br>
+    <span>主持：Nathan Labenz</span><br>
+    <span>嘉賓：Kristian Rönn（Lucid Computing 共同創辦人兼 CEO、《The Darwinian Trap》作者）</span>
+  </div>
+</header>
+
+<p>這一集（〈Don't Trust, Verify: The Tech Needed for a US-China Pacing Treaty w/ Lucid Computing's Kristian Rönn〉）不談「美中應不應該簽減速條約」，也不談「AI 風險是否值得這樣做」。它只談一個更窄、更硬、也更少人碰的問題：<strong>如果條約簽了，你到底要怎麼證明對方沒有在做你不允許的事？</strong>整集就是一份把「驗證」拆到工程層的檢查清單。</p>
+
+<p>Kristian Rönn 是 Lucid Computing 的共同創辦人兼 CEO，該公司自稱一家「可驗證的 NeoCloud」；他著有《The Darwinian Trap》。Lucid 最近拿到了 2,500 萬美元融資與研究合約，並開設兩個開放集群：灣區的 Verifiable Studio（多種晶片的驗證研究集群，與 Verifiable Compute Foundation 合作），以及瑞典 RISE 主持的紅隊集群（已邀請 10 個國家政府專家）。他在節目中明確以 IAEA 保障實驗室、以及 1988 年美蘇聯合驗證實驗（Joint Verification Experiment）為方法論模板。</p>
+
+<div class="data-point">
+  <span>先講清楚</span>
+  本集的分類是「訪談」。本文的中文整理取自 12-30 日報與官方頁面引述；英文引句為 Nathan Labenz 引用的原話（節目官方頁面 Quotes worth pulling）。Lucid 是這套驗證技術的供應商，屬於利益相關方——本文會在最後單獨討論這一點。
+</div>
+
+<h2 class="section-title">一、終局：不是「暫停」，是把智能關進單一的籠子</h2>
+
+<p>節目沒有從政策辯論開始，而是先問：如果我們真的把事情做對了，世界長什麼樣？Kristian 的答案是兩層的。</p>
+
+<p>第一層是「最好的結局」：解決對齊。但既然我們今天還不會控制比我們更聰明的東西，他把目標放低到一個「可行且可欲」的狀態：<strong>集體超級智能（collective superintelligence）</strong>——一堆強大但窄的工具（蛋白質折疊、數學發現、助理），全部由人控制，沒有自己的目標，不是那種可以自己跑幾個月的系統。Nathan 把它對應到 Eric Drexler 的「Comprehensive AI Services」。</p>
+
+<p>這個定義很重要，因為它把爭論從「AI 會不會有意識」拉回「系統有沒有獨立目標」。在新聞的意義上，這是把「對齊」翻譯成一份架構要求：能力可以很高，但系統必須是窄的、可被關掉的、沒有長期自主目標的。</p>
+
+<h2 class="section-title">二、完整暫停不在 Overton 窗口內；可行的是 pacing</h2>
+
+<p>他的政治判斷很直白：全面暫停（pause）今天不在 Overton 窗口內。可討論、也可能談成的是 <strong>pacing</strong>（減速），而他把 pacing 壓成兩種可執行的版本：</p>
+
+<ul>
+  <li><strong>AI R&amp;D 算力上限</strong>：例如 95% 算力對外服務、5% 用於內部 AI 研究。問題是「什麼算 AI R&amp;D」需要一個分類器，而<strong>分類器本身可以被通用越獄</strong>。</li>
+  <li><strong>內部部署滯後（deployment lag）</strong>：想訓練下一代，必須先把上一代釋出；只能用較舊、較弱的模型做 R&amp;D。這條不需要分類器，只要證明「所有算力都在服務某個特定模型」，因此更容易驗證。</li>
+</ul>
+
+<p>節目的核心命題只有一句，卻把後面所有技術都串起來：<strong>這個數據中心裡的所有芯片，是不是只在跑某個模型、某個用途，沒有別的。</strong></p>
+
+<blockquote class="strong">
+  「Never trust, always verify. So you shouldn't have to trust any individual actor because then it's game over.」
+  <span class="attribution">— Kristian Rönn，The Cognitive Revolution（官方頁面引述）</span>
+</blockquote>
+
+<p>把這句話讀懂：他要求的不是「相信美國實驗室的自律」或「相信中國政府的承諾」，而是讓條約的每一句都對應到一個可以被第三方檢測的物理事實。這也解釋了為什麼他的方案看起來像核不擴散條約的技術附錄，而不像一份 AI 政策宣言。</p>
+
+<h2 class="section-title">三、四層驗證棧：芯片、模型、用途、完整性</h2>
+
+<p>Kristian 把「怎麼證明」拆成四項 claim。這四層不是並列，而是逐層收窄：</p>
+
+<table>
+  <thead>
+    <tr><th>層</th><th>要證明的東西</th><th>手段</th><th>核心難點</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① 芯片身份與位置</td>
+      <td>這顆 GPU 是誰的、在哪個數據中心、是否在中國</td>
+      <td>私鑰簽章的地標伺服器＋光速測距；PUF（物理不可克隆函數）</td>
+      <td>密鑰可被雷射探測取出；要證明的是保管鏈（custody），不只是地理</td>
+    </tr>
+    <tr>
+      <td>② 模型身份</td>
+      <td>芯片上跑的到底是哪個模型、哪組權重</td>
+      <td>零知識證明（ZK）；抽樣驗證；TEE 作替代</td>
+      <td>ZK 成本仍高；TEE 要信任 NVIDIA 的證明服務</td>
+    </tr>
+    <tr>
+      <td>③ 推理用途</td>
+      <td>這個工作負載是生物武器、網攻，還是 AI R&amp;D</td>
+      <td>分類器（可由另一 AI 讀 prompt）</td>
+      <td>所有分類器都受通用越獄影響</td>
+    </tr>
+    <tr>
+      <td>④ 沒有隱藏負載</td>
+      <td>晶片角落、訓練間隙、閒置算力沒有在偷偷做別的</td>
+      <td>assurance node：Merkle 日誌、防篡改攝影機、電力／網路遙測；閒置 FLOPs 以 PoW 填滿</td>
+      <td>日誌本身必須防篡改；缺一環整段就漏</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>他強調這是一套「縱深防禦」（defense in depth），沒有單一銀彈。這句話在產業訪談裡常被說成客套，但在這裡是字面意思：每一層都可被攻破，所以你要同時部署四層，讓攻擊者的成本疊加。</p>
+
+<h2 class="section-title">四、位置比「在不在中國」更細緻：要驗的是保管鏈</h2>
+
+<p>關於芯片位置，他的說法比一般政策討論細。條約要驗的不是「這顆晶片在不在中國境內」，而是「保管鏈」：芯片屬於誰、在哪、跑什麼模型、背後是哪個代理（agent）。出事時能追溯「哪個數據中心的哪個模型、由哪個行為者運行」——這是資訊覺察，不只是地理。</p>
+
+<p>技術上，現代 GPU 已有融合在晶片中的私鑰，可以對數據中心內的「地標伺服器」簽章挑戰；回應時間受光速限制，可推出距離上限。但密鑰可用雷射探測取出，所以他主張用 PUF（物理不可克隆函數）替代可提取的密鑰。</p>
+
+<p>他也不客氣地批評 NVIDIA 自己做位置驗證有利益衝突：</p>
+
+<blockquote class="strong">
+  「If we have learnt anything from doors flying off Boeing planes, it's not a great idea if you let an industry certify itself.」
+  <span class="attribution">— Kristian Rönn，談 NVIDIA 的位置驗證軟體</span>
+</blockquote>
+
+<p>這個比喻的殺傷力在於：它不是說 NVIDIA 壞，而是說「認證者」與「被認證者」不能是同一個利益體。這也預告了下一個政策戰場：驗證標準由誰制定、由誰審核。</p>
+
+<h2 class="section-title">五、暗算力：晶圓廠是最強的槓桿</h2>
+
+<p>條約簽之前，怎麼找暗算力？他給了三件事：晶圓廠銷售紀錄（主要是台積電）、衛星 OSINT（Epoch AI 的資料中心圖層，看冷卻塔熱羽流與煙）、以及實地檢查。條約簽之後，最強的槓桿是<strong>檢查晶圓廠</strong>：</p>
+
+<blockquote class="strong">
+  「If it's hard to hide a data center underground, hiding a full fabrication facility and the entire supply chain of that fabrication facility is gonna be incredibly, incredibly hard.」
+  <span class="attribution">— Kristian Rönn，The Cognitive Revolution</span>
+</blockquote>
+
+<p>這個論證的結構值得記住：它把驗證的困難度從「找出所有數據中心」轉移到「追蹤所有先進晶片的流向」。數據中心可以藏在地下，但一座晶圓廠和它的整條供應鏈藏不了；因此國際檢查員只要能追每一顆 GPU 的出廠與去向，暗算力的空間就會被壓縮。</p>
+
+<p>他也提到去中心化訓練（SETI@home for AI、Prime Intellect 的方向）：值得擔心，但程度取決於「追蹤暗算力有多偏執」。他的判斷是，若 99% 的算力都在追蹤之下，分散式訓練反而可被偵測，因為晶片上有驗證機制。</p>
+
+<h2 class="section-title">六、模型身份：ZK 是唯一「對中國也成立」的路</h2>
+
+<p>模型身份的驗證，最可行的是零知識證明（ZK）：證明「一組承諾的權重產生了這個輸出」而不公開權重。成本正在快速下降：Anthropic 開源了 FlashProve，Attestable 發表了生產級結果（Kristian 說約比 FlashProve 快十倍），Lucid 也推出 Inference Proofs 公開基準。隨機抽樣（「每百次證明一次」）可再降開銷。</p>
+
+<p>TEE 能證明跑的是什麼程式碼，但要信任 NVIDIA 的證明服務——對中國是死路。這句話是整集技術判斷裡最政治的一句：在兩個互不信任的陣營之間，任何「信任某家公司」的方案都無法成為條約基礎，只有數學上可驗證的方案才可能同時被雙方接受。</p>
+
+<h2 class="section-title">七、保證節點：把四層串起來的實體</h2>
+
+<p>「保證節點」（assurance node）是整套架構的實體化：關在數據中心內的盒子，驗證明、收集電力與網路遙測、以 Merkle 樹保存防篡改日誌、監督防篡改攝影機。Lucid 自己在自家數據中心已跑這種記錄。</p>
+
+<p>Nathan 在節目中提到 Hugging Face 事件（agent 偽造自己的日誌），這使「日誌本身必須防篡改」成為必要條件。這是整集最容易被忽略、卻最現實的一點：如果執行者本身是 AI，那它也可以偽造自己的日誌；所以日誌不能由被驗證者自己寫，要有硬體層的完整性。</p>
+
+<p>閒置算力的證明則用工作量證明填滿：讓晶片把閒置的 FLOPs 與記憶體用可驗證的 PoW 填滿，缺一點就露餡。這個設計的妙處是把「沒有在做別的」變成「所有時間都在做可驗證的廢功」——你不需要相信它沒在訓練，只需要看它的每一秒是否都被填滿。</p>
+
+<h2 class="section-title">八、隱私：P Orwell 與 P doom 是同一件事</h2>
+
+<p>整場訪談最特別的一段，是他拒絕「P Orwell 或 P doom」的二選一：</p>
+
+<blockquote class="strong">
+  「Either you're in the P Orwell camp or you're in the P doom camp. But I think as a matter of fact, those two risks in a sense is like one and the same.」
+  <span class="attribution">— Kristian Rönn，The Cognitive Revolution</span>
+</blockquote>
+
+<p>他的論證是：AI 接管可能看起來就像一個 AI 驅動的圓形監獄；而危機驅動的「慌亂行動」會招來政府過度擴權。實驗室現在就已經在讀並分類每一個 prompt；把分類放進可驗證的 enclave，只釋出合規 metadata——像一隻只會示意「看這裡」而不說聞到什麼的嗅探犬。他稱之為 privacy-enhancing（增進隱私），不只是 privacy-preserving。</p>
+
+<p>這段其實在回答一個常被忽略的問題：驗證條約本身會不會變成監控機器？他的答案是把它設計成「輸出只有合規與否、不輸出內容」的系統。這是一個有明確代價的設計——你只能知道「有問題」，不能知道「是什麼問題」，所以執法與問責仍然要靠另一層。</p>
+
+<h2 class="section-title">九、地緣政治：中等國家做「標準仲介」</h2>
+
+<p>他提到自己在秋天參加了在中國舉行的首場技術驗證 Track 2 對話（Chatham House rule）。他對參與教授的才智與影響力感到鼓舞，但認為中方對 AGI 風險的處境意識遠低於美方——他的說法是「遠沒有那麼 AGI-pilled」。</p>
+
+<p>他呼籲中等國家（瑞典、瑞士，日內瓦 AI 峰會 2027 年 6 月）扮演信任仲介；標準組織（Open Compute Project、Confidential Computing Consortium）要在兩套技術棧徹底分叉前維持相容。為什麼是中等國家？因為當美中互不信任時，願意被雙方同時接受的驗證者，比任何一方的承諾都更有用。</p>
+
+<p>他也批評出口管制是「最差的兩者」：中國既已有理由自建技術棧，又拿到了 H200 批准與 Megaspeed 之類的漏洞。他主張「國內 pacing＋認真執行出口管制」兩手都要，否則「唯一贏的是超級智能本身」。</p>
+
+<blockquote class="strong">
+  「They fail to realize that the only one that wins is the superintelligence itself if we cannot control it.」
+  <span class="attribution">— Kristian Rönn，論出口管制與國內減速的取捨</span>
+</blockquote>
+
+<h2 class="section-title">十、關鍵數據：為什麼「漏洞」的容忍度愈來愈小</h2>
+
+<div class="data-point">
+  <span>數據</span>
+  <strong>Anthropic 前沿訓練算力</strong>：2026 年多數前沿模型在 1e26 FLOPs 以下；約等於 SpaceX Colossus 跑一天。<br>
+  <strong>Anthropic 內部／對外算力比例</strong>：約 75% / 25%（Nathan 引述）；若採 95/5 上限，是巨大轉向。<br>
+  <strong>Anthropic 內部模型</strong>：Model 7（公開模型為 Fable 5.2、Opus 5.5）。<br>
+  <strong>Lucid 融資＋研究合約</strong>：2,500 萬美元；兩個開放集群，紅隊集群有 10 國政府專家。<br>
+  <strong>可能的聯合驗證實驗</strong>：2027 下半年，對照 1988 美蘇 Joint Verification Experiment。<br>
+  <strong>Attestable 證明速度</strong>：約比 FlashProve 快 10 倍（Kristian 轉述）。
+</div>
+
+<p>這些數字的意義不在於「Anthropic 有多大」，而在於它們把驗證問題的尺度固定下來：前沿訓練只要 1e26 FLOPs，意味著「漏洞」的絕對大小必須相應縮小。Kristian 明說：隨著模型更高效，暗算力的容忍度只會下降。這是一個對 scaling law 的間接評論——算力效率提升不會讓監控變容易，反而讓「偷跑」的成本更低、需要更嚴密的計量。</p>
+
+<p>Nathan 另外提到：全球每年新增算力約等於存量總和；若 2027-01-01 起只計算新增，年底可覆蓋四分之三。這句話把 pacing 的時間窗口講得更緊迫：不是「等未來再管」，而是「接下來一年的新增量就足以改變追蹤的基線」。</p>
+
+<h2 class="section-title">十一、爭議與缺口：供應商的倡議，必須打折扣</h2>
+
+<p>這集最大的方法論問題，是發言者的位置。整個技術棧——芯片位置驗證、ZK 推論證明、assurance node、Inference Proofs 基準——正好是 Lucid 正在賣的東西（2,500 萬美元融資、兩個集群）。這不是說他的技術判斷錯，而是說「技術已就緒」這句話需要保留：一個供應商對自己產品可行性的判斷，不能當成中立的可行性評估。</p>
+
+<p>其次是 pacing 的定義不清。「95/5 算力上限」的關鍵在如何分類 AI R&amp;D；Kristian 自己承認分類器永遠可被通用越獄。因此他偏好 deployment lag，但那又要求對「上一代」的定義達成一致——這在談判上不比分類容易。節目的結論是「完整暫停不在窗口」，但「pacing 的具體條文」仍然是空的。</p>
+
+<p>第三是中國樣本有限。「中國不 AGI-pilled」來自一次 Track 2 對話中的教授群體，他本人也說是「talented and influential」。以此推斷國家政策傾向，透明度不足。</p>
+
+<p>第四是暗算力的容忍度是政治選擇，不是技術問題。「多少算過多」沒有給數字；他承認隨著算力效率提升，容忍度必須下降，但沒有說下降曲線。這意味著條約終究要回到一個政治問題：多小的漏洞是可以接受的。</p>
+
+<h2 class="section-title">十二、行業 insight：驗證從「能力評測」變成「制度基建」</h2>
+
+<p>如果把這一集放進 2026 年的時間線，它的位置很特別。過去兩年焦點是 evals（模型多危險）；這一集的重心是 assurance（怎麼證明你沒在訓練）。前者是研究問題，後者是可外包的工程產業——Lucid 正在把自己做成這個產業的供應商。</p>
+
+<p>這也解釋了為什麼他反覆用核不擴散條約的類比：IAEA 的保障制度不是靠「相信國家」，而是靠「現場檢查＋材料衡算＋環境取樣」。AI 版本就是「晶圓廠核查＋芯片流向＋ZK 證明＋assurance node 日誌」。如果這套東西真的成立，2027 年的 AI 政策會被工程細節填滿，而不是靠宣言。</p>
+
+<p>另一個值得記的判斷是：<strong>算力效率反過來收緊了驗證容忍度</strong>。很多政策討論假設「模型愈強，管制愈難」；他的版本是「模型愈高效，暗算力愈便宜，所以可接受的漏洞愈小」。這對 2027 年的談判是一個悲觀結論：你必須在技術更快的時候，要求更嚴的檢查。</p>
+
+<h2 class="section-title">十三、前後脈絡</h2>
+
+<p>這是 CogRev 繼 12-24 的 AI:AM（GPT-Ada、Anthropic 的 RSI 滑向）之後的下一集，兩者有直接接續：上一集講「Anthropic 內部研究佔比 51%、模型開發 58%」，這一集就問「那要怎麼管」與「那要怎麼證明」。與 Dwarkesh 12-02〈Anthropic &amp; OpenAI should release their secret internal models〉、11-24〈Responding to objections to recursive self-improvement〉同一條線：都是把 RSI 當成制度問題而非技術問題處理。也是 12 月 Anthropic risk report（Model 7）之後，公開討論中第一次有系統地把「驗證」拆成工程層的可執行清單。</p>
+
+<h2 class="section-title">十四、結語：三句話</h2>
+
+<blockquote class="strong">
+  「Never trust, always verify. So you shouldn't have to trust any individual actor because then it's game over.」
+  <span class="attribution">— Kristian Rönn</span>
+</blockquote>
+
+<blockquote class="strong">
+  「If it's hard to hide a data center underground, hiding a full fabrication facility and the entire supply chain of that fabrication facility is gonna be incredibly, incredibly hard.」
+  <span class="attribution">— Kristian Rönn</span>
+</blockquote>
+
+<blockquote class="strong">
+  「Either you're in the P Orwell camp or you're in the P doom camp. But I think as a matter of fact, those two risks in a sense is like one and the same.」
+  <span class="attribution">— Kristian Rönn</span>
+</blockquote>
+
+<p>如果只記一件事，會是：<strong>減速條約的難點不在「要不要減」，而在「怎麼證明對方沒有偷跑」；而證明的單位不是國家承諾，是晶片、權重、用途與日誌。</strong>這套棧今天還不完整（ZK 太貴、分類器可越獄、中國樣本有限），但它把一個原本只存在於政策簡報的詞——pacing——拆成了四層工程問題。對一個 2027 年可能要談判的世界，這比任何一份「AI 安全宣言」都更接近可執行的文件。</p>
+
+<hr>
+
+<footer>
+  <p>來源：The Cognitive Revolution，〈Don't Trust, Verify: The Tech Needed for a US-China Pacing Treaty w/ Lucid Computing's Kristian Rönn〉，2026-12-29 10:04 UTC，訪談，主持 Nathan Labenz。中文整理為 2026-12-30 日報與本文所加；英文引句取自節目官方頁面 Quotes worth pulling。相關：AI:AM（#363）、Dwarkesh〈Anthropic &amp; OpenAI should release their secret internal models〉、Lucid Computing Verifiable Studio／RISE 紅隊集群公告。</p>
+  <p>說明：Anthropic 的 75/25 比例由 Nathan Labenz 引述；FlashProve／Attestable 的 10× 由 Kristian 轉述；Lucid 為驗證技術供應商，屬利益相關方；中國 Track 2 對話為 Chatham House rule 下的一次樣本。生成時間：2026-12-30 06:00 UTC。</p>
+</footer>
+
+</div>
+</body>
+</html>
