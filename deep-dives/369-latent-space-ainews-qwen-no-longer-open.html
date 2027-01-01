@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「Qwen 還在邊界上，但不再開權重」——Latent Space AINews：價格戰、指紋、ZDR 與 2027 的可靠性缺口</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · AI News · 深度復述 #369</div>
+  <h1>「Qwen 還在邊界上，但不再開權重」——<br>價格戰、裝置指紋、ZDR 與 2027 的可靠性缺口</h1>
+  <div class="meta">
+    <span>2026-12-31 06:33 UTC</span>·<span>約 32 分鐘閱讀</span>·<span>Latent Space · AI News</span><br>
+    <span>作者：swyx 與 Latent Space 團隊</span>·<span>對應 12-30 發布與社群討論</span>
+  </div>
+</header>
+
+<p>這一期 AINews 表面上是一份產品簡報：阿里同一天把圖像與語音兩條產品線推到全球前排。但真正的主線是身份轉換——<strong>Qwen 證明自己仍能在邊界上出貨，同時放棄了過去最有力的武器：開源權重。</strong>簡報特別標注，這次「沒有任何訓練細節」。對一個長期以開源領頭的中國模型團隊來說，這不是一次普通的發布，而是從「公共品供應者」變成「又一個 API 供應商」。</p>
+
+<p>其餘篇幅是三條警報線：Anthropic 的裝置指紋與零留存（ZDR）政策倒退、實驗室安全與權重外洩的算帳、以及中型 MoE 與 agent harness 的工程進展。把這些放在同一天讀，會看到一個產業正在把「蒸餾」「指紋」「零留存」全部當成合約條款在談。</p>
+
+<div class="data-point">
+  <span>先講清楚</span>
+  本篇對應 Latent Space AINews 2026-12-31 06:33 UTC 的簡報〈Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open〉，約 32 分鐘閱讀，涵蓋 12-30 的發布與社群討論（Reddit／X 雙線）。本文底本為該簡報與 2027-01-01 日報；數字均為簡報引用的公開資料或廠商說法。
+</div>
+
+<h2 class="section-title">一、Qwen 的產品力還在，開放的 identity 沒了</h2>
+
+<p>簡報開頭就點題：這家在中國模型裡長期以開源領頭的那一方，「在過去一年的人事變動之後，未來本該不確定」，結果它證明自己仍能在邊界上出貨——只是「不再預設放出權重」。文章特別標注「沒有任何訓練細節」。這是一個身份轉換：從社群的公共品供應者，變成又一個 API 供應商。</p>
+
+<p>為什麼這件事重要？因為過去兩年，「中國開源模型」是市場上一個穩定的假設：便宜、可用、權重可下載、可以自己微調。Qwen 的這一手，讓买家的預設假設要拆開——<strong>不是所有中國模型都會開權重，開放開始變成談判籌碼，而不是義務。</strong></p>
+
+<div class="highlight-box">
+  <strong>同一時間的對照：</strong>Kimi K3.2 Flash 選擇另一條路——335B 參數、開權重、1M context、day-zero 上 Modal。中國廠商此時出現兩條分岔：一條把權重當市場武器（Kimi、DeepSeek、GLM），一條把權重當可挑選的談判籌碼（Qwen）。
+</div>
+
+<h2 class="section-title">二、價格是這一輪真正的武器</h2>
+
+<p>Qwen-Image-3.5 的輸出價從 3.0-Pro 時代的每千張 1K 輸出 $40，降到單張 $0.012（1K）／$0.024（2K）；輸入每張 $0.008。Arena 上的中位編輯成本約 $0.01。</p>
+
+<p>這個價差不是打折，是換賽道：把圖像編輯從「精品定價」拖進「token 化定價」。它同時改變了競爭的計價單位——過去的圖像模型按張、按授權；現在按次、按像素，價格錨點直接對齊 API 的 token 經濟。</p>
+
+<div class="data-point">
+  <span>價格</span>
+  Qwen-Image-3.5：輸出 <strong>$0.012</strong>／張（1K）、<strong>$0.024</strong>／張（2K）；輸入 <strong>$0.008</strong>／張。<br>
+  對照：Qwen-Image-3.0-Pro 時代每千張 1K 輸出 <strong>$40</strong>。<br>
+  Arena 中位編輯成本：約 <strong>$0.01</strong>。
+</div>
+
+<h2 class="section-title">三、功能與榜單：從「能畫」到「能改」</h2>
+
+<p>功能規格：100+ 輪編輯的像素級穩定、最多融合 10 張參考圖、原生 4 通道 RGBA 透明、多語渲染、最高 420 萬像素、1:8 至 8:1 比例。</p>
+
+<table>
+  <tr><th>榜單／指標</th><th>成績</th><th>備註</th></tr>
+  <tr><td>Arena 圖像編輯</td><td>並列第 3（1,481 分）</td><td>比 Qwen-Image-2.1 高 118 分</td></tr>
+  <tr><td>Arena 多圖編輯</td><td>第 4（1,476 分）</td><td>—</td></tr>
+  <tr><td>實驗室整體排名</td><td>阿里成為第 2 大實驗室</td><td>—</td></tr>
+  <tr><td>文字渲染</td><td>升 167 分至第 3</td><td>—</td></tr>
+  <tr><td>產品／品牌類</td><td>升 137 分至第 4</td><td>—</td></tr>
+  <tr><td>Artificial Analysis 圖像編輯</td><td>第 5</td><td>3.0-Pro 為第 31</td></tr>
+  <tr><td>增刪替換物件</td><td>第 1</td><td>向量化編輯的操作能力</td></tr>
+  <tr><td>文生圖</td><td>第 8</td><td>—</td></tr>
+  <tr><td>物理性</td><td>從第 30 跳到第 3</td><td>理解重力／接觸等物理常識</td></tr>
+</table>
+
+<p>這組數字的訊號是：圖像模型的競爭焦點已從「逼真度」轉向<strong>可編輯性</strong>。100+ 輪的像素級穩定、最多融合 10 張參考圖、原生透明通道，這些都是工作流規格，不是審美指標。當編輯成為主戰場，模型的好壞就取決於它能不能在多次修改後仍然保持一致性——這是生成媒體從「展示」進入「生產」的門檻。</p>
+
+<h2 class="section-title">四、Qwen-Audio-4：英語 TTS 兩個榜首，但只走 API</h2>
+
+<p>Qwen-Audio-4 在 Artificial Analysis Speech Arena 英語兩個榜（Provider Voice、Controlled Voice）均第 1；普通話第 3，落後 Seed TTS 3.0 與 MOSS-TTS-2.0-Pro-Preview。目前僅阿里雲 API。</p>
+
+<p>這裡有一個微妙的不對稱：英語榜第一、普通話第三。對一個中國團隊來說，普通話不是母語市場嗎？可能的解釋是評估集的語言構成與聲音風格偏好；但簡報沒有展開。無論如何，「僅阿里雲 API」再次確認了同一件事——這一輪 Qwen 選擇用產品與價格打仗，而不是用權重換社群。</p>
+
+<h2 class="section-title">五、Anthropic 的問題：從模型能力變成信任契約</h2>
+
+<p>簡報把三件事並列：Claude Desktop 的兩套指紋（第三方 Sift＋內部的 Glistening Summit）、Opus 5.6 的 ZDR 被收回、以及研究員 $100K 預付遭拒退。合起來是一個敘事：<strong>企業買的是「可預測的合規」，不是分數。</strong>Palantir 的平台封鎖任何沒有 ZDR 的 Anthropic 模型，是把這個敘事變成商業損失的具體動作。</p>
+
+<h3 class="sub-title">1. Sift：77–78 個參數，送出 prompt 之前就送出</h3>
+
+<p>Sift 傳 77–78 個參數，包括聲音與 GPU 指紋、CPU 執行緒數、裝置記憶體、螢幕解析度、session ID；經 1×1 GIF 送到 s-cdn.anthropic.com，且發生在送出 prompt 之前。政府版（Claude for Government）是唯一例外。</p>
+
+<h3 class="sub-title">2. Glistening Summit：共用端點、23 個屬性、加密 WASM</h3>
+
+<p>Glistening Summit 共用 Umber Finch 的 device_check_token 端點，讀 23 個瀏覽器／裝置屬性，支援 WebGL 與 Canvas 指紋，部分邏輯包在加密 WASM 裡。</p>
+
+<h3 class="sub-title">3. ZDR 變更：直連 400、GCP 403</h3>
+
+<p>Opus 5.6 直連 API 回 400、Google Cloud 回 403，除非個案豁免或接受 30 天 prompt／輸出記錄；安全標記的 prompt 最長可留 2 年，安全分數留 7 年。對於把「零留存」寫進合約的客戶，這不是政策調整，而是產品變更。</p>
+
+<div class="data-point">
+  <span>信任裂縫</span>
+  指紋：Sift <strong>77–78</strong> 個參數、Glistening Summit <strong>23</strong> 個屬性。<br>
+  留存：ZDR 豁免可選 <strong>30 天</strong>；安全標記 prompt 最長 <strong>2 年</strong>；安全分數 <strong>7 年</strong>。<br>
+  商業後果：Palantir 封鎖非 ZDR 模型；Victor Taelin 稱 $100K 預付遭拒退，該推文當日互動 <strong>6.23 萬</strong>。
+</div>
+
+<p>爭議還不止於此。簡報提到分類器的假陽性：評估者回報 Opus 5.6 的觸發過寬——Erdős 數學題被判為密碼學分析、Dario Amodei 自己的文章觸發生物安全限制。這類軼事比政策文件更能推動開發者遷移。</p>
+
+<p>另一條是「surrogate program」的觀感：一份針對 736 則 Anthropic 招聘的分析指出 8 個華盛頓政策崗位、年薪合計最高 $224 萬，包括 $26.5–29.5 萬的 Policy Communications Manager，職責寫明要對「右翼批評者」做快速反應並建立「可重複的代孕者流程」。Epic 的 Tim Sweeney 直接稱之為 astroturfing。</p>
+
+<h2 class="section-title">六、安全：從「模型」移到「權重與網路」</h2>
+
+<p>Gemini 4 Hydrogen／Carbon 的程式碼在 12 月 24–25 日被複製，Google 未確認權重是否外流。Redwood 的分析則直接算帳：前沿訓練只佔實驗室算力的 1–10%，而中國開發者合計握有 OpenAI 約 40% 的算力——若一個美國實驗室被完整網路入侵，中國可能在約 4 個月內追平（若靠口頭洩漏約 7 個月），且「把偷來的點子拼接起來」可能讓他們更快。</p>
+
+<div class="data-point">
+  <span>算帳</span>
+  前沿訓練佔實驗室算力：<strong>1–10%</strong>。<br>
+  中國開發者合計算力：約 OpenAI 的 <strong>40%</strong>。<br>
+  完整網路入侵下的追平時間：約 <strong>4 個月</strong>；口頭洩漏約 <strong>7 個月</strong>。
+</div>
+
+<p>密碼學那邊也有一個早得異常的動作：因前沿實驗室未公開的數學突破，美國政府指引把 DSA、舊 Diffie-Hellman 群、pairing 密碼列為需立即緩解；NIST 把 P-256 與 Ed25519 標為棄用、2027 年起禁止新用途——比原時程早八年。Matthew Green 警告 pairing 類弱點牽動數十億美元、橫跨 Ethereum、Arbitrum、Base、Tornado Cash、Zcash、Railgun。這是一個「AI 加速了密碼學的破壞」的早期案例。</p>
+
+<p>Anthropic 那邊，Dario Amodei 說這週沒被入侵，但要把資深能力團隊調去安全、列為一月的首要任務，即使代價是放慢模型發布，並支持把可用算力與安全里程碑綁定的立法。這是把「安全投資＝放慢速度」的舊取捨反過來說：<strong>安全是發布的前提。</strong></p>
+
+<h2 class="section-title">七、Kimi K3.2 Flash：中型 MoE 的經濟學成立</h2>
+
+<p>Kimi K3.2 Flash 是 335B 參數、開權重、1M context 的多模態推理 MoE；day-zero 上 Modal（Modal 是 Moonshot 以外唯一託管方，審計過的 ZDR、250+ tok/s）。它另推 Life Science Plugin（20 個科學技能、10 個以上資料庫）。</p>
+
+<p>性能與成本：在 Mercor 的 APEX-Agents 上贏過 Claude Opus 5.5，且每任務成本是 K3.1 Pro 的三分之一。簡報引用的生產數據更直白：Cherry 用 120+ 工程師做 CI code review 對照，Kimi 在 Terminal-Bench 是 60.6 對 Sonnet 5.6 的 67.9，但速度約 250 對 168 tok/s、每次審查 $0.036 對 $0.25（每月約 $520 對 $3,630）。</p>
+
+<div class="data-point">
+  <span>Kimi K3.2 Flash</span>
+  335B 參數、<strong>1M</strong> context、開權重、多模態推理 MoE。<br>
+  Terminal-Bench：<strong>60.6</strong> vs Sonnet 5.6 的 67.9。<br>
+  速度：約 <strong>250</strong> vs 168 tok/s；每次 code review <strong>$0.036</strong> vs $0.25；每月約 <strong>$520</strong> vs $3,630。
+</div>
+
+<p>這組數字的力量不在「贏過 Sonnet」——它沒有——而在總成本曲線：分數差 7 分，價格差近 7 倍。對大量重複的 CI 審查，這種取捨會直接改變採購決策。<strong>中型開源模型的商業模式，是用「夠好」加上「便宜一個數量級」去打「最好」。</strong></p>
+
+<h2 class="section-title">八、MiniCPM-o 5.5：全雙工與本地部署</h2>
+
+<p>MiniCPM-o 5.5 是 35B-A3B、全雙工（可同時聽、說、呼叫工具）；Omni-StreamingEval 76.6、FDB v1.5 為 86.4、FDB v3 Pass@1 60%。支援 vLLM／SGLang／llama.cpp／Ollama，並示範在 iPad 上本地全雙工（LES 2.0）。</p>
+
+<p>它的意義不是榜單，而是把「即時語音 agent」從雲端拉到本地。全雙工是一個工程門檻：模型要同時處理輸入與輸出，才能在對話中打斷、修正、接話；35B-A3B 的稀疏結構讓這件事在平板上有機會跑得動。</p>
+
+<h2 class="section-title">九、算力與供應鏈：兩條容易被忽略的線</h2>
+
+<p>xAI 稱超過 120 萬顆 Blackwell（含 100 萬顆 GB300）。另一邊是材料：釔（Yttrium，晶圓蝕刻腔體鍍層）歐洲 $1,150/kg，中國 $9/kg，中國近乎壟斷，1 月出口許可到期。這意味著半導體供應鏈的瓶頸不只在 GPU，也在這些不起眼的製程材料。</p>
+
+<h2 class="section-title">十、基礎設施與工具鏈</h2>
+
+<p><strong>Firecracker microVM：</strong>自建取代第三方 sandbox，延遲降 38%、成本降約 65%，10 分鐘可跑 1 萬個 sandbox、5 分鐘 75 萬次 preview。</p>
+
+<p><strong>vLLM-Omni 0.34.0：</strong>在 Cloud TPU v7x（Ironwood）跑 FLUX、Qwen-Image、Wan、LTX-2，零改模型碼。</p>
+
+<p><strong>diffusers 0.44.0：</strong>加入 Ideogram 4.6 dev、HTTP 服務、Comfy＋EntroPack 量化。</p>
+
+<p><strong>3D 與世界模型：</strong>NVIDIA SceneAnything 把一段影片變成 Blender 裡可分離、語義標註、可編輯的 3D mesh，走 agentic 流程而非單一生成模型。</p>
+
+<p><strong>本地工具鏈：</strong>Unsloth Creative Studio 開源桌面 App（Mac／Win／Linux），圖／音／影生成與編輯，加 Triton 加速 LoRA，支援 FLUX 3、Qwen-Image-2.1、MiniMax-H3、Kokoro，帶 FA4、FP8/INT8、torch.compile、自動 offload；Pi Roam 插件接近 2,000 個，並示範用 WebCodecs 做約 9ms 的移動端遠程桌面；Spool 用 Rust 中間件在一台機器上 spawn 十萬級 agent swarm（示範 5.3 億 token 的查詢花 $5.72）。</p>
+
+<p><strong>生產級細節：</strong>T3 Code 12 月處理 1.5 千萬億 token，且自 12 月 23 日起多數 prompt 由 agent 生成；Perplexity CLI 可用 <code>--from claude</code> 匯入 Claude Code／Codex session。</p>
+
+<h2 class="section-title">十一、基準：三條分數，三種能力</h2>
+
+<table>
+  <tr><th>模型</th><th>基準</th><th>成績</th><th>對照</th></tr>
+  <tr><td>GPT-6.3 Astra</td><td>FAIR IntPhys 2</td><td>98.3%</td><td>人類 96.4%；V-JEPA 2 為 57.5%</td></tr>
+  <tr><td>GPT-6.2 Astra</td><td>英國 AISI 無 CoT 數學</td><td>79%</td><td>GPT-5 為 13%</td></tr>
+  <tr><td>Claude Fable 5.2</td><td>RoboDojo 模擬雙臂操作</td><td>65%</td><td>GPT-6 Astra 22%；GPT-5.5 為 1%</td></tr>
+</table>
+
+<p>這三條分別代表物理常識、無思維鏈推理、機器人操作。放在一起看，2026 年底的模型能力已經不是單一維度；「誰是第一名」取決於你問的是哪一種智能。</p>
+
+<h2 class="section-title">十二、技術詳情：四篇論文指向同一個瓶頸</h2>
+
+<h3 class="sub-title">1. KV cache 走向「每 token 1 KiB」</h3>
+
+<p>一組 deep-to-shallow 的 KV cache recurrence（跨時間與深度）在 Qwen4-35B 上做到每 token 1 KiB，對照 DeepSeek V4.1 Flash 的 890 bytes/token。這代表長上下文的記憶體成本在逼近「原始文本大小」的量級。</p>
+
+<h3 class="sub-title">2. 檢索層取代檢索</h3>
+
+<p>可端到端後訓練的稀疏注意力 Retrieval Layers，在超長上下文與 agent memory 上「速度與準確度都勝過 RAG」——如果把 agent memory 當成工程問題，這是把 RAG 的兩段式架構折進模型本體的一條路。</p>
+
+<h3 class="sub-title">3. 路由的經濟學</h3>
+
+<p>AWS 的三段式 off-the-shelf 管線（語義檢索 → cross-encoder 重排 → LLM 選擇）讓 Claude Haiku 4.5 在 1,289 個子代理中達到 Opus 4.8 的路由準確度、成本約 8%——前提是候選清單維持在 100–200 個；一旦打亂到 1,000 個，Haiku 召回掉到 65%，Opus 不動（arXiv:2612.45484）。</p>
+
+<p>這篇的重點不是「小模型可以路由」，而是<strong>路由準確度對候選集大小的敏感度</strong>。很多團隊以為把更多選項丟給路由器會提高命中率，結果是召回先崩。這是一個可以被工程化控制的變數。</p>
+
+<h3 class="sub-title">4. 子代理不一定更快</h3>
+
+<p>15 個 CI 修復任務、三種 harness（Claude Code、Codex CLI、Qoder CLI）：「每個系統都有任務，某種單代理或並行策略能把時間或成本砍半」；但若固定 CPU 預算、要 Opus 5.5 主動 spawn 子代理，只在 1/3 任務上有明確加速（arXiv:2612.41716）。</p>
+
+<h3 class="sub-title">5. 崩潰恢復的狀態機</h3>
+
+<p>最扎心的是第三篇：15 個 coding-agent harness 在模擬崩潰中，有 144/226 個情境「誤報狀態」，導致重複部署或重複 API 呼叫；只要改為保留已開始的呼叫並回報「結果未知」，重複動作從 203/315 降到 11/314（arXiv:2612.46686）。</p>
+
+<div class="data-point">
+  <span>可靠性缺口</span>
+  誤報狀態：<strong>144/226</strong> 個崩潰情境。<br>
+  重複動作（修正前）：<strong>203/315</strong>；修正後：<strong>11/314</strong>。<br>
+  HF Lite 榜：每 harness 約 <strong>$65</strong>，公開軌跡、封存假模型、Run Radar 追蹤社群 LoRA 配方。
+</div>
+
+<p>這三篇（路由、子代理、崩潰恢復）合起來就是簡報的判斷：<strong>agent 的可靠性缺口是 2027 的主戰場。</strong>模型能力已經足夠讓 agent 跑起來，但真正決定成本的，是 harness 在失敗、超時、重複呼叫時的行為。</p>
+
+<h2 class="section-title">十三、行業 insight：五條正在改寫採購的因素</h2>
+
+<ol>
+  <li><strong>開源成為談判籌碼，而不是義務。</strong>「中國模型＝便宜且開源」的預設假設要拆；買家需要用合約鎖定權重與訓練細節的可得性。</li>
+  <li><strong>合規比能力更早決定採購。</strong>ZDR 收回造成的擋單、客戶合約的 no-storage 條款，說明企業端真正的切換成本在資料政策；OpenAI 用「員工也看不到的加密 Private Inference」當競品訊號。</li>
+  <li><strong>安全預算正在重排。</strong>Dario 把資深能力團隊調去安全、放慢發布，並支持算力與安全里程碑綁定的立法——安全從成本項變成發布前提。</li>
+  <li><strong>國別產業政策加碼。</strong>韓國宣布 $7B 公私合營國家 AI 公司（政府 $3.5B、民間 $3.5B 以上、民間持股 ≥70%），7 月啟動、先借 2,000 顆 Nvidia Vera Rubin，目標 1 萬顆；Sakana 的 2027「基礎模型工廠」（Sawara／Fugu／Hitachi 部署）；OpenAI 的 Richard Ho 說不排除自建晶圓廠。</li>
+  <li><strong>基準的組成在遷移。</strong>Vals AI 的年度報告（120 萬次評估）指 Anthropic 在 52 週中有 41 週居首，但預測 2027 閉源與開源的差距會擴大；同時 Suleyman 的 15 條 2027 預測與 Sooth Labs 的 RL 可驗證反預測並列，顯示「預測」本身正在被當成一種 benchmark。</li>
+</ol>
+
+<p>監管壓力同時加大：加州 1 月 1 日生效的法律要求年營收超 $5 億的公司在 AI 客服之外提供真人替代，罰則最高 $1 萬。補貼與監管一起來，這是 2027 年產業政策的底色。</p>
+
+<h2 class="section-title">十四、前後脈絡：把三天連起來看</h2>
+
+<p>12 月 29 日的簡報是 #DeClaude：Anthropic 的開發者情緒跌至新低、$ANT 市值過兩兆；12 月 30 日的醫療 agent 訪談與 AI Engineer Europe 主題文（Outcome Engines／Verifiable Systems／Sovereign AI）把討論從「誰家的模型」推向「誰家的系統可被驗證」。今天的簡報把三條線收在同一頁：Qwen 的開放性縮水是「主權」，Anthropic 的指紋與 ZDR 是「可驗證與信任」，Redwood 的算帳與 NIST 的密碼學時鐘是「安全」。</p>
+
+<p>另一個連續性是 xAI 那條：12 月底 NYT 報導指數百名員工花一年多蒸餾 Claude（目標 100 萬條逐步程式碼示例，經個人帳號與 Blackbox AI 等代理），Anthropic 因此抱怨並切斷 SpaceX、Tesla 的接取；Musk 否認，說 Grok 用約 130T token 訓練、是他短暫切斷 Anthropic（理由是「污染資料」的智慧財產爭議），幾天內恢復並簽了新的 Tesla–Anthropic 長約。這條敘事在年終集裡沒有被討論，但兩篇放在同一天讀，會看到一個產業正在把「蒸餾」「指紋」「零留存」全部當成合約條款在談。</p>
+
+<h2 class="section-title">十五、爭議與核對</h2>
+
+<p><strong>$100K 退款事件。</strong>Victor Taelin 稱他在訂閱後因「AI 研究類 prompt」被封，Anthropic 拒絕退還預付的 10 萬美元；這條推文是當日互動最高（6.23 萬），引來 Gergely Orosz 與多位開發者公開批評。</p>
+
+<p><strong>分類器的假陽性。</strong>Erdős 數學題被判為密碼學分析、Dario Amodei 自己的文章觸發生物安全限制——這類軼事比政策文件更能推動開發者遷移。</p>
+
+<p><strong>「surrogate program」的觀感。</strong>736 則招聘分析中的 8 個華盛頓政策崗位，年薪合計最高 $224 萬；Tim Sweeney 稱之為 astroturfing。這是觀感問題，不是已證實的違法行為。</p>
+
+<p><strong>NIST 的提前動作。</strong>因前沿實驗室未公開的數學突破，美國政府指引把 DSA、舊 Diffie-Hellman 群、pairing 密碼列為需立即緩解；NIST 把 P-256 與 Ed25519 標為棄用、2027 年起禁止新用途——比原時程早八年。Matthew Green 警告 pairing 類弱點牽動數十億美元、橫跨 Ethereum、Arbitrum、Base、Tornado Cash、Zcash、Railgun。</p>
+
+<p><strong>Musk 對「lab」的嘲諷。</strong>他公開質疑營利公司自稱 lab 的資格、批評研究者與工程師的頭銜階級；Yann LeCun 反駁，說長期研究有不同時間尺度與同儕審查，兩者不該混。</p>
+
+<p><strong>被丟棄的內容。</strong>同日 ML Street Talk 上線三支約 55 秒的短片（Subbarao Kambhampati、Phillip Isola、Tom Zahavy），經 Jev（news profile）初篩評分 0.27，判定為片段、無完整論述，按流程丟棄；Dwarkesh 另有一支 Terence Tao 短片，同樣未見對應長集。</p>
+
+<h2 class="section-title">十六、結語：2027 的戰場在「信任與失敗」</h2>
+
+<p>把這期簡報壓成一句話：<strong>模型能力已經不是唯一的競爭維度，2027 的競爭會集中在兩件事——你願不願意開放，以及你在失敗時是否可靠。</strong></p>
+
+<p>Qwen 選擇用價格與產品力打仗，收起權重；Anthropic 因為指紋與 ZDR 失去企業信任；Kimi 用「夠好且便宜」的中型開源模型切入；而 agent 的崩潰恢復論文顯示，真正讓成本失控的不是模型不會答，而是系統在答錯之後重複做同一件事。</p>
+
+<p>對使用者與買家來說，這份簡報提供了一份很好的檢查表：模型是否開放、訓練細節是否透明、資料是否零留存、失敗時是否回報「結果未知」而不是假裝完成。這四條，比任何一個榜單分數都更能決定 2027 年的實際成本。</p>
+
+<hr>
+
+<footer>
+  <p>來源：Latent Space · AI News，〈Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open〉，2026-12-31 06:33 UTC，約 32 分鐘閱讀，對應 12-30 發布與社群討論。底本：該簡報、2027-01-01 日報。相關：#368 Latent Space 年終集、#367 Commure 醫療 agent、#318 AINews（內容定價）。</p>
+  <p>說明：文中數字均引自簡報所整理的公開資料與廠商說法，未經獨立驗證；部分為社群討論與受訪者陳述（如 $100K 退款、指紋細節），已在文中標注性質。生成時間：2027-01-01 06:00 UTC。</p>
+</footer>
+
+</div>
+</body>
+</html>
