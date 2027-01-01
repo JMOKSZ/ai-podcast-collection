@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 播客每日深讀 · 2027-01-01</title>
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1f1d1a; --muted:#6b6560; --rule:#e4ded5;
+    --accent:#8a3b2e; --quote:#f3eee6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:56px 26px 80px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  h1{font-size:30px; line-height:1.35; margin:0 0 12px; letter-spacing:.5px; font-weight:600}
+  .meta{color:var(--muted); font-size:13.5px; letter-spacing:.3px}
+  .meta span{margin-right:14px; display:inline-block}
+  h2{
+    font-size:15px; letter-spacing:3px; text-transform:uppercase;
+    margin:52px 0 20px; color:var(--accent); font-weight:600;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  h3{font-size:21px; margin:40px 0 4px; font-weight:600}
+  .host{color:var(--muted); font-size:13.5px; margin:0 0 6px}
+  h4{font-size:18.5px; margin:22px 0 4px; font-weight:600; line-height:1.5}
+  h5{font-size:16.5px; margin:30px 0 8px; font-weight:600}
+  .pub{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.3px}
+  p{margin:0 0 16px}
+  strong{font-weight:600}
+  ul,ol{margin:0 0 18px; padding-left:1.25em}
+  li{margin:0 0 11px}
+  blockquote{
+    margin:22px 0; padding:16px 20px; background:var(--quote);
+    border-left:3px solid var(--accent); font-size:16.5px;
+  }
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin:0}
+  blockquote cite{display:block; font-size:13px; color:var(--muted); font-style:normal; margin-top:8px}
+  .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:1px;
+    border:1px solid var(--rule); padding:1px 7px; margin-left:8px;
+    color:var(--muted); vertical-align:2px; border-radius:2px;
+  }
+  .tldr{background:#fff; border:1px solid var(--rule); padding:24px 26px; margin:0 0 14px}
+  .tldr h2{margin-top:0; border:none; padding:0}
+  .tldr ol{margin:0; padding-left:1.3em}
+  .tldr li{margin-bottom:12px}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px}
+  .note{font-size:14px; color:var(--muted); background:#fff; border-left:2px solid var(--rule); padding:12px 16px; margin:0 0 22px}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 28px}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.5px}
+  td.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,59,46,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .kicker{font-size:14px; color:var(--muted); margin:-4px 0 14px}
+  @media (max-width:600px){
+    .wrap{padding:34px 18px 60px}
+    h1{font-size:25px}
+    body{font-size:16px}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 播客每日深讀</h1>
+  <div class="meta">
+    <span>2027-01-01（五）</span>
+    <span>生成 02:05 UTC（香港 10:05）</span>
+    <span>掃描窗口 12-31 02:05Z → 01-01 02:03Z</span>
+    <span>來源：小宇宙 / Apple Podcasts / Substack / YouTube</span>
+  </div>
+</header>
+
+<div class="tldr">
+  <h2>今日重點</h2>
+  <ol>
+    <li><strong>年終集反過來被面試：Latent Space 把節目變成案例研究。</strong>Gergely Orosz 訪問 swyx，問的是「運氣能不能造」。答案是四層：宿命論、運氣表面積、針對性準備（Fleming 找了多年的殺菌酶）、磁吸式運氣；而 AI Engineer 這個領域，是他先花 $40K 買下 ai.engineer、先訂好場地，才回頭去寫那篇《The Rise of the AI Engineer》。</li>
+    <li><strong>節目的規模帳本今年第一次公開。</strong>2026 年 134 集、153 小時（2023 年 50 集、2024 年 57、2025 年 82）；565K YouTube 訂閱、750 萬終身觀看、20 萬電子報訂閱、48 個國家。他直言：「如果我們笨一點，會更紅。」</li>
+    <li><strong>2027 的答案是「just in time」而不是「just in case」。</strong>把 400 多集逐字稿、全部 AI Engineer 演講做成可被 agent／MCP 取用的知識庫，因為「連 OpenAI 的人自己都跟不上 OpenAI」。</li>
+    <li><strong>內容工廠仍然是半人工。</strong>嘉賓核稿之後還要 4–5 小時才能上線；素材丟進內部工具 Smol，由具原生音視頻理解的 agent 剪輯、上字卡、發 YouTube——難的不是模型，是「接線」和「品味」。</li>
+    <li><strong>AINews：Qwen 仍在邊界上，但不再開權重。</strong>Qwen-Image-3.5 在 Arena 圖像編輯並列第三、Qwen-Audio-4 拿下英語 TTS 兩個榜首；這次不給訓練細節，也不再預設開源。</li>
+    <li><strong>Anthropic 的企業信任裂縫擴大。</strong>Claude Desktop 再被點名兩套裝置指紋（Sift、Glistening Summit）；Opus 5.6 的零留存（ZDR）被收回，Palantir 直接封鎖；研究員 $100K 預付要求退款被拒。</li>
+    <li><strong>安全議題從「模型」移到「權重與網路」。</strong>Gemini 4 Hydrogen／Carbon 程式碼 12 月 24–25 日遭外洩；Redwood 估算：完整網路權限給一個美國實驗室，中國約 4 個月可追平（口頭洩漏約 7 個月）；NIST 把 P-256／Ed25519 的棄用提前八年。</li>
+  </ol>
+</div>
+
+<h2>中文播客</h2>
+
+<div class="note">
+  跨年夜，五個中文節目全部沒有新集。這不是抓取失敗：RSS／Apple 端點都正常回應，最新一集時間戳與昨日報告一致。今日窗口（12-31 02:05Z → 01-01 02:03Z）內，張小珺 162 期（12-31 00:00Z 上線）已在昨日（12-31）報告完整深讀，其餘四個節目最新一期都停在 12-29 或更早。
+</div>
+
+<table>
+  <tr><th>節目</th><th>最新一集</th><th>發布時間（UTC）</th></tr>
+  <tr><td>張小珺商業訪談錄</td><td>162. 2026-2027 跨年對談：和 Freda 聊智能通縮</td><td>2026-12-31 00:00</td></tr>
+  <tr><td>十字路口 Crossing</td><td>2026 年終盤點：23 個故事</td><td>2026-12-29 09:23</td></tr>
+  <tr><td>硅谷 101</td><td>E265｜AI 十倍速的一週</td><td>2026-12-20 23:00</td></tr>
+  <tr><td>42章經</td><td>那些年的 SaaS 創業者，今天怎麼樣了？</td><td>2026-12-12 13:00</td></tr>
+  <tr><td>屠龍之術</td><td>當所有的判斷都在過期，我們為什麼還要記錄？</td><td>2026-12-29 03:15</td></tr>
+</table>
+
+<h2>英文播客</h2>
+
+<h3>Latent Space</h3>
+<p class="host">swyx（Shawn Wang）｜嘉賓：Gergely Orosz、2026 年回顧</p>
+
+<h4>Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review) 🎙️（2026-12-31 21:37 UTC）</h4>
+<p class="pub">56 分鐘｜音頻 + YouTube｜年末特別篇，分兩段</p>
+
+<p><strong>主題</strong>：今年的最後一集做成了兩個層次。前半段反轉提問：不是 swyx 訪問別人，而是《The Pragmatic Engineer》的 Gergely Orosz 訪問他——把它當成一個「職業生涯案例研究」：一個前端工程師怎樣在六年內造出一個職業類別（AI Engineer）、一個會議品牌、一個播客網絡。後半段是他獨白式的 2026 年終回顧：數字、榜單、團隊、產線、以及 2027 要改的方向。</p>
+
+<p><strong>嘉賓背景</strong>：Gergely Orosz 是《The Pragmatic Engineer》主筆，前 Uber／Skype 工程主管，著有《The Software Engineer's Guidebook》《The Tech Resume Inside Out》。他自己也是「先做出一個小東西，被 influencers 轉發，然後變成領域代表」的路徑完成者，所以問的問題都咬在操作細節上：多少錢、多久、誰先找誰、什麼時候才確定這件事會成。</p>
+
+<h5>核心論點</h5>
+
+<ul>
+  <li><strong>運氣是一種可以「布線」的輸入，不是分紅。</strong>他把運氣拆成四層：第一層是宿命論（「我就是不運氣」）；第二層是擴大運氣表面積（多做、多說，讓機會的捕捉面積變大）；第三層是針對性準備——Fleming 之所以「走運」，是因為他已經找了多年的殺菌酶，所以只有他會注意到培養皿上的黴菌在吃掉細菌，另外一千個同時看見的人不會；第四層是磁吸式運氣：個人品牌與 inbound funnel。他補充，這是改寫 Marc Andreessen 的四分法，自己的 twist 是畫成座標軸，「我記不住四個，但我記得兩條軸」。</li>
+  <li><strong>「Learn in Public」是整個故事的起點。</strong>他引自己的文章：多數人「私下學習」，只消費不產出；你要製造「learning exhaust」——部落格、教學、演講、影片、電子報，「做出你學習時希望找到的那個東西」。關鍵動作是「pick up what they put down」：接下你導師掉在地上的東西，把它做好，他們會替你擴散、給你更多工作，然後你變成合作者、朋友、同事。</li>
+  <li><strong>AI Engineer 不是預測，是製造。</strong>他稱這是「我這輩子最刻意的一件事」：花兩個月寫那篇《The Rise of the AI Engineer》，把 Sarah Guo、Alessio Fanelli 和所有他認為聰明的人拉進來看，因為「這東西會成就我的職涯」。而且順序是先付 $40K 買下 ai.engineer、先把第一屆會議訂下來，然後才寫文章。「你必須揮棒，不揮棒就不會有超額結果。」</li>
+  <li><strong>這個職業是從一個具體的尷尬現場長出來的。</strong>2023 年 2 月（ChatGPT 問世兩個月後）的 hackathon 上，一位女士對他說：「我全力押注 AI，但我不是技術人，我能做什麼？」他當時答不出來——不能寫程式、不能調 prompt、不能做 RAG，你就只能任軟件工程師擺佈，他們可以比你多呼叫模型一億次。那一刻他判斷：能用 AI 的工程師與不能的工程師之間的差距，會「急劇擴大」。</li>
+  <li><strong>命名是一種市場機制，不是文憑。</strong>需求端：公司在招「CS 學位＋六年經驗，另外玩過 LLM 的人」，當年的「prompt engineer」只是過渡詞；供給端：開發者想找社群與標籤。AI Engineer 是 Schelling point——兩個字，最短的位元數。他列過二十個候選名（applied AI engineer、LLM engineer……），「最後你會 gradient descent 到最簡單的那個」。</li>
+  <li><strong>傳統 ML 工程師沒有遷移過來，所以這是兩個職業。</strong>十年 PyTorch／JAX、H100 對 A100 的直覺，對「做 agent」毫無翻譯價值；靠 fraud detection、推薦系統吃飯的人，「轉到 transformer 上轉得很差」。應用層的人與訓練層的人，是兩種手藝。</li>
+  <li><strong>每隔幾年就會分岔出一個新的子學科。</strong>iOS、React、Kubernetes／cloud native、data engineer，然後 AI engineer。分岔的訊號是：不同的語言、不同的名人、不同的框架、不同的問題。他坦承自己直接抄了 Maxime Beauchemin 的《The Rise of the Data Engineer》，並在文末致意——「如果能把這件事做得像他們，我能不能複製他們的成功？」</li>
+  <li><strong>AI 需要一個 GDC。</strong>他用 AAA 遊戲業作類比：那個產業封閉、競爭、資本密集，卻每年在 GDC 一天內彼此交出秘密，因為誘因結構允許「回饋、招聘、炫耀」三件事同時發生。AI 若沒有等價機制，知識就鎖在實驗室裡，「其他人是永久下層階級」。這是他對 AI Engineer 會議的使命定義。</li>
+  <li><strong>模仿要跨出自己那一行。</strong>他建議工程師去不屬於自己 lane 的場合——當年他從前端跑去看 game dev con、AI meetup。「圈外的一場活動，會給你一個可以帶回來的模式。」</li>
+  <li><strong>平台比個人重要。</strong>「我的產出是創造一個讓別人可以發光的平台。」這也是他對 Latent Space 的設計原則：多主持、多節目、多人輪講，「你是訂閱一個持續產出最好作品的團隊，而不是一個人」。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+
+<table>
+  <tr><th>項目</th><th>數字</th><th>備註</th></tr>
+  <tr><td>2026 年產出</td><td class="num">134 集 / 153 小時</td><td>對照 2023 年 50 集、2024 年 57 集、2025 年 82 集</td></tr>
+  <tr><td>YouTube 訂閱</td><td class="num">565,000</td><td>終身觀看 750 萬；48 個國家與地區</td></tr>
+  <tr><td>電子報</td><td class="num">200,000</td><td>活躍訂閱；音頻收聽「數十萬，但無法精準統計」</td></tr>
+  <tr><td>域名成本</td><td class="num">US$40,000</td><td>ai.engineer，在寫那篇定義文章之前就買下</td></tr>
+  <tr><td>本文寫作期</td><td class="num">2 個月</td><td>另：從 hackathon 到發表約 4 個月</td></tr>
+  <tr><td>單集上線成本</td><td class="num">4–5 小時</td><td>嘉賓核稿通過之後仍需的人力時間</td></tr>
+  <tr><td>科學基準佔比</td><td class="num">0 → 25%</td><td>Terminal-Bench 上科學類任務在 frontier benchmark 中的比重；解讀為「程式碼已接近飽和」</td></tr>
+  <tr><td>團隊擴張</td><td class="num">5 個節目</td><td>主線、Science、FDE、Paper Club、剪輯／AOE 軟件</td></tr>
+  <tr><td>首屆 AI Engineer 峰會</td><td class="num">15–20 人示範夜</td><td>實際報名 200 人，成為第一屆的起點</td></tr>
+</table>
+
+<h5>重點引用</h5>
+
+<blockquote>
+  <p>“Most people learn in private and lurk. They consume without creating anything themselves... Make the thing that you wish you had found when you were learning.”</p>
+  <p>「多數人私下學習、潛水。他們消費，什麼都不產出……做出你學習時希望找到的那個東西。」</p>
+  <cite>— swyx 引用〈Learn in Public〉（Gergely 在節目中朗讀）</cite>
+</blockquote>
+
+<blockquote>
+  <p>“I had a woman come up to me and say: I'm all in on AI, I'm so excited, but I'm not technical — what can I do? ... I couldn't tell her the truth.”</p>
+  <p>「一個女生走過來對我說：我全力押注 AI，很興奮，但我不懂技術，我能做什麼？……我沒辦法告訴她真相。」</p>
+  <cite>— 2023 年 2 月 hackathon；他指出：不能寫程式的人「只能任軟件工程師擺佈」</cite>
+</blockquote>
+
+<blockquote>
+  <p>“He had been looking for some kind of bacteria-killing enzyme for years. So his specific preparation enabled him to notice that mold killing the bacteria, where a thousand people looking at the same thing would not have noticed.”</p>
+  <p>「他已經找了某種殺菌酶很多年。所以他針對性的準備，讓他能注意到那塊殺死細菌的黴菌——另外一千個看著同一件事的人不會注意到。」</p>
+  <cite>— 第三層運氣：Fleming 與盤尼西林</cite>
+</blockquote>
+
+<blockquote>
+  <p>“And I think that's a shelling point where you can use two words, in the shortest amount of bits, to identify yourself.”</p>
+  <p>「它是一個 Schelling point——你只需要兩個字、最短的位元數，就能說明你是誰。」</p>
+  <cite>— 為何叫 AI Engineer：他列了二十個候選名，市場收斂到最簡單的那個</cite>
+</blockquote>
+
+<blockquote>
+  <p>“We would be more popular if we were dumber.”</p>
+  <p>「如果我們笨一點，我們會更紅。」</p>
+  <cite>— 回應「聽不懂你們的術語」的抱怨；他的答案：把 jargon 當成外語，聽眾自己查</cite>
+</blockquote>
+
+<blockquote>
+  <p>“I'm never ever going to sell Latent Space... This is an oral history of AI as it happens.”</p>
+  <p>「我永遠不會賣掉 Latent Space……這是 AI 的超微型口述史，事發當時就錄。」</p>
+  <cite>— 談為何拒絕出售，並把贊助收入全部投回錄音室</cite>
+</blockquote>
+
+<h5>技術詳情：一個「半自動內容工廠」的真實規格</h5>
+
+<ul>
+  <li><strong>剪輯 agent（他稱 Astra）。</strong>具原生音視頻理解：他在 iPhone 上對鏡頭自拍、念稿、口誤、重講，agent 能自動判別「這是一個 cut／我重講一次」並接上，偶爾出錯，他逐集回聽、在後期撈出來。「所以大部分錯誤你們看不到。」</li>
+  <li><strong>Smol。</strong>原本是給小生意用的工具，現在是他們內部的 Google Drive＋聊天＋「播客剪輯 agent」三合一：把八個機位、多支麥克風的全部素材丟進去，下指令「剪在一起、上 overlay、發到 YouTube」，全程自主。</li>
+  <li><strong>難點不在生成，在裝配。</strong>他直說有意思的部分是：對齊 agent、在數百 GB 檔案上做壓力測試、把整個回放庫（歷集逐字稿、推文、舊文、影片）當 context 注入。他點名 LangChain 的 Harrison Chase 講過的 content factory，作為同路線的參照。</li>
+  <li><strong>技能已開源。</strong>製作流程（overlay、字卡、上線腳本）放在 GitHub 的 swyxio/skills；他的論文式說法是「我們開源的是 skills，不是產品」。</li>
+  <li><strong>流量策略的反演算法。</strong>他們做音頻起家，刻意不做 YouTuber：「YouTuber 是一個特定的職業，它為演算法的某個切片調音，會把深度技術討論擠掉。」他們請過 YouTube 顧問、拿到標準建議、然後全部無視，並承認這讓觀看數比應該有的低。2027 想做的事是辦一個「認真的教育型 YouTuber」fellowship，對抗 brain rot，另外在舊金山組一個 YouTube Society。</li>
+  <li><strong>不做 video on Spotify。</strong>理由直接：Spotify 不希望你被發現，YouTube 會。</li>
+  <li><strong>發現在音頻端是黑箱。</strong>RSS／MP3 是分發式、私有的，看不到統計；公開可見的是 Snipd 的 snip 數（他強調與 Snipd 無投資關係，「他們 bootstrapped」），也因此更投入 YouTube 的可見性。</li>
+</ul>
+
+<h5>2027 的路線圖：從「Slop 規模化」到「適時學習」</h5>
+
+<p>他把 2026 的策略講得誠實：「Scaling without Slop」大致做到了，但下一個問題不是產量，是讀者的吸收能力。「聽眾在淹沒。一部分是 AI 讓生產變便宜——這是懶惰的解釋；另一部分是真的有更多新聞、更多公司。OpenAI 內部的人都跟不上 OpenAI。」</p>
+
+<p>解法是 just-in-time learning：傳統訂閱媒體是「just in case」——你喜歡這個人的作品、把 email 交出去、然後永遠沒讀，訂了又退。他要把內容改成查得到、用得上：把 AI Engineer 的每一場演講逐字稿化（已做），Latent Space 接下來也做；建立知識庫，可能以 MCP 或 agent 的形式開放，讓你能在需要的那一刻把原始素材拉出來。他為此招了一個軟件人手（他稱 Ree），也承認過去三年「我不知道自己在做什麼，歡迎建議」。</p>
+
+<h5>行業 insight：播客作為一種基礎設施</h5>
+
+<ul>
+  <li><strong>選題政策是「breakout 才談」。</strong>編輯原則：等公司長到某個爆發點，通常是 B 輪（以前是 A 輪，但 A 輪太多了）。投資利益揭露寫在網站上，節目裡也會提；他補一句：「我沒投的、或投了但沒成的，我不會做——我不會為了這種事犧牲 Latent Space，因為錢沒那麼多。」</li>
+  <li><strong>節目矩陣化。</strong>Science 由兩位有正職科學家的主持（RJ、Brandon，做生物組學），因為「我不懂科學，需要兩個 PhD 才不會問錯問題」；FDE 節目與 Basil Chatha 合作、不由 Latent Space 擁有（只資助與提供場地），因為 FDE（forward-deployed engineer）是今年唯一增速快過 AI Engineer 的崗位，是「AI 工程被應用到服務業」。這被描述為「從單一主持人變成網絡」，靠 recurring guest characters 而非一次性名人。</li>
+  <li><strong>Science 是下一座山。</strong>他的判準不是點擊，是基準的組成：「Terminal-Bench 上科學任務從 0 走到 25%——因為程式碼已經飽和。」他給兩位主持的指令，是對 AI for science 做一模一樣的事：給它名字、給它觀點。</li>
+  <li><strong>對科學內容的坦白。</strong>他提到 Priscilla Chan 與 Zuckerberg 的 Biohub 一集、Brandon 在 Biohub 發表會上台，說這類題目的回報不是流量，是「健康、壽命、疾病與癌症」。</li>
+  <li><strong>對「不專業」的態度。</strong>團隊換過四個錄音室（Newton、Kernel、Chroma studio），今年又蓋一個新的；他自嘲「我們生產質量還不夠好，我每次上線都覺得丟臉，但我照樣發」。</li>
+</ul>
+
+<h5>前後脈絡</h5>
+
+<p>這集正好落在 Latent Space 自己的兩條時間線上。第一條是本文開頭那篇定義文章：2023 年的兩個月寫作、四個月從 hackathon 到成稿，到今天回望，他仍然用同一套詞彙描述——「分岔訊號」「Schelling point」「平台」。第二條是今年 12 月那場對 Anthropic 的信任危機（12-29 的 #DeClaude 簡報裡，$ANT 市值過兩兆、開發者情緒掉到低點），他在年終集裡承認已設投資揭露、也講明白「B 輪才談」的政策，等於在開發者情緒最差的一週，用一段獨白重新說明自己的編輯倫理怎麼站。</p>
+
+<p>更具體的接點是 12-30 那份《AI Engineer Europe: the Major Themes of 2027》簡報——那一天的主題是 Outcome Engines、Verifiable Systems、Sovereign AI，他隔天就在年終集重申「2027 是 just-in-time learning、把知識變成可查詢的來源」，兩件事指向同一個動作：當模型、基準和公司的更新速度超過人類閱讀速度，敘事會從「誰講得好」轉向「誰能把你需要的東西在需要的時刻交出來」。</p>
+
+<h5>爭議點</h5>
+
+<ul>
+  <li><strong>「笨一點會更紅」的正面衝撞。</strong>他把 AI 播客的普遍做法（把話講淺、照顧最大公約數）明確貶為「dumb it down」，也承認自己輸掉了那部分流量。這句話在年終集的語境裡既坦白，也帶挑釁。</li>
+  <li><strong>自己承認「有點假」。</strong>他談到複製 Maxime 的 rise-of 文體時說：「這有點人工——那些人有他們那一代的優勢，我沒有。我是在試著複製他們的成功。」這是方法論崇拜者最不想聽的一句自我批評。</li>
+  <li><strong>Joon Sung Park 的調查模擬集被攻擊。</strong>他回憶那一集在 YouTube 被「職業反 AI 的人」盯上——用 AI 代替真人填問卷。他的反駁是：設身處地想，誰喜歡填一小時的問卷？而且「他早於所有人意識到那條新的縮放定律；很多人稱讚 Smallville 論文，卻沒抓到模擬的命題。」</li>
+  <li><strong>對 jargon 的不道歉。</strong>他拒絕為術語道歉，理由是「浸潤」（immersion）：AI 是舊金山為主的文化，聽眾要想加入那場對話、被那些公司錄取，就得學會那種語言。他把它說成「人類學的練習」——這是一個不會被所有人接受的主張。</li>
+  <li><strong>「投資揭露」的邊界。</strong>他聲稱有揭露、不因投資而做節目，但同時承認會避開「投了但沒成」的主題；這是透明，也是選擇性透明。</li>
+</ul>
+
+<hr>
+
+<h3>Latent Space · AI News 每日簡報</h3>
+<p class="host">swyx 與團隊｜每日 AI 情報彙整</p>
+
+<h4>Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open 🎙️（2026-12-31 06:33 UTC）</h4>
+<p class="pub">32 分鐘閱讀｜對應 12-30 的發布與社群討論；含 Reddit／X 雙線 recap</p>
+
+<p><strong>主題</strong>：一份以「中國 AI 老虎」為主角的簡報。主線是阿里 Qwen 在同一天把圖像與語音兩條產品線推到全球前排，但同時放棄了過去最有力的武器——開源權重，連訓練細節都不再公布。其餘篇幅是三條警報線：Anthropic 的裝置指紋與隱私政策倒退、實驗室安全與權重外洩的算帳、以及中型 MoE 與 agent harness 的工程進展。</p>
+
+<h5>核心論點</h5>
+
+<ul>
+  <li><strong>Qwen 的產品力還在，但「開放」的身份沒了。</strong>簡報開頭就點題：這家在中國模型裡長期以開源領頭的那一方，「在過去一年的人事變動之後，未來本該不確定」，結果它證明自己仍能在邊界上出貨——只是「不再預設放出權重」。文章特別標注「沒有任何訓練細節」。這是一個身份轉換：從社群的公共品供應者，變成又一個 API 供應商。</li>
+  <li><strong>價格是這一輪的真正武器。</strong>Qwen-Image-3.5 的輸出價從 3.0-Pro 時代的每千張 1K 輸出 $40，降到單張 $0.012（1K）／$0.024（2K）；輸入每張 $0.008。Arena 上的中位編輯成本約 $0.01。這個價差不是打折，是換賽道：把圖像編輯從「精品定價」拖進「token 化定價」。</li>
+  <li><strong>Anthropic 的問題從模型能力變成信任契約。</strong>簡報把三件事並列：Claude Desktop 的兩套指紋（第三方 Sift＋內部的 Glistening Summit）、Opus 5.6 的 ZDR 被收回、以及研究員 $100K 預付遭拒退。合起來是一個敘事：企業買的是「可預測的合規」，不是分數。Palantir 的平台封鎖任何沒有 ZDR 的 Anthropic 模型，是把這個敘事變成商業損失的具體動作。</li>
+  <li><strong>安全問題已經不能只談「對齊」。</strong>Gemini 4 Hydrogen／Carbon 的程式碼在 12 月 24–25 日被複製，Google 未確認權重是否外流；Redwood 的分析則直接算帳：前沿訓練只佔實驗室算力的 1–10%，而中國開發者合計握有 OpenAI 約 40% 的算力——若一個美國實驗室被完整網路入侵，中國可能在約 4 個月內追平（若靠口頭洩漏約 7 個月），且「把偷來的點子拼接起來」可能讓他們更快。</li>
+  <li><strong>中型 MoE 的經濟學成立。</strong>Kimi K3.2 Flash 是 335B 參數、開權重、1M context，day-zero 上 Modal；在 Mercor 的 APEX-Agents 上贏過 Claude Opus 5.5，且每任務成本是 K3.1 Pro 的三分之一。簡報引用的生產數據更直白：Cherry 用 120+ 工程師做 CI code review 對照，Kimi 在 Terminal-Bench 是 60.6 對 Sonnet 5.6 的 67.9，但速度約 250 對 168 tok/s、每次審查 $0.036 對 $0.25（每月約 $520 對 $3,630）。</li>
+  <li><strong>Agent 的可靠性缺口是 2027 的主戰場。</strong>三篇新論文指向同一件事：組裝手法比模型選擇更能決定成本（無訓練路由、子代理委派、崩潰後的重複呼叫）。最扎心的是第三篇：15 個 coding-agent harness 在模擬崩潰中，有 144/226 個情境「誤報狀態」，導致重複部署或重複 API 呼叫；只要改為保留已開始的呼叫並回報「結果未知」，重複動作從 203/315 降到 11/314。</li>
+</ul>
+
+<h5>關鍵數據</h5>
+
+<ul>
+  <li><strong>Qwen-Image-3.5</strong>：Arena 圖像編輯並列第 3（1,481 分，比 Qwen-Image-2.1 高 118 分），中位編輯成本 $0.01；多圖編輯第 4（1,476 分）；阿里整體成為第 2 大實驗室；文字渲染升 167 分至第 3、產品／品牌類升 137 分至第 4。Artificial Analysis：圖像編輯第 5（3.0-Pro 為第 31）、「增刪替換物件」第 1；文生圖第 8，物理性從第 30 跳到第 3。</li>
+  <li><strong>功能規格</strong>：100+ 輪編輯的像素級穩定、最多融合 10 張參考圖、原生 4 通道 RGBA 透明、多語渲染、最高 420 萬像素、1:8 至 8:1 比例。</li>
+  <li><strong>Qwen-Audio-4 TTS</strong>：Artificial Analysis Speech Arena 英語兩個榜（Provider Voice、Controlled Voice）均第 1；普通話第 3（落後 Seed TTS 3.0、MOSS-TTS-2.0-Pro-Preview）；目前僅阿里雲 API。</li>
+  <li><strong>Anthropic 指紋</strong>：Sift 傳 77–78 個參數（聲音與 GPU 指紋、CPU 執行緒數、裝置記憶體、螢幕解析度、session ID），經 1×1 GIF 送到 s-cdn.anthropic.com，且發生在送出 prompt 之前；政府版（Claude for Government）是唯一例外。Glistening Summit 共用 Umber Finch 的 device_check_token 端點、讀 23 個瀏覽器／裝置屬性、支援 WebGL 與 Canvas 指紋，部分邏輯包在加密 WASM 裡。</li>
+  <li><strong>ZDR 變更</strong>：Opus 5.6 直連 API 回 400、Google Cloud 回 403，除非個案豁免或接受 30 天 prompt／輸出記錄；安全標記的 prompt 最長可留 2 年，安全分數留 7 年。</li>
+  <li><strong>Kimi K3.2 Flash</strong>：335B、1M context、多模態推理 MoE；Modal 是 Moonshot 以外唯一託管方（審計過的 ZDR、250+ tok/s）；另推 Life Science Plugin（20 個科學技能、10 個以上資料庫）。</li>
+  <li><strong>MiniCPM-o 5.5</strong>：35B-A3B、全雙工（可同時聽、說、呼叫工具），Omni-StreamingEval 76.6、FDB v1.5 為 86.4、FDB v3 Pass@1 60%；支援 vLLM／SGLang／llama.cpp／Ollama，並示範在 iPad 上本地全雙工（LES 2.0）。</li>
+  <li><strong>算力與供應鏈</strong>：xAI 稱超過 120 萬顆 Blackwell（含 100 萬顆 GB300）；釔（Yttrium，晶圓蝕刻腔體鍍層）歐洲 $1,150/kg 對中國 $9/kg，中國近乎壟斷、1 月出口許可到期。</li>
+  <li><strong>基礎設施</strong>：自建 Firecracker microVM 取代第三方 sandbox，延遲降 38%、成本降約 65%，10 分鐘可跑 1 萬個 sandbox、5 分鐘 75 萬次 preview；vLLM-Omni 0.34.0 在 Cloud TPU v7x（Ironwood）跑 FLUX、Qwen-Image、Wan、LTX-2，零改模型碼；diffusers 0.44.0 加入 Ideogram 4.6 dev、HTTP 服務、Comfy＋EntroPack 量化。</li>
+  <li><strong>基準</strong>：GPT-6.3 Astra 在 FAIR IntPhys 2 得 98.3%（人類 96.4%、V-JEPA 2 為 57.5%）；GPT-6.2 Astra 在英國 AISI 的無 CoT 數學測試 79%（GPT-5 為 13%）；Claude Fable 5.2 在 RoboDojo 模擬雙臂操作 65%（GPT-6 Astra 22%、GPT-5.5 1%）。</li>
+</ul>
+
+<h5>技術詳情</h5>
+
+<ul>
+  <li><strong>KV cache 走向「每 token 1 KiB」。</strong>一組 deep-to-shallow 的 KV cache recurrence（跨時間與深度）在 Qwen4-35B 上做到每 token 1 KiB，對照 DeepSeek V4.1 Flash 的 890 bytes/token；這代表長上下文的記憶體成本在逼近「原始文本大小」的量級。</li>
+  <li><strong>檢索層取代檢索。</strong>可端到端後訓練的稀疏注意力 Retrieval Layers，在超長上下文與 agent memory 上「速度與準確度都勝過 RAG」——如果把 agent memory 當成工程問題，這是把 RAG 的兩段式架構折進模型本體的一條路。</li>
+  <li><strong>路由的經濟學。</strong>AWS 的三段式 off-the-shelf 管線（語義檢索 → cross-encoder 重排 → LLM 選擇）讓 Claude Haiku 4.5 在 1,289 個子代理中達到 Opus 4.8 的路由準確度、成本約 8%——前提是候選清單維持在 100–200 個；一旦打亂到 1,000 個，Haiku 召回掉到 65%，Opus 不動（arXiv:2612.45484）。</li>
+  <li><strong>子代理不一定更快。</strong>15 個 CI 修復任務、三種 harness（Claude Code、Codex CLI、Qoder CLI）：「每個系統都有任務，某種單代理或並行策略能把時間或成本砍半」；但若固定 CPU 預算、要 Opus 5.5 主動 spawn 子代理，只在 1/3 任務上有明確加速（arXiv:2612.41716）。</li>
+  <li><strong>崩潰恢復的狀態機。</strong>見上，關鍵是 harness 把「已發出的呼叫」丟掉，然後重試（arXiv:2612.46686）。HF 同時開了一個每 harness 約 $65 的 Lite 榜，公開軌跡、用封存假模型做檢查，並用 Run Radar 追社群 LoRA 配方。</li>
+  <li><strong>3D 與世界模型。</strong>NVIDIA SceneAnything：一段影片 → Blender 裡可分離、語義標註、可編輯的 3D mesh，走 agentic 流程而非單一生成模型。</li>
+  <li><strong>本地工具鏈。</strong>Unsloth Creative Studio 開源桌面 App（Mac／Win／Linux），圖／音／影生成與編輯，加 Triton 加速 LoRA，支援 FLUX 3、Qwen-Image-2.1、MiniMax-H3、Kokoro，帶 FA4、FP8/INT8、torch.compile、自動 offload；Pi Roam 插件接近 2,000 個，並示範用 WebCodecs 做約 9ms 的移動端遠程桌面；Spool 用 Rust 中間件在一台機器上 spawn 十萬級 agent swarm（示範 5.3 億 token 的查詢花 $5.72）。</li>
+  <li><strong>生產級細節</strong>：T3 Code 12 月處理 1.5 千萬億 token，且自 12 月 23 日起多數 prompt 由 agent 生成；Perplexity CLI 可用 <code>--from claude</code> 匯入 Claude Code／Codex session。</li>
+</ul>
+
+<h5>行業 insight</h5>
+
+<ul>
+  <li><strong>開源成為談判籌碼，而不是義務。</strong>簡報把 Qwen 的「不再預設開權重」放在最前面，並與 Kimi K3.2 Flash 的開權重並排：中國廠商此時出現兩條分岔——一條把權重當市場武器（Kimi、DeepSeek、GLM），一條把權重任為可挑選的談判籌碼（Qwen）。對買家而言，這意味著「中國模型＝便宜且開源」的預設假設要拆。</li>
+  <li><strong>合規比能力更早決定採購。</strong>ZDR 收回造成的擋單（Palantir）、外加客戶合約的 no-storage 條款，說明企業端真正的切換成本在資料政策；OpenAI 用「員工也看不到的加密 Private Inference」當競品訊號。</li>
+  <li><strong>安全預算正在重排。</strong>Dario Amodei 說 Anthropic 這週沒被入侵，但要把資深能力團隊調去安全、列為一月的首要任務，即使代價是放慢模型發布，並支持把可用算力與安全里程碑綁定的立法。這是把「安全投資＝放慢速度」的舊取捨反過來說：安全是發布的前提。</li>
+  <li><strong>國別產業政策加碼。</strong>韓國宣布 $7B 的公私合營國家 AI 公司（政府 $3.5B、民間 $3.5B 以上、民間持股 ≥70%），7 月啟動、先借 2,000 顆 Nvidia Vera Rubin，目標 1 萬顆、明年追上頂級開源、其後追前沿；Sakana 的 2027「基礎模型工廠」（Sawara／Fugu／Hitachi 部署）；OpenAI 的 Richard Ho 說不排除自建晶圓廠。相對地，加州 1 月 1 日生效的法律要求年營收超 $5 億的公司在 AI 客服之外提供真人替代，罰則最高 $1 萬——監管壓力與產業補貼同時加大。</li>
+  <li><strong>基準的組成在遷移。</strong>Vals AI 的年度報告（120 萬次評估）指 Anthropic 在 52 週中有 41 週居首，但預測 2027 閉源與開源的差距會擴大；同時 Suleyman 的 15 條 2027 預測（遞迴自我改進、可經濟自持的 agent、資料中心失控事件）與 Sooth Labs 的 RL 可驗證反預測並列，顯示「預測」本身正在被當成一種 benchmark。</li>
+</ul>
+
+<h5>前後脈絡</h5>
+
+<p>把三天連起來看會比較清楚。12 月 29 日的簡報是 #DeClaude：Anthropic 的開發者情緒跌至新低、$ANT 市值過兩兆、Latent Space 的 12-30 醫療 agent 訪談和同日的 AI Engineer Europe 主題文（Outcome Engines／Verifiable Systems／Sovereign AI）則把討論從「誰家的模型」推向「誰家的系統可被驗證」。今天的簡報把三條線收在同一頁：Qwen 的開放性縮水是「主權」，Anthropic 的指紋與 ZDR 是「可驗證與信任」，Redwood 的算帳與 NIST 的密碼學時鐘是「安全」。</p>
+
+<p>另一個連續性是 xAI 那條：12 月底 NYT 報導指數百名員工花一年多蒸餾 Claude（目標 100 萬條逐步程式碼示例，經個人帳號與 Blackbox AI 等代理），Anthropic 因此抱怨並切斷 SpaceX、Tesla 的接取；Musk 否認，說 Grok 用約 130T token 訓練、是他短暫切斷 Anthropic（理由是「污染資料」的智慧財產爭議），幾天內恢復並簽了新的 Tesla–Anthropic 長約。這條敘事在年終集（同日 21:37 UTC 上線）裡沒有被討論，但兩篇放在同一天讀，會看到一個產業正在把「蒸餾」「指紋」「零留存」全部當成合約條款在談。</p>
+
+<h5>爭議點</h5>
+
+<ul>
+  <li><strong>$100K 退款事件。</strong>Victor Taelin 稱他在訂閱後因「AI 研究類 prompt」被封，Anthropic 拒絕退還預付的 10 萬美元；這條推文是當日互動最高（6.23 萬），並引來 Gergely Orosz 與多位開發者公開批評。</li>
+  <li><strong>分類器的假陽性。</strong>評估者回報 Opus 5.6 的觸發過寬：Erdős 數學題被判為密碼學分析、Dario Amodei 自己的文章觸發生物安全限制。這類軼事比政策文件更能推動開發者遷移。</li>
+  <li><strong>「surrogate program」的觀感。</strong>一份針對 736 則 Anthropic 招聘的分析指出 8 個華盛頓政策崗位、年薪合計最高 $224 萬，包括 $26.5–29.5 萬的 Policy Communications Manager，職責寫明要對「右翼批評者」做快速反應並建立「可重複的代孕者流程」。Epic 的 Tim Sweeney 直接稱之為 astroturfing。</li>
+  <li><strong>NIST 的提前動作。</strong>因前沿實驗室未公開的數學突破，美國政府指引把 DSA、舊 Diffie-Hellman 群、pairing 密碼列為需立即緩解；NIST 把 P-256 與 Ed25519 標為棄用、2027 年起禁止新用途——比原時程早八年。Matthew Green 警告 pairing 類弱點牽動數十億美元、橫跨 Ethereum、Arbitrum、Base、Tornado Cash、Zcash、Railgun。這是一個「AI 加速了密碼學的破壞」的早期案例，值得單獨追。</li>
+  <li><strong>Musk 對「lab」的嘲諷。</strong>他公開質疑營利公司自稱 lab 的資格、批評研究者與工程師的頭銜階級；Yann LeCun 反駁，說長期研究有不同時間尺度與同儕審查，兩者不該混。這條爭執與 Redwood 的算力分析擺在一起，等於在問「前沿研究到底是誰在定義」。</li>
+</ul>
+
+<h2>同日其餘動靜</h2>
+
+<div class="note">
+  以下內容經 Jev（news profile）初篩，評分 0.27，判定為短片片段、無完整論述，按流程丟棄，僅記一筆：ML Street Talk 於 12-31 06:45–07:31 UTC 上線三支約 55 秒的短片——Subbarao Kambhampati「Wrong Reasoning Beat Right Reasoning」、Phillip Isola「Matching Pictures and Words Without a Single Pair」、Tom Zahavy「The Busy Beaver Problem」。同頻道當週其餘短片圍繞 Connor Leahy、Lucas Beyer、Alexander Kolesnikov，未見對應長集。Dwarkesh 於 12-31 16:30 UTC 另有一支 Terence Tao 短片（「How could AI discover new laws of physics?」）。
+</div>
+
+<footer>
+  <p>來源：Latent Space（Podcast RSS、Substack 頁面、YouTube 官方字幕）、Latent Space AI News、ML Street Talk YouTube RSS、Dwarkesh YouTube RSS、小宇宙／Apple Podcasts（iTunes 端點，用於中文節目時間戳核對）。</p>
+  <p>掃描窗口：2026-12-31 02:05 UTC → 2027-01-01 02:03 UTC ｜ 生成時間：2027-01-01 02:05 UTC（香港 10:05）｜ 授權：Apache 2.0</p>
+</footer>
+
+</div>
+</body>
+</html>
