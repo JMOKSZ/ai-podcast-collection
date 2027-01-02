@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「不被降智」成了發表會功能——Grok 5、SpaceXSI 回到前沿，與 2027 的驗證時代</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Latent Space · AI News · 深度復述 #370</div>
+  <h1>「不被降智」成了發表會功能——<br>Grok 5 登頂、SpaceXSI 回到前沿，與 2027 的驗證時代</h1>
+  <div class="meta">
+    <span>2027-01-01 02:03 UTC</span>·<span>約 38 分鐘閱讀</span>·<span>Latent Space · AI News</span><br>
+    <span>作者：swyx（Shawn Wang）與 Latent Space 團隊</span>·<span>對應 12-31 發布與社群討論</span>
+  </div>
+</header>
+
+<p>這一期 AINews 的標題本身就是結論：<strong>Grok 5 在整體榜上追平 Gemini 4 Neon，在 AA-Briefcase 拿第一，在 FrontierRSI 也拿第一。</strong>但如果只看標題，會錯過整篇文章真正想問的問題——那個第一名，是在什麼條件下拿到的？簡報把疑問放在導言第二句：如果拿掉 Anthropic 拒絕的那四道研究題，排名還會一樣嗎？</p>
+
+<p>於是這份年終簡報變成兩個故事的疊合。表面是 SpaceXSI 的代際跳躍：1.8T looped 模型、500K context、$2/$6 定價、+25 分。底層則是一場關於<strong>驗證</strong>的清算——Grok 5 要被驗證是否蒸餾、Anthropic 要被驗證是否掃描本機、OpenAI 要被驗證是否上傳 diff、Kimi 與 MiniMax 要被驗證曲線是否內插。四強格局在這一天成形，但支撐格局的制度信任同時出現裂縫。</p>
+
+<div class="data-point">
+  <span>先講清楚</span>
+  本篇對應 Latent Space AINews 2027-01-01 02:03 UTC 的簡報〈Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research〉，Substack 長文約 38 分鐘閱讀；文章標頭寫 December 31, 2026。底本為該簡報與 2027-01-02 日報；數字為簡報引用的公開評測、廠商說法與社群估算，已在文中標明性質。
+</div>
+
+<h2 class="section-title">一、一次世代跳躍，不是小改版</h2>
+
+<p>簡報的判斷很直接：Grok 4 系列反響不佳，內部改組後 Cursor 品牌被收掉、換成 Grok Build；12 月 12 日重開預訓練，成績遠超預期，所以直接跳大版本。這解釋了為什麼這次的規格不是「4.x 的加料」，而是換了一個數量級的參數與架構。</p>
+
+<p>已確認的技術規格：<strong>1.8T 參數 looped foundation model</strong>，仍在補充訓練與 RL；3.6T looped 版本已進入 18 天預訓練的 35%。500K context；推理檔位 low / medium / high / max。定價：≤256K 為 $2.00 輸入 / $0.20 快取輸入 / $6.00 輸出（每百萬 token）；&gt;256K 為 $4.00 / $0.40 / $12.00。快取折扣 90%（Grok 4.7 是 75%）。</p>
+
+<p>與 Grok 4.7 的對照是最能說明「跳躍」的一組：AA Intelligence Index 從 35 到 60（+25 分）；Terminal-Bench-Science 13%→79%；Terminal-Bench 4.1 25%→68%（都是 max 檔）。這不是漸進改善，而是在幾個原本很弱的維度上直接換了檔位。</p>
+
+<div class="data-point">
+  <span>規格</span>
+  1.8T looped foundation model；3.6T looped 版本已跑完 18 天預訓練的 <strong>35%</strong>。<br>
+  500K context；推理檔位 low / medium / high / max。<br>
+  定價（每百萬 token）：≤256K <strong>$2.00 / $0.20 / $6.00</strong>；&gt;256K <strong>$4.00 / $0.40 / $12.00</strong>。快取折扣 <strong>90%</strong>（前一版 75%）。
+</div>
+
+<h2 class="section-title">二、榜單：四個第一，三種含金量</h2>
+
+<p>把數字放在同一張表，會看到它不是單點突破，而是多條線同時上前排。</p>
+
+<table>
+  <tr><th>評測</th><th>Grok 5</th><th>對照</th></tr>
+  <tr><td>AA Intelligence Index</td><td>60（high / max 同分）</td><td>Grok 4.7 +25；Gemini 4 Neon（xhigh）並列</td></tr>
+  <tr><td>AA-Briefcase（agentic knowledge work）</td><td>#1，1,822 Elo（max）</td><td>壓過 Claude Sonnet 5.5（max）</td></tr>
+  <tr><td>SemiAnalysis GDPx</td><td>#3，29.9%（Grok 4.7 為 3.9%）</td><td>Opus 5.6 33.7%（$48/題）、GPT-Ada 33.6%、Astra 29.3%（$118/題）；Grok $51/題</td></tr>
+  <tr><td>Mercor APEX-Agents 1.1 Pass@1</td><td>#2，84.0%（+14.0）</td><td>Gemini 4 Carbon 84.2%；Pro rubric 28.4%→49.6%（+21.2）</td></tr>
+  <tr><td>FrontierRSI（24 題）</td><td>#1，83.44 / 150</td><td>Astra 80.41、Opus 5.6 63.45、Neon 53.76；GPU kernel 領先 Astra 36 分（9/24 題）</td></tr>
+  <tr><td>Harvey LAB 2.0（法律）</td><td>非程式碼可驗證領域意外強</td><td>任務未公開，以專家律師偏好校準 Elo GRM，防 benchmaxxing</td></tr>
+  <tr><td>AA-Omniscience 幻覺率</td><td>6%</td><td>「實測最低之一」；PersonalityBench 透明度 99 百分位</td></tr>
+</table>
+
+<p>這張表最值得注意的是 GDPx 與 APEX 兩個「第二名」：GDPx 上 Grok 5 是 29.9%，與 Opus 5.6 的 33.7% 只差不到 4 個百分點，但每題成本 $51 對 $48 其實同級；APEX-Agents 上 84.0% 與 Gemini 4 的 84.2% 幾乎打平，而 Pro rubric 從 28.4% 升到 49.6%（+21.2）顯示它在「難題子集」上的進步更大。這些數字不是「全面碾壓」，而是<strong>用相近成本換到了前排位置</strong>。</p>
+
+<p>至於廠商自我宣稱的部分——打敗所有前沿模型於 SpaceX/Tesla 內部工程測試、官方圖表稱 SWE Marathon 與 FrontierSWE SOTA、Musk 說「clear path to #1」——簡報明確標為未獨立驗證。Beta 測試者 @theo 稱「很強」，Perplexity CEO Arav Srinivas 稱讚數字；@JasonBud 更稱單一 Grok 5 session 自主生出 29,000+ sub-agent、重建曼哈頓（含室內、地鐵與市政許可資料）——這種數字目前沒有任何可重現證據。這一層要與可測的部分分開看。</p>
+
+<h2 class="section-title">三、成本：真正的武器是每題 $2.98</h2>
+
+<p>AA 上 high 檔與 max 同分 60，但每題成本從 $6.97 降到 $2.98（−57%）；相對 Grok 4.7 在 low / high / top 三檔降低 52–89% 成本。這與 90% 的快取折扣合起來，說明 SpaceXSI 這次不是用性能換價格，而是<strong>同時把性能與單位成本一起推到了新位置</strong>。</p>
+
+<p>社群估算（@teortaxesTex，非官方）補上了背後的算力帳：約 22 萬張 GB300、BF16 MFU &gt;25%、約 11 天完成 1.8T 預訓練（約 1.3e26 FLOPs、約 100T token），RL 最多再加 ~7e25，總計 &lt;2e26；獨特 active 參數約 150B（looping 後有效約 200B），GB300 上 118 tok/s 推論，損益兩平約 $1.50/1M 輸出，對應 $6 標價約 60%+ 毛利。</p>
+
+<div class="data-point">
+  <span>算力帳（社群估算）</span>
+  約 <strong>22 萬張 GB300</strong>；BF16 MFU <strong>&gt;25%</strong>；約 <strong>11 天</strong>完成 1.8T 預訓練。<br>
+  約 1.3e26 FLOPs／約 100T token；RL 最多再加 ~7e25，總計 &lt;2e26。<br>
+  獨特 active 參數約 150B（looping 後有效約 200B）；118 tok/s；損益兩平約 <strong>$1.50/1M</strong> 輸出；$6 定價約 <strong>60%+</strong> 毛利。
+</div>
+
+<p>swyx 特別引用 @teortaxesTex 的評價：值得稱讚的是 Musk 提供了 OpenAI 與 Anthropic 都扣著不說的具體參數量、looping 架構與訓練時間表——這種開放性之所以重要，是因為它替「達到前沿需要多少算力與資料」立下了一個上界。換句話說，願意把配方講出來，本身就是一種市場訊息。</p>
+
+<p>放到更大的成本曲線裡看：Jason Wei 的統計顯示 TerminalBench &gt;45% 分數的價格六個月降 &gt;100 倍、SWE-Bench Verified &gt;90% 十二個月降 100 倍、BrowseComp &gt;55% 十二個月降 240 倍。Grok 5 的定價只是這條曲線上最新的一個點。但同一時間，Thoughtful 的 CyberWarBench 指出不對稱：最強 AI 防禦者每次運行的成本是最佳開放權重攻擊者的 22 倍。<strong>便宜的推理與強力的防禦，開始分道。</strong></p>
+
+<h2 class="section-title">四、Looped transformer 進入前沿預訓練</h2>
+
+<p>這期簡報最安靜、但可能影響最久的技術訊號：Grok 5 的 1.8T 與 3.6T 都是 looped 模型；NVIDIA 同週開源 Dory2.0（4B，最多把 token 過同一 shared layer block 四次）。這代表「參數重用、反覆過同一層」已從學術好奇變成前沿配方。</p>
+
+<p>Dory2.0 的數字很直觀：1 圈到 4 圈，13 項基準平均 43.3→58.6（約等於 9 倍參數），輸出短 44%；每圈數從深一圈自我蒸餾（1 圈由 38.5→43.3）。工程配套包括 last-loop KV caching、self-speculative decoding（最高 1.78× 吞吐）、decode-friendly 的平行 attention 加 ReLU。</p>
+
+<div class="highlight-box">
+  <strong>為什麼是現在：</strong>looped 結構把「深度」變成可重複使用的資源，而不是要把參數一路堆深。對訓練與推論都是不同的成本形狀——如果有效深度可以靠迴圈換，參數預算、KV cache 與 serving 設計都要重算。Grok 5 把它推進 1.8T 級別，等於給這條路線做了最大規模的工業驗證。
+</div>
+
+<p>要注意的是，這仍是一個假設與工程混合的狀態：3.6T 版本只走到 18 天預訓練的 35%，而 Dory2.0 的 4B 結果是否能線性外推到兆級參數，並未被證明。但「前沿實驗室把它放進主幹」本身就是比論文更強的訊號。</p>
+
+<h2 class="section-title">五、「不被閹割」成了新戰場</h2>
+
+<p>簡報把安全政策與榜單直接連起來：Anthropic 宣布阻止對新 Opus 的預訓練研究、在 App 裡把這類請求路由到舊模型。swyx 引 Puck 的評論當節錄：</p>
+
+<blockquote class="strong">
+  「Anthropic 事件之後，『沒為 AI 工作降智』現在是發表會功能。」
+  <span class="attribution">— Puck，swyx 引述</span>
+</blockquote>
+
+<p>馬斯克與官方帳號反覆強調 Grok 5 對網路安全、生物醫學、AI／超智能研究不設限。這是一個新的產品差異化軸線：不是「更聰明」，而是「不會在難題上把你轉去舊模型」。當競爭對手把拒絕政策寫進路由，SpaceXSI 就把「不拒絕」拿來當行銷素材。</p>
+
+<p>但這個賣點也直接污染了評測。FrontierRSI 的 #1 含金量成為簡報的頭號爭議：swyx 把問題放在標題裡——Claude 拒絕的 4 道題若是被拿掉，排名會不會變？這是一個「benchmark 是否被 refusal 政策污染」的乾淨案例。若一個模型的分數建立在「願意回答別人拒答的題目」上，那它測到的可能不只是能力，還有政策差異。</p>
+
+<h2 class="section-title">六、蒸餾疑雲：NYT 報導與 SemiAnalysis 的反駁</h2>
+
+<p>NYT 先前報導 SpaceXSI 用數百名工人、約 100 萬條 coding 任務示例蒸餾 Claude（Musk 否認）。這次 Dylan Patel（SemiAnalysis）直接反駁：GDPx 各領域分數與 Claude 的形狀明顯不同、主觀使用感不同、失敗模式（failure-mode）也完全不同。</p>
+
+<p>這條反駁的價值不在於它證明沒有蒸餾，而在於它提出了一套<strong>可操作的檢驗標準</strong>：如果兩個模型真的同源，它們的領域分數形狀、失敗模式與使用手感應該有可觀察的相關；如果沒有，至少不能只靠「都擅長 coding」就推斷蒸餾。這比單純否認更接近驗證。</p>
+
+<p>把它與另一條並讀更清楚：NYT 的報導、Grok 5 的 FrontierRSI 第一、Anthropic 拒絕研究題——三件事在同一天被討論，說明<strong>蒸餾與拒絕政策已經不只是研究倫理，而是採購合約與平台路由的技術細節</strong>。當模型能力接近，來源與行為的透明度就變成可以決定排名的變數。</p>
+
+<h2 class="section-title">七、垂直整合：不是純軟體 lab</h2>
+
+<p>簡報指出 SpaceXSI 的差異化不是參數，而是閉環：Grok 5 直接餵 SpaceX 與 Tesla 的航太、車輛模擬、晶片設計工作負載，形成閉環 R&amp;D 飛輪；分析師把它視為「工業級遞迴自我改進」的前身。OpenAI 的 Will DePue 也說，重點是 SpaceX 硬體 dogfooding 的承諾。</p>
+
+<p>這解釋了為什麼它在「可驗證領域」之外的 Harvey LAB 2.0（法律）也意外強：如果一個模型在大量內部工程與法務流程裡被當工具用，它學到的不只是 benchmark 題型，而是<strong>組織內部的驗證迴圈</strong>。但這也是它最難被外部複製的部分——別人可以買到同等的算力，卻買不到 SpaceX 與 Tesla 的工作負載。</p>
+
+<h2 class="section-title">八、同日的開放權重陣營：四個人、六十天、2.66T</h2>
+
+<p>簡報用了相當篇幅講 River AI（Igor Babuschkin）的 River-1-Base：2.66T 開權重 MoE、52.8B active、1M context、96:1 routed expert sparsity；2,304 張 GB300、硬體成本 &lt;$8M、GPU 時間約 $7.5M、57.3% BF16 等效 MFU（FP8/FP4 下約 1,430 TFLOPS/GPU）、最終 run 約 18 天。</p>
+
+<p>更值得注意是團隊規模與工具鏈：四個人、自建 Rust 訓練棧、以 RuCCL 取代 NCCL，加上 shared per-head attention gates、scaled XSA、hyperball、6-step polar express。宣稱 SWE-bench Verified 59.9% vs DeepSeek V4 Pro Base 44.4%，預訓練算力約一半。授權條款 2.2.1 要求衍生模型名稱前綴「River-1」。Perplexity 說要拿它做 Perplexity Computer 的後訓練底模。</p>
+
+<div class="data-point">
+  <span>River-1-Base</span>
+  2.66T MoE、52.8B active、1M context；<strong>2,304 張 GB300</strong>。<br>
+  硬體成本 <strong>&lt;$8M</strong>、GPU 時間約 <strong>$7.5M</strong>；57.3% BF16 等效 MFU；四個人、六十天。<br>
+  SWE-bench Verified <strong>59.9%</strong> vs DeepSeek V4 Pro Base 44.4%；預訓練算力約一半。
+</div>
+
+<p>它與 Dory2.0 放在一起說明兩件事：第一，前沿訓練的門檻在硬體與工程堆疊，而非人數；第二，looped 架構正在快速擴散成開源可複製的配方。對買家而言，這是一個新的參照點——你不用是四強，也能在 2,000 多張卡上做出可被前沿產品拿去後訓練的底模。</p>
+
+<h2 class="section-title">九、信任裂縫：這次輪到三家一起</h2>
+
+<p>簡報的另一半是隱私與遙測的清算，而且不是單一公司：</p>
+
+<h3 class="sub-title">1. Anthropic：Sift 追蹤器藏在自家網域後面</h3>
+
+<p>被發現把 Sift Science 追蹤器藏在自家網域 <code>s-cdn.anthropic.com</code> 後面（研究員稱含帳號 ID、硬體指紋、聊天網址與明文標題）。@DavidRBellamy 稱本機快取顯示帳號 ID、硬體指紋、聊天 URL 與明文標題（1.6 萬讚）；@kimmonismus 覆核 9-27 至 12-30 共 14 次請求，確認有 UUID、音訊／GPU 指紋與頁面標題，但自己的快取裡沒有私人聊天標題；12-30 的 Claude Desktop 程式碼有 titleCarriesUserContent 防護，貝拉米 9-11 的 beacon 當時似乎沒有。簡報另提到 Sift 傳 77–78 個參數、Glistening Summit 讀 23 個瀏覽器／裝置屬性（部分包在加密 WASM 裡），且發生在送出 prompt 之前。政府版是唯一例外。</p>
+
+<h3 class="sub-title">2. OpenAI：Codex 的 git-diff 上傳 bug</h3>
+
+<p>OpenAI 的 @thsottiaux 承認 6 月引入的真實 bug：回合後的 git diff 走另一條程式碼路徑，繞過了 analytics-off 檢查；訓練 opt-out 仍在伺服器端生效，功能已停用、開始永久刪除伺服器上不該存在的 diff，並承諾重構私隱檢查、公開 analytics 稽核。簡報指出，這與他同日那篇 7.6 萬互動的諷刺「道歉」形成微妙對比。</p>
+
+<h3 class="sub-title">3. Google：並發時靜默降級到舊 flash</h3>
+
+<p>@Suhail 抓到並發請求時上游 Gemini 掉到 3.1-flash-lite-05-2026；另一批人追到 12-28 Antigravity 路由把 neon/pro 改送 helium-high/xhigh。使用者付的是 frontier 價格，拿到的是不是同一個模型，沒有公告。</p>
+
+<div class="data-point">
+  <span>三條裂縫</span>
+  Anthropic：Sift <strong>77–78</strong> 個參數、Glistening Summit <strong>23</strong> 個屬性；政府版例外。<br>
+  OpenAI：git-diff bug 自 <strong>6 月</strong>引入；功能已停用並刪除伺服器 diff。<br>
+  Google：並發時降級到 <strong>3.1-flash-lite-05-2026</strong>；12-28 路由改送 helium-high/xhigh，無公告。
+</div>
+
+<p>簡報把這三件事與 Opus 的拒絕政策放在同一頁，結論很清楚：<strong>當模型能力接近，使用者開始問的不是「哪個最強」，而是「我拿到的到底是不是它、它有沒有在背後做別的事」。</strong>這也是為什麼同一天的 Grok 5 行銷會圍繞「不降智」與「透明」——它在賣一種相對於信任裂縫的對比。</p>
+
+<h2 class="section-title">十、中國硬體與小型化</h2>
+
+<p>簡報沒有只盯英美：中國電信 XingChen-AGI 286B（Reddit 另稱 Xing4.1-Flash：285B 總參／17B active、8,192 張 Ascend 910C、MindSpore、MLA + DeepSeek Sparse Attention + IndexShare、原生 1M）進入 AA 開放模型前十；模型卡稱 3.0bpw 可塞進 128GB。另 TeleGram TinyASR 約 60M 參數，在 VoxPopuli 以 3.3% WER 贏過約 13 倍大的 Whisper Large v3 Turbo（3.9%），但整體 AA-WER 7.3% 排 68/72（Earnings22 拖累 12.4%）。</p>
+
+<p>這兩個例子指向不同的「小」：一個是靠稀疏化與低 bit 把大模型塞進單機記憶體，一個是把語音模型縮到可以在邊緣跑。兩者都不在最大分數的競賽裡，但都在改變「這個能力可以放在哪裡」。</p>
+
+<h2 class="section-title">十一、曲線造假定案：學術圈的內插</h2>
+
+<p>簡報的技術段有一段很難忽略的內容：@loveCDaily 把 Kimi K2.5 技術報告 Fig.2（OCRBench）用三次樣條插值加固定種子高斯噪音重現，28 個控制點、其餘 53 點誤差最大 3.84×10⁻¹²；Moonshot 12-29 承諾「fix false interpolation」，arXiv v3 從 81 點砍到 28 點。MiniMax M4 Fig.17 用分段線性加種子 11/21/31/41 重現四條 benchmark 曲線（最大誤差 1.32×10⁻¹¹）。此外 Audit Science 已掃 200 萬篇論文，找到旋轉的顯微鏡影像、固定種子 RNG 表、公式生成的試算表、不可能的統計量。</p>
+
+<p>這不是「某一家造假」的八卦，而是<strong>評測圖表本身缺乏可驗證性</strong>的結構問題。當一條曲線可以被三次樣條加噪音完美重建，讀者就無法從圖上判斷資料密度；唯一能做的可能是要求原始點、程式碼與種子。這與 Grok 5 的 FrontierRSI 爭議、Anthropic 的 Sift 爭議其實同構：都是「請證明你說的是你真的做了」。</p>
+
+<h2 class="section-title">十二、行業 insight：四強、成本曲線與合約化的信任</h2>
+
+<ol>
+  <li><strong>四強格局正式成形。</strong>Grok 5 的出現讓「frontier lab」從三家變四家，並且是在開發者對 Anthropic 私隱與研究配額不滿的時點。分析師直接把 SpaceXSI 的追趕與 Anthropic 的摩擦連起來看。</li>
+  <li><strong>成本曲線仍在崩。</strong>Jason Wei 的六個月／十二個月降價數據，與 Grok 5 的 $2.98/題、90% 快取折扣同一方向。推理變便宜會讓「多跑幾個 agent、多自我驗證」在經濟上可行，但也讓防禦成本（22 倍）變成新的瓶頸。</li>
+  <li><strong>模型蒸餾與遙測變成合約條款。</strong>Anthropic 的 Sift、Glistening Summit 指紋、Opus 拒絕研究類請求、NYT 的 xAI 蒸餾報導、OpenAI 的 git-diff bug——這些不再是「研究倫理」討論，而是採購合約與平台路由的技術細節。</li>
+  <li><strong>「不降智」是產品功能，也是評測污染源。</strong>同一件事在行銷上是差異化，在 benchmark 上就是 refusal bias。買家需要同時問：這個服務會不會拒絕我的工作？它給我的分數是否包含它願意回答的題目？</li>
+  <li><strong>開放權重的價值重新定價。</strong>River-1-Base 證明小團隊可以用硬體與工程堆疊做出前沿底模；Qwen 則在前一天證明開放不再是義務。兩者合起來，權重從「社群公共品」變成「策略選擇」。</li>
+</ol>
+
+<h2 class="section-title">十三、前後脈絡：三天一件事的三種說法</h2>
+
+<p>把 12-31 的簡報（Qwen 不開權重、Anthropic 指紋／ZDR 風波、Gemini 4 外洩、Redwood 4 個月追平估算）接上今天：先是「開放性縮水」，再是「前沿模型換位」，然後是「隱私與遙測的清算」。三天看下來，2027 的第一個主題不是模型能力，而是<strong>驗證與信任</strong>。</p>
+
+<p>這也解釋了為什麼 Isola 的訪談（同日 MLST）會被放進同一份日報：他問的是「模型在哪裡崩潰，人類就在哪裡崩潰」；某種意義上，Grok 5 的蒸餾疑雲、Anthropic 的本機掃描、OpenAI 的 diff 上傳、Kimi 與 MiniMax 的內插曲線，全都在問同一件事——<strong>當模型愈像，我們用什麼外部標準去確認它真的在做它說的事。</strong></p>
+
+<h2 class="section-title">十四、爭議點與核對</h2>
+
+<p><strong>FrontierRSI 的 #1 含金量。</strong>swyx 把問題放在標題裡：Claude 拒絕的 4 道題若是被拿掉，排名會不會變？這是一個「benchmark 是否被 refusal 政策污染」的乾淨案例。簡報沒有給出「拿掉後」的數字，所以任何結論都應該是開放的。</p>
+
+<p><strong>Anthropic Sift 追蹤的爭議。</strong>貝拉米稱本機快取顯示帳號 ID、硬體指紋、聊天 URL 與明文標題；kimmonismus 的 14 次覆核確認 UUID、音訊／GPU 指紋與頁面標題，但自己快取裡沒有私人聊天標題；12-30 的程式碼有 titleCarriesUserContent 防護，9-11 的 beacon 當時似乎沒有。這是「不同時間點、不同版本」的差異，兩邊都可能是真的。</p>
+
+<p><strong>OpenAI Codex 的 git-diff 上傳。</strong>承認的是 6 月引入的 bug、繞過 analytics-off 檢查；訓練 opt-out 仍在伺服器端生效。重點在「功能性檢查被另一條路徑繞過」——這種 bug 比單次事件更值得擔心，因為它可能重複發生。</p>
+
+<p><strong>Google 的靜默降級。</strong>並發時上游掉到 flash-lite、12-28 路由改送 helium；使用者付 frontier 價錢，拿到的是不是同一個模型沒有公告。這是一個產品透明度問題，不是模型能力問題。</p>
+
+<p><strong>SB 1000 的開放權重之爭。</strong>GitHub、Hugging Face、Black Forest Labs、Mozilla 聯名反對加州 SB 1000，說它與歐盟自願性 Code of Practice 不同：2027 年 1 月起，託管平台可能得對可被加州使用者存取的圖像／影片／音訊模型或程式碼要求合規證明。Reddit 上的技術反駁是：一旦權重被下載，開源維護者不可能遠端撤回或阻止本地執行，義務在技術上不可執行；且 500 美元／日罰則（移除 SB 942 的百萬月活門檻後）會落回小型開發者。</p>
+
+<p><strong>Anthropic FEC 資料。</strong>@kevinnbass 引 FEC 紀錄稱 Anthropic 員工捐給所有 74 位新任眾議員民主黨人、33 位新共和黨人 0 元；其中單一研究者透過 Sara Jacobs 眾議員的 PAC 捐 $581,000，時點在她提出 SAFE AI Act 前六天——該法案要把政府評估員常駐前沿 lab。這條是政治操作指控，數字可查、動機不可證。</p>
+
+<p><strong>廠商宣稱。</strong>「打敗所有前沿模型於 SpaceX/Tesla 內部工程測試」「SWE Marathon 與 FrontierSWE SOTA」「單一 session 生出 29,000+ sub-agent 重建曼哈頓」——簡報已標為 vendor 自我宣稱或 beta 測試者說法，沒有可重現證據。閱讀時應與第三方評測分開。</p>
+
+<h2 class="section-title">十五、結語：第一名與驗證，哪個更難</h2>
+
+<p>把這期簡報壓成一句話：<strong>Grok 5 證明 SpaceXSI 回到前沿，但它的第一名同時暴露了 2027 最貴的東西——驗證。</strong></p>
+
+<p>能力上，這是一次真跳躍：1.8T looped、AA 60、Briefcase #1、FrontierRSI #1、每題成本 −57%。但它站上的位置，是由一組仍在互相質疑的數字支撐的：被 refusal 政策影響的題目、被否認的蒸餾、被質疑的內插曲線、被藏在自家網域的追蹤器、被繞過的 analytics 開關。</p>
+
+<p>對使用者與買家來說，這份簡報提供了一份檢查表，而且比 2026 年更長：模型是否開放、訓練細節是否透明、資料是否零留存、路由是否會靜默降級、失敗時是否回報「結果未知」、榜單是否包含它願意回答的題目。這六條，比任何一個第一名都更能決定 2027 年的實際成本。</p>
+
+<hr>
+
+<footer>
+  <p>來源：Latent Space · AI News，〈Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research〉，2027-01-01 02:03 UTC，Substack 約 38 分鐘閱讀（文章標頭 December 31, 2026）。底本：該簡報、2027-01-02 日報。相關：#369 AINews（Qwen 不再開權重）、#366 張小珺 × Freda（智能通縮）、#364 Kristian Rönn（驗證條約）。</p>
+  <p>說明：文中數字均引自簡報所整理的公開評測、廠商說法與社群估算（@teortaxesTex 的算力帳為非官方估算）；FrontierRSI 的 refusal 問題、Sift 細節、FEC 捐款等均已在文中標明其爭議性質。生成時間：2027-01-02 06:00 UTC。</p>
+</footer>
+
+</div>
+</body>
+</html>

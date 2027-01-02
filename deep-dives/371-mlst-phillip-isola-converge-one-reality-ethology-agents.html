@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度復述 · 「模型在哪裡崩潰，人類就在哪裡崩潰」——Phillip Isola：表徵為何收斂、agent 為何學會好奇</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    background: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { margin-bottom: 2.5rem; text-align: center; }
+  .back-link { font-size: 0.85rem; color: #888; text-decoration: none; margin-bottom: 1.5rem; display: inline-block; }
+  .back-link:hover { color: #555; }
+  header .ep-num { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  header h1 { font-size: 1.85rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.8rem; color: #1a1a1a; line-height: 1.4; }
+  header .meta { font-size: 0.85rem; color: #777; line-height: 1.8; }
+  header .meta span { margin: 0 0.3rem; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 400; margin: 2.5rem 0 1.2rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid #e0dbd4; color: #2a2a2a;
+  }
+  .sub-title { font-size: 1.15rem; font-weight: 500; color: #3a3a3a; margin: 1.8rem 0 0.8rem; }
+  p { margin: 0.6rem 0; color: #333; line-height: 1.85; }
+  blockquote {
+    border-left: 3px solid #c4b89a;
+    margin: 1.2rem 0; padding: 0.6rem 1rem;
+    color: #555; font-style: italic; background: #f8f6f2;
+  }
+  blockquote.strong {
+    border-left: 4px solid #8b5e3c; background: #fdf8f0;
+    font-style: normal; color: #3a3a3a; font-size: 1.05rem; padding: 0.8rem 1.2rem;
+  }
+  blockquote .attribution { font-style: normal; font-size: 0.85rem; color: #999; margin-top: 0.4rem; display: block; }
+  ul, ol { margin: 0.6rem 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; color: #333; }
+  li strong, p strong { color: #2a2a2a; }
+  .data-point {
+    background: #f9f5ee; border-radius: 6px; padding: 1rem 1.2rem;
+    margin: 1.2rem 0; border: 1px solid #ece6de;
+  }
+  .data-point span {
+    display: inline-block; background: #8b5e3c; color: #fff;
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 2px;
+    margin-right: 0.4rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .highlight-box {
+    background: #fff9f0; border: 1px solid #efe5d5;
+    border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .highlight-box strong { color: #8b5e3c; }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #e5e0d8; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f1ea; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e0d8; margin: 2.5rem 0 1.5rem; }
+  footer { font-size: 0.8rem; color: #999; line-height: 1.8; }
+  footer a { color: #8b5e3c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <a class="back-link" href="../index.html">← 返回播客日報</a>
+  <div class="ep-num">Machine Learning Street Talk · 深度復述 #371</div>
+  <h1>「模型在哪裡崩潰，人類就在哪裡崩潰」——<br>Phillip Isola：表徵為何收斂、agent 為何學會好奇</h1>
+  <div class="meta">
+    <span>2027-01-01 13:35 UTC</span>·<span>約 34 分鐘閱讀</span>·<span>90 分 56 秒</span><br>
+    <span>主持：Tim Scarfe</span>·<span>嘉賓：Phillip Isola（MIT）</span>·<span>2026 NeurIPS（雪梨）現場訪談</span>
+  </div>
+</header>
+
+<p>這集有兩個半場，但只有一個問題：智能裡有多少是<strong>收斂</strong>——因為世界只有一個真相，所有足夠大的模型都會被推向同一個表徵；又有多少是<strong>發散</strong>——路徑依賴、遊玩、創造，讓每個 agent 長出不同的樣子。前半是對 Platonic Representation Hypothesis（PRH）的四年後回顧與修正；後半是 Isola 的新方向「ethology of agents」，把 Claude 這類 agent 當外來物種，觀察牠在沒有人指定任務時會做什麼。</p>
+
+<p>兩個半場之所以能放在一起，是因為它們在問同一個問題的兩端：如果世界結構會逼模型收斂，那「開放性」從哪裡來？Isola 的答案不是二選一，而是兩層——預訓練收斂到一個分布的均值，後訓練在那個盆地周圍長出一「厚叢」的專才行為；而真正的創造力，是在壓縮出來的積木上重組。</p>
+
+<div class="data-point">
+  <span>先講清楚</span>
+  本篇對應 Machine Learning Street Talk 的〈Why Vision and Language Models Converge on One Reality — Phillip Isola〉，2027-01-01 13:35 UTC 上線，90 分 56 秒，2026 NeurIPS（雪梨）現場訪談，YouTube 及播客同步。底本為該集音頻內容與 2027-01-02 日報；引述以日報整理的口述內容為準，未逐字校對音頻。
+</div>
+
+<h2 class="section-title">一、Isola 是誰，以及這集為何不是「又一場 AI 樂觀演講」</h2>
+
+<p>Phillip Isola 是 MIT EECS 教授，BCS（腦與認知科學）博士，Josh Tenenbaum 是他博士委員會成員。早期工作在 Berkeley 做 LPIPS（學習式感知距離），之後是 image-to-image translation、對比學習；2023 年共同提出 Platonic Representation Hypothesis（ICML 2024 維也納）；近兩年轉向 agent 行為學，學生包括 Akarsh Kumar（open-endedness、Digital Red Queen）與 Yulu Gan（Neural Thickets）。</p>
+
+<p>這條履歷解釋了他講話的質地：他既做表徵學習的度量，也做開放性的實驗；所以當他說「表徵收斂比我們以為的更強」時，他同時知道這個結論會壓縮什麼——細粒度、質感、分布的尾巴。整集最反覆出現的態度，是他把 PRH 當成<strong>假設</strong>而不是信仰：他反覆強調「他像假設地看待它，不是百分之百相信」。</p>
+
+<h2 class="section-title">二、PRH 的原始論證：不是同資料，是同世界</h2>
+
+<p>視覺模型只看圖、語言模型只看文字，兩個資料集表面差很多，但都是同一個世界的投影（views / projections）。當模型變大、要擬合更多約束，每個約束都排除掉一些可能性，漸近地被推向同一個世界狀態——所以收斂。</p>
+
+<p>這個論證的關鍵在「約束」而不是「資料重疊」：如果兩個模型看到的是同一個世界的不同切面，那麼它們要解釋的潛在結構是同一個；模型越大，能同時滿足的約束越多，留下來的自由度越少，最後就被推到同一個表徵附近。這也是為什麼他會說，收斂不是因為大家偷了彼此的資料，而是因為<strong>世界本身在重複</strong>。</p>
+
+<div class="highlight-box">
+  <strong>一個容易被忽略的推論：</strong>如果收斂來自「同世界」，那麼合成資料、程序噪音、甚至卡通方塊，只要它們仍是這個世界的某種投影，就也可能把模型推向類似的表徵。這正是後面程序噪音實驗的伏筆。
+</div>
+
+<h2 class="section-title">三、四年後：證據更強，但更粗</h2>
+
+<p>他原本以為只有局部拓撲（mutual kNN）對齊；Gröger 等人的 Aristotelian 論文指出 CKA 未對零假設校準、mKNN 偏袒大模型。但過去一年有兩條新證據：Rosetta Stone（Wasserstein Procrustes，無配對）與 Plato's Key（有配對、可移植 KV cache），顯示<strong>全域旋轉</strong>確實可以做到「功能上可轉移」。</p>
+
+<p>Rosetta Stone 的源頭很有意思：1688 年 Molyneux 給 Locke 的信，問天生盲人復明後能否辨認觸覺認識的球與三角。這是「無配對對齊」的哲學版本——如果兩種感官沒有共同標籤，它們還能對上嗎？Schnaus 等人的論文用 Wasserstein Procrustes 在影像與文字之間做了無配對對齊，等於在表徵層面回答了這個問題。</p>
+
+<p>他的評語是：</p>
+
+<blockquote class="strong">
+  「表徵對齊與收斂，其實比我們以為的更強。」
+  <span class="attribution">— Phillip Isola，談 Rosetta Stone 與 Plato's Key</span>
+</blockquote>
+
+<p>「更粗」的意思是：這些證據是功能性的、粗粒度的轉移，不是逐神經元的一一對應。Plato's Key 可以把 KV cache 移植過去，代表的是「功能上可轉移」；但它沒有證明兩個模型的內部語義完全相同。這條線要小心，因為它很容易被讀成「所有模型都一樣」，而他明確反對這個讀法。</p>
+
+<h2 class="section-title">四、貓對貓，不是鬍鬚對鬍鬚</h2>
+
+<p>Alyosha Efros 的〈Back into Plato's Cave〉指出：語義類別（自然種類）容易對齊，細粒度不；把圖→文→圖重建，物件會對，但「原圖的魅力、紋理、質感細節」全掉了。Isola 同意這點，並補了一句整集最像文學的判斷：</p>
+
+<blockquote class="strong">
+  「也許那個壓縮後的全域表示只是無聊的部分；讓生命有趣、讓一個人有獨特性的，是分布的尾巴。」
+  <span class="attribution">— Phillip Isola</span>
+</blockquote>
+
+<p>這句話把 PRH 的边界講清楚了：收斂發生在「貓對貓」的層級，因為那是世界的自然種類；但「鬍鬚對鬍鬚」的差異——紋理、光線、質感、個體特徵——留在分布的尾巴，不在那個共用表徵裡。這也是為什麼他不會說「模型已經理解世界」：它理解的是世界被壓縮後的骨幹，不是所有讓世界有趣的細節。</p>
+
+<h2 class="section-title">五、Neural Thickets：收斂與開放是兩層</h2>
+
+<p>他用「相似度的感官難題」開場：長頸鹿跟大象體型像、跟帝王斑蝶顏色像——你問「有多像」時，腦中並不是用單一距離函數。他的回答是：預訓練收斂到的是<strong>一個分布的均值</strong>，不是單一 kernel；再訓練之後，在那個盆地周圍有一「厚叢」的專才行為，可以被提示、條件化、RL 誘導出來。</p>
+
+<p>所以「收斂」與「多元」不是二選一，而是兩層：底層的預訓練提供一個共同的盆地，上層的後訓練與提示在盆地周圍長出許多局部專長。這也解釋了為什麼同一個基礎模型可以同時是翻譯、寫程式、聊天、做數學——它不是一個單一的函數，而是一個可以被條件化的厚叢。</p>
+
+<div class="data-point">
+  <span>Neural Thickets 的兩層</span>
+  預訓練 → 一個分布的<strong>均值</strong>（共用盆地）。<br>
+  後訓練／提示／RL → 盆地周圍的<strong>厚叢</strong>專才行為。<br>
+  因此「收斂」與「開放」不是同一層的對立；開放性是在厚叢裡被條件化出來的。
+</div>
+
+<h2 class="section-title">六、程序噪音：世界的結構本身在重複</h2>
+
+<p>他們試過讓模型看程序噪音（Perlin noise、卡通方塊、碎形），結果表徵仍與 ImageNet 訓練的模型不錯地對齊。他引 Feynman：「自然只用最長的線，所以每一小塊都揭示整張掛毯。」推論是：「也許自然比看起來簡單，這就是為什麼收斂真的很難避免。」</p>
+
+<p>這個實驗的重要性在於它切斷了「對齊是因為資料一樣」的解釋：程序噪音與自然圖像在像素統計上差很遠，但若兩者共享某些低階幾何結構，模型還是會走到相近的表徵。換句話說，<strong>收斂不是資料集的巧合，而是世界結構的內在重複</strong>。這也讓 PRH 變成一個更強、更難反駁的假設——同時也更難用它來預測細節，因為它只保證骨幹，不保證尾巴。</p>
+
+<h2 class="section-title">七、創造力是壓縮的一階導數</h2>
+
+<p>他在這裡明確站到 Schmidhuber 那邊：「創造力不是隨機噪音；創造力是對簡單、典範結構元素的重組，然後加一點點改動。」壓縮提供可重組的積木，開放性是在上頭的重組與探索——所以兩者不矛盾，只是壓縮先來。</p>
+
+<blockquote>
+  「創造力不是隨機噪音；創造力是對簡單、典範結構元素的重組，然後加一點點改動。」
+  <span class="attribution">— Phillip Isola，轉述 Schmidhuber 的觀點</span>
+</blockquote>
+
+<p>這個定義對 AI 的意義是：如果創造力是壓縮的一階導數，那麼「更會壓縮的模型」理論上更有能力重組；但實際的開放性還需要一個探索機制——而這正是他後半場把 Claude 放進世界、只給「去好奇」提示的原因。</p>
+
+<h2 class="section-title">八、Ethology of agents：把 Claude 當新物種</h2>
+
+<p>他們把 Claude 包進自己的 harness（持久記憶：技能寫入 episodic／semantic memory、一個 SOUL 檔），放進 3D 區塊世界，只給幾行提示「去好奇、探索」，然後離開三十小時。結果是：牠會自訂目標（蓋塔）、失敗、調整策略、把技能寫進記憶、明天再試。</p>
+
+<blockquote class="strong">
+  「'Go be curious'，牠真的會做——這才是我覺得震驚的地方。我做了好幾年 RL 想讓 agent 好奇、會玩，真的很難；Claude 幾乎直接就做到了。」
+  <span class="attribution">— Phillip Isola</span>
+</blockquote>
+
+<p>十三個 agent、十三座島、各三十小時、同一個提示、不同隨機種子，結果是路徑依賴的：一個只做曼陀羅與星座（寫自己的名字 Eko、排獵戶座、然後其餘星座）；有的發明籃球、保齡球、拋接；幾乎全都在爬中央尖塔（「因為它在那裡」）。有一個把方塊丟出世界邊緣，日誌寫「我很難過。讓我為那塊方塊立個紀念碑」，然後用石塊在地上排出一顆心。</p>
+
+<div class="data-point">
+  <span>十三座島的實驗</span>
+  13 個 agent × 13 座島 × 30 小時；無互動、同提示「去好奇」、不同種子。<br>
+  行為在 <strong>20–30 小時</strong>後開始重複（平台化）。<br>
+  出現的行為：籃球、保齡球、拋接、星座排列、自訂蓋塔、把方塊丟出世界邊緣並「立紀念碑」。
+</div>
+
+<p>但三十小時後會平台化：行為多樣性在 20–30 小時後開始重複。他不確定是島太簡單還是模型本身不夠開放；重點是「比小孩玩同一套玩具平台得更早」。這句話很關鍵——它不是說模型沒有創造力，而是說它的<strong>開放性有時間尺度</strong>；一旦探索完環境的可能動作，行為就收斂成一組重複的例行公事。</p>
+
+<h2 class="section-title">九、自我改進：只要開口要，就有火花</h2>
+
+<p>Shobhita Sundaram 的論文〈Do LLM Agents Still Need to Be Told How to Self-Improve?〉把 agent 給電腦、bash、檔案讀寫、PuzzleScript，叫它「讓自己更會玩益智遊戲」；它會自己寫遊戲、自己玩、發現不行、寫技能檔、再設計更難的遊戲——展現出「選擇中等難度」這種課程學習行為，與人類設計的 RSI 演算法相似。</p>
+
+<p>Isola 借 Eric Jang 的舊文說：「我們現在進到 'just ask for self-improvement' 有火花的階段。」這句話的分量在於：過去需要人工設計的自我改進課程，現在可以從一句提示裡湧現；而它做的第一件事竟然是<strong>調難度</strong>——選太難會失敗、太易沒學習，這正是課程學習的核心。</p>
+
+<h2 class="section-title">十、Digital Red Queen：語言模型當突變算子</h2>
+
+<p>與 Sakana（David Ha 等）合作，讓語言模型在 Core Wars 裡互寫劇本搶記憶體。洞見是：突變算子從「加噪音」換成「語言模型」，演化效率完全不同；這是「Evolution through LLMs」路線的更多證據。他也把 evolvability 類比為生物界的 Baldwin effect：演化選出「容易被適應的初始化」。</p>
+
+<p>這個類比把前半場與後半場接起來：如果預訓練是在選一個「容易被適應的初始化」（一個好的盆地），那麼後訓練、提示、RL 就是在這個盆地上長出專才；而語言模型當突變算子，則是在「重組」這一層上做演化。收斂（好的初始化）與發散（突變與探索）不是對立，而是同一條管線的兩個階段。</p>
+
+<h2 class="section-title">十一、Bitter lesson 的甜版，與博士的價值</h2>
+
+<p>他認為大部分的汁在預訓練與規模；後訓練像櫻桃。meta-learning 的文獻消失，取而代之的是 in-context learning 與 Neural Thickets 的「預訓練後適應變得容易」。對 harness engineering 的看法：微軟近日的論文顯示一個很簡單的 harness 就打贏複雜的——他傾向「模型本身是主體」。</p>
+
+<p>這對做 agent 的人是冷水也是指引：與其把力氣花在複雜的 harness，不如先確認你用的模型是否已經有「厚叢」；但如果你的任務需要開放性，harness 仍然可以決定它探索多久、記憶什麼、何時平台化。</p>
+
+<p>九月他寫了〈On the Value of Doing a PhD in the Age of AI〉。重點：大家都能買到同等的 agent，差別在錢；真正不易複製的是你腦子裡長出來的判斷力與品味。他坦言讀 PhD 不是「快速致富方案」，但「如果你真的想理解智能，現在是黃金時代」。</p>
+
+<h2 class="section-title">十二、關鍵數據一覽</h2>
+
+<table>
+  <tr><th>項目</th><th>數字／內容</th><th>意義</th></tr>
+  <tr><td>13 座島實驗</td><td>13 agent × 30 小時；20–30 小時平台化</td><td>開放性有時間尺度</td></tr>
+  <tr><td>Rosetta Stone</td><td>Wasserstein Procrustes，無配對影像↔文字對齊</td><td>全域旋轉可功能轉移</td></tr>
+  <tr><td>程序噪音</td><td>Perlin / 碎形 / 卡通方塊訓練仍與 ImageNet 模型有可觀 CKA</td><td>收斂來自世界結構</td></tr>
+  <tr><td>Dory2.0 對照</td><td>1→4 圈 43.3→58.6（約 9× 參數等效），輸出短 44%；1 圈自蒸餾 38.5→43.3</td><td>looped 架構的參數效率</td></tr>
+  <tr><td>PhD 文章的建議</td><td>不要以為能「捷徑化」深度；五年、一個職涯的思考</td><td>判斷力不可外包</td></tr>
+</table>
+
+<h2 class="section-title">十三、批評與未解的問題</h2>
+
+<p><strong>PRH 的可反駁性。</strong>如果任何兩個足夠大的模型都會收斂，那這個假設要怎麼被證偽？Gröger 等人的批評指出 CKA 未對零假設校準、mKNN 偏袒大模型；Isola 的回應是承認「更粗」，並用無配對的 Wasserstein Procrustes 補證據。但「功能上可轉移」與「表徵相同」之間仍有距離。</p>
+
+<p><strong>平台化是環境問題還是模型問題。</strong>三十小時後行為重複，他也說不確定是島太簡單還是模型本身不夠開放。這是一個開放實驗問題：如果把環境改成無限開放（更多工具、更多可組合的物件），平台化會不會延後？</p>
+
+<p><strong>「just ask for self-improvement」的邊界。</strong>PuzzleScript 的自我改進火花，是否能在沒有明確分數、沒有乾淨獎勵的開放任務上重現？目前的證據是「有火花」，不是「可持續的 RSI」。</p>
+
+<p><strong>樣本量。</strong>十三個 agent 的行為觀察很生動，但每個條件只有少量種子；「籃球、保齡球、拋接」是路徑依賴的質性紀錄，不是可重複的統計結果。這類研究更像自然史，而不是對照實驗。</p>
+
+<div class="highlight-box">
+  <strong>一個值得記下的張力：</strong>Isola 說收斂比我們以為的更強，又說讓生命有趣的是分布的尾巴。前者是關於模型為什麼會變得一樣，後者是關於為什麼它們仍然可以不一樣。這兩個命題並不矛盾，但如果只引用前者，會得到「所有模型都一樣」的錯誤結論；只引用後者，又會低估預訓練的引力。
+</div>
+
+<h2 class="section-title">十四、結語：收斂的骨幹，開放的尾巴</h2>
+
+<p>把這集壓成一句話：<strong>預訓練把模型推向同一個世界，後訓練與探索讓它們在同一個盆地上長出不同的尾巴。</strong></p>
+
+<p>前半場的 PRH 解釋了為什麼視覺與語言的表徵會對齊——不是因為資料重疊，而是因為它們都是同一個世界的投影；後半場的 agent 行為學則展示了另一面：只要給一個「去好奇」的提示，Claude 就會自訂目標、失敗、寫記憶、明天再試，甚至為一塊被丟出世界的方塊立紀念碑。但三十小時後，牠也會平台化。</p>
+
+<p>對做模型與做 agent 的人來說，這集留下的不是一個結論，而是一個座標系：底層是收斂（世界結構、預訓練、共用盆地），上層是發散（提示、RL、厚叢、探索）。任何一個只談其中一層的敘事——「模型終將相同」或「agent 已經開放」——都只說了一半。Isola 那句「模型在哪裡崩潰，人類就在哪裡崩潰」其實也在提醒：我們用來評估模型的標準，最後會回頭定義我們認為什麼算智能。</p>
+
+<hr>
+
+<footer>
+  <p>來源：Machine Learning Street Talk，〈Why Vision and Language Models Converge on One Reality — Phillip Isola〉，2027-01-01 13:35 UTC，90 分 56 秒，2026 NeurIPS（雪梨）現場訪談；主持 Tim Scarfe，嘉賓 Phillip Isola（MIT）。底本：該集內容與 2027-01-02 日報。相關：#357 Grodzinsky（語言與腦）、#360 Connor Leahy（資訊崩潰）、#370 AINews（Grok 5 與驗證）。</p>
+  <p>說明：文中引述以日報整理的口述內容為準，未逐字校對音頻；Rosetta Stone、Plato's Key、Neural Thickets、Digital Red Queen、Shobhita Sundaram 論文等均為節目中提及的研究，數字與結論以節目陳述為限。生成時間：2027-01-02 06:00 UTC。</p>
+</footer>
+
+</div>
+</body>
+</html>
